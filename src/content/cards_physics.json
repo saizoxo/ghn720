@@ -1,0 +1,226 @@
+[
+  {
+    "id": "phy-c001",
+    "subject": "Physics",
+    "chapter": "Units, Measurements & Experimental Skills",
+    "front": "A measured quantity is z = A^p B^q / C^r. What is the maximum fractional error in z?",
+    "back": "Δz/z = p(ΔA/A) + q(ΔB/B) + r(ΔC/C). Relative errors always add, even for quantities in the denominator (errors are never subtracted).",
+    "tags": ["formula", "trap"]
+  },
+  {
+    "id": "phy-c002",
+    "subject": "Physics",
+    "chapter": "Motion in a Straight Line",
+    "front": "Distance covered in the nth second by a body moving with uniform acceleration a and initial velocity u?",
+    "back": "s(nth) = u + (a/2)(2n − 1). If u = 0, distances covered in the 1st, 2nd, 3rd … seconds are in the ratio 1 : 3 : 5 : …",
+    "tags": ["formula"]
+  },
+  {
+    "id": "phy-c003",
+    "subject": "Physics",
+    "chapter": "Motion in a Plane",
+    "front": "For a projectile launched with speed u at angle θ, give the time of flight, maximum height, range and the condition for maximum range.",
+    "back": "T = 2u sinθ/g; H = u² sin²θ/(2g); R = u² sin 2θ/g. Range is maximum at θ = 45° (R(max) = u²/g), and complementary angles θ and 90° − θ give the same range.",
+    "tags": ["formula"]
+  },
+  {
+    "id": "phy-c004",
+    "subject": "Physics",
+    "chapter": "Laws of Motion",
+    "front": "Apparent weight of a passenger of mass m in a lift accelerating upward or downward with acceleration a?",
+    "back": "Upward: N = m(g + a). Downward: N = m(g − a). Free fall: N = 0 (apparent weightlessness). The weighing machine reads the normal reaction, not the actual weight mg.",
+    "tags": ["formula", "concept"]
+  },
+  {
+    "id": "phy-c005",
+    "subject": "Physics",
+    "chapter": "Work, Energy & Power",
+    "front": "Acceleration of a body rolling without slipping down an incline of angle θ, and the fraction of its kinetic energy that is rotational?",
+    "back": "a = g sinθ/(1 + I/MR²) = g sinθ/(1 + k²/R²). Rotational KE fraction = (k²/R²)/(1 + k²/R²): 2/7 for a solid sphere, 1/3 for a disc, 1/2 for a ring. Static friction in rolling without slipping does no work.",
+    "tags": ["formula", "trap"]
+  },
+  {
+    "id": "phy-c006",
+    "subject": "Physics",
+    "chapter": "System of Particles & Rotational Motion",
+    "front": "State the parallel-axis and perpendicular-axis theorems, and give the moment of inertia of a solid sphere about a tangent and of a disc about a diameter.",
+    "back": "Parallel axis: I = I(cm) + Md². Perpendicular axis (planar body): I(z) = I(x) + I(y). Solid sphere about a tangent = (7/5)MR²; disc about a diameter = (1/4)MR².",
+    "tags": ["formula"]
+  },
+  {
+    "id": "phy-c007",
+    "subject": "Physics",
+    "chapter": "Gravitation",
+    "front": "Write the expressions for escape speed, orbital speed and total energy of a satellite in a circular orbit of radius r.",
+    "back": "v(escape) = √(2GM/R) = √(2gR) ≈ 11.2 km/s (independent of the body's mass); v(orbit) = √(GM/r); total energy E = −GMm/(2r), with KE = +GMm/(2r) and PE = −GMm/r.",
+    "tags": ["formula"]
+  },
+  {
+    "id": "phy-c008",
+    "subject": "Physics",
+    "chapter": "Mechanical Properties of Solids",
+    "front": "Elastic potential energy stored per unit volume in a stretched wire of Young's modulus Y?",
+    "back": "u = ½ × stress × strain = (stress)²/(2Y) = ½ Y (strain)². Hooke's law (stress ∝ strain) holds only up to the proportional limit.",
+    "tags": ["formula"]
+  },
+  {
+    "id": "phy-c009",
+    "subject": "Physics",
+    "chapter": "Mechanical Properties of Fluids",
+    "front": "Excess pressure inside a liquid drop, a soap bubble and an air bubble inside a liquid? Also give the capillary rise formula.",
+    "back": "Liquid drop: 2S/r; soap bubble: 4S/r (two free surfaces); air bubble in liquid: 2S/r. Capillary rise: h = 2S cosθ/(ρgr).",
+    "tags": ["formula", "trap"]
+  },
+  {
+    "id": "phy-c010",
+    "subject": "Physics",
+    "chapter": "Thermal Properties of Matter",
+    "front": "State Wien's displacement law and Newton's law of cooling.",
+    "back": "Wien: λ(max) T = b = 2.9 × 10⁻³ m K, so hotter bodies radiate most strongly at shorter wavelengths. Newton's cooling (small temperature difference): dT/dt ∝ (T − T(surroundings)). Stefan–Boltzmann: E = σeAT⁴.",
+    "tags": ["formula"]
+  },
+  {
+    "id": "phy-c011",
+    "subject": "Physics",
+    "chapter": "Thermodynamics",
+    "front": "State the first law of thermodynamics with sign conventions, and what it reduces to for isothermal and adiabatic processes of an ideal gas.",
+    "back": "ΔQ = ΔU + ΔW, where ΔW is work done by the gas. Isothermal: ΔU = 0, so ΔQ = ΔW. Adiabatic: ΔQ = 0, so ΔW = −ΔU (and PV^γ = constant).",
+    "tags": ["formula", "concept"]
+  },
+  {
+    "id": "phy-c012",
+    "subject": "Physics",
+    "chapter": "Kinetic Theory",
+    "front": "Compare the rms, average and most probable speeds of gas molecules at temperature T, and give the average kinetic energy per molecule.",
+    "back": "v(rms) = √(3RT/M), v(avg) = √(8RT/πM), v(mp) = √(2RT/M); v(rms) > v(avg) > v(mp) in the ratio 1.73 : 1.60 : 1.41. Average KE per molecule = (3/2)kT (per mole = (3/2)RT), independent of the gas mass.",
+    "tags": ["formula"]
+  },
+  {
+    "id": "phy-c013",
+    "subject": "Physics",
+    "chapter": "Oscillations",
+    "front": "In SHM, give velocity as a function of position x, and the periods of a spring–mass oscillator and a simple pendulum.",
+    "back": "v = ω√(A² − x²) and a = −ω²x. Spring: T = 2π√(m/k); simple pendulum (small amplitude): T = 2π√(L/g). Total energy E = ½kA² = ½mω²A², constant throughout the motion.",
+    "tags": ["formula"]
+  },
+  {
+    "id": "phy-c014",
+    "subject": "Physics",
+    "chapter": "Waves",
+    "front": "Give the allowed harmonics for a string fixed at both ends and for an air column closed at one end.",
+    "back": "String (both ends fixed) and open pipe: f(n) = nv/(2L), n = 1, 2, 3 … (all harmonics). Closed pipe: f(n) = (2n − 1)v/(4L), giving only odd harmonics (f, 3f, 5f …), with fundamental v/(4L).",
+    "tags": ["formula", "trap"]
+  },
+  {
+    "id": "phy-c015",
+    "subject": "Physics",
+    "chapter": "Electric Charges & Fields",
+    "front": "Electric field on the axis and on the equator of a short dipole, and torque on a dipole in a uniform field?",
+    "back": "Axial: E = 2kp/r³ (along p); equatorial: E = kp/r³ (opposite to p). Torque: τ = pE sinθ, with potential energy U = −pE cosθ.",
+    "tags": ["formula"]
+  },
+  {
+    "id": "phy-c016",
+    "subject": "Physics",
+    "chapter": "Electrostatic Potential & Capacitance",
+    "front": "A parallel plate capacitor is charged and a dielectric of constant K is inserted. What happens to C, V, Q and U when the battery stays connected versus when it is disconnected?",
+    "back": "U = ½CV² = Q²/(2C) = ½QV. Battery connected (V fixed): C → KC, Q → KQ, U → KU. Battery disconnected (Q fixed): C → KC, V → V/K, U → U/K.",
+    "tags": ["formula", "trap"]
+  },
+  {
+    "id": "phy-c017",
+    "subject": "Physics",
+    "chapter": "Current Electricity",
+    "front": "When does a cell deliver maximum power to an external resistance, and what is the terminal voltage of a discharging versus a charging cell?",
+    "back": "Maximum power when R = r: P(max) = ε²/(4r), with 50% efficiency. Terminal voltage V = ε − Ir for a discharging cell and V = ε + Ir for a charging cell.",
+    "tags": ["formula", "concept"]
+  },
+  {
+    "id": "phy-c018",
+    "subject": "Physics",
+    "chapter": "Moving Charges & Magnetism",
+    "front": "Radius and cyclotron frequency of a charged particle moving perpendicular to a uniform magnetic field?",
+    "back": "r = mv/(qB) = p/(qB); period T = 2πm/(qB); cyclotron frequency f = qB/(2πm), independent of speed and radius. A charge moving parallel to B experiences no magnetic force.",
+    "tags": ["formula", "trap"]
+  },
+  {
+    "id": "phy-c019",
+    "subject": "Physics",
+    "chapter": "Magnetism & Matter",
+    "front": "Compare diamagnetic, paramagnetic and ferromagnetic materials by susceptibility, relative permeability and response to a magnetic field.",
+    "back": "Diamagnetic: χ small negative, μ(r) slightly less than 1, weakly repelled, temperature-independent. Paramagnetic: χ small positive, μ(r) > 1, weakly attracted, χ ∝ 1/T (Curie's law). Ferromagnetic: χ large positive, μ(r) ≫ 1, strongly attracted, domain alignment.",
+    "tags": ["concept"]
+  },
+  {
+    "id": "phy-c020",
+    "subject": "Physics",
+    "chapter": "Electromagnetic Induction",
+    "front": "State Faraday's law and Lenz's law, and give the charge induced in a closed loop of resistance R when the flux changes by ΔΦ.",
+    "back": "ε = −N dΦ/dt, where the minus sign is Lenz's law: the induced effect opposes the change in flux. Induced charge q = ΔΦ/R, independent of how fast the flux changes.",
+    "tags": ["formula", "trap"]
+  },
+  {
+    "id": "phy-c021",
+    "subject": "Physics",
+    "chapter": "Alternating Current",
+    "front": "At resonance in a series LCR circuit, what are the impedance, current, resonance frequency, and average power in a pure inductor or capacitor?",
+    "back": "X(L) = X(C) → Z = R (minimum), I(rms) = V(rms)/R (maximum), power factor cosφ = R/Z = 1. ω₀ = 1/√(LC), f₀ = 1/(2π√(LC)). Average power P = V(rms)I(rms)cosφ; for a pure L or pure C over a full cycle, P = 0 (wattless).",
+    "tags": ["formula", "concept"]
+  },
+  {
+    "id": "phy-c022",
+    "subject": "Physics",
+    "chapter": "Electromagnetic Waves",
+    "front": "How are the amplitudes E₀ and B₀ of a plane electromagnetic wave related to c, and how is c determined by μ₀ and ε₀?",
+    "back": "c = 1/√(μ₀ε₀) ≈ 3 × 10⁸ m/s; E₀/B₀ = c. E, B and the propagation direction are mutually perpendicular, E and B are in phase, and their average electric and magnetic energy densities are equal.",
+    "tags": ["formula", "concept"]
+  },
+  {
+    "id": "phy-c023",
+    "subject": "Physics",
+    "chapter": "Ray Optics & Optical Instruments",
+    "front": "Give the lens maker's formula, power of a lens, power of two thin lenses in contact, and the condition for total internal reflection.",
+    "back": "1/f = (n − 1)(1/R₁ − 1/R₂); P (dioptre) = 1/f (in metres); lenses in contact: P = P₁ + P₂. TIR: light goes denser → rarer and i > C, with sin C = n(rarer)/n(denser). Under the Cartesian sign convention, f < 0 for a concave mirror and a concave lens.",
+    "tags": ["formula", "trap"]
+  },
+  {
+    "id": "phy-c024",
+    "subject": "Physics",
+    "chapter": "Wave Optics",
+    "front": "Write the fringe width formula for Young's double slit experiment and the path-difference conditions for bright and dark fringes.",
+    "back": "β = λD/d. Bright fringe: path difference = nλ; dark fringe: path difference = (n − ½)λ. In a medium of refractive index μ, wavelength and fringe width both become 1/μ of their vacuum values.",
+    "tags": ["formula"]
+  },
+  {
+    "id": "phy-c025",
+    "subject": "Physics",
+    "chapter": "Dual Nature of Radiation & Matter",
+    "front": "Write Einstein's photoelectric equation. What do the slope and intercept of the stopping potential versus frequency graph give, and what is the de Broglie wavelength of an electron accelerated through V volts?",
+    "back": "K(max) = hν − φ = eV₀; stopping potential depends on frequency and work function, not on intensity. Slope of V₀–ν graph = h/e, intercept = −φ/e. de Broglie: λ = h/p = h/√(2mK); for an electron λ ≈ 1.227/√V nm.",
+    "tags": ["formula", "trap"]
+  },
+  {
+    "id": "phy-c026",
+    "subject": "Physics",
+    "chapter": "Atoms",
+    "front": "Give Bohr's formulas for the energy, radius and angular momentum of the electron in the nth orbit of a hydrogen-like atom of atomic number Z.",
+    "back": "E(n) = −13.6 Z²/n² eV; r(n) = 0.53 n²/Z Å; angular momentum mvr = nh/(2π). Spectral series: Lyman (ends at n = 1, UV), Balmer (n = 2, visible), Paschen (n = 3, IR).",
+    "tags": ["formula"]
+  },
+  {
+    "id": "phy-c027",
+    "subject": "Physics",
+    "chapter": "Nuclei",
+    "front": "State the radioactive decay law and relate half-life, mean life and decay constant.",
+    "back": "N = N₀e^(−λt); t½ = 0.693/λ; mean life τ = 1/λ = 1.44 t½. After n half-lives, N = N₀(½)ⁿ; activity A = λN follows the same exponential decay.",
+    "tags": ["formula"]
+  },
+  {
+    "id": "phy-c028",
+    "subject": "Physics",
+    "chapter": "Semiconductor Electronics",
+    "front": "Relate α and β for a transistor, and give the ripple frequency of half-wave and full-wave rectifiers for an input of frequency f.",
+    "back": "I(E) = I(B) + I(C); α = I(C)/I(E); β = I(C)/I(B) = α/(1 − α), so α = β/(1 + β). Ripple frequency: half-wave = f, full-wave = 2f. A Zener diode works in reverse breakdown as a voltage regulator.",
+    "tags": ["formula", "concept"]
+  }
+]

@@ -1,0 +1,1754 @@
+[
+ {
+  "id": "deck-bio01-01",
+  "subject": "Biology",
+  "chapter": "Molecular Basis of Inheritance",
+  "type": "fact",
+  "front": "DNA structure: key NCERT numbers?",
+  "back": "Double helix antiparallel, right-handed, pitch 3.4 nm, 10 bp per turn, rise 0.34 nm per bp; A=T (2 H-bonds), G≡C (3 H-bonds); Chargaff: A/T = G/C = 1; Watson-Crick model (1953) based on X-ray data of Wilkins and Franklin.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio01-02",
+  "subject": "Biology",
+  "chapter": "Molecular Basis of Inheritance",
+  "type": "fact",
+  "front": "Experiments proving DNA is genetic material?",
+  "back": "Griffith (1928): transformation in Streptococcus pneumoniae mice. Avery, MacLeod, McCarty (1944): DNA is transforming principle. Hershey-Chase (1952): bacteriophage T2 grown in ³²P and ³⁵S → DNA injected, protein coat stays outside. Meselson-Stahl (1958): semi-conservative replication in E. coli using ¹⁵N/¹⁴N density gradient.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio01-03",
+  "subject": "Biology",
+  "chapter": "Molecular Basis of Inheritance",
+  "type": "fact",
+  "front": "DNA replication: features and enzymes?",
+  "back": "Semi-conservative, occurs in S phase; DNA polymerase adds nucleotides only 5'→3' (needs RNA primer); leading strand continuous, lagging strand discontinuous (Okazaki fragments) joined by DNA ligase; helicase unwinds; topoisomerase relieves strain. E. coli has 4.6×10⁶ bp; human genome ~3×10⁹ bp.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio01-04",
+  "subject": "Biology",
+  "chapter": "Molecular Basis of Inheritance",
+  "type": "fact",
+  "front": "Transcription in prokaryotes vs eukaryotes?",
+  "back": "RNA polymerase moves 3'→5' on template, synthesises RNA 5'→3'; template strand has 3'→5' polarity; coding strand has same sequence as mRNA (T→U). Prokaryotes: polycistronic, transcription and translation coupled in cytoplasm. Eukaryotes: monocistronic in nucleus; introns spliced out, exons joined; 5' methyl guanosine triphosphate cap and 3' poly-A tail added; RNA polymerase I (rRNA), II (mRNA), III (tRNA/5S rRNA).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio01-05",
+  "subject": "Biology",
+  "chapter": "Molecular Basis of Inheritance",
+  "type": "fact",
+  "front": "Genetic code: features and codons?",
+  "back": "Triplet, degenerate, non-overlapping, comma-less, nearly universal; 64 codons: 61 code amino acids, 3 stop (UAA, UAG, UGA); AUG = start (methionine); UGG = tryptophan only. Deciphered by Nirenberg-Matthaei (cell-free system), Khorana, Holley (tRNA). tRNA has anticodon loop and amino acid acceptor end; Crick proposed adapter molecule.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio01-06",
+  "subject": "Biology",
+  "chapter": "Molecular Basis of Inheritance",
+  "type": "fact",
+  "front": "Translation and lac operon?",
+  "back": "Ribosome = site of translation; 70S (50S + 30S) in prokaryotes, 80S (60S + 40S) in eukaryotes; initiation at AUG, stop codons release factor; polypeptide released. Lac operon (Jacob & Monod): z (β-galactosidase), y (permease), a (transacetylase) genes with promoter/operator; lactose (allolactose) binds repressor → RNA polymerase transcribes; no lactose → repressor binds operator.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio02-01",
+  "subject": "Biology",
+  "chapter": "Biotechnology: Principles & Processes",
+  "type": "fact",
+  "front": "Tools of recombinant DNA technology?",
+  "back": "Restriction endonuclease: EcoRI cuts palindromic GAATTC between G and A leaving sticky ends; ligase joins sticky ends. Vector needs ori, selectable marker (ampR/tetR), unique restriction sites; pBR322, bacteriophage, Agrobacterium Ti plasmid (natural vector), BAC/YAC. Host: E. coli competent cells (CaCl₂ + heat shock), microinjection, gene gun, disarmed pathogen.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio02-02",
+  "subject": "Biology",
+  "chapter": "Biotechnology: Principles & Processes",
+  "type": "fact",
+  "front": "Steps of rDNA technology and selection?",
+  "back": "Isolation of DNA (lysozyme/cellulase/chitinase; RNase + protease; chilled ethanol precipitates DNA); digestion with restriction enzymes; amplification (PCR); ligation into vector; transformation; selection (insertional inactivation of tetR or ampR; blue-white selection using lacZ and chromogenic substrate); culture in bioreactor; downstream processing and QC.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio02-03",
+  "subject": "Biology",
+  "chapter": "Biotechnology: Principles & Processes",
+  "type": "fact",
+  "front": "PCR and gel electrophoresis?",
+  "back": "PCR: denaturation 94 °C, annealing ~50–55 °C with primers, extension 72 °C by thermostable Taq polymerase (Thermus aquaticus); copies double each cycle (2ⁿ); used in molecular diagnosis (HIV, mutations), DNA fingerprinting, gene amplification. Gel electrophoresis: agarose gel, DNA (−) moves toward anode (+); stained with ethidium bromide, viewed in UV; smaller fragments move farther.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio02-04",
+  "subject": "Biology",
+  "chapter": "Biotechnology: Principles & Processes",
+  "type": "fact",
+  "front": "Human insulin and gene therapy?",
+  "back": "Insulin (Eli Lilly, 1983): A and B polypeptide chains produced separately in E. coli by recombinant DNA, then combined by disulfide bonds; C-peptide removed. Gene therapy first (1990): ADA (adenosine deaminase) deficiency SCID; lymphocytes with functional ADA gene via retroviral vector; permanent cure needs gene in bone marrow stem cells.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio02-05",
+  "subject": "Biology",
+  "chapter": "Biotechnology: Principles & Processes",
+  "type": "fact",
+  "front": "RNAi, molecular diagnosis and vaccines?",
+  "back": "RNAi: dsRNA silences specific mRNA; transgenic tobacco resistant to Meloidogyne incognita (nematode) using Agrobacterium vectors. Molecular diagnosis: PCR detects pathogen nucleic acid early; ELISA (antigen-antibody), radioimmunoassay. Vaccines: recombinant DNA subunit vaccine for hepatitis B from yeast; transgenic Bt cotton (cryIAc/cryIIAb genes from Bacillus thuringiensis) resists bollworm; Bt toxin activated in alkaline insect gut.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio03-01",
+  "subject": "Biology",
+  "chapter": "Cell: The Unit of Life",
+  "type": "fact",
+  "front": "Cell theory and prokaryotic cell features?",
+  "back": "Schleiden & Schwann (1838–39): all plants/animals composed of cells; Virchow (1855): omnis cellula-e cellula. Prokaryotes: no nucleus/membrane-bound organelles; 70S ribosomes (50S + 30S); peptidoglycan wall; mesosomes; plasmids; inclusion bodies; flagella (pili for conjugation); mycoplasma smallest cell, no wall; cyanobacteria photosynthetic.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio03-02",
+  "subject": "Biology",
+  "chapter": "Cell: The Unit of Life",
+  "type": "fact",
+  "front": "Eukaryotic organelles and their functions?",
+  "back": "ER: rough (ribosomes, protein synthesis/transport) and smooth (lipid/steroid synthesis); Golgi: cisternae, glycosylation, packaging, lysosome formation; lysosomes: acid hydrolases (digestive); peroxisomes: H₂O₂ metabolism; mitochondria: aerobic respiration, cristae, 70S ribosome, circular DNA (semi-autonomous); plastids: chloroplast (grana, stroma, thylakoids), leucoplast, chromoplast.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio03-03",
+  "subject": "Biology",
+  "chapter": "Cell: The Unit of Life",
+  "type": "fact",
+  "front": "Endomembrane system, nucleus and cytoskeleton?",
+  "back": "Endomembrane system: ER + Golgi + lysosomes + vacuoles + nuclear membrane (not mitochondria/chloroplast/peroxisomes). Nucleus: double nuclear envelope with pores, nucleolus (rRNA synthesis), chromatin; chromosomes contain DNA + histones; euchromatin loose, heterochromatin dense. Cytoskeleton: microfilaments actin, microtubules tubulin, intermediate filaments; cilia/flagella 9+2 axoneme, basal body 9+0, centriole 9 triplets.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio03-04",
+  "subject": "Biology",
+  "chapter": "Cell: The Unit of Life",
+  "type": "fact",
+  "front": "Cell membrane and cell wall?",
+  "back": "Fluid mosaic model (Singer & Nicolson, 1972): phospholipid bilayer with cholesterol and proteins; integral (transport) and peripheral proteins; quasi-fluid; selective permeability; passive (simple/facilitated diffusion, osmosis) vs active transport (uses ATP, against gradient; Na⁺-K⁺ pump). Plant cell wall: cellulose, hemicellulose, pectin, middle lamella Ca pectate; fungal wall chitin; bacterial wall peptidoglycan.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio03-05",
+  "subject": "Biology",
+  "chapter": "Cell: The Unit of Life",
+  "type": "fact",
+  "front": "Comparison of cell sizes and ribosomes?",
+  "back": "Prokaryotes 0.1–5 µm; eukaryotes 10–100 µm; human RBC ~7 µm; ostrich egg largest single cell; nerve cells longest. Ribosomes (Palade, 1955): 70S in prokaryotes (50S + 30S), 80S in eukaryotes (60S + 40S); polysome = several ribosomes on one mRNA.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio04-01",
+  "subject": "Biology",
+  "chapter": "Human Reproduction",
+  "type": "fact",
+  "front": "Male reproductive system and spermatogenesis?",
+  "back": "Testes in scrotum (2–3 °C below body temperature); seminiferous tubules: spermatogonia (2n) → primary spermatocyte → meiosis I → secondary spermatocyte (n) → meiosis II → spermatids → sperm; Sertoli cells nourish germ cells; Leydig (interstitial) cells secrete androgens. Pathway: epididymis → vas deferens → ejaculatory duct → urethra; glands: seminal vesicles (fructose), prostate (alkaline), bulbourethral. Sperm: acrosome (hyaluronidase), neck, mitochondria-rich middle piece, tail.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio04-02",
+  "subject": "Biology",
+  "chapter": "Human Reproduction",
+  "type": "fact",
+  "front": "Female reproductive system and oogenesis?",
+  "back": "Ovary → fallopian tube (infundibulum with fimbriae; ampulla = site of fertilisation) → uterus (perimetrium, myometrium, endometrium) → cervix → vagina. Oogenesis begins in fetal ovary (primary oocytes arrested in prophase I); puberty → secondary oocyte + first polar body; ovulation releases secondary oocyte; second meiotic division completes only after sperm entry → ovum + second polar body.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio04-03",
+  "subject": "Biology",
+  "chapter": "Human Reproduction",
+  "type": "fact",
+  "front": "Menstrual cycle: phases and hormones?",
+  "back": "28-day cycle: menstrual (days 1–5, bleeding due to falling progesterone if no fertilisation); follicular/proliferative (days 6–13; FSH → follicle → estrogen → endometrial repair); ovulation (~day 14; LH surge); luteal (days 15–28; corpus luteum secretes progesterone → maintains endometrium). No fertilisation → corpus luteum degenerates → menstruation.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio04-04",
+  "subject": "Biology",
+  "chapter": "Human Reproduction",
+  "type": "fact",
+  "front": "Fertilisation, implantation and placenta?",
+  "back": "Fertilisation in ampullary region: acrosomal enzymes + cortical reaction (zona reaction blocks polyspermy) → zygote (2n) → cleavage → morula → blastocyst (inner cell mass + trophoblast) → implantation (~7 days) into endometrium. Placenta: chorionic villi + uterine tissue; hormones hCG (maintains corpus luteum), hPL, estrogen, progesterone, relaxin; allows exchange of nutrients, gases, wastes.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio04-05",
+  "subject": "Biology",
+  "chapter": "Human Reproduction",
+  "type": "fact",
+  "front": "Embryonic development, parturition and lactation?",
+  "back": "After implantation: gastrulation → 3 germ layers; organogenesis; limb buds; by 8 weeks limbs/digits develop, by 12 weeks major organ systems form; gestation ~9 months (280 days). Parturition: oxytocin causes uterine contractions (fetal ejection reflex); lactation: prolactin → milk production, oxytocin → milk ejection; colostrum is rich in IgA antibodies.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio05-01",
+  "subject": "Biology",
+  "chapter": "Human Health & Disease",
+  "type": "fact",
+  "front": "Malaria: pathogen, vector and cycle?",
+  "back": "Plasmodium vivax, P. malariae, P. falciparum; vector female Anopheles; sporozoites from mosquito → multiply in liver → RBCs rupture (fever, chills, haemozoin release); gametocytes taken by mosquito → sexual cycle in mosquito gut. Treatment: quinine/chloroquine (chloroquine resistance occurs in P. falciparum). Sickle-cell trait carriers show relative resistance to malaria.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio05-02",
+  "subject": "Biology",
+  "chapter": "Human Health & Disease",
+  "type": "fact",
+  "front": "Common helminth and bacterial diseases?",
+  "back": "Amoebiasis (Entamoeba histolytica; housefly vector; large intestine; mucus + blood stools). Ascariasis (Ascaris lumbricoides; contaminated water/vegetables; intestine; anaemia/intestinal blockage). Filariasis (Wuchereria bancrofti; Culex mosquito; lymph vessels; elephantiasis). Pneumonia (Streptococcus pneumoniae, Haemophilus influenzae; alveoli fill with fluid). Typhoid (Salmonella typhi; intestine; high fever 39–40 °C; Widal test; Mary Mallon carrier).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio05-03",
+  "subject": "Biology",
+  "chapter": "Human Health & Disease",
+  "type": "fact",
+  "front": "Dengue, AIDS and cancer?",
+  "back": "Dengue: dengue virus (Flavivirus), Aedes aegypti (day-biting), fever + joint pain + rash; platelets may fall. AIDS: HIV (retrovirus, reverse transcriptase), destroys helper T lymphocytes (CD4); ELISA diagnosis; transmission sexual, blood, infected needles, mother-to-child. Cancer: uncontrolled division, malignant tumours invade/metastasise; caused by chemicals, radiation, oncogenic viruses; genes: proto-oncogenes/c-onc and tumour suppressor genes; detection: biopsy, cytology, MRI/CT, monoclonal antibodies; treatment: surgery, radiotherapy, chemotherapy, interferon-α.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio05-04",
+  "subject": "Biology",
+  "chapter": "Human Health & Disease",
+  "type": "fact",
+  "front": "Immunity: types and cells?",
+  "back": "Innate (non-specific): physical barriers (skin, mucus), cellular (PMN leukocytes, macrophages), cytokine (interferons). Acquired: humoral (B cells → antibodies) and cell-mediated (T cells); active (infection/vaccine, slow, long-lasting) vs passive (ready-made antibodies/colostrum, immediate, short). Primary organs: bone marrow, thymus; secondary: spleen, lymph nodes, tonsils, Peyer's patches. Allergy: IgE + histamine from mast cells. Autoimmunity: rheumatoid arthritis. Antibody = H₂L₂ immunoglobulin (IgG, IgA, IgM, IgE).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio05-05",
+  "subject": "Biology",
+  "chapter": "Human Health & Disease",
+  "type": "fact",
+  "front": "Drugs, alcohol, tobacco and adolescent health?",
+  "back": "Opioids (morphine, codeine): depress CNS, pain relief → addiction. Cannabinoids (THC/marijuana): affect CNS; coca alkaloid cocaine: stimulant. Nicotine: stimulant, highly addictive. Tobacco: nicotine + CO + carcinogens → lung/oral cancer, bronchitis, emphysema, coronary heart disease. Alcohol: CNS depressant → fatty liver → cirrhosis; withdrawal can cause delirium tremens. Adolescence risks: peer pressure, curiosity, poor self-esteem; prevention: education, counselling, parental support.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio06-01",
+  "subject": "Biology",
+  "chapter": "Principles of Inheritance & Variation",
+  "type": "fact",
+  "front": "Mendel's laws and monohybrid/dihybrid ratios?",
+  "back": "Law of dominance (one allele masks other), segregation (alleles separate at gamete formation), independent assortment (unlinked genes assort independently). Monohybrid F₂ = 3:1 phenotype, 1:2:1 genotype; dihybrid F₂ = 9:3:3:1; test cross to recessive parent; back cross to parent. Incomplete dominance: Antirrhinum F₂ = 1:2:1 (pink intermediate). Co-dominance: ABO blood group (I^A, I^B, i; 6 genotypes, 4 phenotypes).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio06-02",
+  "subject": "Biology",
+  "chapter": "Principles of Inheritance & Variation",
+  "type": "fact",
+  "front": "Chromosomal theory, linkage and sex determination?",
+  "back": "Chromosomal theory: Sutton & Boveri (genes on chromosomes, Mendel's factors); Morgan (Drosophila): linked genes on same chromosome → complete/incomplete linkage; recombination frequency ∝ distance (1 map unit = 1% recombination). Sex determination: XX-XY (humans: male heterogametic), XX-XO (grasshopper), ZZ-ZW (birds: female heterogametic), haplodiploidy (honey bee: female 2n = 32, drone n = 16 via parthenogenesis).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio06-03",
+  "subject": "Biology",
+  "chapter": "Principles of Inheritance & Variation",
+  "type": "fact",
+  "front": "Mendelian disorders: sickle-cell, PKU, thalassaemia, haemophilia?",
+  "back": "Sickle-cell anaemia: autosomal recessive, HbS (Glu → Val at 6th position of β-globin, GAG → GUG), RBC sickling under low O₂. Phenylketonuria: autosomal recessive, enzyme phenylalanine hydroxylase deficient → phenylalanine accumulates, intellectual disability; PKU. Thalassaemia: autosomal recessive, reduced/absent globin chain synthesis (α or β). Haemophilia (X-linked recessive): defective clotting factor VIII; colour blindness X-linked recessive (more common in males).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio06-04",
+  "subject": "Biology",
+  "chapter": "Principles of Inheritance & Variation",
+  "type": "fact",
+  "front": "Chromosomal disorders and pedigree analysis?",
+  "back": "Down syndrome: trisomy 21 (47 chromosomes: 45 + XX/XY), risk ↑ with maternal age; short stature, furrowed tongue, palm crease, intellectual disability. Klinefelter: 47, XXY (male, gynaecomastia, sterile). Turner: 45, X0 (female, rudimentary ovaries, sterile). Pedigree analysis uses symbols for males/females, affected/unaffected; used to trace inheritance (autosomal vs X-linked, dominant vs recessive).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio06-05",
+  "subject": "Biology",
+  "chapter": "Principles of Inheritance & Variation",
+  "type": "fact",
+  "front": "Mendel's experimental approach and why pea?",
+  "back": "Pea (Pisum sativum): short life cycle, bisexual (self-pollination), easily manipulated, true-breeding varieties, contrasting traits. Seven pairs of contrasting characters chosen. Mendelian ratios valid for large samples, random fertilisation, no linkage. Law of segregation is universal; independent assortment fails for linked genes.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio07-01",
+  "subject": "Biology",
+  "chapter": "Biomolecules",
+  "type": "fact",
+  "front": "Biomolecules: types and bonds?",
+  "back": "Micromolecules (sugars, amino acids, nucleotides, lipids) vs macromolecules (proteins, nucleic acids, polysaccharides); C, H, O, N, P, S are abundant; polymers = repeating monomers linked by specific bonds: glycosidic (carbohydrates), peptide (proteins), phosphodiester (nucleic acids), ester (lipids); hydrogen and disulfide bonds stabilise 3-D structures.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio07-02",
+  "subject": "Biology",
+  "chapter": "Biomolecules",
+  "type": "fact",
+  "front": "Carbohydrates: classes and polysaccharides?",
+  "back": "Monosaccharides: glucose, fructose (hexose), ribose, deoxyribose (pentose); oligosaccharides: sucrose (glucose + fructose), maltose (glucose + glucose), lactose (glucose + galactose); polysaccharides: starch (amylose + amylopectin, α-1,4 and α-1,6), glycogen (more branched, animal), cellulose (β-1,4, plant cell wall), chitin (N-acetylglucosamine, fungal/arthropod). Reducing sugars: glucose, maltose, lactose; sucrose non-reducing.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio07-03",
+  "subject": "Biology",
+  "chapter": "Biomolecules",
+  "type": "fact",
+  "front": "Lipids and proteins: structure?",
+  "back": "Lipids: fatty acids (saturated/unsaturated), triglycerides (glycerol + 3 fatty acids), phospholipids (lecithin), steroids (cholesterol), waxes; not polymers; hydrophobic; store energy. Proteins: 20 amino acids (amino + carboxyl + R on α-C, zwitterion); peptide bond between −COOH and −NH₂; primary (sequence), secondary (α-helix/β-pleated sheet via H-bonds of backbone), tertiary (3D: disulfide, hydrophobic, ionic), quaternary (multiple subunits e.g. haemoglobin); denaturation breaks 2°/3° structure, not primary.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio07-04",
+  "subject": "Biology",
+  "chapter": "Biomolecules",
+  "type": "fact",
+  "front": "Enzymes: nature, mechanism and inhibition?",
+  "back": "Biocatalysts, mostly proteins (some RNAs = ribozymes); lower activation energy; highly specific (active site + substrate → enzyme-substrate complex); cofactor = metal ion (e.g., Zn); coenzyme = organic cofactor from vitamins (NAD, FAD); apoenzyme + cofactor = holoenzyme. Competitive inhibitor competes with substrate at active site; non-competitive binds elsewhere and changes shape. Optimum pH/temperature.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio07-05",
+  "subject": "Biology",
+  "chapter": "Biomolecules",
+  "type": "fact",
+  "front": "Primary vs secondary metabolites and nucleic acid basics?",
+  "back": "Primary: carbohydrates, proteins, lipids, nucleic acids (needed for growth/development). Secondary: alkaloids (morphine, quinine), flavonoids, rubber, gums, essential oils, pigments (not needed for growth but ecologically important). Nucleic acid: nucleoside = nitrogen base + pentose; nucleotide = nucleoside + phosphate; DNA (deoxyribose, A G C T) vs RNA (ribose, A G C U); ATP = energy currency.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio08-01",
+  "subject": "Biology",
+  "chapter": "Sexual Reproduction in Flowering Plants",
+  "type": "fact",
+  "front": "Microsporogenesis and pollen grain?",
+  "back": "Microsporangium (4 layers: epidermis, endothecium, middle layers, tapetum) → microspore mother cell (2n) → meiosis → microspore tetrad → pollen grain: vegetative cell + generative cell (2-celled, ~60% species at shedding; 3-celled in others). Exine = sporopollenin (most resistant organic material, survives high temp/strong acids/alkali), intine = pectin + cellulose; germ pores; pollen allergy (Parthenium); pollen bank (liquid nitrogen).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio08-02",
+  "subject": "Biology",
+  "chapter": "Sexual Reproduction in Flowering Plants",
+  "type": "fact",
+  "front": "Megasporogenesis and embryo sac?",
+  "back": "Megaspore mother cell (2n) → meiosis → 4 megaspores; one functional (others degenerate) → 3 mitotic divisions → 8-nucleate, 7-celled embryo sac (monosporic Polygonum type): 3 antipodals, 2 synergids (filiform apparatus), 1 egg, 1 central cell with 2 polar nuclei.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio08-03",
+  "subject": "Biology",
+  "chapter": "Sexual Reproduction in Flowering Plants",
+  "type": "fact",
+  "front": "Pollination types and outbreeding devices?",
+  "back": "Autogamy (self, same flower), geitonogamy (same plant, different flower; functionally cross-pollination), xenogamy (different plant, cross). Anemophily (wind: non-sticky pollen, exposed stigma), hydrophily (water: Vallisneria, Zostera), entomophily (insects: colour, nectar, scent), zoophily. Cleistogamy (bud pollination in Viola, Oxalis, Commelina). Outbreeding: dichogamy (protandry/protogyny), self-incompatibility, unisexual flowers; artificial hybridisation uses emasculation + bagging.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio08-04",
+  "subject": "Biology",
+  "chapter": "Sexual Reproduction in Flowering Plants",
+  "type": "fact",
+  "front": "Double fertilisation and post-fertilisation events?",
+  "back": "Pollen tube enters ovule (usually through micropyle) → one male gamete fuses with egg (syngamy → zygote 2n), other with 2 polar nuclei (triple fusion → primary endosperm nucleus 3n) = double fertilisation. Endosperm develops first (nutritive); zygote → embryo (proembryo → globular → heart → mature; dicot two cotyledons, monocot scutellum, coleoptile, coleorhiza); ovule → seed, integuments → seed coat, ovary → fruit; non-endospermic seeds (pea, groundnut) vs endospermic (castor, maize, wheat); perisperm (black pepper, beet).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio08-05",
+  "subject": "Biology",
+  "chapter": "Sexual Reproduction in Flowering Plants",
+  "type": "fact",
+  "front": "Apomixis, polyembryony and parthenocarpy?",
+  "back": "Apomixis: seed formation without fertilisation (Asteraceae, grasses) → clones; polyembryony: more than one embryo in a seed (Citrus, Opuntia; nucellar embryos); parthenocarpy: fruit without fertilisation (banana); false fruits: apple, cashew (thalamus contributes); true fruits develop from ovary. Hybrid seed production uses apomixis to avoid segregation.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio09-01",
+  "subject": "Biology",
+  "chapter": "Animal Kingdom",
+  "type": "fact",
+  "front": "Basis of animal classification and lower phyla?",
+  "back": "Levels: cellular (Porifera), tissue (Cnidaria/Ctenophora), organ (Platyhelminthes), organ-system (others); symmetry: asymmetrical (sponges), radial (Cnidaria, Ctenophora, Echinodermata adults), bilateral; diploblastic (Cnidaria, Ctenophora) vs triploblastic; coelom: acoelomate (Platyhelminthes), pseudocoelomate (Aschelminthes), coelomate. Porifera: choanocytes, spicules, canal system, hermaphrodite (Sycon, Spongilla, Euspongia). Cnidaria: cnidoblasts, polyp/medusa, metagenesis (Obelia), coral (Meandrina); Ctenophora: comb plates, bioluminescence (Pleurobrachia, Ctenoplana), only sexual reproduction.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio09-02",
+  "subject": "Biology",
+  "chapter": "Animal Kingdom",
+  "type": "fact",
+  "front": "Platyhelminthes, Aschelminthes and Annelida?",
+  "back": "Platyhelminthes: flatworms, acoelomate, flame cells (excretion), hooks/suckers, hermaphrodite; Taenia, Fasciola, Planaria (regeneration). Aschelminthes: roundworms, pseudocoelomate, complete gut, dioecious; Ascaris, Wuchereria, Ancylostoma. Annelida: metameric segments, true coelom, nephridia, closed circulation; Nereis (parapodia), Pheretima (earthworm), Hirudinaria (leech).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio09-03",
+  "subject": "Biology",
+  "chapter": "Animal Kingdom",
+  "type": "fact",
+  "front": "Arthropoda, Mollusca and Echinodermata?",
+  "back": "Arthropoda (largest phylum): jointed appendages, chitin exoskeleton, compound eyes, Malpighian tubules, open circulation; Anopheles, Apis, Bombyx, Limulus (living fossil), Locusta. Mollusca: soft body, shell, mantle, radula, gills (ctenidia), foot; Pila, Pinctada, Sepia, Loligo, Octopus, Aplysia, Dentalium. Echinodermata: spiny, water vascular system, tube feet, calcareous ossicles, adults radial, larvae bilateral, dioecious, no excretory organs; Asterias, Echinus, Cucumaria, Antedon.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio09-04",
+  "subject": "Biology",
+  "chapter": "Animal Kingdom",
+  "type": "fact",
+  "front": "Hemichordata and Chordata: diagnostic features and examples?",
+  "back": "Hemichordata: proboscis, collar, trunk; gill slits; proboscis gland; Balanoglossus, Saccoglossus. Chordata: notochord, dorsal hollow nerve cord, pharyngeal gill slits, post-anal tail, closed circulation; Urochordata (Ascidia, Salpa, Doliolum), Cephalochordata (Branchiostoma), Vertebrata.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio09-05",
+  "subject": "Biology",
+  "chapter": "Animal Kingdom",
+  "type": "fact",
+  "front": "Vertebrate classes: key features and examples?",
+  "back": "Cyclostomata: jawless, 7 gill slits, ectoparasitic (Petromyzon, Myxine). Chondrichthyes: cartilaginous, placoid scales, no operculum, no air bladder (Scoliodon, Pristis, Carcharodon). Osteichthyes: bony, operculum, air bladder (Catla, Hippocampus, Exocoetus). Amphibia: 3-chamber heart, cold-blooded, tympanum (Rana, Bufo, Ichthyophis). Reptilia: dry scales, 3-chamber heart (crocodile 4), cold-blooded (Chelone, Naja, Crocodilus). Aves: feathers, endothermic, 4-chamber heart, air sacs, oviparous, no urinary bladder (Columba, Struthio). Mammalia: mammary glands, hair, pinna, 4-chamber heart, viviparous (Ornithorhynchus egg-laying), diaphragm (Pteropus, Macropus, Balaenoptera, Panthera).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio10-01",
+  "subject": "Biology",
+  "chapter": "Morphology of Flowering Plants",
+  "type": "fact",
+  "front": "Root: types, regions and modifications?",
+  "back": "Tap root (dicot) vs fibrous (monocot); adventitious roots. Regions from tip: root cap, meristematic (cell division), elongation, maturation (root hairs). Modifications: storage (carrot, radish), prop roots (banyan), stilt roots (sugarcane, maize), pneumatophores (Rhizophora, for respiration), roots with nitrogen-fixing nodules (legumes).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio10-02",
+  "subject": "Biology",
+  "chapter": "Morphology of Flowering Plants",
+  "type": "fact",
+  "front": "Stem modifications with examples?",
+  "back": "Rhizome (turmeric, ginger), corm (Colocasia), bulb (onion, garlic), tuber (potato, eyes), offset (Pistia, Eichhornia), sucker (Chrysanthemum, pineapple), thorn (Citrus, Bougainvillea), tendril (grapevine, pumpkin), phylloclade (Opuntia, Euphorbia), cladode (Asparagus, Ruscus).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio10-03",
+  "subject": "Biology",
+  "chapter": "Morphology of Flowering Plants",
+  "type": "fact",
+  "front": "Leaf: parts, venation, phyllotaxy and modifications?",
+  "back": "Petiole + lamina; reticulate venation (dicots) vs parallel (monocots); phyllotaxy: alternate (sunflower, mustard), opposite (Calotropis, guava), whorled (Alstonia, Nerium); simple vs compound (pinnate/palmate); modifications: tendril (pea), spine (cactus), pitcher (Nepenthes), bladder (Utricularia), scale leaf (onion), phyllode (Acacia). Aestivation: valvate (Calotropis), twisted (cotton, China rose, lady's finger), imbricate (Cassia, Delonix), vexillary (pea).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio10-04",
+  "subject": "Biology",
+  "chapter": "Morphology of Flowering Plants",
+  "type": "fact",
+  "front": "Flower: symmetry, placentation and floral formula?",
+  "back": "Actinomorphic (mustard, chilli, Datura, Citrus) vs zygomorphic (pea, bean, gulmohar, Cassia); unisexual (papaya, cucumber), bisexual; monoecious (cucumber, coconut) vs dioecious (papaya, date palm). Placentation: marginal (pea), axile (China rose, tomato, lemon), parietal (mustard, Argemone), free central (Dianthus, Primrose), basal (sunflower, marigold). Hypogynous (superior ovary: mustard, China rose, brinjal), perigynous (plum, peach, rose), epigynous (inferior ovary: guava, cucumber, ray florets of sunflower).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio10-05",
+  "subject": "Biology",
+  "chapter": "Morphology of Flowering Plants",
+  "type": "fact",
+  "front": "Inflorescence and fruit types?",
+  "back": "Racemose (indefinite, acropetal): raceme (mustard), spike (wheat, Plantago), spadix (banana, palm), capitulum (sunflower), umbel (onion), corymb (Iberis), hypanthodium (fig). Cymose (definite, basipetal): Solanum, guava. Fruits: legume (pea, gram), drupe (mango, coconut), berry (tomato, guava), pome (apple), hesperidium (orange, lemon), pepo (cucumber, melon), capsule (okra, cotton), caryopsis (wheat, maize), samara (gulmohar), aggregate (strawberry, raspberry), composite (pineapple, jackfruit, fig).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio10-06",
+  "subject": "Biology",
+  "chapter": "Morphology of Flowering Plants",
+  "type": "fact",
+  "front": "Seeds and key families?",
+  "back": "Albuminous/endospermic seeds: castor, wheat, maize, coconut, sunflower, poppy. Exalbuminous/non-endospermic seeds: pea, gram, bean, groundnut. Monocot embryo: scutellum, coleoptile, coleorhiza; dicot: two cotyledons, epicotyl, hypocotyl, radicle, plumule. Families: Fabaceae (pea, gram, bean: legume, marginal placentation, vexillary, diadelphous stamens (9)+1, seeds exalbuminous); Solanaceae (tomato, chilli, brinjal, potato: axile, persistent calyx, epipetalous stamens, fruit berry/capsule); Liliaceae (lily, onion, garlic, Aloe, Colchicum, Gloriosa, tulip: monocot, axile, trimerous).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio11-01",
+  "subject": "Biology",
+  "chapter": "Structural Organisation in Animals",
+  "type": "fact",
+  "front": "Animal tissues: epithelial, connective, muscular, neural?",
+  "back": "Epithelial: simple (squamous, cuboidal, columnar, ciliated, glandular) and compound; covers/protects, absorption/secretion. Connective: loose (areolar, adipose), dense (tendons, ligaments), cartilage, bone, blood; cells + fibres + ground substance. Muscular: skeletal (striated, voluntary, multinucleate), smooth (spindle, involuntary), cardiac (striated, involuntary, intercalated discs). Neural: neurons + neuroglia; dendrites receive, axon conducts; synapse.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio11-02",
+  "subject": "Biology",
+  "chapter": "Structural Organisation in Animals",
+  "type": "fact",
+  "front": "Cockroach: external features and mouthparts?",
+  "back": "Periplaneta americana: nocturnal omnivore, brown; body head + thorax + abdomen; chitinous exoskeleton (sclerites); 3 pairs walking legs, 2 pairs wings (anterior tegmina, posterior hind wings); compound eyes; antennae; mouthparts: labrum (upper lip), mandibles, maxillae, labium (lower lip), hypopharynx (tongue) — biting and chewing type; 10 pairs spiracles; anal cerci in both sexes, anal styles only in male.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio11-03",
+  "subject": "Biology",
+  "chapter": "Structural Organisation in Animals",
+  "type": "fact",
+  "front": "Cockroach: digestion, circulation, excretion and reproduction?",
+  "back": "Alimentary canal: foregut (pharynx, oesophagus, crop, gizzard), midgut (hepatic caeca), hindgut (ileum, colon, rectum); Malpighian tubules → excretion (uricotelic). Open circulation: dorsal heart with funnel-shaped chambers (13 chambers), haemolymph colourless. Nervous: ventral nerve cord with segmental ganglia. Reproduction: male testes → mushroom gland → ejaculatory duct; female ovaries → oviduct → spermatheca; ootheca with 14–16 eggs; paurometabolous development (nymphs).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio11-04",
+  "subject": "Biology",
+  "chapter": "Structural Organisation in Animals",
+  "type": "fact",
+  "front": "Earthworm (Pheretima) and frog (Rana) key features?",
+  "back": "Earthworm: annelid, hermaphrodite, clitellum (segments 14–16), metameric; alimentary canal with pharynx, oesophagus, gizzard, stomach, intestine (typhlosole increases absorption), chloragogen cells; 4 pairs hearts; nephridia; spermathecae (4 pairs, segments 6–9); cocoon reproduction, development direct. Frog: amphibian, cold-blooded, camouflage; moist skin (cutaneous respiration), lungs + buccal respiration; 3-chamber heart; external fertilisation in water; tadpole → metamorphosis; male vocal sacs + nuptial pad.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio12-01",
+  "subject": "Biology",
+  "chapter": "Photosynthesis in Higher Plants",
+  "type": "fact",
+  "front": "Photosynthetic pigments and light reactions?",
+  "back": "Chlorophyll a (blue-green, reaction centres P680/P700), chlorophyll b (yellow-green), xanthophylls, carotene; accessory pigments broaden absorption and protect. PSII (P680) photolysis of water → O₂ + 4H⁺ + 4e⁻; electrons pass PQ → cyt b6f → PC → PSI (P700) → ferredoxin → NADP⁺ reductase → NADPH (non-cyclic Z-scheme, also makes ATP). Cyclic photophosphorylation: only PSI, ATP only, no O₂/NADPH.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio12-02",
+  "subject": "Biology",
+  "chapter": "Photosynthesis in Higher Plants",
+  "type": "fact",
+  "front": "Chemiosmosis and Calvin cycle?",
+  "back": "Protons accumulate in thylakoid lumen (from water splitting + proton pumping); gradient drives ATP synthase (CF₀–CF₁) → ATP in stroma. Calvin cycle: carboxylation (RuBP + CO₂ via RuBisCO → 2 molecules 3-PGA), reduction (PGA → 1,3-bisphosphoglycerate → G3P using ATP + NADPH), regeneration of RuBP; 3 ATP + 2 NADPH per CO₂ fixed; first stable product 3-PGA; RuBisCO most abundant enzyme.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio12-03",
+  "subject": "Biology",
+  "chapter": "Photosynthesis in Higher Plants",
+  "type": "fact",
+  "front": "C4 pathway and photorespiration?",
+  "back": "C4 plants (maize, sugarcane, sorghum, Amaranthus): Kranz anatomy; PEP carboxylase in mesophyll fixes HCO₃⁻ to PEP → oxaloacetate (4C) → malate → bundle sheath cells → decarboxylation → CO₂ → Calvin cycle; no photorespiration; 5 ATP + 2 NADPH per CO₂ (vs 3 ATP + 2 NADPH in C3). Photorespiration: RuBisCO acts as oxygenase at high O₂/low CO₂ → RuBP + O₂ → 3-PGA + 2-phosphoglycolate; wasteful, no ATP/NADPH generated, releases CO₂.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio12-04",
+  "subject": "Biology",
+  "chapter": "Photosynthesis in Higher Plants",
+  "type": "fact",
+  "front": "Factors affecting photosynthesis and history?",
+  "back": "Blackman's law of limiting factors: rate limited by factor in shortest supply. Light: increases then saturates; CO₂ limiting in C3; temperature optimum; water stress closes stomata. Net = gross − respiration; light compensation point net zero. History: Priestley (1770) restored air; Jan Ingenhousz (1779) light needed; Julius von Sachs (1854) starch; Engelmann (1883) action spectrum; Ruben & Kamen (1941) O₂ from water (¹⁸O).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio13-01",
+  "subject": "Biology",
+  "chapter": "Evolution",
+  "type": "fact",
+  "front": "Origin of life: chemical evolution to early cells?",
+  "back": "Oparin & Haldane: life arose from prebiotic organic molecules (abiogenesis); Miller-Urey (1953): CH₄, H₂, NH₃, water vapour + electric discharge → amino acids (HCN, aldehydes). Louis Pasteur disproved spontaneous generation (life from life). First cells probably anaerobic heterotrophs; later photosynthetic autotrophs released O₂.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio13-02",
+  "subject": "Biology",
+  "chapter": "Evolution",
+  "type": "fact",
+  "front": "Evidences for evolution?",
+  "back": "Paleontological (fossils, e.g., Archaeopteryx connecting link reptile-bird); homology (same structure/different function, common ancestry: vertebrate forelimbs, thorn/tendril); analogy (different structure/same function: eyes of octopus/mammals, flippers of penguin/dolphin, sweet potato/potato); embryological; vestigial (vermiform appendix, ear muscles); biochemical/genetic universal code.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio13-03",
+  "subject": "Biology",
+  "chapter": "Evolution",
+  "type": "fact",
+  "front": "Darwin, mutation theory and natural selection?",
+  "back": "Darwin (Origin of Species, 1859; Wallace): variation + heredity + differential reproduction → natural selection; fitness = reproductive success; adaptive radiation (Darwin's finches in Galapagos, Australian marsupials). Neo-Darwinism combines genetics + natural selection. De Vries: mutation theory (evening primrose Oenothera, saltation = single-step large mutations). Types of selection: stabilising (favours mean), directional (shifts mean), disruptive (favours extremes → bimodal).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio13-04",
+  "subject": "Biology",
+  "chapter": "Evolution",
+  "type": "fact",
+  "front": "Hardy-Weinberg and human evolution?",
+  "back": "Hardy-Weinberg: allele frequencies constant if no mutation, no migration, no selection, random mating, large population: p² + 2pq + q² = 1; disturbance = evolution. Genetic drift: random change in small populations (founder effect, bottleneck). Human evolution: Dryopithecus & Ramapithecus (~15 mya), Australopithecus (3–4 mya), Homo habilis (2 mya, 650–800 cc, no meat), Homo erectus (1.5 mya, 900 cc, ate meat), Neanderthal (1,40,000–40,000 yr, 1400 cc, buried dead), Homo sapiens (arose in Africa, 75,000–10,000 yr, agriculture ~10,000 yr).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio14-01",
+  "subject": "Biology",
+  "chapter": "Organisms & Populations",
+  "type": "fact",
+  "front": "Population attributes and growth models?",
+  "back": "Population: same species, same area, interbreeding; attributes: density, natality, mortality, immigration/emigration, age distribution (expanding, stable, declining pyramids), sex ratio. Exponential growth: dN/dt = rN → N_t = N₀e^{rt} (J-shaped), r = intrinsic rate of natural increase. Logistic growth (Verhulst-Pearl): dN/dt = rN(K − N)/K, K = carrying capacity → sigmoid (S-shaped).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio14-02",
+  "subject": "Biology",
+  "chapter": "Organisms & Populations",
+  "type": "fact",
+  "front": "Population interactions: mutualism and commensalism?",
+  "back": "Mutualism (+, +): lichens (alga + fungus), mycorrhizae, fig-wasp, Ophrys orchid and bee (sexual deceit). Commensalism (+, 0): orchid growing on mango tree, barnacles on whale back.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio14-03",
+  "subject": "Biology",
+  "chapter": "Organisms & Populations",
+  "type": "fact",
+  "front": "Parasitism, predation and competition?",
+  "back": "Parasitism (+, −): Cuscuta (dodder) on hedge plants, Plasmodium, leech, lice, tapeworm; brood parasitism (koel in crow's nest); ectoparasites (lice) vs endoparasites (Plasmodium); parasites have reduced/absent digestive system, adhesive organs, high reproductive capacity. Predation (+, −): herbivores/carnivores; prey defences (camouflage, poison, spines); prickly pear cactus controlled by moth (biological control). Competition (−, −): Gause's competitive exclusion; resource partitioning (McArthur's warblers); competitive release.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio14-04",
+  "subject": "Biology",
+  "chapter": "Organisms & Populations",
+  "type": "fact",
+  "front": "Adaptations and population density measurement?",
+  "back": "Adaptations: desert plants (thick cuticle, CAM, reduced leaves), desert animals (water conservation, nocturnal), high-altitude humans (more RBC). Mark-recapture: N = (M × C)/R where M marked initially, C caught second time, R marked recaptures; assumes random mixing, no birth/death/migration; quadrat sampling for plants/sessile organisms.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio15-01",
+  "subject": "Biology",
+  "chapter": "Cell Cycle & Cell Division",
+  "type": "fact",
+  "front": "Cell cycle phases and DNA content?",
+  "back": "Interphase = G1 (growth) + S (DNA replication; 2C → 4C) + G2 (growth/proteins) + M phase (mitosis + cytokinesis). Human cell cycle ~24 h; M phase ~1 h. In S phase DNA doubles but chromosome number (2n) unchanged; each chromosome now has 2 sister chromatids. Some cells exit G1 to quiescent G0 (e.g., heart cells).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio15-02",
+  "subject": "Biology",
+  "chapter": "Cell Cycle & Cell Division",
+  "type": "fact",
+  "front": "Mitosis stages and cytokinesis?",
+  "back": "Prophase: chromatin condenses, centrioles move, spindle forms, nuclear envelope breaks down (in many); metaphase: chromosomes at metaphase plate, kinetochore microtubules attach; anaphase: centromeres split, sister chromatids move to poles; telophase: chromosomes decondense, nuclear envelope/nucleolus reform; cytokinesis: furrow (animal) or cell plate (plant, Golgi vesicles → cell wall). Mitosis maintains chromosome number (2n → 2n).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio15-03",
+  "subject": "Biology",
+  "chapter": "Cell Cycle & Cell Division",
+  "type": "fact",
+  "front": "Meiosis I and prophase I substages?",
+  "back": "Meiosis I reduces chromosome number (2n → n); prophase I: leptotene (condensation), zygotene (synapsis via synaptonemal complex), pachytene (crossing over, recombination), diplotene (chiasmata visible), diakinesis (terminalisation, spindle). Metaphase I: bivalents align; anaphase I: homologous chromosomes separate; telophase I → dyad; interkinesis (no DNA replication).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio15-04",
+  "subject": "Biology",
+  "chapter": "Cell Cycle & Cell Division",
+  "type": "fact",
+  "front": "Meiosis II and significance?",
+  "back": "Meiosis II: sister chromatids separate (like mitosis); metaphase II, anaphase II, telophase II → tetrad of 4 haploid cells. Significance: gamete formation (n), genetic variation via crossing over + independent assortment, maintenance of chromosome number across generations, evolution; errors → aneuploidy.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio16-01",
+  "subject": "Biology",
+  "chapter": "Plant Kingdom",
+  "type": "fact",
+  "front": "Algae: classes and key examples?",
+  "back": "Chlorophyceae (green): chl a + b, starch; Chlamydomonas, Volvox, Ulothrix, Spirogyra, Chara. Phaeophyceae (brown): chl a + c, fucoxanthin, laminarin/mannitol; Laminaria, Sargassum, Fucus, Ectocarpus. Rhodophyceae (red): chl a + d, phycoerythrin, floridean starch; Porphyra, Gracilaria, Gelidium. Economic: agar (Gelidium, Gracilaria), algin (Laminaria, Macrocystis), carrageenan (red algae), food (Porphyra), Chlorella protein.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio16-02",
+  "subject": "Biology",
+  "chapter": "Plant Kingdom",
+  "type": "fact",
+  "front": "Bryophytes and pteridophytes?",
+  "back": "Bryophytes (amphibians of plant kingdom): gametophyte dominant, rhizoids, antheridia/archegonia, water needed for flagellated antherozoids; sporophyte dependent on gametophyte; mosses (Funaria, Polytrichum, Sphagnum), liverworts (Marchantia, Riccia), hornworts (Anthoceros). Pteridophytes: first vascular plants; sporophyte dominant with true roots/stem/leaves; spores → free-living prothallus gametophyte; heterospory in Selaginella and Salvinia (seed precursor); examples Selaginella, Salvinia, Equisetum, Pteris, Adiantum, Lycopodium.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio16-03",
+  "subject": "Biology",
+  "chapter": "Plant Kingdom",
+  "type": "fact",
+  "front": "Gymnosperms and angiosperms?",
+  "back": "Gymnosperms: naked seeds (no ovary/fruit); cones (male/female strobili); wind pollination; Cycas (coralloid roots + Anabaena), Pinus (mycorrhiza), Ginkgo (living fossil), Sequoia (giant redwood), deodar; heterosporous. Angiosperms: flowers, seeds enclosed in fruit, double fertilisation, most diverse; dicots vs monocots. Life cycle: alternation of generations; dominant phase is diploid sporophyte in pteridophytes/gymnosperms/angiosperms; haploid gametophyte in bryophytes.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio16-04",
+  "subject": "Biology",
+  "chapter": "Plant Kingdom",
+  "type": "fact",
+  "front": "Classification systems and economic uses?",
+  "back": "Artificial (Linnaeus: based on few characters e.g. sexual system), natural (Bentham & Hooker: morphology/anatomy/embryology), phylogenetic (evolutionary relationships; numerical taxonomy, cytotaxonomy, chemotaxonomy). Algae → O₂, food, agar, algin, carrageenan; Sphagnum peat as fuel, moss prevents soil erosion; ferns ornamental, some medicinal; gymnosperms timber, resins, paper (softwood).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio17-01",
+  "subject": "Biology",
+  "chapter": "Chemical Coordination & Integration",
+  "type": "fact",
+  "front": "Endocrine glands and hormones: hypothalamus, pituitary, pineal?",
+  "back": "Hypothalamus: releasing/inhibiting hormones (TRH, CRH, GnRH, GHRH, GHIH, PIH). Pituitary anterior: GH, PRL, TSH, ACTH, LH, FSH; posterior stores/releases oxytocin (uterine contraction, milk ejection) and vasopressin/ADH (water reabsorption in kidney). Pineal: melatonin (diurnal rhythm, sleep-wake). Thymus: thymosins (T-cell differentiation); involutes with age.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio17-02",
+  "subject": "Biology",
+  "chapter": "Chemical Coordination & Integration",
+  "type": "fact",
+  "front": "Thyroid, parathyroid, adrenal and pancreas hormones?",
+  "back": "Thyroid: T3/T4 (thyroxine, BMR, needs iodine), calcitonin (↓ blood Ca²⁺); parathyroid: PTH (↑ blood Ca²⁺, bone resorption, Ca reabsorption). Adrenal cortex: cortisol (glucocorticoid, gluconeogenesis, anti-inflammatory), aldosterone (Na⁺ reabsorption, K⁺ excretion); medulla: epinephrine/norepinephrine (fight or flight). Pancreas islets: α-glucagon (↑ blood glucose), β-insulin (↓ blood glucose, glycogenesis), δ-somatostatin. Gonads: testosterone, estrogens, progesterone, inhibin; placenta: hCG, hPL, relaxin.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio17-03",
+  "subject": "Biology",
+  "chapter": "Chemical Coordination & Integration",
+  "type": "fact",
+  "front": "Disorders of hormones: GH, thyroid, insulin, ADH, PTH?",
+  "back": "Gigantism (GH excess in child), dwarfism (GH deficiency in child), acromegaly (GH excess in adult). Hypothyroidism: goitre (iodine deficiency), cretinism (children: stunted growth/mental disability), myxoedema (adults); hyperthyroidism: Graves' disease (autoimmune, exophthalmic goitre, ↑ BMR). Diabetes mellitus (insulin deficiency/resistance, glucose in urine); diabetes insipidus (ADH deficiency, excessive dilute urine). PTH excess → hypercalcaemia/bone loss.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio17-04",
+  "subject": "Biology",
+  "chapter": "Chemical Coordination & Integration",
+  "type": "fact",
+  "front": "Mechanism of hormone action and feedback?",
+  "back": "Peptide/polypeptide/protein hormones and catecholamines (membrane receptors, cannot enter lipid bilayer) → second messengers (cAMP, IP3, Ca²⁺) → enzyme activation (no new gene transcription needed). Steroid hormones, iodothyronines, vitamin D (lipid-soluble) enter cell → bind intracellular receptors → hormone-receptor complex → regulates gene expression. Negative feedback maintains hormone levels; tropic hormones stimulate other endocrine glands.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio18-01",
+  "subject": "Biology",
+  "chapter": "Plant Growth & Development",
+  "type": "fact",
+  "front": "Growth phases and growth rates in plants?",
+  "back": "Phases: meristematic (cell division), elongation (vacuolation, enlargement), maturation (differentiation). Growth indefinite/open in plants due to meristems. Arithmetic growth: L_t = L₀ + rt (one daughter divides, other differentiates). Geometric growth: L_t = L₀e^{rt} (all cells divide); sigmoid curve (lag, log, stationary). Relative growth rate = growth per unit time per unit initial size; growth measured by length, area, volume, fresh/dry weight, cell number.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio18-02",
+  "subject": "Biology",
+  "chapter": "Plant Growth & Development",
+  "type": "fact",
+  "front": "Differentiation, dedifferentiation, redifferentiation and plasticity?",
+  "back": "Differentiation: meristem → permanent cells (tracheids, vessels, sieve tubes); dedifferentiation: mature cells regain dividing capacity (interfascicular cambium from parenchyma, cork cambium); redifferentiation: dedifferentiated cells form secondary xylem/phloem or periderm. Plasticity: plant forms different structures in response to environment/age (heterophylly: cotton, coriander, larkspur; aquatic Ranunculus has dissected submerged leaves and broad aerial leaves).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio18-03",
+  "subject": "Biology",
+  "chapter": "Plant Growth & Development",
+  "type": "fact",
+  "front": "Plant growth regulators: auxin and gibberellin?",
+  "back": "Auxin (IAA, IBA, NAA): apical dominance, root initiation (cuttings), parthenocarpy, prevents abscission, 2,4-D selective herbicide; phototropism (Avena coleoptile curvature; auxin migrates to shaded side). Gibberellin (GA3): stem elongation (sugarcane, grapes), bolting (beet, cabbage), seed germination (α-amylase induction in barley), malting, parthenocarpy in tomato, delays senescence in citrus.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio18-04",
+  "subject": "Biology",
+  "chapter": "Plant Growth & Development",
+  "type": "fact",
+  "front": "Cytokinin, ethylene and ABA?",
+  "back": "Cytokinin (kinetin, zeatin): cell division, shoot differentiation from callus (with auxin), delays leaf senescence, counteracts apical dominance. Ethylene (gaseous): fruit ripening, flower senescence/abscission, triple response in seedlings (inhibits elongation, swelling, horizontal growth), promotes pineapple flowering. ABA (abscisic acid): stress hormone; closes stomata during water stress, enforces seed dormancy, antagonist of GA; promotes abscission of older leaves.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio18-05",
+  "subject": "Biology",
+  "chapter": "Plant Growth & Development",
+  "type": "fact",
+  "front": "Photoperiodism, vernalisation and movements?",
+  "back": "Photoperiodism: flowering depends on relative day/night length; short-day plants (chrysanthemum, tobacco) need a long continuous night > critical period; long-day plants (radish, spinach, wheat) need short night; day-neutral (sunflower, cucumber, tomato). Site of perception: leaves (florigen signal). Vernalisation: cold treatment promotes flowering in biennials (winter wheat, beet). Movements: phototropism, geotropism, thigmotropism, seismonastic (Mimosa), nyctinastic (sleep movements).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio19-01",
+  "subject": "Biology",
+  "chapter": "Biodiversity & Conservation",
+  "type": "fact",
+  "front": "Biodiversity levels and patterns?",
+  "back": "Genetic diversity (Rauwolfia vomitoria: reserpine variation; rice 50,000 strains; wheat 1,000 varieties), species diversity (Western Ghats amphibian diversity), ecosystem diversity (rainforest, coral reef, desert). Latitudinal gradient: diversity ↑ toward equator (tropics richest); species-area relationship: log S = log C + Z log A (Z = 0.1–0.2 small areas, 0.6–1.2 large areas/continents). India: 2.4% land area, 8.1% global species diversity.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio19-02",
+  "subject": "Biology",
+  "chapter": "Biodiversity & Conservation",
+  "type": "fact",
+  "front": "Causes of biodiversity loss and examples?",
+  "back": "The Evil Quartet: habitat loss and fragmentation (most important; Amazon deforestation), overexploitation (Steller's sea cow, passenger pigeon, whaling), alien species invasion (water hyacinth, Lantana, Parthenium, Clarias catfish, Nile perch in Lake Victoria → cichlid extinction), co-extinction. Asiatic cheetah is extinct in India; global estimates ~7 million species (Robert May), only ~1.5 million described.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio19-03",
+  "subject": "Biology",
+  "chapter": "Biodiversity & Conservation",
+  "type": "fact",
+  "front": "In situ vs ex situ conservation?",
+  "back": "In situ: biosphere reserves (large, multiple-use), national parks (strict, no grazing/private land), wildlife sanctuaries (protected species, limited human activity), sacred groves (community-conserved forest patches), Ramsar wetlands. Ex situ: zoos, botanical gardens, seed banks, gene banks, cryopreservation (tissue/ gametes), tissue culture, wildlife safari. Biodiversity hotspots: high endemism + habitat loss; India's hotspots: Western Ghats–Sri Lanka, Indo-Burma, Himalaya.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio19-04",
+  "subject": "Biology",
+  "chapter": "Biodiversity & Conservation",
+  "type": "fact",
+  "front": "Red List categories and conservation examples?",
+  "back": "IUCN Red List: extinct, critically endangered, endangered, vulnerable, lower risk (near threatened, least concern), data deficient. Examples: Red panda, Great Indian bustard, one-horned rhinoceros, Asiatic lion (Gir), gharial; Project Tiger (1973). Protected areas: 100+ national parks, 500+ sanctuaries (broad). Conservation genetics: genetic diversity key to adaptation; invasive species control; ex situ breeding and reintroduction.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio20-01",
+  "subject": "Biology",
+  "chapter": "Ecosystem",
+  "type": "fact",
+  "front": "Ecosystem structure and decomposition?",
+  "back": "Biotic (producers, consumers, decomposers) + abiotic; stratification; standing crop = biomass at a time; primary productivity (g m⁻² yr⁻¹ or kcal m⁻² yr⁻¹); GPP − R = NPP. Decomposition steps: fragmentation (detritivores), leaching, catabolism (enzymes), humification (humus: dark colloidal, resistant, nutrient reservoir), mineralisation (inorganic nutrients). Detritivores (earthworms) vs decomposers (bacteria/fungi); slower in low temperature and anaerobic conditions.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio20-02",
+  "subject": "Biology",
+  "chapter": "Ecosystem",
+  "type": "fact",
+  "front": "Energy flow, trophic levels and ecological pyramids?",
+  "back": "Unidirectional energy flow; 10% law (Lindeman): only ~10% energy transfers to next level → food chains usually 4–5 trophic levels. Grazing food chain (producers → herbivores → carnivores) vs detritus food chain (dead organic matter → detritivores → decomposers). Pyramids: number (can be inverted: tree → insects), biomass (can be inverted: ocean phytoplankton < zooplankton), energy always upright. Pyramid limitations: ignores decomposers and same species at multiple levels.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio20-03",
+  "subject": "Biology",
+  "chapter": "Ecosystem",
+  "type": "fact",
+  "front": "Ecological succession and nutrient cycling?",
+  "back": "Primary succession: starts on bare rock/water (no soil); pioneer species (lichens on rock; phytoplankton in water); xerarch (rock → lichens → bryophytes → herbs → shrubs → trees) and hydrarch (pond → marsh → meadow → forest); secondary succession faster (soil already present). Climax community. Nutrient cycles: gaseous (C, N, O) and sedimentary (P, S); reservoir vs exchange pool; phosphorus cycle has no gaseous phase (rock → soil → organisms → sediments).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio20-04",
+  "subject": "Biology",
+  "chapter": "Ecosystem",
+  "type": "fact",
+  "front": "Ecosystem services and productivity examples?",
+  "back": "Ecosystem services: provisioning (food, water, timber), regulating (climate, flood, pollination), cultural (aesthetic, recreation), supporting (nutrient cycling, soil formation). Costanza et al.: global ecosystem services ~$33 trillion/yr vs GNP ~$18 trillion (1997 estimate). O₂ release by forests; pollination by bees; ocean phytoplankton major O₂ producer. Energy flow vs nutrient cycling: energy lost as heat, nutrients recycled.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio21-01",
+  "subject": "Biology",
+  "chapter": "Biological Classification",
+  "type": "fact",
+  "front": "Five-kingdom classification and domains?",
+  "back": "R.H. Whittaker (1969): Monera, Protista, Fungi, Plantae, Animalia; criteria: cell structure, thallus organisation, mode of nutrition, reproduction, phylogenetic relationships. Three-domain system (Woese): Archaea, Bacteria, Eukarya. Two-kingdom (Linnaeus: Plantae, Animalia) inadequate (fungi, prokaryotes, protists). Lichens/viruses/viroids/prions not in five kingdoms.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio21-02",
+  "subject": "Biology",
+  "chapter": "Biological Classification",
+  "type": "fact",
+  "front": "Monera: bacteria, cyanobacteria, mycoplasma, archaebacteria?",
+  "back": "Bacteria: bacillus, coccus, spirillum, vibrio; cell wall peptidoglycan (except mycoplasma); flagella, pili/fimbriae, mesosomes; binary fission, some spore-forming; autotrophic (photosynthetic/chemosynthetic) or heterotrophic (saprophytic/parasitic). Cyanobacteria: photosynthetic, mucilaginous sheath, heterocysts (N₂ fixation), blooms in polluted water. Mycoplasma: no cell wall, smallest living cells, pleuropneumonia. Archaebacteria: halophiles, thermoacidophiles, methanogens (methane from ruminant gut).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio21-03",
+  "subject": "Biology",
+  "chapter": "Biological Classification",
+  "type": "fact",
+  "front": "Protista: major groups and examples?",
+  "back": "Chrysophytes: diatoms (silica shells, diatomaceous earth) and desmids. Dinoflagellates: Gonyaulax (red tides, toxins), bioluminescent red dinoflagellates. Euglenoids: Euglena (pellicle, two flagella, mixotrophic, pigments like higher plants). Slime moulds: saprophytic, plasmodium, spores. Protozoans: amoeboid (Amoeba, Entamoeba), flagellated (Trypanosoma — sleeping sickness), ciliated (Paramoecium — cilia, gullet), sporozoan (Plasmodium — malaria).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio21-04",
+  "subject": "Biology",
+  "chapter": "Biological Classification",
+  "type": "fact",
+  "front": "Fungi: classes, examples and symbioses?",
+  "back": "Chitin cell wall, heterotrophic; asexual spores: conidia (Aspergillus, Penicillium, Claviceps), sporangiospores (Rhizopus), zoospores (Phycomycetes). Phycomycetes (aseptate, coenocytic; Rhizopus, Mucor, Albugo); Ascomycetes (ascus/ascospores; Saccharomyces, Penicillium, Aspergillus, Claviceps, Neurospora); Basidiomycetes (basidium/basidiospores; Agaricus, Ustilago, Puccinia); Deuteromycetes (only asexual, \"fungi imperfecti\"; Alternaria, Colletotrichum, Trichoderma). Lichens: alga/cyanobacterium + fungus; mycorrhizae: fungus + plant roots (e.g., Glomus).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio21-05",
+  "subject": "Biology",
+  "chapter": "Biological Classification",
+  "type": "fact",
+  "front": "Viruses, viroids, prions and lichens?",
+  "back": "Viruses: acellular, nucleoprotein; infection against host-specific; plant viruses ssRNA, animal viruses dsRNA/ssRNA/dsDNA, bacteriophages dsDNA; Ivanowsky (TMV, 1892), Beijerinck (contagium vivum fluidum), Stanley (crystallised). Viroid: small free RNA without protein coat (potato spindle tuber viroid, Diener 1971). Prions: abnormally folded proteins (BSE, CJD). Lichens: pollution indicators (SO₂ sensitive), phycobiont + mycobiont.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio22-01",
+  "subject": "Biology",
+  "chapter": "Biotechnology & Its Applications",
+  "type": "fact",
+  "front": "Biotechnological applications in medicine?",
+  "back": "Recombinant human insulin (Eli Lilly, 1983): A and B chains separately in E. coli, combined. Gene therapy: ADA deficiency (first 1990), retroviral vector into lymphocytes; permanent if stem cells. Molecular diagnosis: PCR (early detection of HIV/mutations), ELISA (antigen/antibody), radioimmunoassay. Transgenic animals: production of biological products, safety testing, normal physiology and development studies.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio22-02",
+  "subject": "Biology",
+  "chapter": "Biotechnology & Its Applications",
+  "type": "fact",
+  "front": "Bt crops and RNAi?",
+  "back": "Bt cotton: cryIAc and cryIIAb genes from Bacillus thuringiensis; Bt toxin protein crystal; in alkaline insect gut solubilised → active toxin binds midgut epithelial cells → pores → cell lysis → insect death; resistant to bollworms (Helicoverpa). RNAi: Meloidogyne incognita (root-knot nematode) resistance in tobacco using dsRNA via Agrobacterium → mRNA degraded → no nematode survival; RNAi used for gene silencing.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio22-03",
+  "subject": "Biology",
+  "chapter": "Biotechnology & Its Applications",
+  "type": "fact",
+  "front": "Biotechnology in agriculture and environment?",
+  "back": "Transgenic plants: herbicide resistant, pest resistant, stress tolerant; Flavr Savr tomato (delayed ripening, antisense polygalacturonase RNA). Biopesticides: Bacillus thuringiensis, NPV (baculovirus), Trichoderma (fungus), neem-based biopesticides. Biofertilisers: Rhizobium (legumes), Azospirillum, Azolla (paddy, N₂), mycorrhiza (P), cyanobacteria. Bioremediation: oil spills (Pseudomonas); biogas; biopiracy examples (basmati, neem, turmeric patents).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio22-04",
+  "subject": "Biology",
+  "chapter": "Biotechnology & Its Applications",
+  "type": "fact",
+  "front": "GEAC, biosafety and Bt toxin details?",
+  "back": "GEAC (Genetic Engineering Appraisal Committee) under the Environment Ministry approves GMOs and recombinant products (Rules 1989). Bt cotton approved 2002 in India. Concerns: gene flow to wild relatives, effects on non-target insects, resistance management, Bt brinjal moratorium (2010). Biopiracy: use of bioresources/patents without compensation (basmati rice, neem, turmeric).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio23-01",
+  "subject": "Biology",
+  "chapter": "Locomotion & Movement",
+  "type": "fact",
+  "front": "Skeletal system: bones and joints?",
+  "back": "Human skeleton 206 bones: axial (skull 22, vertebral column 26, ribs 12 pairs, sternum) + appendicular (limbs/girdles). Bone: matrix collagen + calcium salts; osteoblasts (formation), osteoclasts (resorption), osteocytes. Joints: fibrous (skull sutures), cartilaginous (between vertebrae), synovial (hinge/ball-and-socket/pivot/gliding/saddle); types of synovial joints (knee hinge, hip/shoulder ball-socket, atlas-axis pivot). Muscles: striated/skeletal; origin (fixed) and insertion (movable) ends; antagonistic muscle pairs.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio23-02",
+  "subject": "Biology",
+  "chapter": "Locomotion & Movement",
+  "type": "fact",
+  "front": "Sliding filament theory and muscle contraction?",
+  "back": "Actin (thin) and myosin (thick) myofilaments; sarcomere = segment between Z-lines, dark A-band (myosin length constant) and light I-band (actin only). Contraction: motor neuron releases acetylcholine at neuromuscular junction → action potential → sarcoplasmic reticulum releases Ca²⁺ → Ca binds troponin → tropomyosin shifts → myosin heads bind actin, power stroke (ATP hydrolysis) → sarcomere shortens (I-band shortens, H-zone decreases, A-band unchanged). Relaxation: Ca²⁺ reuptake, ATP + acetylcholinesterase.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio23-03",
+  "subject": "Biology",
+  "chapter": "Locomotion & Movement",
+  "type": "fact",
+  "front": "Muscle types and joints?",
+  "back": "Skeletal (striated, voluntary, cylindrical, multinucleate, fatigue), smooth (non-striated, spindle, involuntary, in walls of hollow viscera), cardiac (striated, involuntary, branched, intercalated discs, rhythmic). Sarcomere contains actin + myosin + troponin/tropomyosin; red muscle fibres (myoglobin-rich, mitochondria, slow-twitch) vs white (anaerobic, fast-twitch, fatigue). Joints: ball and socket (shoulder/hip), hinge (knee/elbow), pivot (atlas-axis), saddle (carpal-metacarpal joint of thumb), gliding (carpals).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio23-04",
+  "subject": "Biology",
+  "chapter": "Locomotion & Movement",
+  "type": "fact",
+  "front": "Skeleton: skull, vertebrae and girdles?",
+  "back": "Skull: 22 bones (8 cranial, 14 facial), single lower jaw (mandible); vertebral column 26 (7 cervical, 12 thoracic, 5 lumbar, 1 sacrum, 1 coccyx); ribs 12 pairs (7 true, 3 false, 2 floating); sternum; pectoral girdle (clavicle + scapula), pelvic girdle (ilium, ischium, pubis fused); forelimb 30 bones (humerus, radius, ulna, carpals 8, metacarpals 5, phalanges 14); hindlimb (femur, patella, tibia, fibula, tarsals 7, metatarsals 5, phalanges 14).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio23-05",
+  "subject": "Biology",
+  "chapter": "Locomotion & Movement",
+  "type": "fact",
+  "front": "Disorders of locomotor system?",
+  "back": "Gout: uric acid crystal accumulation in joints (inflammation). Osteoporosis: decreased bone mass/density, fractures (age, estrogen deficiency). Arthritis: inflammation of joints (osteoarthritis wear-and-tear; rheumatoid autoimmune). Myasthenia gravis: autoimmune attack on neuromuscular junction → muscle weakness/fatigue. Muscular dystrophy: genetic progressive muscle degeneration (Duchenne). Tetany: low blood Ca²⁺ → muscle spasms. Rickets: vitamin D deficiency in children → soft/bent bones.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio24-01",
+  "subject": "Biology",
+  "chapter": "Body Fluids & Circulation",
+  "type": "fact",
+  "front": "Blood: composition and formed elements?",
+  "back": "Plasma (55%): water 90–92%, proteins (albumin, globulins, fibrinogen), inorganic salts, glucose, amino acids, lipids, hormones; serum = plasma without clotting factors. Formed elements: RBC (erythrocytes, 5–5.5 million/mm³, biconcave, no nucleus in mammals, 120-day life, haemoglobin 12–16 g/dL); WBC (leukocytes, 6000–8000/mm³: neutrophils 60–65% phagocytic, lymphocytes 20–25% immune, monocytes 6–8% phagocytic, eosinophils 2–3% allergy, basophils 0.5–1% histamine/heparin); platelets (thrombocytes, 1.5–3.5 lakh/mm³, clotting).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio24-02",
+  "subject": "Biology",
+  "chapter": "Body Fluids & Circulation",
+  "type": "fact",
+  "front": "Blood clotting and blood groups?",
+  "back": "Clotting cascade: injury → platelets release thromboplastin → prothrombin → thrombin (Ca²⁺, factor) → fibrinogen → fibrin mesh; vitamin K needed for prothrombin synthesis; heparin (anticoagulant). ABO blood groups: A (A antigen, anti-B), B (B antigen, anti-A), AB (both, no antibodies, universal recipient), O (no antigens, anti-A + anti-B, universal donor); Rh factor (D antigen; Rh⁺ in majority); erythroblastosis foetalis when Rh⁻ mother carries Rh⁺ foetus (anti-Rh antibodies in later pregnancy).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio24-03",
+  "subject": "Biology",
+  "chapter": "Body Fluids & Circulation",
+  "type": "fact",
+  "front": "Heart: structure and cardiac cycle?",
+  "back": "Heart: 4 chambers (right atrium/ventricle, left atrium/ventricle); valves: tricuspid (right), bicuspid/mitral (left), pulmonary and aortic semilunar; septum; pericardium. Heartbeat 72/min; cardiac cycle 0.8 s (atrial systole 0.1, ventricular systole 0.3, joint diastole 0.4); SA node = pacemaker (right atrium); AV node → bundle of His → Purkinje fibres; ECG: P (atrial depolarisation), QRS (ventricular depolarisation), T (ventricular repolarisation).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio24-04",
+  "subject": "Biology",
+  "chapter": "Body Fluids & Circulation",
+  "type": "fact",
+  "front": "Cardiac output, blood pressure and ECG?",
+  "back": "Stroke volume ~70 mL; cardiac output = SV × heart rate ≈ 5 L/min; blood pressure 120/80 mm Hg (systolic/diastolic); hypertension ≥ 140/90; coronary artery disease → angina → myocardial infarction (heart attack). ECG: P wave, QRS complex, T wave; abnormal → arrhythmia; artificial pacemaker for conduction block. Double circulation: pulmonary (right heart → lungs) + systemic (left heart → body); pulmonary arteries carry deoxygenated blood, pulmonary veins oxygenated.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio24-05",
+  "subject": "Biology",
+  "chapter": "Body Fluids & Circulation",
+  "type": "fact",
+  "front": "Blood vessels, lymphatic system and disorders?",
+  "back": "Arteries: thick elastic walls, carry blood away from heart (pulmonary artery deoxygenated); veins: thin walls, valves, return blood to heart (pulmonary vein oxygenated); capillaries: single-cell thick endothelium for exchange. Lymph: tissue fluid + lymphocytes; lymph capillaries → thoracic duct (left) and right lymphatic duct; lymph nodes filter; spleen = blood filter (old RBCs, lymphocytes). Disorders: atherosclerosis (plaque), angina, heart attack, heart failure, hypertension; CAD risk factors.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio25-01",
+  "subject": "Biology",
+  "chapter": "Reproductive Health",
+  "type": "fact",
+  "front": "Reproductive health: problems and strategies?",
+  "back": "WHO reproductive health: total well-being in physical, emotional, behavioural and social aspects of reproduction. Family planning programmes, contraception, awareness about STIs, sex education; Amniocentesis (foetal sex determination based on chromosomal pattern in amniotic fluid; illegal for sex selection in India); population explosion; RCH (Reproductive and Child Health Care) programmes.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio25-02",
+  "subject": "Biology",
+  "chapter": "Reproductive Health",
+  "type": "fact",
+  "front": "Contraception: barrier, hormonal, IUDs, surgical?",
+  "back": "Barrier: condoms (also prevent STIs), diaphragms, cervical caps. Hormonal: oral pills (estrogen + progestogen; inhibit ovulation and alter cervical mucus); emergency pills; injections/implants. IUDs: copper-releasing (CuT, Cu7, Multiload 375) and hormone-releasing (LNG-20, Progestasert); ideal for spacing, inserted by doctor. Surgical: tubectomy (female, ligation of fallopian tubes), vasectomy (male, ligation of vas deferens). Lactational amenorrhoea (no ovulation during exclusive breastfeeding up to ~6 months); coitus interruptus, rhythm method (periodic abstinence).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio25-03",
+  "subject": "Biology",
+  "chapter": "Reproductive Health",
+  "type": "fact",
+  "front": "STIs, infertility and ART?",
+  "back": "STIs: gonorrhoea, syphilis (bacterial), genital herpes, HIV/AIDS, hepatitis B, chlamydiasis; early detection/treatment important; barrier contraception protects. Infertility causes: male (low sperm count, blocked vas deferens), female (blocked fallopian tubes, anovulation). ART: IVF (test-tube baby: fertilisation in vitro; ZIFT transfers embryo up to 8 blastomeres into fallopian tube; IUT transfers embryo with more than 8 blastomeres into uterus); GIFT (gamete intrafallopian transfer), ICSI (intracytoplasmic sperm injection), AI (artificial insemination), surrogacy.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio25-04",
+  "subject": "Biology",
+  "chapter": "Reproductive Health",
+  "type": "fact",
+  "front": "Embryonic development and contraception mechanisms?",
+  "back": "Contraception modes of action: barrier prevents meeting of gametes; pills inhibit ovulation and alter cervical mucus; IUDs increase phagocytosis of sperm, suppress sperm motility/fertilising capacity, alter uterine lining; surgical blocks gamete transport; emergency pills prevent ovulation/implantation. Amniocentesis: foetal cells in amniotic fluid → karyotype for chromosomal disorders (Down syndrome); misuse for sex determination is illegal (PCPNDT Act). MTP (medical termination of pregnancy) safe in first trimester (up to 12 weeks) with legal conditions.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio26-01",
+  "subject": "Biology",
+  "chapter": "Microbes in Human Welfare",
+  "type": "fact",
+  "front": "Microbes in household products and food?",
+  "back": "Lactobacillus + milk → curd (Lactobacillus → lactic acid; curd is more nutritious than milk); dough fermentation by Saccharomyces cerevisiae (CO₂); cheese: Roquefort (Penicillium roqueforti, blue mould), Camembert (Penicillium camemberti); Swiss cheese (Propionibacterium shermanii, large holes + CO₂); idli/dosa (bacteria + yeast); toddy (fermented sap); ferment fish/soybean; bread; beer/wine (brewer's yeast); wine without distillation; whisky/brandy/rum (distilled); citric acid (Aspergillus niger); acetic acid (Acetobacter aceti); lactic acid (Lactobacillus); butyric acid (Clostridium butylicum); gluconic acid (Aspergillus niger); vitamin B12 (Pseudomonas denitrificans).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio26-02",
+  "subject": "Biology",
+  "chapter": "Microbes in Human Welfare",
+  "type": "fact",
+  "front": "Microbes in industrial products and antibiotics?",
+  "back": "Antibiotics: Penicillin (Penicillium notatum/chrysogenum; Fleming discovered, Chain & Florey developed); other antibiotics from fungi/bacteria; enzymes: lipases/proteases in detergents, pectinases/amylases clarify juices; streptokinase (from Streptococcus, clot buster); immunosuppressant cyclosporin A (Trichoderma polysporum); statins (Monascus purpureus, cholesterol lowering); bioactive molecules from microbes.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio26-03",
+  "subject": "Biology",
+  "chapter": "Microbes in Human Welfare",
+  "type": "fact",
+  "front": "Microbes in sewage treatment?",
+  "back": "Sewage treatment: primary treatment physical (screening, grit removal, sedimentation → primary sludge); secondary/biological: aerobic (activated sludge, aeration tanks, flocs of bacteria + fungi; BOD reduced) or anaerobic (biogas from sludge); sludge digester → biogas (CH₄ + CO₂ + H₂S, by methanogens); effluent released to water bodies after chlorination; BOD = oxygen consumed by bacteria to oxidise organic matter (measure of organic pollution); coliform test for water contamination.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio26-04",
+  "subject": "Biology",
+  "chapter": "Microbes in Human Welfare",
+  "type": "fact",
+  "front": "Biogas, microbes in biocontrol and biofertilisers?",
+  "back": "Biogas: anaerobic digestion of cattle dung/plant waste by methanogens (Methanobacterium); 60–70% CH₄, 30–40% CO₂, traces H₂/H₂S; gobar gas plant (floating gas holder over digester). Biocontrol: ladybird (aphid predator), dragonfly; Bacillus thuringiensis (caterpillars), NPV (baculovirus); Trichoderma (root pathogens); Baculovirus. Biofertilisers: Rhizobium (legume nodules, N₂), Azospirillum/Azotobacter (free-living, N₂), Azolla (water fern + Anabaena, rice), mycorrhiza (Glomus, phosphorus), cyanobacteria.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio27-01",
+  "subject": "Biology",
+  "chapter": "Anatomy of Flowering Plants",
+  "type": "fact",
+  "front": "Plant tissues: meristematic and permanent?",
+  "back": "Meristems: apical (root/stem tips, primary growth), intercalary (between permanent tissues, grasses, internode elongation), lateral (cambium, secondary growth). Permanent simple: parenchyma (photosynthesis/storage, thin walls, isodiametric), collenchyma (flexibility, thickened corners, living; hypodermis of dicot stem), sclerenchyma (dead, lignin-thickened walls, fibres + sclereids, hardness). Complex: xylem (tracheids, vessels, xylem parenchyma, fibres) and phloem (sieve tubes, companion cells, phloem parenchyma, phloem fibres).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio27-02",
+  "subject": "Biology",
+  "chapter": "Anatomy of Flowering Plants",
+  "type": "fact",
+  "front": "Epidermis, ground tissue and vascular bundles?",
+  "back": "Epidermis: outermost, cuticle (prevents water loss), stomata (guard cells; kidneys in dicots, dumbbell in grasses), root hairs, bulliform cells (grasses, rolling leaves). Ground tissue: cortex, endodermis (Casparian strips), pericycle, pith, medullary rays. Vascular bundles: radial (roots, xylem and phloem on different radii, exarch xylem) vs conjoint (stem, same radius, collateral or bicollateral); open (cambium present, dicots) vs closed (no cambium, monocots); conjoint collateral (dicot stem), conjoint bicollateral (Cucurbita).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio27-03",
+  "subject": "Biology",
+  "chapter": "Anatomy of Flowering Plants",
+  "type": "fact",
+  "front": "Dicot vs monocot anatomy (stem, root, leaf)?",
+  "back": "Dicot stem: hypodermis collenchyma, vascular bundles in a ring, open (cambium present), endarch xylem, pith; monocot stem: hypodermis sclerenchyma, scattered closed vascular bundles, no distinct pith. Dicot root: 2–4 xylem arches (usually tetrarch), exarch, secondary growth; monocot root: polyarch (8+), large pith, no secondary growth. Dicot leaf: dorsiventral (palisade + spongy mesophyll); monocot leaf: isobilateral (both surfaces similar, bulliform cells, parallel venation).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio27-04",
+  "subject": "Biology",
+  "chapter": "Anatomy of Flowering Plants",
+  "type": "fact",
+  "front": "Secondary growth and annual rings?",
+  "back": "Vascular cambium (fascicular + interfascicular) → secondary xylem (wood, inside) and secondary phloem (outside); cork cambium (phellogen) → cork (phellem, dead, suberin) + secondary cortex (phelloderm) = periderm; bark = all tissues outside vascular cambium. Annual rings = spring wood (early, wider vessels, lighter) + autumn wood (late, narrow vessels, darker); dendrochronology; heartwood (dark, dead, durable) vs sapwood (outer, living, conducting).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio28-01",
+  "subject": "Biology",
+  "chapter": "Respiration in Plants",
+  "type": "fact",
+  "front": "Glycolysis: site, steps and net gain?",
+  "back": "Glycolysis in cytoplasm (all organisms); glucose → 2 pyruvate; 10 steps; investment 2 ATP (hexokinase, PFK), payoff 4 ATP + 2 NADH → net 2 ATP + 2 NADH + 2 pyruvate per glucose; substrate-level phosphorylation; key enzymes hexokinase, phosphofructokinase and pyruvate kinase. Anaerobic: lactate (lactic acid fermentation, Lactobacillus/animal muscle) or ethanol + CO₂ (yeast).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio28-02",
+  "subject": "Biology",
+  "chapter": "Respiration in Plants",
+  "type": "fact",
+  "front": "Link reaction, Krebs cycle and oxidative phosphorylation?",
+  "back": "Link reaction (pyruvate → acetyl-CoA + NADH + CO₂, in mitochondrial matrix, pyruvate dehydrogenase). Krebs cycle: acetyl-CoA (2C) + oxaloacetate (4C) → citric acid (6C); per turn: 2 CO₂, 3 NADH, 1 FADH₂, 1 GTP/ATP; occurs in matrix (eukaryotes). Oxidative phosphorylation: NADH/FADH₂ → electron transport chain (complexes I–IV) → proton gradient → ATP synthase (chemiosmosis); final acceptor O₂ → water. NCERT (classical) ATP yield: 1 NADH → 3 ATP, 1 FADH₂ → 2 ATP; total 36–38 ATP per glucose (modern estimates ~30–32).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio28-03",
+  "subject": "Biology",
+  "chapter": "Respiration in Plants",
+  "type": "fact",
+  "front": "Respiration in plants: aerobic vs anaerobic and RQ?",
+  "back": "Respiratory quotient RQ = CO₂ released/O₂ consumed: carbohydrates 1; fats < 1 (e.g., tripalmitin ~0.7); proteins ~0.9; organic acids > 1. Aerobic respiration (glycolysis + link + Krebs + ETS) yields ~36–38 ATP (NCERT), CO₂ + H₂O; anaerobic fermentation yields 2 ATP, ethanol + CO₂ (yeast) or lactic acid (some bacteria/muscle). Amphibolic nature of respiration (both catabolic and anabolic); TCA cycle also called citric acid/Krebs cycle (Hans Krebs).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio28-04",
+  "subject": "Biology",
+  "chapter": "Respiration in Plants",
+  "type": "fact",
+  "front": "Glycolysis and fermentation details?",
+  "back": "Glycolysis: glucose → glucose-6-phosphate (hexokinase, ATP) → fructose-1,6-bisphosphate (PFK, ATP) → 2 triose phosphates (G3P, DHAP) → 2× 1,3-bisphosphoglycerate (NADH formed) → 3-PGA (ATP) → 2-PGA → PEP → pyruvate (ATP). Yeast: pyruvate → ethanal → ethanol + CO₂ (pyruvate decarboxylase, alcohol dehydrogenase). Muscle: pyruvate → lactate (lactate dehydrogenase). Respiratory substrates: glucose primary, also proteins/fats (fats enter as acetyl-CoA, proteins as amino acids).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio29-01",
+  "subject": "Biology",
+  "chapter": "Excretory Products & Elimination",
+  "type": "fact",
+  "front": "Excretory system: organs and nephron?",
+  "back": "Kidneys (2, retroperitoneal, 12 cm), ureters, urinary bladder, urethra. Nephron: glomerulus (filtration) + Bowman's capsule + PCT, loop of Henle, DCT, collecting duct; renal corpuscle. Filtration: glomerular capillary hydrostatic pressure → ultrafiltrate (180 L/day); reabsorption in PCT (glucose, amino acids, Na⁺, water); loop of Henle (counter-current: descending water permeable, ascending Na⁺/Cl⁻ impermeable to water → medullary gradient); DCT/collecting duct: hormone-regulated (ADH water, aldosterone Na⁺, ANF lowers blood pressure).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio29-02",
+  "subject": "Biology",
+  "chapter": "Excretory Products & Elimination",
+  "type": "fact",
+  "front": "Urine formation: GFR, hormones and composition?",
+  "back": "GFR ~125 mL/min (180 L/day); JGA (juxtaglomerular apparatus) releases renin → RAAS → angiotensin II → aldosterone; ADH (vasopressin) increases water reabsorption in DCT/collecting duct; ANF (atrial natriuretic factor) causes vasodilation and inhibits renin/aldosterone → ↓ BP. Normal urine: 1–1.8 L/day, yellow (urochrome), slightly acidic pH 6, urea, uric acid, creatinine, Na⁺, K⁺, Cl⁻; glucose/ketones/proteins absent (glycosuria, proteinuria indicate disease).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio29-03",
+  "subject": "Biology",
+  "chapter": "Excretory Products & Elimination",
+  "type": "fact",
+  "front": "Osmoregulation and disorders of excretion?",
+  "back": "Osmoregulation: kidney + ADH. Excretory wastes: ammonia (bony fish, aquatic invertebrates), urea (mammals, cartilaginous fish), uric acid (birds, reptiles, insects); urea synthesis in liver (ornithine cycle). Disorders: uraemia (urea in blood), renal failure (dialysis: artificial kidney, cellulose membrane), kidney stones (oxalate/calcium), glomerulonephritis, nephritis; haemodialysis; kidney transplant (donor/recipient HLA matching, immunosuppressants).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio29-04",
+  "subject": "Biology",
+  "chapter": "Excretory Products & Elimination",
+  "type": "fact",
+  "front": "Accessory excretory organs and urine concentration?",
+  "back": "Lungs (CO₂), liver (bile pigments, cholesterol, drugs), skin (sweat: NaCl, urea, lactic acid; sebum), skin (sweat: NaCl, urea, lactic acid; sebum). Counter-current mechanism in loop of Henle + vasa recta maintains the medullary osmolarity gradient; desert mammals have longer loops of Henle and produce more concentrated urine. ADH increases water permeability of collecting duct → concentrated urine; alcohol inhibits ADH → dilute urine.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio30-01",
+  "subject": "Biology",
+  "chapter": "Breathing & Exchange of Gases",
+  "type": "fact",
+  "front": "Respiratory system: organs and volume?",
+  "back": "External nostrils → nasal cavity → pharynx → larynx → trachea → bronchi → bronchioles → alveoli; conducting part (cleans/warms/humidifies) vs exchange part (alveoli); diaphragm (phrenic nerve), external and internal intercostal muscles; pleura (double membrane with fluid). Tidal volume ~500 mL; residual volume 1100–1200 mL; vital capacity = TV + IRV + ERV (~3500–4500 mL); total lung capacity ~5000–6000 mL; FRC; anatomical dead space ~150 mL.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio30-02",
+  "subject": "Biology",
+  "chapter": "Breathing & Exchange of Gases",
+  "type": "fact",
+  "front": "Mechanism of breathing and exchange of gases?",
+  "back": "Inspiration: diaphragm contracts (flattens) + external intercostals contract (ribs up) → thoracic volume ↑ → intrapulmonary pressure ↓ below atmospheric → air in; expiration passive (elastic recoil). Exchange by simple diffusion along partial pressure gradients: alveolar PO₂ 104, PCO₂ 40 mm Hg; blood: O₂ 95, CO₂ 40; tissues: O₂ 40, CO₂ 45; 97% O₂ transported as oxyhaemoglobin, 3% dissolved; CO₂ 70% bicarbonate (carbonic anhydrase in RBC), 20–25% carbamino-haemoglobin, 7% dissolved.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio30-03",
+  "subject": "Biology",
+  "chapter": "Breathing & Exchange of Gases",
+  "type": "fact",
+  "front": "Oxygen dissociation curve and Bohr effect?",
+  "back": "Oxyhaemoglobin dissociation curve sigmoid; factors shifting right (↑ PCO₂, ↑ H⁺/↓ pH, ↑ temperature) → lower affinity → more O₂ unloading in tissues (Bohr effect); high PO₂ in alveoli promotes loading. CO binds haemoglobin with much higher affinity (~200×) than O₂ → carboxyhaemoglobin → tissue hypoxia (CO poisoning).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio30-04",
+  "subject": "Biology",
+  "chapter": "Breathing & Exchange of Gases",
+  "type": "fact",
+  "front": "Regulation of respiration and disorders?",
+  "back": "Respiratory rhythm centre (medulla), pneumotaxic centre (pons) moderates, chemosensitive area detects CO₂/H⁺ (main stimulus); O₂ sensors respond only to severe hypoxia; regulation is mainly by CO₂. Disorders: asthma (inflammation/bronchoconstriction, wheezing), emphysema (alveolar wall damage → ↓ surface area, smoking), bronchitis (inflamed bronchi, cough), pneumonia (alveoli infected/fluid-filled), occupational respiratory disorders (fibrosis due dust); spirometry measures lung volumes.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio31-01",
+  "subject": "Biology",
+  "chapter": "Neural Control & Coordination",
+  "type": "fact",
+  "front": "Neural system: neurons and nerve impulse?",
+  "back": "Neuron: dendrites, soma (Nissl's granules = rough ER), axon (myelin sheath, Schwann cells, nodes of Ranvier), synaptic knob; resting potential −70 mV (Na⁺-K⁺ pump: 3 Na⁺ out, 2 K⁺ in, membrane more permeable to K⁺); depolarisation by Na⁺ influx (threshold ~−55 mV) → action potential (+30 mV), repolarisation K⁺ efflux; saltatory conduction in myelinated fibres faster; refractory period; synapse: electrical (fast) or chemical (neurotransmitters: acetylcholine, GABA, dopamine, serotonin, norepinephrine).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio31-02",
+  "subject": "Biology",
+  "chapter": "Neural Control & Coordination",
+  "type": "fact",
+  "front": "Human brain: parts and functions?",
+  "back": "Forebrain: cerebrum (cerebral cortex: sensory/motor/association areas, corpus callosum), thalamus (sensory relay), hypothalamus (thirst, hunger, body temperature, emotional behaviour via limbic system), epithalamus (pineal). Midbrain: corpora quadrigemina (visual/auditory reflexes), cerebral peduncles, reticular activating system. Hindbrain: pons (respiratory centres), cerebellum (balance and coordination), medulla oblongata (respiration, cardiovascular reflexes, swallowing, vomiting). Meninges (dura, arachnoid, pia) + cerebrospinal fluid; ventricles.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio31-03",
+  "subject": "Biology",
+  "chapter": "Neural Control & Coordination",
+  "type": "fact",
+  "front": "Reflex action, PNS and ANS?",
+  "back": "Reflex: receptor → afferent (sensory) neuron → spinal cord (integration) → efferent (motor) neuron → effector; spinal reflexes; reflex arc; autonomic nervous system (ANS) = sympathetic (fight-or-flight: ↑ heart rate, bronchodilation, pupil dilation, ↓ digestion) + parasympathetic (rest-and-digest: ↓ heart rate, pupil constriction, salivation, digestion); PNS: somatic (voluntary) + autonomic (involuntary); limbic system (emotions, memory); hypothalamus regulates homeostasis.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio31-04",
+  "subject": "Biology",
+  "chapter": "Neural Control & Coordination",
+  "type": "fact",
+  "front": "Eye: structure and vision?",
+  "back": "Wall: sclera (fibrous) + choroid (vascular) + retina (neural); cornea (refraction), aqueous chamber, lens (ciliary muscles), vitreous chamber; retina: rods (dim light, scotopic, rhodopsin) and cones (bright light, colour, iodopsin; fovea centralis), bipolar cells, ganglion cells → optic nerve; blind spot = optic disc (no photoreceptors); lens accommodation by ciliary muscles (near: ciliary muscles contract, lens thicker, focal length shorter; far: relaxed, flatter). Vitreous humour; rods contain rhodopsin (retinal + opsin); colour blindness; image formed inverted on retina.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio31-05",
+  "subject": "Biology",
+  "chapter": "Neural Control & Coordination",
+  "type": "fact",
+  "front": "Ear: structure, hearing and balance?",
+  "back": "External ear: pinna + external auditory meatus + tympanic membrane (ear drum); middle ear: malleus, incus, stapes, oval window, round window, Eustachian tube (equalises pressure); inner ear: cochlea (organ of Corti with hair cells on basilar membrane = hearing), utricle, saccule (linear acceleration/gravity) and semicircular canals (angular/rotational acceleration) = vestibular apparatus; perilymph fills scala vestibuli and scala tympani; endolymph fills scala media (membranous labyrinth); high-frequency sounds detected at base of cochlea, low at apex.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio31-06",
+  "subject": "Biology",
+  "chapter": "Neural Control & Coordination",
+  "type": "fact",
+  "front": "Chemical coordination and sensory disorders?",
+  "back": "Invertebrates: coelenterates (Hydra) have a nerve net, not endocrine glands; vertebrates have endocrine glands; hormones coordinate long-term processes while nervous system handles fast responses; neuroendocrine (hypothalamus-pituitary axis) integration. Eye disorders: myopia (nearsightedness; image before retina; concave lens), hypermetropia (farsightedness; convex lens), presbyopia (aging), cataract, glaucoma, astigmatism; ear: otitis media, deafness; neurological: epilepsy, Parkinson's disease (dopamine deficiency), Alzheimer's (memory loss), depression/anxiety.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio32-01",
+  "subject": "Biology",
+  "chapter": "The Living World",
+  "type": "fact",
+  "front": "Biodiversity: definition and numbers?",
+  "back": "Biodiversity = diversity at genetic, species and ecosystem levels; global species ~1.5 million described (Robert May estimate ~7 million); tropics richest (latitudinal gradient); India = 2.4% of land area with 8.1% of global species diversity; species-area relation log S = log C + Z log A; Z ~0.1–0.2 small areas, 0.6–1.2 continents.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio32-02",
+  "subject": "Biology",
+  "chapter": "The Living World",
+  "type": "fact",
+  "front": "Taxonomy, systematics and taxonomic hierarchy?",
+  "back": "Taxonomy: characterisation, identification, classification, nomenclature; systematics: diversity + evolutionary relationships; binomial nomenclature (Carolus Linnaeus; italicised genus + species, genus capitalised, species lowercase); hierarchy: Kingdom → Phylum/Division → Class → Order → Family → Genus → Species (broadest to narrowest; species = lowest, members interbreed); taxon = rank/group; herbarium, botanical garden, museum, zoological park, key, flora, manuals, monographs.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio32-03",
+  "subject": "Biology",
+  "chapter": "The Living World",
+  "type": "fact",
+  "front": "Living world: characteristics and taxonomy tools?",
+  "back": "Living organisms: growth (cells divide; non-living crystals grow externally), reproduction (sexual/asexual; mules/worker bees sterile), metabolism (sum of all chemical reactions; all living organisms exhibit metabolism), consciousness (response to environment; defining property of living organisms), cellular organisation, homeostasis; self-replication, self-organisation; death. Taxonomy tools: herbarium sheets (pressed, dried, labelled), botanical gardens, museums (preserved specimens), zoological parks, biodiversity parks; keys use contrasting characters (couplet), taxonomic literature (flora, manual, monograph).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-bio32-04",
+  "subject": "Biology",
+  "chapter": "The Living World",
+  "type": "fact",
+  "front": "Classification of living organisms and species concept?",
+  "back": "Taxonomic categories: species (fertile interbreeding group, fundamental unit), genus, family, order, class, phylum (animals)/division (plants), kingdom. Three domains (Archaea, Bacteria, Eukarya); five kingdoms (Monera, Protista, Fungi, Plantae, Animalia). Systematics = taxonomy + phylogeny; nomenclature rules by ICBN (plants)/ICZN (animals); type specimens; common names are not universal (e.g., sea cucumber, jellyfish).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ }
+]

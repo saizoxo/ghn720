@@ -1,0 +1,457 @@
+/* ============================================================
+   Sakura · NEET UG 2027 Command Center — core state & helpers
+   Offline-first. All progress stays on this device (localStorage + native file bridge on Android).
+   ============================================================ */
+(function () {
+  'use strict';
+
+  const DATA = window.NEET_DATA;
+  const CHAPTERS = DATA.chapters;
+  const byId = new Map(CHAPTERS.map(c => [c.id, c]));
+  const SUBJECTS = ['Physics', 'Chemistry', 'Biology'];
+  const STATUS = ['Not started', 'Learned', 'Revised', 'Mastered'];
+  const REV_INTERVALS = [1, 3, 7, 15, 30, 45];
+  const KEY = 'neet27_command_v2';
+  const APP_VERSION = '1.0.0';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  /* ---------- dates ---------- */
+  const pad = n => String(n).padStart(2, '0');
+  const dstr = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const TODAY = dstr(new Date());
+  function parseDate(s) { const p = String(s).split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+  function addDays(s, n) { const d = parseDate(s); d.setDate(d.getDate() + n); return dstr(d); }
+  function daysBetween(a, b) { const A = parseDate(a), B = parseDate(b); return Math.round((Date.UTC(B.getFullYear(), B.getMonth(), B.getDate()) - Date.UTC(A.getFullYear(), A.getMonth(), A.getDate())) / 86400000); }
+  function fmtDate(s, opt = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) { return parseDate(s).toLocaleDateString('en-IN', opt); }
+  function fmtShort(s) { return fmtDate(s, { day: 'numeric', month: 'short' }); }
+  function weekdayIdx(s) { return parseDate(s).getDay(); }
+
+  /* ---------- escaping & small utils ---------- */
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const pct = (a, b) => b > 0 ? clamp((a / b) * 100, 0, 100) : 0;
+  function hm(hours) { const h = Math.floor(hours + 1e-9), m = Math.round((hours - h) * 60); return m ? `${h}h ${m}m` : `${h}h`; }
+  function ic(name, cls = '') { return `<svg class="icon ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`; }
+  function uid(prefix) { return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`; }
+  function sortChapters(a, b) { return SUBJECTS.indexOf(a.subject) - SUBJECTS.indexOf(b.subject) || b.avg - a.avg || a.title.localeCompare(b.title); }
+
+  /* ---------- state ---------- */
+  function defaultChapter() { return { status: 0, conf: 0, notes: '', years: {}, rev: { stage: 0, next: null, last: null }, ncert: { read: false, back: false } }; }
+  function defaultDay() { return { blocks: {}, extraMin: 0, habits: { ncert: false, pyq: false, errors: false, sleep: false }, note: '' }; }
+  function defaultLibrary() {
+    return { read: {}, bookmarks: {}, highlights: {}, notes: {}, cards: {}, customCards: [], customQuiz: [], quiz: { attempts: [] }, zoom: 1, lastChapter: null, lastBook: null };
+  }
+  function normalizeLibrary(obj) {
+    const lib = Object.assign(defaultLibrary(), obj && typeof obj === 'object' ? obj : {});
+    ['read', 'bookmarks', 'highlights', 'notes', 'cards'].forEach(k => { if (!lib[k] || typeof lib[k] !== 'object' || Array.isArray(lib[k])) lib[k] = {}; });
+    if (!Array.isArray(lib.customCards)) lib.customCards = [];
+    if (!Array.isArray(lib.customQuiz)) lib.customQuiz = [];
+    if (!lib.quiz || typeof lib.quiz !== 'object') lib.quiz = { attempts: [] };
+    if (!Array.isArray(lib.quiz.attempts)) lib.quiz.attempts = [];
+    lib.zoom = clamp(Number(lib.zoom) || 1, 1, 1.6);
+    lib.hlColors = lib.hlColors || {};
+    return lib;
+  }
+  function defaultState() {
+    return {
+      version: 2, profile: { name: '', targetDate: DATA.meta.targetDate, dailyGoal: 10, goalScore: 720 },
+      theme: 'light', chapters: {}, days: {}, sessions: [], mocks: [], errors: [], journal: {},
+      library: defaultLibrary(),
+      notifications: [], online: { lastCheck: null, summary: '', ntaTitle: '', status: '', statusText: '', examDate: null, papers: [], knownPaperUrls: [], examFingerprint: null, error: '' }
+    };
+  }
+  let state = defaultState();
+  /* Persistence: localStorage is the primary store; a second key holds a rolling copy; on Android the
+     native bridge also writes the same JSON to a file in app storage so progress survives WebView
+     storage eviction. Load picks the newest valid copy of the three, so a corrupted write never wipes data. */
+  const KEY_BAK = KEY + '_bak';
+  const STORE_TAG = 'n720-state';
+  let lastSavedBody = '';
+  function nativeBridge() {
+    const b = window.AndroidN720;
+    return b && typeof b.saveState === 'function' && typeof b.loadState === 'function' ? b : null;
+  }
+  function unpackState(raw) {
+    if (!raw) return null;
+    try {
+      const p = JSON.parse(raw);
+      if (!p || typeof p !== 'object') return null;
+      if (p.tag === STORE_TAG) return p.state && typeof p.state === 'object' ? { state: p.state, savedAt: Number(p.savedAt) || 0 } : null;
+      if (Array.isArray(p) || !(p.chapters || p.days || p.library || p.profile || p.mocks || p.sessions)) return null;
+      return { state: p, savedAt: 0 }; // legacy raw state (pre-envelope)
+    } catch (e) { return null; }
+  }
+  function hydrateState(parsed) {
+    const base = defaultState();
+    const s = Object.assign(base, parsed);
+    s.profile = Object.assign(base.profile, parsed.profile || {});
+    s.online = Object.assign(base.online, parsed.online || {});
+    s.library = normalizeLibrary(parsed.library);
+    ['chapters', 'days', 'errors', 'journal', 'notifications'].forEach(k => { if (!s[k] || typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = {}; });
+    ['sessions', 'mocks'].forEach(k => { if (!Array.isArray(s[k])) s[k] = []; });
+    if (!Array.isArray(s.notifications)) s.notifications = [];
+    if (!Array.isArray(s.online.knownPaperUrls)) s.online.knownPaperUrls = [];
+    if (!Array.isArray(s.online.papers)) s.online.papers = [];
+    return s;
+  }
+  function loadState() {
+    const found = [];
+    const add = (raw, src) => { const u = unpackState(raw); if (u) found.push({ state: u.state, savedAt: u.savedAt, src }); };
+    try { add(localStorage.getItem(KEY), 'main'); } catch (e) { /* storage blocked */ }
+    try { add(localStorage.getItem(KEY_BAK), 'backup'); } catch (e) { /* storage blocked */ }
+    try { const b = nativeBridge(); if (b) add(b.loadState(), 'native'); } catch (e) { /* bridge unavailable */ }
+    if (!found.length) return defaultState();
+    const rank = { main: 3, native: 2, backup: 1 };
+    found.sort((a, b) => b.savedAt - a.savedAt || rank[b.src] - rank[a.src]);
+    return hydrateState(found[0].state);
+  }
+  function save() {
+    let body;
+    try { body = JSON.stringify(state); } catch (e) { toast('Could not save on this device. Export a backup now.', 'err'); return false; }
+    if (body === lastSavedBody) return true;
+    const payload = `{"tag":"${STORE_TAG}","savedAt":${Date.now()},"state":${body}}`;
+    let ok = false, lsOk = true;
+    try { localStorage.setItem(KEY, payload); } catch (e) { lsOk = false; }
+    if (lsOk) {
+      ok = true;
+      try { localStorage.setItem(KEY_BAK, payload); } catch (e) { try { localStorage.removeItem(KEY_BAK); } catch (_) {} }
+    } else {
+      // Main write failed (usually quota): free the rolling copy, retry main; if the state is still too big, keep the newest copy in the backup key.
+      try { localStorage.removeItem(KEY_BAK); localStorage.setItem(KEY, payload); ok = true; }
+      catch (e) { try { localStorage.setItem(KEY_BAK, payload); ok = true; } catch (_) {} }
+    }
+    const b = nativeBridge();
+    if (b) { try { if (b.saveState(payload) !== false) ok = true; } catch (e) { /* localStorage remains the store */ } }
+    if (!ok) { toast('Could not save on this device. Export a backup now.', 'err'); return false; }
+    lastSavedBody = body;
+    const el = $('#savedBadge'); if (el) { const d = new Date(); el.textContent = `Saved ${pad(d.getHours())}:${pad(d.getMinutes())}`; }
+    return true;
+  }
+  state = loadState();
+  save(); // heal a recovered or legacy copy straight away and initialise storage on first run
+  function cs(id) {
+    if (!state.chapters[id]) state.chapters[id] = defaultChapter();
+    const c = state.chapters[id];
+    if (!c.rev) c.rev = { stage: 0, next: null, last: null };
+    if (!c.years) c.years = {};
+    if (!c.ncert) c.ncert = { read: false, back: false };
+    return c;
+  }
+  function csPeek(id) { return state.chapters[id] || defaultChapter(); }
+  function ensureDay(date) {
+    if (!state.days[date]) state.days[date] = defaultDay();
+    const d = state.days[date];
+    if (!d.blocks) d.blocks = {};
+    if (!d.habits) d.habits = { ncert: false, pyq: false, errors: false, sleep: false };
+    return d;
+  }
+  function dayTemplate(date) { return weekdayIdx(date) === 0 ? DATA.daily.sunday : DATA.daily.blocks; }
+  function dayHours(date) {
+    const d = state.days[date]; if (!d) return 0;
+    const tpl = dayTemplate(date); let h = 0;
+    tpl.forEach(b => { if (d.blocks && d.blocks[b.id]) h += b.hours; });
+    return h + (Number(d.extraMin) || 0) / 60;
+  }
+
+  /* ---------- derived metrics ---------- */
+  function getPhase() {
+    const phases = DATA.phases;
+    for (let i = 0; i < phases.length; i++) {
+      const p = phases[i];
+      if (TODAY >= p.start && TODAY <= p.end) {
+        const len = daysBetween(p.start, p.end) + 1, day = daysBetween(p.start, TODAY) + 1;
+        return { phase: p, index: i, day, len, pct: pct(day, len), state: 'active' };
+      }
+    }
+    if (TODAY < phases[0].start) return { phase: phases[0], index: 0, day: 0, len: daysBetween(phases[0].start, phases[0].end) + 1, pct: 0, state: 'upcoming' };
+    const last = phases[phases.length - 1];
+    return { phase: last, index: phases.length - 1, day: daysBetween(last.start, last.end) + 1, len: daysBetween(last.start, last.end) + 1, pct: 100, state: 'done' };
+  }
+  function daysLeft() { return Math.max(0, daysBetween(TODAY, state.profile.targetDate || DATA.meta.targetDate)); }
+  function learnedCount() { return CHAPTERS.filter(c => csPeek(c.id).status > 0).length; }
+  function weightedMastery() {
+    const total = CHAPTERS.reduce((a, c) => a + c.marks, 0);
+    const prog = [0, 0.55, 0.82, 1];
+    const got = CHAPTERS.reduce((a, c) => a + c.marks * prog[clamp(csPeek(c.id).status, 0, 3)], 0);
+    return pct(got, total);
+  }
+  function pyqCoverage() {
+    let cover = 0, pool = 0;
+    CHAPTERS.forEach(c => { pool += c.pool; const st = csPeek(c.id); ['2022', '2023', '2024', '2025', '2026'].forEach(y => { if (st.years && st.years[y]) cover += c.avg; }); });
+    return { cover, pool, pct: pct(cover, pool) };
+  }
+  function pyqCoveredCount() { return Math.round(pyqCoverage().cover); }
+  function mockStats() {
+    const ms = state.mocks.slice().sort((a, b) => a.date.localeCompare(b.date));
+    if (!ms.length) return { n: 0, avg: 0, best: 0, last: 0, avgPct: 0, bestPct: 0 };
+    const totals = ms.map(m => Number(m.phy) + Number(m.chem) + Number(m.bio));
+    const avg = totals.reduce((a, b) => a + b, 0) / totals.length;
+    return { n: ms.length, avg, best: Math.max(...totals), last: totals[totals.length - 1], avgPct: pct(avg, 720), bestPct: pct(Math.max(...totals), 720) };
+  }
+  function study7() { let h = 0; for (let i = 6; i >= 0; i--) h += dayHours(addDays(TODAY, -i)); return h; }
+  function readiness() {
+    const mastery = weightedMastery(), pyqC = pyqCoverage().pct, mock = mockStats().avgPct, consistency = pct(study7(), 7 * state.profile.dailyGoal);
+    const score = Math.round(0.35 * mastery + 0.25 * pyqC + 0.25 * mock + 0.15 * consistency);
+    const band = score >= 85 ? 'Peak form' : score >= 70 ? 'On track' : score >= 50 ? 'Building' : 'Foundation';
+    return { score, band, parts: [['Syllabus mastery', mastery, 35], ['PYQ coverage', pyqC, 25], ['Mock average', mock, 25], ['7-day consistency', consistency, 15]] };
+  }
+  function revisionDue() { return CHAPTERS.filter(c => { const st = csPeek(c.id); return st.status > 0 && st.rev && st.rev.next && st.rev.next <= TODAY; }).sort((a, b) => csPeek(a.id).rev.next.localeCompare(csPeek(b.id).rev.next)); }
+  function revisionUpcoming(days = 7) {
+    const end = addDays(TODAY, days);
+    return CHAPTERS.filter(c => { const st = csPeek(c.id); return st.status > 0 && st.rev && st.rev.next && st.rev.next > TODAY && st.rev.next <= end; }).sort((a, b) => csPeek(a.id).rev.next.localeCompare(csPeek(b.id).rev.next));
+  }
+  function revisionOverdueDays(ch) { return Math.max(0, -daysBetween(TODAY, csPeek(ch.id).rev.next)); }
+  function markRevised(id) {
+    const c = cs(id), stage = Math.min((c.rev.stage || 0) + 1, REV_INTERVALS.length - 1);
+    c.rev.stage = stage; c.rev.last = TODAY; c.rev.next = addDays(TODAY, REV_INTERVALS[Math.min(stage, REV_INTERVALS.length - 1)]);
+    if (c.status < 2) c.status = 2;
+    if (stage >= REV_INTERVALS.length - 1 && c.status < 3) c.status = 3;
+    return c.rev.next;
+  }
+  function studyStreak() {
+    let n = 0; let d = TODAY;
+    const has = date => dayHours(date) > 0 || state.sessions.some(s => s.date === date) || state.mocks.some(m => m.date === date) || !!(state.journal[date] && Object.keys(state.journal[date]).length);
+    if (!has(d)) d = addDays(d, -1);
+    for (let i = 0; i < 3650; i++) { if (has(d)) { n++; d = addDays(d, -1); } else break; }
+    return n;
+  }
+  function sessionStats() {
+    const q = state.sessions.reduce((a, s) => a + (Number(s.questions) || 0), 0);
+    const c = state.sessions.reduce((a, s) => a + (Number(s.correct) || 0), 0);
+    return { q, c, acc: q ? Math.round((c / q) * 100) : 0 };
+  }
+  function openErrors() { return state.errors.filter(e => !e.resolved); }
+  function journalStreak() {
+    let n = 0, d = TODAY;
+    const has = date => { const j = state.journal[date]; return j && [j.wins, j.learned, j.struggle, j.tomorrow].some(v => v && String(v).trim()); };
+    if (!has(d)) d = addDays(d, -1);
+    for (let i = 0; i < 3650; i++) { if (has(d)) { n++; d = addDays(d, -1); } else break; }
+    return n;
+  }
+
+  /* ---------- modal, toast, confirm ---------- */
+  let lastFocus = null;
+  function openModal(html, cls = '') {
+    lastFocus = document.activeElement;
+    const root = $('#modalRoot');
+    root.innerHTML = `<div class="modal-back" data-close="1"><div class="modal ${cls}" role="dialog" aria-modal="true">${html}</div></div>`;
+    document.body.style.overflow = 'hidden';
+    const first = root.querySelector('button, input, select, textarea, a'); if (first) setTimeout(() => first.focus(), 30);
+  }
+  function closeModal() {
+    const root = $('#modalRoot'); if (!root.innerHTML) return;
+    root.innerHTML = ''; document.body.style.overflow = '';
+    if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
+  }
+  function confirmDialog(title, body, label, onYes, danger = true) {
+    openModal(`<div class="modal-head"><div><div class="eyebrow">Please confirm</div><h2>${esc(title)}</h2></div><button class="close-x" data-close="1" aria-label="Close">${ic('close')}</button></div>
+      <div class="modal-body"><p style="font-size:13.5px;color:var(--ink-2);line-height:1.55">${body}</p></div>
+      <div class="modal-foot"><button class="btn" data-close="1">Cancel</button><button class="btn ${danger ? 'danger' : 'primary'}" id="confirmYes">${esc(label)}</button></div>`, 'narrow');
+    $('#confirmYes').addEventListener('click', () => { closeModal(); onYes(); });
+  }
+  function toast(msg, type = 'ok') {
+    const wrap = $('#toastWrap'); if (!wrap) return;
+    const el = document.createElement('div'); el.className = `toast ${type === 'err' ? 'err' : ''}`;
+    el.innerHTML = `${ic(type === 'err' ? 'alert' : 'check')}<span>${esc(msg)}</span>`;
+    wrap.appendChild(el); setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(6px)'; el.style.transition = 'all .25s'; setTimeout(() => el.remove(), 260); }, 2800);
+  }
+
+  /* ---------- notifications ---------- */
+  function pushNotif(id, type, title, body, tab) {
+    if (state.notifications.some(n => n.id === id)) return false;
+    state.notifications.unshift({ id, type, title, body, tab, time: new Date().toISOString(), read: false });
+    state.notifications = state.notifications.slice(0, 60);
+    return true;
+  }
+  function syncSmartNotifications() {
+    const due = revisionDue().length;
+    if (due > 0) pushNotif(`rev-${TODAY}`, 'revision', `${due} revision${due > 1 ? 's' : ''} due today`, 'Clear overdue revisions before starting a new theory block. The 1–3–7–15–30-day ladder protects what you already learned.', 'revision');
+    const ph = getPhase();
+    if (ph.state === 'active') pushNotif(`phase-${ph.phase.id}`, 'phase', `Phase ${ph.phase.id} · ${ph.phase.name} is live`, ph.phase.goal, 'plan');
+    const dl = daysLeft();
+    [100, 50, 30, 14, 7, 3, 1].forEach(n => { if (dl === n) pushNotif(`days-${n}-${state.profile.targetDate}`, 'countdown', `${n} day${n > 1 ? 's' : ''} to NEET UG 2027`, n <= 7 ? 'Taper mode: revise your own notes, re-solve PYQs and protect sleep. No new topics.' : 'Check your phase targets and adjust this week’s three priorities.', n <= 7 ? 'plan' : 'today'); });
+    const totalH = dayTemplate(TODAY).reduce((a, b) => a + b.hours, 0);
+    const d = state.days[TODAY];
+    if (d && d.blocks && dayTemplate(TODAY).every(b => d.blocks[b.id]) && dayHours(TODAY) >= totalH * 0.9) pushNotif(`done-${TODAY}`, 'streak', 'Full route complete today', `${hm(dayHours(TODAY))} logged. Close the books, write three lines in the journal, and sleep.`, 'journal');
+    const lc = learnedCount();
+    [20, 40, 60, 80].forEach(n => { if (lc >= n) pushNotif(`learned-${n}`, 'milestone', `${n} of 81 chapters learned`, 'Keep the PYQ coverage moving with the theory — don’t let coverage run ahead of practice.', 'syllabus'); });
+    if (state.notifications.length === 0) pushNotif('welcome', 'system', 'Your 720/720 command center is ready', 'Start with Today. Everything works offline and saves on this device automatically; use Research for NCERT links, NTA updates and backups.', 'today');
+  }
+  function unreadCount() { return state.notifications.filter(n => !n.read).length; }
+  function openNotifications() {
+    const list = state.notifications.slice(0, 40);
+    const body = list.length ? `<div class="notif-list">${list.map(n => `<div class="notif-item ${n.read ? '' : 'unread'}">
+        <span class="n-dot"></span>
+        <div><div class="n-title">${esc(n.title)}</div><div class="n-body">${esc(n.body)}</div></div>
+        <div style="text-align:right"><div class="n-time">${timeAgo(n.time)}</div>${n.tab ? `<button class="btn xs" style="margin-top:6px" data-notif-go="${esc(n.tab)}" data-notif-id="${esc(n.id)}">Open</button>` : ''}</div>
+      </div>`).join('')}</div>` : `<div class="empty">${ic('bell')}<strong>All quiet</strong><p>Reminders about revisions, mocks, milestones and NTA updates will appear here.</p></div>`;
+    openModal(`<div class="modal-head"><div><div class="eyebrow">Inbox</div><h2>Notifications</h2><p class="muted" style="font-size:12px;margin-top:4px">In-app reminders generated on this device. No server or push account needed.</p></div><button class="close-x" data-close="1" aria-label="Close">${ic('close')}</button></div>
+      <div class="modal-body">${body}</div>
+      <div class="modal-foot"><button class="btn sm" id="clearNotifs" ${list.length ? '' : 'disabled'}>Clear read</button><button class="btn primary sm" id="markAllRead" ${list.length ? '' : 'disabled'}>Mark all read</button></div>`, 'wide');
+    $('#markAllRead')?.addEventListener('click', () => { state.notifications.forEach(n => n.read = true); save(); closeModal(); refresh(); toast('All notifications marked read'); });
+    $('#clearNotifs')?.addEventListener('click', () => { state.notifications = state.notifications.filter(n => !n.read); save(); closeModal(); refresh(); });
+    $$('[data-notif-go]', $('#modalRoot')).forEach(b => b.addEventListener('click', () => { const n = state.notifications.find(x => x.id === b.dataset.notifId); if (n) n.read = true; save(); closeModal(); navigate(b.dataset.notifGo); }));
+  }
+  function timeAgo(iso) {
+    const diff = Math.max(0, Date.now() - new Date(iso).getTime());
+    const m = Math.floor(diff / 60000); if (m < 1) return 'now'; if (m < 60) return `${m}m ago`; const h = Math.floor(m / 60); if (h < 24) return `${h}h ago`; return `${Math.floor(h / 24)}d ago`;
+  }
+  function updateNotifBadge() {
+    const n = unreadCount(), dot = $('#notifDot'); if (!dot) return;
+    dot.textContent = n > 9 ? '9+' : String(n); dot.classList.toggle('hidden', n === 0);
+    const due = revisionDue().length, nav = $('#navDueCount'); if (nav) { nav.textContent = due; nav.classList.toggle('hidden', due === 0); }
+  }
+
+  /* ---------- theme, routing, topbar ---------- */
+  const TABS = { today: 'Today', library: 'Library', plan: 'Plan', syllabus: 'Syllabus', journal: 'Journal', pyq: 'PYQ Lab', playbook: 'Playbook', mocks: 'Mocks', revision: 'Revision', sources: 'Research' };
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', state.theme === 'dark' ? 'dark' : 'light');
+    const dark = state.theme === 'dark';
+    $$('.theme-ico').forEach(el => el.innerHTML = `<use href="#i-${dark ? 'sun' : 'moon'}"/>`);
+    $$('.theme-txt').forEach(el => el.textContent = dark ? 'Light mode' : 'Dark mode');
+  }
+  function toggleTheme() { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); save(); }
+  function currentTab() { const h = location.hash.replace('#', ''); return TABS[h] ? h : 'today'; }
+  function navigate(tab) { if (!TABS[tab]) tab = 'today'; if (location.hash === '#' + tab) { closeModal(); refresh(); } else location.hash = tab; }
+  function updateTopbar() {
+    const tab = currentTab();
+    $$('#mainNav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    const ct = $('#crumbTab'); if (ct) ct.textContent = TABS[tab];
+    const cd = $('#crumbDate'); if (cd) cd.textContent = fmtDate(TODAY);
+    const tc = $('#topCount'); if (tc) tc.textContent = daysLeft();
+    updateNotifBadge(); updateNetStatus();
+  }
+  function refresh(keepScroll = true) {
+    syncSmartNotifications(); save();
+    const y = window.scrollY; updateTopbar(); if (window.NEET && window.NEET.renderView) window.NEET.renderView(); if (keepScroll) window.scrollTo(0, y);
+  }
+  function updateNetStatus() {
+    const on = navigator.onLine !== false;
+    const chip = $('#netChip'), txt = $('#netChipText'), rail = $('#railNet');
+    if (chip) { chip.classList.toggle('offline', !on); chip.title = on ? 'Online: NTA updates and downloads available. Everything else works offline.' : 'Offline: all features except live NTA check and web downloads work.'; }
+    if (txt) txt.textContent = on ? 'Online' : 'Offline';
+    if (rail) rail.innerHTML = `<span class="dot" style="${on ? '' : 'background:#e17f67'}"></span><span>${on ? 'Online · local-first' : 'Offline · local-only'}</span>`;
+  }
+  function applyThemeIcons() { $$('#themeBtnRail use, #themeBtnTop use').forEach(u => { u.setAttribute('href', state.theme === 'dark' ? '#i-sun' : '#i-moon'); }); const sp = $('#themeBtnRail span'); if (sp) sp.textContent = state.theme === 'dark' ? 'Light mode' : 'Dark mode'; }
+
+  /* ---------- downloads / backup ---------- */
+  function downloadFile(name, content, mime = 'application/json') {
+    // Android WebView bridge saves into the app's Documents folder (blob downloads do not work in WebView).
+    if (window.AndroidN720 && typeof window.AndroidN720.saveTextFile === 'function') {
+      try {
+        if (window.AndroidN720.saveTextFile(name, String(content), mime) !== false) { toast('Saved ' + name + ' to Downloads/n720'); return; }
+      } catch (e) { /* fall through */ }
+    }
+    const blob = new Blob([content], { type: mime }); const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+  function exportBackup() {
+    const data = Object.assign({}, state, { exportedAt: new Date().toISOString(), app: 'Sakura · NEET 2027 Command Center', appVersion: APP_VERSION });
+    downloadFile(`neet-2027-backup-${TODAY}.json`, JSON.stringify(data, null, 2));
+    toast('Backup downloaded. Keep it safe; restore from Research → Backup.');
+  }
+  function saveAppCopy() {
+    try {
+      const clone = document.documentElement.cloneNode(true);
+      const v = clone.querySelector('#view'); if (v) v.innerHTML = '';
+      const mr = clone.querySelector('#modalRoot'); if (mr) mr.innerHTML = '';
+      const tw = clone.querySelector('#toastWrap'); if (tw) tw.innerHTML = '';
+      clone.setAttribute('data-theme', state.theme === 'dark' ? 'dark' : 'light');
+      downloadFile('neet-ug-2027-command-center.html', '<!doctype html>\n' + clone.outerHTML, 'text/html');
+      toast('Fresh app copy downloaded. It opens offline with your data stored separately.');
+    } catch (e) { toast('Could not create app copy in this browser.', 'err'); }
+  }
+  function importBackup(file) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const obj = JSON.parse(String(reader.result));
+        if (!obj || typeof obj !== 'object' || (!obj.chapters && !obj.mocks && !obj.sessions)) throw new Error('Not a Command Center backup');
+        confirmDialog('Replace all local data?', 'This will overwrite every chapter status, journal entry, mock, PYQ log and setting on this device with the backup file. Export your current data first if unsure.', 'Import & replace', () => {
+          const keep = { theme: state.theme };
+          state = Object.assign(defaultState(), obj, keep);
+          state.profile = Object.assign(defaultState().profile, obj.profile || {});
+          state.online = Object.assign(defaultState().online, obj.online || {});
+          state.library = normalizeLibrary(obj.library);
+          syncSmartNotifications(); save(); applyTheme(); applyThemeIcons(); refresh(false); toast('Backup restored');
+        });
+      } catch (e) { toast('Invalid backup file: ' + e.message, 'err'); }
+    };
+    reader.readAsText(file);
+  }
+  function resetAll() {
+    confirmDialog('Reset everything?', 'This permanently removes all progress on this device: chapter status, revisions, journal, mocks, PYQs, error log, notifications and cached NTA info. There is no undo unless you exported a backup.', 'Erase all data', () => {
+      const theme = state.theme; state = defaultState(); state.theme = theme; state.notifications = []; syncSmartNotifications(); save(); applyTheme(); applyThemeIcons(); refresh(false); toast('All local data reset');
+    });
+  }
+
+  /* ---------- global click / key handlers ---------- */
+  document.addEventListener('click', e => {
+    // If the clicked node was replaced by a re-render inside its own handler, ignore the stale bubble.
+    if (e.target && e.target.isConnected === false) return;
+    const closer = e.target.closest('[data-close]');
+    if (closer) {
+      // A click inside the modal panel must not close it just because the backdrop is a [data-close] ancestor.
+      if (closer.classList.contains('modal-back') && e.target !== closer) { /* fall through to other actions */ }
+      else { e.preventDefault(); closeModal(); return; }
+    }
+    const nav = e.target.closest('#mainNav button[data-tab]');
+    if (nav) { e.preventDefault(); navigate(nav.dataset.tab); return; }
+    const themeBtn = e.target.closest('#themeBtnRail, #themeBtnTop'); if (themeBtn) { toggleTheme(); return; }
+    if (e.target.closest('#printBtn')) { window.print(); return; }
+    if (e.target.closest('#backupBtn')) { exportBackup(); return; }
+    if (e.target.closest('#notifBtn')) { openNotifications(); return; }
+    const actEl = e.target.closest('[data-action]');
+    if (actEl) {
+      const action = actEl.dataset.action, id = actEl.dataset.id;
+      if (action === 'open-chapter') { e.preventDefault(); if (window.NEET.openChapter) window.NEET.openChapter(id); return; }
+      if (action === 'toggle-year') { e.preventDefault(); e.stopPropagation(); toggleYear(id, actEl.dataset.year); return; }
+      if (action === 'review-chapter') { e.preventDefault(); const next = markRevised(id); save(); refresh(); toast(`${byId.get(id).title} revised · next check ${fmtShort(next)}`); return; }
+      if (action === 'journal-edit') { e.preventDefault(); journalSelected = actEl.dataset.date; navigate('journal'); return; }
+      if (action === 'journal-delete') { e.preventDefault(); const date = actEl.dataset.date; confirmDialog('Delete this journal entry?', `The entry for ${fmtDate(date)} will be removed from this device.`, 'Delete entry', () => { delete state.journal[date]; save(); refresh(); toast('Journal entry deleted'); }); return; }
+      if (action === 'error-toggle') { e.preventDefault(); const err = state.errors.find(x => x.id === id); if (err) { err.resolved = !err.resolved; save(); refresh(); } return; }
+      if (action === 'error-delete') { e.preventDefault(); confirmDialog('Delete this error-log item?', 'It will be removed from your revision record.', 'Delete item', () => { state.errors = state.errors.filter(x => x.id !== id); save(); refresh(); }); return; }
+      if (action === 'session-delete') { e.preventDefault(); confirmDialog('Delete this PYQ session?', 'The logged session will be removed; chapter year ticks are not changed automatically.', 'Delete session', () => { state.sessions = state.sessions.filter(x => x.id !== id); save(); refresh(); }); return; }
+      if (action === 'mock-delete') { e.preventDefault(); confirmDialog('Delete this mock?', 'The mock score and trend point will be removed.', 'Delete mock', () => { state.mocks = state.mocks.filter(x => x.id !== id); save(); refresh(); }); return; }
+      if (action === 'block') { return; }
+      if (action === 'open-ncert') { e.preventDefault(); if (window.NEET.openNCERTFor) window.NEET.openNCERTFor(actEl.dataset.chapter, actEl.dataset.key); return; }
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { if ($('#modalRoot').innerHTML) closeModal(); }
+    if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { const s = $('#sylSearch') || $('#pbSearch') || $('#journalSearch') || $('#libSearch'); if (s) { e.preventDefault(); s.focus(); } }
+    if (window.NEET && window.NEET.libKey) window.NEET.libKey(e);
+  });
+  window.addEventListener('online', () => { updateNetStatus(); toast('Back online — NTA update check is available in Research'); });
+  window.addEventListener('offline', () => { updateNetStatus(); toast('Offline — everything still works; changes are saved locally'); });
+  window.addEventListener('hashchange', () => { closeModal(); updateTopbar(); if (window.NEET && window.NEET.renderView) window.NEET.renderView(); window.scrollTo(0, 0); });
+
+  function toggleYear(id, year) {
+    const c = cs(id), y = String(year); c.years[y] = !c.years[y];
+    if (c.years[y] && c.status === 0) { c.status = 1; if (!c.rev.next) { c.rev.stage = 1; c.rev.next = addDays(TODAY, 1); c.rev.last = TODAY; } }
+    syncSmartNotifications(); save(); refresh(); 
+  }
+
+  /* expose internals for view modules */
+  window.NEET = {
+    DATA, CHAPTERS, byId, SUBJECTS, STATUS, REV_INTERVALS, APP_VERSION, KEY,
+    $, $$, esc, clamp, pct, hm, ic, uid, sortChapters, pad, dstr, parseDate, addDays, daysBetween, fmtDate, fmtShort, weekdayIdx, TODAY,
+    get state() { return state; }, set state(v) { state = v; }, save, cs, csPeek, ensureDay, dayTemplate, dayHours, getPhase, daysLeft, learnedCount, weightedMastery, pyqCoverage, pyqCoveredCount, mockStats, study7, readiness, revisionDue, revisionUpcoming, revisionOverdueDays, markRevised, studyStreak, sessionStats, openErrors, journalStreak,
+    openModal, closeModal, confirmDialog, toast, pushNotif, syncSmartNotifications, unreadCount, openNotifications, timeAgo, updateNotifBadge,
+    applyTheme, applyThemeIcons, toggleTheme, currentTab, navigate, updateTopbar, refresh, updateNetStatus,
+    downloadFile, exportBackup, saveAppCopy, importBackup, resetAll, toggleYear,
+    get journalSelected() { return journalSelected; }, set journalSelected(v) { journalSelected = v; },
+    renderView: () => {}, // replaced in boot
+    get F() { return F; }, get filters() { return F; }
+  };
+  let journalSelected = TODAY;
+  const F = {
+    syl: { q: '', subject: 'All', status: 'All', prio: 'All', sort: 'avg' },
+    sylMode: 'chapters',
+    pyq: { subject: 'All', sort: 'avg' },
+    pb: { subject: 'All', q: '', tab: 'concepts' },
+    err: { show: 'open' }
+  };
+})();

@@ -1,0 +1,902 @@
+[
+  {
+    "id": "bio-q001",
+    "subject": "Biology",
+    "chapter": "The Living World",
+    "difficulty": "easy",
+    "question": "Which of the following represents the correct sequence of taxonomic categories in ascending order?",
+    "options": [
+      "Species → Family → Genus → Order → Class → Phylum → Kingdom",
+      "Species → Genus → Family → Order → Class → Phylum → Kingdom",
+      "Species → Genus → Order → Family → Class → Phylum → Kingdom",
+      "Species → Genus → Family → Class → Order → Phylum → Kingdom"
+    ],
+    "answer": 1,
+    "explanation": "The taxonomic hierarchy from lowest to highest is Species → Genus → Family → Order → Class → Phylum/Division → Kingdom. Family is placed above genus and below order."
+  },
+  {
+    "id": "bio-q002",
+    "subject": "Biology",
+    "chapter": "The Living World",
+    "difficulty": "moderate",
+    "question": "As one moves from species to kingdom in the taxonomic hierarchy, which of the following is true?",
+    "options": [
+      "Number of organisms increases and number of common characters decreases",
+      "Number of organisms decreases and number of common characters increases",
+      "Both number of organisms and number of common characters increase",
+      "Both number of organisms and number of common characters decrease"
+    ],
+    "answer": 0,
+    "explanation": "Higher categories include a larger number of organisms but organisms share fewer common characters. Species is the lowest category with the greatest similarity."
+  },
+  {
+    "id": "bio-q003",
+    "subject": "Biology",
+    "chapter": "Biological Classification",
+    "difficulty": "moderate",
+    "question": "Which of the following statements about Mycoplasma is correct?",
+    "options": [
+      "They are the largest prokaryotes and possess a thick peptidoglycan cell wall.",
+      "They possess a rigid cell wall and are sensitive to penicillin.",
+      "They are the smallest living cells known and completely lack a cell wall.",
+      "They are acellular entities that contain only RNA."
+    ],
+    "answer": 2,
+    "explanation": "Mycoplasma completely lack a cell wall, are the smallest living cells known and can survive without oxygen. Many of them are pathogenic in animals and plants."
+  },
+  {
+    "id": "bio-q004",
+    "subject": "Biology",
+    "chapter": "Biological Classification",
+    "difficulty": "moderate",
+    "question": "Which of the following statements about viruses, viroids and prions is correct?",
+    "options": [
+      "Viruses contain both DNA and RNA and lack a protein coat.",
+      "Viroids are free RNA molecules of low molecular weight without a protein coat.",
+      "Prions are infectious free RNA molecules that lack a protein coat.",
+      "Viroids possess a protein coat and a DNA genome."
+    ],
+    "answer": 1,
+    "explanation": "Viroids are free RNA of low molecular weight without a protein coat (potato spindle tuber disease). Prions are abnormally folded proteins, and viruses contain either DNA or RNA, never both."
+  },
+  {
+    "id": "bio-q005",
+    "subject": "Biology",
+    "chapter": "Plant Kingdom",
+    "difficulty": "easy",
+    "question": "The pigments chlorophyll a, c and fucoxanthin are characteristic of which class of algae?",
+    "options": [
+      "Chlorophyceae",
+      "Rhodophyceae",
+      "Phaeophyceae",
+      "Cyanophyceae"
+    ],
+    "answer": 2,
+    "explanation": "Phaeophyceae (brown algae) contain chlorophyll a, c and fucoxanthin. Chlorophyceae have chlorophyll a and b, while Rhodophyceae have chlorophyll a and d with phycoerythrin."
+  },
+  {
+    "id": "bio-q006",
+    "subject": "Biology",
+    "chapter": "Plant Kingdom",
+    "difficulty": "moderate",
+    "question": "In which of the following groups is the plant body a diploid sporophyte and the gametophyte is a small, multicellular, free-living structure?",
+    "options": [
+      "Bryophytes",
+      "Pteridophytes",
+      "Gymnosperms",
+      "Angiosperms"
+    ],
+    "answer": 1,
+    "explanation": "In pteridophytes the main plant body is a diploid sporophyte and the gametophyte is a small, multicellular, free-living prothallus. In bryophytes the gametophyte is dominant, while in gymnosperms and angiosperms the gametophyte is reduced and dependent."
+  },
+  {
+    "id": "bio-q007",
+    "subject": "Biology",
+    "chapter": "Animal Kingdom",
+    "difficulty": "easy",
+    "question": "Which of the following animals is a coelenterate?",
+    "options": [
+      "Asterias",
+      "Ascaris",
+      "Balanoglossus",
+      "Adamsia"
+    ],
+    "answer": 3,
+    "explanation": "Adamsia (sea anemone) is a coelenterate with radial symmetry and cnidoblasts. Asterias is an echinoderm, Ascaris an aschelminth and Balanoglossus a hemichordate."
+  },
+  {
+    "id": "bio-q008",
+    "subject": "Biology",
+    "chapter": "Animal Kingdom",
+    "difficulty": "easy",
+    "question": "Which of the following is a distinguishing feature of chordates?",
+    "options": [
+      "Ventral hollow nerve cord",
+      "Notochord present at some stage of life",
+      "Dorsal heart",
+      "Chitinous exoskeleton"
+    ],
+    "answer": 1,
+    "explanation": "Chordates possess a notochord, a dorsal hollow nerve cord, paired pharyngeal gill slits and a ventral heart. Non-chordates typically have a ventral nerve cord and a dorsal heart."
+  },
+  {
+    "id": "bio-q009",
+    "subject": "Biology",
+    "chapter": "Morphology of Flowering Plants",
+    "difficulty": "moderate",
+    "question": "In which of the following plants is parietal placentation found?",
+    "options": [
+      "Pea",
+      "China rose",
+      "Dianthus",
+      "Mustard"
+    ],
+    "answer": 3,
+    "explanation": "Mustard (Brassicaceae) shows parietal placentation. Pea has marginal placentation, China rose has axile placentation and Dianthus has free central placentation."
+  },
+  {
+    "id": "bio-q010",
+    "subject": "Biology",
+    "chapter": "Morphology of Flowering Plants",
+    "difficulty": "moderate",
+    "question": "Which of the following plant modifications is correctly matched?",
+    "options": [
+      "Sweet potato – stem tuber",
+      "Ginger – stem tendril",
+      "Potato – stem tuber",
+      "Opuntia – root tuber"
+    ],
+    "answer": 2,
+    "explanation": "Potato is a stem tuber for storage. Sweet potato is a root tuber, ginger is a rhizome (modified stem) and Opuntia has fleshy stems called phylloclades."
+  },
+  {
+    "id": "bio-q011",
+    "subject": "Biology",
+    "chapter": "Anatomy of Flowering Plants",
+    "difficulty": "moderate",
+    "question": "In a typical monocot stem, the vascular bundles are:",
+    "options": [
+      "Scattered and closed, with no cambium",
+      "Arranged in a ring and open, with cambium",
+      "Scattered and radial, with cambium",
+      "Arranged in a ring and closed, without cambium"
+    ],
+    "answer": 0,
+    "explanation": "Monocot stems have scattered, conjoint and closed vascular bundles lacking cambium, so secondary growth does not occur. Dicot stems have a ring of open vascular bundles with cambium."
+  },
+  {
+    "id": "bio-q012",
+    "subject": "Biology",
+    "chapter": "Structural Organisation in Animals",
+    "difficulty": "moderate",
+    "question": "In Cockroach, the Malpighian tubules are present at the junction of:",
+    "options": [
+      "Foregut and midgut",
+      "Midgut and hindgut",
+      "Foregut and hindgut",
+      "Crop and gizzard"
+    ],
+    "answer": 1,
+    "explanation": "About 100–150 yellow, thin, filamentous Malpighian tubules are present at the junction of the midgut and hindgut. They absorb nitrogenous wastes from haemolymph and convert them into uric acid."
+  },
+  {
+    "id": "bio-q013",
+    "subject": "Biology",
+    "chapter": "Cell: The Unit of Life",
+    "difficulty": "easy",
+    "question": "Which of the following cell organelles is bounded by a single membrane?",
+    "options": [
+      "Mitochondrion",
+      "Chloroplast",
+      "Nucleus",
+      "Lysosome"
+    ],
+    "answer": 3,
+    "explanation": "Lysosomes are bounded by a single membrane. Mitochondria, chloroplasts and the nucleus (nuclear envelope) are bounded by double membranes."
+  },
+  {
+    "id": "bio-q014",
+    "subject": "Biology",
+    "chapter": "Cell: The Unit of Life",
+    "difficulty": "moderate",
+    "question": "Which of the following statements about the endomembrane system of a eukaryotic cell is correct?",
+    "options": [
+      "It includes mitochondria, chloroplasts and peroxisomes.",
+      "It includes endoplasmic reticulum, Golgi complex, lysosomes and vacuoles.",
+      "It includes only the plasma membrane and ribosomes.",
+      "It includes chloroplasts, vacuoles and ribosomes."
+    ],
+    "answer": 1,
+    "explanation": "The endomembrane system comprises the endoplasmic reticulum, Golgi complex, lysosomes and vacuoles, whose functions are coordinated. Mitochondria, chloroplasts and peroxisomes are not part of it because their functions are not coordinated with this system."
+  },
+  {
+    "id": "bio-q015",
+    "subject": "Biology",
+    "chapter": "Biomolecules",
+    "difficulty": "moderate",
+    "question": "Which of the following statements about protein structure is correct?",
+    "options": [
+      "The sequence of amino acids in a polypeptide chain is its tertiary structure.",
+      "Peptide bonds are formed between the R groups of adjacent amino acids.",
+      "α-helix and β-pleated sheet are examples of secondary structure.",
+      "Quaternary structure is present in all proteins, including myoglobin."
+    ],
+    "answer": 2,
+    "explanation": "α-helix and β-pleated sheet are secondary structures formed by hydrogen bonding between backbone groups. The amino acid sequence is primary structure; peptide bonds link the amino and carboxyl groups; quaternary structure occurs only in proteins with multiple subunits, not in myoglobin."
+  },
+  {
+    "id": "bio-q016",
+    "subject": "Biology",
+    "chapter": "Biomolecules",
+    "difficulty": "easy",
+    "question": "A nucleotide consists of:",
+    "options": [
+      "A nitrogenous base and a pentose sugar only",
+      "A nitrogenous base, a hexose sugar and a phosphate group",
+      "A nitrogenous base, a pentose sugar and a phosphate group",
+      "An amino acid, a pentose sugar and a phosphate group"
+    ],
+    "answer": 2,
+    "explanation": "A nucleoside is a nitrogenous base linked to a pentose sugar; a nucleotide is a nucleoside with a phosphate group attached. Hexose sugars are not part of nucleotides."
+  },
+  {
+    "id": "bio-q017",
+    "subject": "Biology",
+    "chapter": "Cell Cycle & Cell Division",
+    "difficulty": "easy",
+    "question": "Crossing over between homologous chromosomes occurs during which substage of prophase I?",
+    "options": [
+      "Leptotene",
+      "Zygotene",
+      "Diplotene",
+      "Pachytene"
+    ],
+    "answer": 3,
+    "explanation": "Crossing over occurs during pachytene, when recombination nodules appear. Chiasmata become visible at diplotene, while synapsis occurs at zygotene."
+  },
+  {
+    "id": "bio-q018",
+    "subject": "Biology",
+    "chapter": "Cell Cycle & Cell Division",
+    "difficulty": "hard",
+    "question": "A diploid cell with 2n = 24 undergoes meiosis. At metaphase II, each daughter cell contains:",
+    "options": [
+      "12 chromosomes and 24 chromatids",
+      "24 chromosomes and 48 chromatids",
+      "12 chromosomes and 12 chromatids",
+      "24 chromosomes and 24 chromatids"
+    ],
+    "answer": 0,
+    "explanation": "Meiosis I reduces the chromosome number to 12 per cell, and each chromosome still has two sister chromatids, giving 24 chromatids at metaphase II. Chromatids separate during anaphase II."
+  },
+  {
+    "id": "bio-q019",
+    "subject": "Biology",
+    "chapter": "Photosynthesis in Higher Plants",
+    "difficulty": "hard",
+    "question": "For every one molecule of CO2 fixed in the Calvin cycle, the requirement of ATP and NADPH respectively is:",
+    "options": [
+      "2 ATP and 3 NADPH",
+      "3 ATP and 2 NADPH",
+      "3 ATP and 3 NADPH",
+      "2 ATP and 2 NADPH"
+    ],
+    "answer": 1,
+    "explanation": "Fixing one CO2 needs 2 ATP and 2 NADPH for the reduction step and 1 ATP for regeneration of RuBP, i.e. 3 ATP and 2 NADPH. For one glucose (6 CO2), 18 ATP and 12 NADPH are used."
+  },
+  {
+    "id": "bio-q020",
+    "subject": "Biology",
+    "chapter": "Photosynthesis in Higher Plants",
+    "difficulty": "moderate",
+    "question": "In C4 plants, the enzyme RuBisCO is localised in:",
+    "options": [
+      "Mesophyll cells only",
+      "Guard cells",
+      "Epidermal cells",
+      "Bundle sheath cells"
+    ],
+    "answer": 3,
+    "explanation": "In C4 plants, PEP carboxylase fixes CO2 in mesophyll cells and RuBisCO is present in bundle sheath cells. This arrangement concentrates CO2 around RuBisCO and minimises photorespiration."
+  },
+  {
+    "id": "bio-q021",
+    "subject": "Biology",
+    "chapter": "Respiration in Plants",
+    "difficulty": "moderate",
+    "question": "The respiratory quotient (RQ) is less than one when the respiratory substrate is:",
+    "options": [
+      "Glucose",
+      "Fat",
+      "Malic acid",
+      "Sucrose"
+    ],
+    "answer": 1,
+    "explanation": "Fats have an RQ of about 0.7, which is less than one, because they require more oxygen for complete oxidation. Carbohydrates such as glucose and sucrose have RQ = 1, while organic acids like malic acid have RQ > 1."
+  },
+  {
+    "id": "bio-q022",
+    "subject": "Biology",
+    "chapter": "Respiration in Plants",
+    "difficulty": "moderate",
+    "question": "Which of the following statements about glycolysis is correct?",
+    "options": [
+      "It occurs in the mitochondrial matrix and produces FADH2.",
+      "It requires oxygen for the conversion of glucose to pyruvate.",
+      "It occurs in the cytoplasm and produces 2 molecules of NADH per glucose.",
+      "It produces 2 molecules of FADH2 per glucose molecule."
+    ],
+    "answer": 2,
+    "explanation": "Glycolysis takes place in the cytoplasm and is anaerobic; one glucose yields 2 pyruvate, 2 NADH and a net gain of 2 ATP. FADH2 is produced in the Krebs cycle, not in glycolysis."
+  },
+  {
+    "id": "bio-q023",
+    "subject": "Biology",
+    "chapter": "Plant Growth & Development",
+    "difficulty": "moderate",
+    "question": "Which of the following plant growth regulators is correctly matched with its physiological effect?",
+    "options": [
+      "Gibberellin – closure of stomata",
+      "Abscisic acid – flowering in pineapple",
+      "Ethylene – ripening of fruits",
+      "Cytokinin – apical dominance"
+    ],
+    "answer": 2,
+    "explanation": "Ethylene is a gaseous hormone that promotes fruit ripening. Abscisic acid closes stomata and induces dormancy, gibberellin causes bolting and can induce parthenocarpy, and auxin causes apical dominance while cytokinin promotes lateral bud growth."
+  },
+  {
+    "id": "bio-q024",
+    "subject": "Biology",
+    "chapter": "Plant Growth & Development",
+    "difficulty": "hard",
+    "question": "Formation of interfascicular cambium from fully differentiated medullary ray cells is an example of:",
+    "options": [
+      "Differentiation",
+      "Dedifferentiation",
+      "Redifferentiation",
+      "Senescence"
+    ],
+    "answer": 1,
+    "explanation": "Dedifferentiation is the regaining of the capacity to divide by fully differentiated cells, as in the formation of interfascicular cambium and cork-cambium. Redifferentiation is when dedifferentiated cells again lose the capacity to divide and mature, e.g. secondary xylem and phloem."
+  },
+  {
+    "id": "bio-q025",
+    "subject": "Biology",
+    "chapter": "Breathing & Exchange of Gases",
+    "difficulty": "moderate",
+    "question": "Which of the following statements about the transport of CO2 in human blood is correct?",
+    "options": [
+      "About 70% of CO2 is transported as carbamino-haemoglobin.",
+      "About 70% of CO2 is transported as bicarbonate ions.",
+      "About 70% of CO2 is transported dissolved in plasma.",
+      "All CO2 is transported as carbonic acid inside RBCs."
+    ],
+    "answer": 1,
+    "explanation": "About 70% of CO2 is transported as bicarbonate, 20–25% as carbamino-haemoglobin and about 7% dissolved in plasma. Carbonic anhydrase in RBCs speeds up the conversion of CO2 and water to carbonic acid."
+  },
+  {
+    "id": "bio-q026",
+    "subject": "Biology",
+    "chapter": "Breathing & Exchange of Gases",
+    "difficulty": "hard",
+    "question": "Which of the following lung volume or capacity relationships is correct?",
+    "options": [
+      "Vital capacity = tidal volume + inspiratory reserve volume + expiratory reserve volume",
+      "Residual volume = vital capacity − tidal volume",
+      "Functional residual capacity = residual volume + inspiratory reserve volume",
+      "Total lung capacity = vital capacity + inspiratory reserve volume"
+    ],
+    "answer": 0,
+    "explanation": "Vital capacity is the maximum air a person can breathe out after a forced inspiration, equal to TV + IRV + ERV. Functional residual capacity = ERV + RV, and total lung capacity = vital capacity + RV."
+  },
+  {
+    "id": "bio-q027",
+    "subject": "Biology",
+    "chapter": "Body Fluids & Circulation",
+    "difficulty": "easy",
+    "question": "In a standard ECG, the QRS complex represents:",
+    "options": [
+      "Atrial depolarisation",
+      "Ventricular depolarisation",
+      "Ventricular repolarisation",
+      "Closure of semilunar valves"
+    ],
+    "answer": 1,
+    "explanation": "The P wave represents atrial depolarisation (atrial contraction), the QRS complex represents ventricular depolarisation (beginning of ventricular contraction) and the T wave represents ventricular repolarisation (end of systole)."
+  },
+  {
+    "id": "bio-q028",
+    "subject": "Biology",
+    "chapter": "Body Fluids & Circulation",
+    "difficulty": "moderate",
+    "question": "Which of the following statements about lymph is correct?",
+    "options": [
+      "Lymph contains red blood cells and platelets and helps in blood clotting.",
+      "Lymph is a colourless fluid containing lymphocytes but no red blood cells, and it drains interstitial fluid back into the blood.",
+      "Lymph is devoid of cells and transports only proteins.",
+      "Lymph is pumped directly from the heart to the tissues through arteries."
+    ],
+    "answer": 1,
+    "explanation": "Lymph is a colourless fluid containing specialised lymphocytes but no RBCs; it carries proteins, fats (in lacteals) and tissue fluid from the interstitial spaces back into the venous blood."
+  },
+  {
+    "id": "bio-q029",
+    "subject": "Biology",
+    "chapter": "Excretory Products & Elimination",
+    "difficulty": "hard",
+    "question": "Which of the following statements about the counter-current mechanism in the human kidney is correct?",
+    "options": [
+      "The descending limb of the loop of Henle is permeable to water but nearly impermeable to electrolytes, while the ascending limb is impermeable to water.",
+      "The descending limb is impermeable to water while the ascending limb is freely permeable to water.",
+      "Both limbs of the loop of Henle are freely permeable to water and electrolytes.",
+      "The ascending limb concentrates the filtrate by allowing water to leave the tubule."
+    ],
+    "answer": 0,
+    "explanation": "The descending limb is permeable to water but nearly impermeable to electrolytes, so the filtrate concentrates as it moves down. The ascending limb is impermeable to water but allows transport of electrolytes, so the filtrate is diluted as it moves up, maintaining the medullary osmotic gradient."
+  },
+  {
+    "id": "bio-q030",
+    "subject": "Biology",
+    "chapter": "Excretory Products & Elimination",
+    "difficulty": "moderate",
+    "question": "Which of the following hormones promotes the excretion of sodium ions in urine and thereby reduces blood pressure?",
+    "options": [
+      "Aldosterone",
+      "Antidiuretic hormone (ADH)",
+      "Atrial natriuretic factor (ANF)",
+      "Angiotensin II"
+    ],
+    "answer": 2,
+    "explanation": "ANF is released by atrial cells when the atrial wall is stretched and causes vasodilation and Na+ excretion (natriuresis), reducing blood pressure. Aldosterone promotes Na+ reabsorption, ADH increases water reabsorption and angiotensin II raises blood pressure."
+  },
+  {
+    "id": "bio-q031",
+    "subject": "Biology",
+    "chapter": "Locomotion & Movement",
+    "difficulty": "moderate",
+    "question": "During contraction of a skeletal muscle fibre, which of the following occurs?",
+    "options": [
+      "Both the I-band and the A-band shorten.",
+      "The I-band shortens while the A-band remains unchanged in length.",
+      "The A-band shortens while the I-band remains unchanged.",
+      "The H-zone lengthens and the I-band remains unchanged."
+    ],
+    "answer": 1,
+    "explanation": "According to the sliding filament theory, thin actin filaments slide over thick myosin filaments. The I-band shortens and the H-zone shortens or disappears, while the length of the A-band remains constant."
+  },
+  {
+    "id": "bio-q032",
+    "subject": "Biology",
+    "chapter": "Locomotion & Movement",
+    "difficulty": "moderate",
+    "question": "Which of the following human disorders is correctly matched with its description?",
+    "options": [
+      "Myasthenia gravis – an autoimmune disorder affecting the neuromuscular junction, causing fatigue and muscle weakness",
+      "Gout – inflammation of joints due to deposition of calcium salts",
+      "Muscular dystrophy – a deficiency disorder caused by lack of vitamin D",
+      "Tetany – rapid muscle spasms caused by excess calcium in body fluids"
+    ],
+    "answer": 0,
+    "explanation": "Myasthenia gravis is an autoimmune disorder affecting the neuromuscular junction, leading to fatigue, weakening and paralysis of skeletal muscle. Gout is caused by uric acid crystals, muscular dystrophy is genetic, and tetany results from low blood Ca2+."
+  },
+  {
+    "id": "bio-q033",
+    "subject": "Biology",
+    "chapter": "Neural Control & Coordination",
+    "difficulty": "easy",
+    "question": "Depolarisation of the axon membrane during an action potential is mainly due to:",
+    "options": [
+      "Influx of Na+ ions",
+      "Efflux of K+ ions",
+      "Influx of Ca2+ ions",
+      "Efflux of Na+ ions"
+    ],
+    "answer": 0,
+    "explanation": "The resting potential is maintained by the Na+/K+ pump and differential permeability. A stimulus opens Na+ channels, and Na+ influx causes depolarisation; K+ efflux then causes repolarisation."
+  },
+  {
+    "id": "bio-q034",
+    "subject": "Biology",
+    "chapter": "Neural Control & Coordination",
+    "difficulty": "hard",
+    "question": "Which of the following is the correct sequence of events at a chemical synapse?",
+    "options": [
+      "Arrival of impulse at axon terminal → influx of Ca2+ → fusion of synaptic vesicles with presynaptic membrane → binding of neurotransmitter to postsynaptic receptors",
+      "Release of neurotransmitter → influx of Ca2+ → arrival of impulse → binding of neurotransmitter to postsynaptic receptors",
+      "Binding of neurotransmitter to postsynaptic receptors → influx of Ca2+ → release of neurotransmitter → arrival of impulse",
+      "Influx of K+ → release of neurotransmitter → arrival of impulse → binding of neurotransmitter to receptors"
+    ],
+    "answer": 0,
+    "explanation": "When an impulse reaches the axon terminal, voltage-gated Ca2+ channels open and Ca2+ enters. This causes synaptic vesicles to fuse with the presynaptic membrane and release neurotransmitter, which binds to receptors on the postsynaptic membrane."
+  },
+  {
+    "id": "bio-q035",
+    "subject": "Biology",
+    "chapter": "Chemical Coordination & Integration",
+    "difficulty": "moderate",
+    "question": "Oxytocin and vasopressin are synthesised in the:",
+    "options": [
+      "Anterior pituitary",
+      "Posterior pituitary",
+      "Hypothalamus",
+      "Pineal gland"
+    ],
+    "answer": 2,
+    "explanation": "Oxytocin and vasopressin are synthesised by neurosecretory cells of the hypothalamus and transported axonally to the posterior pituitary (neurohypophysis), from where they are released into the blood."
+  },
+  {
+    "id": "bio-q036",
+    "subject": "Biology",
+    "chapter": "Chemical Coordination & Integration",
+    "difficulty": "moderate",
+    "question": "Which of the following endocrine disorders is correctly matched?",
+    "options": [
+      "Addison's disease – deficiency of adrenal cortical hormones (glucocorticoids and mineralocorticoids)",
+      "Cushing's syndrome – deficiency of cortisol",
+      "Graves' disease – hypothyroidism with low metabolic rate",
+      "Cretinism – excess thyroxine in adults"
+    ],
+    "answer": 0,
+    "explanation": "Addison's disease results from deficiency of adrenal cortical hormones. Cushing's syndrome is due to excess cortisol, Graves' disease is hyperthyroidism, and cretinism is hypothyroidism in infants and children."
+  },
+  {
+    "id": "bio-q037",
+    "subject": "Biology",
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "difficulty": "hard",
+    "question": "Which of the following pairs of structures in a typical angiosperm has the same ploidy?",
+    "options": [
+      "Synergid and antipodal cell",
+      "Secondary nucleus and endosperm",
+      "Egg cell and zygote",
+      "Nucellus and antipodal cell"
+    ],
+    "answer": 0,
+    "explanation": "Synergids, egg cells and antipodal cells are haploid (n). The secondary nucleus, zygote, nucellus and integument are diploid (2n), whereas the endosperm is triploid (3n)."
+  },
+  {
+    "id": "bio-q038",
+    "subject": "Biology",
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "difficulty": "hard",
+    "question": "Which of the following statements about reproduction in angiosperms is correct?",
+    "options": [
+      "Polyembryony means the presence of only one embryo in a seed.",
+      "Parthenocarpic fruits always contain viable seeds.",
+      "Apomixis is the formation of seeds without fertilisation and the offspring are genetically identical to the parent.",
+      "Emasculation is required in unisexual flowers to prevent self-pollination."
+    ],
+    "answer": 2,
+    "explanation": "Apomixis is seed formation without fertilisation, producing genetically identical offspring. Polyembryony is the presence of more than one embryo (e.g. citrus, mango), parthenocarpic fruits are seedless, and unisexual flowers need only bagging, not emasculation."
+  },
+  {
+    "id": "bio-q039",
+    "subject": "Biology",
+    "chapter": "Human Reproduction",
+    "difficulty": "easy",
+    "question": "The mid-cycle surge of which hormone triggers ovulation in a human female?",
+    "options": [
+      "Follicle-stimulating hormone (FSH)",
+      "Luteinising hormone (LH)",
+      "Progesterone",
+      "Oestrogen"
+    ],
+    "answer": 1,
+    "explanation": "A rapid rise in LH (the LH surge) around mid-cycle induces rupture of the mature Graafian follicle and ovulation. The corpus luteum formed afterwards secretes progesterone."
+  },
+  {
+    "id": "bio-q040",
+    "subject": "Biology",
+    "chapter": "Human Reproduction",
+    "difficulty": "moderate",
+    "question": "Which of the following statements about fertilisation and implantation in humans is correct?",
+    "options": [
+      "Fertilisation occurs in the uterus and implantation occurs in the fallopian tube.",
+      "Fertilisation occurs in the ampullary–isthmic junction of the fallopian tube and the blastocyst implants in the endometrium of the uterus.",
+      "Fertilisation occurs in the ovary and implantation occurs at the morula stage.",
+      "Fertilisation occurs in the cervix and implantation occurs in the vagina."
+    ],
+    "answer": 1,
+    "explanation": "Fertilisation takes place at the ampullary–isthmic junction of the fallopian tube. The zygote divides to form the morula and then the blastocyst, whose trophoblast attaches to the endometrium of the uterus for implantation."
+  },
+  {
+    "id": "bio-q041",
+    "subject": "Biology",
+    "chapter": "Reproductive Health",
+    "difficulty": "hard",
+    "question": "Which of the following statements regarding assisted reproductive technologies is correct?",
+    "options": [
+      "In ZIFT, the zygote or early embryo (up to 8 blastomeres) is transferred into the fallopian tube.",
+      "In IUT, an embryo with more than 8 blastomeres is transferred into the fallopian tube.",
+      "In GIFT, a zygote is transferred into the uterus of the donor.",
+      "In ICSI, sperm are directly transferred into the uterus."
+    ],
+    "answer": 0,
+    "explanation": "In ZIFT, a zygote or early embryo up to the 8-blastomere stage is transferred into the fallopian tube; in IUT, an embryo with more than 8 blastomeres is transferred into the uterus. GIFT involves transfer of an ovum into the fallopian tube, and in ICSI a sperm is injected directly into the ovum."
+  },
+  {
+    "id": "bio-q042",
+    "subject": "Biology",
+    "chapter": "Principles of Inheritance & Variation",
+    "difficulty": "moderate",
+    "question": "A man with blood group AB marries a woman with blood group O. Which blood groups are possible in their children?",
+    "options": [
+      "A and B only",
+      "AB and O only",
+      "A, B, AB and O",
+      "Only AB"
+    ],
+    "answer": 0,
+    "explanation": "The father has genotype I^A I^B and the mother ii. Each child receives i from the mother and either I^A or I^B from the father, giving blood group A (I^A i) or B (I^B i)."
+  },
+  {
+    "id": "bio-q043",
+    "subject": "Biology",
+    "chapter": "Principles of Inheritance & Variation",
+    "difficulty": "moderate",
+    "question": "Which of the following is an autosomal recessive disorder?",
+    "options": [
+      "Haemophilia",
+      "Sickle-cell anaemia",
+      "Red-green colour blindness",
+      "Down's syndrome"
+    ],
+    "answer": 1,
+    "explanation": "Sickle-cell anaemia is an autosomal recessive disorder caused by substitution of glutamic acid by valine at the sixth position of the beta globin chain. Haemophilia and colour blindness are X-linked recessive, and Down's syndrome is due to trisomy of chromosome 21."
+  },
+  {
+    "id": "bio-q044",
+    "subject": "Biology",
+    "chapter": "Molecular Basis of Inheritance",
+    "difficulty": "moderate",
+    "question": "In the lac operon, the molecule that acts as an inducer is:",
+    "options": [
+      "Glucose",
+      "Galactose",
+      "Lactose",
+      "Repressor protein"
+    ],
+    "answer": 2,
+    "explanation": "In the absence of lactose, the repressor encoded by the i gene binds the operator and prevents transcription of the z, y and a genes. Lactose acts as the inducer: it binds the repressor, which can no longer bind the operator, so transcription proceeds."
+  },
+  {
+    "id": "bio-q045",
+    "subject": "Biology",
+    "chapter": "Molecular Basis of Inheritance",
+    "difficulty": "moderate",
+    "question": "A sample of double-stranded DNA contains 30% adenine. The percentage of guanine in this DNA is:",
+    "options": [
+      "20%",
+      "30%",
+      "40%",
+      "60%"
+    ],
+    "answer": 0,
+    "explanation": "By base pairing, adenine equals thymine, so A + T = 30% + 30% = 60%. Therefore G + C = 40%, and since G = C, guanine is 20%."
+  },
+  {
+    "id": "bio-q046",
+    "subject": "Biology",
+    "chapter": "Evolution",
+    "difficulty": "easy",
+    "question": "Which of the following is an example of adaptive radiation?",
+    "options": [
+      "Forelimbs of whale, bat and human",
+      "Darwin's finches of the Galapagos Islands",
+      "Industrial melanism in the peppered moth",
+      "Co-evolution of fig tree and its pollinator wasp"
+    ],
+    "answer": 1,
+    "explanation": "Adaptive radiation is the evolution of different species from a common ancestor in different directions, adapting to different habitats; Darwin's finches evolved different beak types from a common ancestor. Forelimbs of whale, bat and human illustrate homology, industrial melanism illustrates natural selection, and fig–wasp is mutualism."
+  },
+  {
+    "id": "bio-q047",
+    "subject": "Biology",
+    "chapter": "Evolution",
+    "difficulty": "moderate",
+    "question": "In a population at Hardy–Weinberg equilibrium, the frequency of a recessive allele is 0.2. What is the frequency of heterozygous carriers in the population?",
+    "options": [
+      "0.16",
+      "0.32",
+      "0.64",
+      "0.80"
+    ],
+    "answer": 1,
+    "explanation": "If q = 0.2, then p = 1 − 0.2 = 0.8. The frequency of heterozygotes is 2pq = 2 × 0.8 × 0.2 = 0.32; homozygous recessives are q² = 0.04."
+  },
+  {
+    "id": "bio-q048",
+    "subject": "Biology",
+    "chapter": "Human Health & Disease",
+    "difficulty": "moderate",
+    "question": "Which of the following statements about malaria is correct?",
+    "options": [
+      "Plasmodium enters the human body as sporozoites through the bite of an infected female Anopheles mosquito.",
+      "Plasmodium enters the human body as gametocytes through the bite of a male Anopheles mosquito.",
+      "Malaria is caused by a virus transmitted by the Aedes mosquito.",
+      "The fever in malaria is caused by the rupture of liver cells releasing sporozoites."
+    ],
+    "answer": 0,
+    "explanation": "Infected female Anopheles mosquitoes inject Plasmodium sporozoites into the human body. The parasites multiply in liver cells and then in RBCs; rupture of infected RBCs releases haemozoin, the toxin responsible for chill and fever."
+  },
+  {
+    "id": "bio-q049",
+    "subject": "Biology",
+    "chapter": "Human Health & Disease",
+    "difficulty": "moderate",
+    "question": "Which of the following statements about the human immune system is correct?",
+    "options": [
+      "Memory cells are not formed during the primary immune response.",
+      "The secondary immune response is faster and stronger than the primary immune response.",
+      "Active immunity is short-lived and is acquired by injecting preformed antibodies.",
+      "Allergies are caused by the immune system attacking the body's own cells."
+    ],
+    "answer": 1,
+    "explanation": "The primary response is of low intensity, but subsequent exposure to the same antigen produces a rapid and strong secondary response due to memory B and T cells. Active immunity is long-lasting, injection of preformed antibodies gives passive immunity, and allergy is hypersensitivity to allergens."
+  },
+  {
+    "id": "bio-q050",
+    "subject": "Biology",
+    "chapter": "Microbes in Human Welfare",
+    "difficulty": "moderate",
+    "question": "Which of the following microbe–product pairs is correctly matched?",
+    "options": [
+      "Lactobacillus – ethanol",
+      "Saccharomyces cerevisiae – lactic acid",
+      "Aspergillus niger – citric acid",
+      "Trichoderma polysporum – streptokinase"
+    ],
+    "answer": 2,
+    "explanation": "Aspergillus niger produces citric acid, Lactobacillus produces lactic acid and Saccharomyces cerevisiae produces ethanol. Trichoderma polysporum produces cyclosporin A, while streptokinase is obtained from Streptococcus."
+  },
+  {
+    "id": "bio-q051",
+    "subject": "Biology",
+    "chapter": "Microbes in Human Welfare",
+    "difficulty": "hard",
+    "question": "Which of the following statements about biological treatment of sewage is correct?",
+    "options": [
+      "During secondary treatment, vigorous aeration promotes growth of aerobic microbes that consume organic matter and reduce the BOD of the effluent.",
+      "BOD measures the oxygen produced by microbes during sewage treatment.",
+      "Biogas produced in the anaerobic sludge digester is mainly carbon dioxide.",
+      "The effluent after secondary treatment can be released directly for drinking without disinfection."
+    ],
+    "answer": 0,
+    "explanation": "In secondary treatment, aeration promotes the growth of aerobic microbes in flocs, which consume organic matter and reduce the BOD of the effluent. BOD is the oxygen consumed by bacteria, biogas is mainly methane, and the effluent is disinfected (e.g. by chlorination) before discharge."
+  },
+  {
+    "id": "bio-q052",
+    "subject": "Biology",
+    "chapter": "Biotechnology: Principles & Processes",
+    "difficulty": "moderate",
+    "question": "Which of the following statements about restriction endonucleases is correct?",
+    "options": [
+      "They join DNA fragments at their ends.",
+      "They cut DNA randomly at any position.",
+      "They recognise specific palindromic nucleotide sequences and cut DNA at specific positions; EcoRI produces sticky ends.",
+      "EcoRI cuts both strands at the same position to produce blunt ends."
+    ],
+    "answer": 2,
+    "explanation": "Restriction endonucleases recognise specific palindromic sequences and cut DNA at specific positions. EcoRI cuts between G and A in the sequence 5′-GAATTC-3′, leaving single-stranded sticky ends; DNA ligase joins DNA fragments."
+  },
+  {
+    "id": "bio-q053",
+    "subject": "Biology",
+    "chapter": "Biotechnology: Principles & Processes",
+    "difficulty": "easy",
+    "question": "In polymerase chain reaction (PCR), the step of annealing involves:",
+    "options": [
+      "Separation of double-stranded DNA by high temperature",
+      "Binding of primers to the single-stranded template DNA",
+      "Synthesis of DNA by Taq polymerase at 72 °C",
+      "Joining of DNA fragments by DNA ligase"
+    ],
+    "answer": 1,
+    "explanation": "In PCR, denaturation at high temperature separates the DNA strands, annealing allows primers to bind complementary sequences on the single-stranded template, and extension at 72 °C by thermostable Taq polymerase synthesises new DNA."
+  },
+  {
+    "id": "bio-q054",
+    "subject": "Biology",
+    "chapter": "Biotechnology & Its Applications",
+    "difficulty": "moderate",
+    "question": "Which of the following statements about Bt toxin is correct?",
+    "options": [
+      "It exists as an inactive protoxin crystal and becomes active in the alkaline pH of the insect gut.",
+      "It is active inside the bacterium and kills the bacterium itself.",
+      "It becomes active in the acidic pH of the insect gut.",
+      "It kills insects by blocking their photosynthetic electron transport."
+    ],
+    "answer": 0,
+    "explanation": "Bt toxin exists as an inactive protoxin crystal and does not kill Bacillus thuringiensis itself. After ingestion, the alkaline pH of the insect gut solubilises the crystal and activates the toxin, which binds midgut epithelial cells, creates pores and causes cell swelling and lysis."
+  },
+  {
+    "id": "bio-q055",
+    "subject": "Biology",
+    "chapter": "Biotechnology & Its Applications",
+    "difficulty": "moderate",
+    "question": "Which of the following statements about gene therapy for ADA deficiency is correct?",
+    "options": [
+      "The first clinical gene therapy was given in 1990 to a 4-year-old girl, using lymphocytes transfected with functional ADA cDNA through a retroviral vector.",
+      "ADA deficiency is an X-linked dominant disorder.",
+      "Gene therapy using lymphocytes provides a permanent cure, so periodic infusions are not needed.",
+      "The functional ADA gene is introduced into the patient's pancreatic cells."
+    ],
+    "answer": 0,
+    "explanation": "The first clinical gene therapy was given in 1990 to a 4-year-old girl with ADA deficiency: her lymphocytes were transfected with functional ADA cDNA using a retroviral vector and returned to her blood. Periodic infusions are needed because lymphocytes are not immortal; ADA deficiency is autosomal recessive."
+  },
+  {
+    "id": "bio-q056",
+    "subject": "Biology",
+    "chapter": "Organisms & Populations",
+    "difficulty": "moderate",
+    "question": "Which of the following is an example of brood parasitism?",
+    "options": [
+      "Sea anemone and clownfish",
+      "Fig tree and its pollinator wasp",
+      "Koel laying eggs in a crow's nest",
+      "Cuscuta growing on hedge plants"
+    ],
+    "answer": 2,
+    "explanation": "In brood parasitism, the koel lays its eggs in a crow's nest and the host crow incubates them. Sea anemone–clownfish is commensalism, fig–wasp is mutualism, and Cuscuta is a parasitic plant."
+  },
+  {
+    "id": "bio-q057",
+    "subject": "Biology",
+    "chapter": "Organisms & Populations",
+    "difficulty": "moderate",
+    "question": "Which of the following is an example of commensalism?",
+    "options": [
+      "Cattle egret and grazing cattle",
+      "Cuscuta growing on hedge plants",
+      "Fig tree and its pollinator wasp",
+      "Koel and crow"
+    ],
+    "answer": 0,
+    "explanation": "In commensalism (+, 0), one species benefits and the other is unaffected: the cattle egret catches insects flushed by grazing cattle, while the cattle are neither benefited nor harmed. Cuscuta is a parasite, fig–wasp is mutualism and koel–crow is brood parasitism."
+  },
+  {
+    "id": "bio-q058",
+    "subject": "Biology",
+    "chapter": "Ecosystem",
+    "difficulty": "moderate",
+    "question": "If the producers in an ecosystem contain 10,000 kJ of energy, how much energy is available to the secondary consumers according to the 10 per cent law?",
+    "options": [
+      "100 kJ",
+      "1,000 kJ",
+      "10 kJ",
+      "10,000 kJ"
+    ],
+    "answer": 0,
+    "explanation": "According to the 10 per cent law, only about 10% of the energy at one trophic level is transferred to the next. Producers (10,000 kJ) → primary consumers (1,000 kJ) → secondary consumers (100 kJ)."
+  },
+  {
+    "id": "bio-q059",
+    "subject": "Biology",
+    "chapter": "Biodiversity & Conservation",
+    "difficulty": "moderate",
+    "question": "In the species–area relationship log S = log C + Z log A, the value of the slope Z for very large areas such as entire continents typically lies between:",
+    "options": [
+      "0.1 and 0.2",
+      "0.6 and 1.2",
+      "1.2 and 2.0",
+      "0.01 and 0.1"
+    ],
+    "answer": 1,
+    "explanation": "For small areas the slope Z ranges between 0.1 and 0.2, whereas for very large areas like entire continents the slope is much steeper, with Z values between 0.6 and 1.2."
+  },
+  {
+    "id": "bio-q060",
+    "subject": "Biology",
+    "chapter": "Biodiversity & Conservation",
+    "difficulty": "easy",
+    "question": "Which of the following is an example of ex situ conservation?",
+    "options": [
+      "National park",
+      "Biosphere reserve",
+      "Cryopreservation of gametes in gene banks",
+      "Sacred grove"
+    ],
+    "answer": 2,
+    "explanation": "Ex situ conservation keeps threatened species outside their natural habitats, e.g. zoos, botanical gardens, seed banks, cryopreservation and tissue culture. National parks, biosphere reserves and sacred groves are in situ conservation methods."
+  }
+]

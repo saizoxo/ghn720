@@ -1,0 +1,17 @@
+# build outputs
+/dist/
+/android/app/src/main/assets/www/
+/android/.gradle/
+/android/build/
+/android/app/build/
+/android/local.properties
+*.apk
+
+# python
+__pycache__/
+*.pyc
+
+# editor / os
+.DS_Store
+Thumbs.db
+*.swp

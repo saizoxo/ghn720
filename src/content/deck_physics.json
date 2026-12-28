@@ -1,0 +1,1682 @@
+[
+ {
+  "id": "deck-phy01-01",
+  "subject": "Physics",
+  "chapter": "Electrostatic Potential & Capacitance",
+  "type": "formula",
+  "front": "Work done by an electrostatic field in moving charge q from A to B?",
+  "back": "W = q(V_A − V_B) = −qΔV. Path-independent: electrostatic force is conservative. Potential depends only on position; W = 0 over a closed loop.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy01-02",
+  "subject": "Physics",
+  "chapter": "Electrostatic Potential & Capacitance",
+  "type": "formula",
+  "front": "Electric potential due to a point charge Q at distance r?",
+  "back": "V = kQ/r, k = 1/(4πε₀) = 9×10⁹ N m² C⁻². It is a scalar; sign follows the charge. Add potentials algebraically for several charges.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy01-03",
+  "subject": "Physics",
+  "chapter": "Electrostatic Potential & Capacitance",
+  "type": "formula",
+  "front": "Relation between electric field and potential?",
+  "back": "E = −dV/dr: field is the negative potential gradient. In a uniform field V = Ed over separation d along the field. E points from high to low potential.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy01-04",
+  "subject": "Physics",
+  "chapter": "Electrostatic Potential & Capacitance",
+  "type": "formula",
+  "front": "Capacitance of a parallel-plate capacitor and energy stored?",
+  "back": "C = ε₀A/d (vacuum); C = Kε₀A/d with dielectric filling the gap. U = ½CV² = Q²/2C = ½QV; energy density u = ½ε₀E² (vacuum).",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy01-05",
+  "subject": "Physics",
+  "chapter": "Electrostatic Potential & Capacitance",
+  "type": "fact",
+  "front": "Equivalent capacitance: series vs parallel?",
+  "back": "Series: 1/C = Σ(1/Cᵢ) (same charge Q on each, voltages add). Parallel: C = ΣCᵢ (same voltage, charges add). Introducing a dielectric increases C by factor K and reduces field if battery disconnected.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy01-06",
+  "subject": "Physics",
+  "chapter": "Electrostatic Potential & Capacitance",
+  "type": "fact",
+  "front": "What happens when a charged capacitor is connected to a dielectric slab?",
+  "back": "If battery stays connected (V constant): C increases K times, Q and U increase K times, E stays V/d. If isolated (Q constant): C increases, V and E fall by K, U falls to U/K.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy02-01",
+  "subject": "Physics",
+  "chapter": "Current Electricity",
+  "type": "formula",
+  "front": "Drift velocity and relation for current in a conductor?",
+  "back": "I = neAv_d. Drift velocity v_d = eEτ/m; resistivity ρ = m/(ne²τ). Typical v_d is only ~10⁻⁴ m/s, while the electric signal travels near light speed.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy02-02",
+  "subject": "Physics",
+  "chapter": "Current Electricity",
+  "type": "formula",
+  "front": "Terminal voltage and current for a cell of emf ε and internal resistance r?",
+  "back": "I = ε/(R + r) in a single-cell circuit. Terminal voltage V = ε − Ir (discharging); V = ε + Ir while charging. Maximum current ε/r when shorted.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy02-03",
+  "subject": "Physics",
+  "chapter": "Current Electricity",
+  "type": "formula",
+  "front": "Wheatstone bridge and meter bridge condition?",
+  "back": "Balanced Wheatstone: R1/R2 = R3/R4, no current through galvanometer. Meter bridge unknown R = S·l/(100 − l) with l the balance length (cm) on the R side. Potentiometer compares emfs: ε1/ε2 = l1/l2.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy02-04",
+  "subject": "Physics",
+  "chapter": "Current Electricity",
+  "type": "fact",
+  "front": "Kirchhoff's rules and their conservation basis?",
+  "back": "Junction rule ΣI = 0 (conservation of charge) and loop rule ΣΔV = 0 (conservation of energy). For cells and resistors: Σε = ΣIR. Use sign conventions consistently; a negative answer only reverses the assumed direction.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy02-05",
+  "subject": "Physics",
+  "chapter": "Current Electricity",
+  "type": "fact",
+  "front": "Temperature dependence of resistance and series/parallel laws?",
+  "back": "R = ρL/A; ρ increases with temperature for metals: R = R0(1 + αΔT); for semiconductors α is negative. Series: R = ΣRᵢ, same current. Parallel: 1/R = Σ1/Rᵢ, same voltage; P = VI = I²R = V²/R.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy03-01",
+  "subject": "Physics",
+  "chapter": "Units, Measurements & Experimental Skills",
+  "type": "fact",
+  "front": "Seven SI base units?",
+  "back": "metre (length), kilogram (mass), second (time), ampere (current), kelvin (temperature), mole (amount), candela (luminous intensity). All other units are derived.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy03-02",
+  "subject": "Physics",
+  "chapter": "Units, Measurements & Experimental Skills",
+  "type": "formula",
+  "front": "Error propagation for z = A^p B^q / C^r?",
+  "back": "Δz/z = |p|ΔA/A + |q|ΔB/B + |r|ΔC/C. Relative errors always add. For sums/differences (z = A + B), absolute errors add: Δz = ΔA + ΔB.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy03-03",
+  "subject": "Physics",
+  "chapter": "Units, Measurements & Experimental Skills",
+  "type": "fact",
+  "front": "Least counts of common instruments?",
+  "back": "Vernier callipers: LC = 1 MSD − 1 VSD, typically 0.1 mm. Screw gauge: LC = pitch/number of circular scale divisions, typically 0.01 mm. Measure zero error and correct with sign.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy03-04",
+  "subject": "Physics",
+  "chapter": "Units, Measurements & Experimental Skills",
+  "type": "formula",
+  "front": "Dimensions of common constants?",
+  "back": "G: [M⁻¹L³T⁻²]; Planck h: [ML²T⁻¹]; viscosity η: [ML⁻¹T⁻¹]; surface tension: [MT⁻²]; ε₀: [M⁻¹L⁻³T⁴A²]; R (gas constant): [ML²T⁻²K⁻¹mol⁻¹].",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy03-05",
+  "subject": "Physics",
+  "chapter": "Units, Measurements & Experimental Skills",
+  "type": "fact",
+  "front": "Limitations of dimensional analysis and significant figures?",
+  "back": "Dimensions cannot find pure numerical constants (2, ½, π) or verify equations with trig, log, exponential terms; cannot distinguish same-dimension quantities (work and torque). Significant figures: all non-zero digits + captive zeros + trailing zeros after decimal; trailing zeros without decimal are ambiguous.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy04-01",
+  "subject": "Physics",
+  "chapter": "Semiconductor Electronics",
+  "type": "fact",
+  "front": "Energy gaps and doping of semiconductors?",
+  "back": "Energy gap: conductor ~0, Si ≈ 1.1 eV, Ge ≈ 0.7 eV, insulator > 3 eV. Pentavalent doping (P, As, Sb) → n-type (electrons majority); trivalent (B, Al, In) → p-type (holes majority). n_e·n_h = n_i².",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy04-02",
+  "subject": "Physics",
+  "chapter": "Semiconductor Electronics",
+  "type": "formula",
+  "front": "Diode equation and barrier / depletion behaviour?",
+  "back": "I = I₀(e^{eV/kT} − 1). Barrier potential ≈ 0.7 V (Si) and ≈ 0.3 V (Ge). Forward bias: depletion layer narrows, resistance low. Reverse bias: layer widens, only small saturation current flows.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy04-03",
+  "subject": "Physics",
+  "chapter": "Semiconductor Electronics",
+  "type": "formula",
+  "front": "Transistor current relations?",
+  "back": "I_E = I_B + I_C. α = I_C/I_E (common base), β = I_C/I_B (common emitter). β = α/(1 − α); α = β/(1 + β). Transistor as amplifier: emitter-base forward biased, collector-base reverse biased; power gain = current gain × voltage gain.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy04-04",
+  "subject": "Physics",
+  "chapter": "Semiconductor Electronics",
+  "type": "formula",
+  "front": "Rectifier ripple and ripple frequency?",
+  "back": "Half-wave: output frequency = input frequency, ripple factor 1.21. Full-wave: output frequency = 2 × input frequency, ripple factor 0.48. Filter capacitor across load smooths DC; diode conducts only when input exceeds capacitor voltage.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy04-05",
+  "subject": "Physics",
+  "chapter": "Semiconductor Electronics",
+  "type": "fact",
+  "front": "Photodiode, LED, solar cell and Zener diode?",
+  "back": "Photodiode: reverse biased, photocurrent ∝ light intensity. LED: forward biased, gives light. Solar cell: junction, no external bias. Zener diode: operated in reverse breakdown to regulate voltage; logic gates: NAND/NOR are universal gates.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy05-01",
+  "subject": "Physics",
+  "chapter": "System of Particles & Rotational Motion",
+  "type": "formula",
+  "front": "Centre of mass and torque?",
+  "back": "r_cm = Σmᵢrᵢ/Σmᵢ (or ∫r dm/M). Torque τ = r × F, magnitude rF sinθ. Angular momentum L = Iω = r × p; τ = dL/dt. Conservation: if τ_ext = 0 then I₁ω₁ = I₂ω₂.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy05-02",
+  "subject": "Physics",
+  "chapter": "System of Particles & Rotational Motion",
+  "type": "formula",
+  "front": "Moments of inertia to memorise?",
+  "back": "Ring MR²; disc MR²/2; solid sphere 2MR²/5; hollow sphere 2MR²/3; rod about centre ML²/12; rod about end ML²/3. Parallel axis: I = I_cm + Md²; perpendicular axis (lamina): I_z = I_x + I_y.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy05-03",
+  "subject": "Physics",
+  "chapter": "System of Particles & Rotational Motion",
+  "type": "formula",
+  "front": "Total energy of a body rolling without slipping?",
+  "back": "KE = ½Mv² + ½Iω² = ½Mv²(1 + k²/R²), k = radius of gyration. Rolling down rough incline: a = g sinθ/(1 + k²/R²). Rolling without slipping has v_cm = ωR.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy05-04",
+  "subject": "Physics",
+  "chapter": "System of Particles & Rotational Motion",
+  "type": "formula",
+  "front": "Rolling down an incline: which shape reaches first?",
+  "back": "For the same R and release height: solid sphere (k²/R² = 2/5) fastest, then solid disc (1/2), hollow sphere (2/3), ring (1) slowest. Speed at bottom v = √[2gh/(1 + k²/R²)], independent of mass and radius.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy05-05",
+  "subject": "Physics",
+  "chapter": "System of Particles & Rotational Motion",
+  "type": "fact",
+  "front": "Conditions for equilibrium and centre of gravity?",
+  "back": "ΣF_ext = 0 and Στ_ext = 0 (about any point). Centre of gravity is the point where total gravitational torque is zero; for uniform g it coincides with centre of mass. For stable equilibrium, CG should be low and base widest.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy06-01",
+  "subject": "Physics",
+  "chapter": "Dual Nature of Radiation & Matter",
+  "type": "formula",
+  "front": "Einstein's photoelectric equation and stopping potential?",
+  "back": "hν = φ₀ + K_max; K_max = eV₀ = hν − hν₀. Threshold frequency ν₀ = φ₀/h; φ₀ = work function (J or eV). V₀ vs ν graph is a straight line with slope h/e and intercept −φ₀/e.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy06-02",
+  "subject": "Physics",
+  "chapter": "Dual Nature of Radiation & Matter",
+  "type": "formula",
+  "front": "de Broglie wavelength of a particle and of an electron accelerated through V?",
+  "back": "λ = h/p = h/mv = h/√(2mK). For an electron: λ = 12.27/√V Å = 1.227/√V nm. For equal KE, heavier particle has shorter λ; for equal momentum, same λ.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy06-03",
+  "subject": "Physics",
+  "chapter": "Dual Nature of Radiation & Matter",
+  "type": "fact",
+  "front": "Photoelectric effect: intensity vs frequency effects?",
+  "back": "Below ν₀: no emission whatever the intensity. Above ν₀: photocurrent increases linearly with intensity, stopping potential independent of intensity, V₀ rises linearly with frequency. Emission is instantaneous (no time lag).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy06-04",
+  "subject": "Physics",
+  "chapter": "Dual Nature of Radiation & Matter",
+  "type": "formula",
+  "front": "Photon momentum, energy and Heisenberg uncertainty?",
+  "back": "E = hν = hc/λ; p = E/c = h/λ. h = 6.626×10⁻³⁴ J s; hc ≈ 1240 eV·nm (useful: E(eV) = 1240/λ(nm)). Heisenberg: Δx·Δp ≥ h/(4π); ΔE·Δt ≥ h/(4π).",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy06-05",
+  "subject": "Physics",
+  "chapter": "Dual Nature of Radiation & Matter",
+  "type": "fact",
+  "front": "Experimental evidence for wave/particle nature?",
+  "back": "Davisson-Germer electron diffraction and G.P. Thomson's experiment confirm electron waves. Photoelectric effect, Compton effect and pair production confirm photon particles. Matter waves: macroscopic objects have negligible λ.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy07-01",
+  "subject": "Physics",
+  "chapter": "Moving Charges & Magnetism",
+  "type": "formula",
+  "front": "Force and motion of a charged particle in a magnetic field?",
+  "back": "F = q(v × B), magnitude qvB sinθ; zero if v ∥ B. For v ⊥ B: circular orbit r = mv/qB, period T = 2πm/qB (independent of speed), frequency f = qB/2πm. Kinetic energy unchanged by magnetic force.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy07-02",
+  "subject": "Physics",
+  "chapter": "Moving Charges & Magnetism",
+  "type": "formula",
+  "front": "Biot-Savart law and standard field results?",
+  "back": "dB = (μ₀/4π)·I dl sinθ/r²; μ₀ = 4π×10⁻⁷ T m A⁻¹. Circular loop centre B = μ₀I/2R; long straight wire B = μ₀I/2πr; solenoid B = μ₀nI; toroid B = μ₀NI/2πr.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy07-03",
+  "subject": "Physics",
+  "chapter": "Moving Charges & Magnetism",
+  "type": "formula",
+  "front": "Force on a current wire and between two parallel currents?",
+  "back": "F = BIL sinθ (direction from Fleming's left-hand rule). Parallel currents: F/L = μ₀I₁I₂/(2πd), attract if same direction, repel if opposite. Define the ampere from this force.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy07-04",
+  "subject": "Physics",
+  "chapter": "Moving Charges & Magnetism",
+  "type": "formula",
+  "front": "Moving-coil galvanometer conversion?",
+  "back": "At balance NIAB = kφ. Current sensitivity = NAB/k; voltage sensitivity = NAB/(kR). Ammeter: low-resistance shunt in parallel (S = I_gG/(I − I_g)). Voltmeter: high resistance R = V/I_g − G in series.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy07-05",
+  "subject": "Physics",
+  "chapter": "Moving Charges & Magnetism",
+  "type": "fact",
+  "front": "Ampere's circuital law and magnetic fields?",
+  "back": "∮B·dl = μ₀I_enclosed (plus displacement current term in capacitors: μ₀ε₀ dΦ_E/dt for Maxwell). Field of a current loop on its axis: B = μ₀IR²/[2(R² + x²)^{3/2}]; centre B = μ₀I/2R. Cyclotron: f = qB/2πm; max energy ~ q²B²R²/2m.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy08-01",
+  "subject": "Physics",
+  "chapter": "Ray Optics & Optical Instruments",
+  "type": "formula",
+  "front": "Mirror and lens formulas with sign convention?",
+  "back": "Mirror: 1/v + 1/u = 1/f, m = −v/u (f negative for concave mirror). Lens: 1/v − 1/u = 1/f, m = v/u (f positive for convex lens). All distances from pole/optical centre, measured against incident light direction positive.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy08-02",
+  "subject": "Physics",
+  "chapter": "Ray Optics & Optical Instruments",
+  "type": "formula",
+  "front": "Lens maker's formula, power and combinations?",
+  "back": "1/f = (n − 1)(1/R₁ − 1/R₂) in air. Power P = 1/f (f in metre), unit dioptre (D). In contact: P = P₁ + P₂; separated by d: P = P₁ + P₂ − dP₁P₂. Convex lens converging (+), concave diverging (−).",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy08-03",
+  "subject": "Physics",
+  "chapter": "Ray Optics & Optical Instruments",
+  "type": "formula",
+  "front": "Refraction, critical angle and total internal reflection?",
+  "back": "n₁ sin θ₁ = n₂ sin θ₂; n = c/v. For denser → rarer: sin C = n₂/n₁ = 1/n. TIR needs light travelling from denser to rarer medium and i > C. Applies to optical fibres, mirage and 45° prisms; not to a rarer→denser ray.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy08-04",
+  "subject": "Physics",
+  "chapter": "Ray Optics & Optical Instruments",
+  "type": "formula",
+  "front": "Prism: minimum deviation and refractive index?",
+  "back": "A = r₁ + r₂; δ = i + e − A. At minimum deviation i = e, r₁ = r₂ = A/2, and μ = sin[(A + δ_m)/2]/sin(A/2). For thin prism δ = (μ − 1)A.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy08-05",
+  "subject": "Physics",
+  "chapter": "Ray Optics & Optical Instruments",
+  "type": "formula",
+  "front": "Microscope and telescope magnifications?",
+  "back": "Simple microscope: m = 1 + D/f (at near point) or D/f (relaxed). Compound: M = (v_o/u_o)(1 + D/f_e) ≈ (L/f_o)(D/f_e). Telescope: M = f_o/f_e (magnitude), tube length = f_o + f_e (relaxed eye); aperture larger → more light.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy09-01",
+  "subject": "Physics",
+  "chapter": "Atoms",
+  "type": "formula",
+  "front": "Bohr model: radius, velocity and energy?",
+  "back": "r_n = n²a₀/Z with a₀ = 0.529 Å; v_n = 2.19×10⁶ Z/n m s⁻¹; E_n = −13.6 Z²/n² eV. Angular momentum L = nh/2π. H ground state: r = 0.529 Å, E = −13.6 eV.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy09-02",
+  "subject": "Physics",
+  "chapter": "Atoms",
+  "type": "formula",
+  "front": "Rydberg formula and spectral series?",
+  "back": "1/λ = R(1/n₁² − 1/n₂²), R = 1.097×10⁷ m⁻¹. Lyman n₁ = 1 (UV), Balmer n₁ = 2 (visible), Paschen n₁ = 3 (IR), Brackett n₁ = 4, Pfund n₁ = 5. Series limit (n₂ = ∞): 1/λ = R/n₁², so λ_limit = n₁²/R.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy09-03",
+  "subject": "Physics",
+  "chapter": "Atoms",
+  "type": "fact",
+  "front": "Bohr's postulates and de Broglie link?",
+  "back": "Electrons revolve in stationary orbits without radiating; allowed orbits have L = nh/2π (standing de Broglie wave: 2πr_n = nλ); radiation only during transitions: hν = E_hi − E_lo. Ionisation energy of H = 13.6 eV; first excitation energy = 10.2 eV; 1st Lyman line = 121.6 nm (UV).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy09-04",
+  "subject": "Physics",
+  "chapter": "Atoms",
+  "type": "fact",
+  "front": "Rutherford α-scattering conclusions and Bohr model limits?",
+  "back": "Most α-particles pass straight through → atom mostly empty; few large-angle deflections → tiny dense positive nucleus (~10⁻¹⁵ m) holding nearly all mass. Bohr model fails for multi-electron atoms, fine spectra and intensities; still works for H-like ions (He⁺, Li²⁺).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy09-05",
+  "subject": "Physics",
+  "chapter": "Atoms",
+  "type": "formula",
+  "front": "Energy and wavelength of a transition?",
+  "back": "ΔE = E₂ − E₁ = hc/λ. ΔE = 13.6 Z²(1/n₁² − 1/n₂²) eV. Number of possible spectral lines from n levels to ground = n(n − 1)/2. For H α (n 3→2), λ = 656 nm (red).",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy10-01",
+  "subject": "Physics",
+  "chapter": "Gravitation",
+  "type": "formula",
+  "front": "Newton's law of gravitation and acceleration due to gravity?",
+  "back": "F = Gm₁m₂/r², G = 6.67×10⁻¹¹ N m² kg⁻². g = GM/R² ≈ 9.8 m/s² on Earth's surface. Variation: g_h = g(1 − 2h/R) for h ≪ R; at depth d: g_d = g(1 − d/R); due to rotation: g' = g − ω²R cos²λ.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy10-02",
+  "subject": "Physics",
+  "chapter": "Gravitation",
+  "type": "formula",
+  "front": "Orbital and escape velocity?",
+  "back": "v_orb = √(GM/r) = √(gR²/r); near surface ≈ 7.9 km/s. v_esc = √(2GM/R) = √(2gR) ≈ 11.2 km/s (independent of mass and launch direction). v_esc = √2 v_orb.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy10-03",
+  "subject": "Physics",
+  "chapter": "Gravitation",
+  "type": "formula",
+  "front": "Kepler's third law and satellite energy?",
+  "back": "T² = 4π²a³/(GM); areal velocity constant (2nd law). For circular orbit: KE = GMm/2r, PE = −GMm/r, total E = −GMm/2r. Total energy is negative for bound orbits.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy10-04",
+  "subject": "Physics",
+  "chapter": "Gravitation",
+  "type": "fact",
+  "front": "Geostationary satellite conditions?",
+  "back": "Period 24 h, equatorial orbit, west-to-east (same sense as Earth), height ≈ 35,800 km (~36,000 km), unique orbit. Weightlessness in orbit is free fall: gravitational force provides centripetal acceleration, so apparent weight zero.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy10-05",
+  "subject": "Physics",
+  "chapter": "Gravitation",
+  "type": "fact",
+  "front": "Gravitational field of shells, spheres and variation?",
+  "back": "Uniform spherical shell: E = 0 inside, GM/r² outside (as if all mass at centre). Uniform solid sphere: E = GMr/R³ inside, max at surface, decreases outside; PE = −GMm(3R² − r²)/(2R³) inside. Outside V = −GM/r.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy11-01",
+  "subject": "Physics",
+  "chapter": "Oscillations",
+  "type": "formula",
+  "front": "SHM displacement, velocity and acceleration?",
+  "back": "x = A sin(ωt + φ); v = Aω cos(ωt + φ) = ±ω√(A² − x²); a = −ω²x. At mean x = 0: v_max = Aω, a = 0. At extreme x = A: v = 0, a_max = ω²A. Velocity leads displacement by π/2.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy11-02",
+  "subject": "Physics",
+  "chapter": "Oscillations",
+  "type": "formula",
+  "front": "Periods of spring and simple pendulum?",
+  "back": "Spring: T = 2π√(m/k), independent of g and amplitude. Simple pendulum: T = 2π√(L/g) for small angular amplitude. Energy: E = ½kA² = ½mω²A²; KE and PE interchange, each averaging E/2 over a cycle.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy11-03",
+  "subject": "Physics",
+  "chapter": "Oscillations",
+  "type": "fact",
+  "front": "Energy in SHM vs time variation?",
+  "back": "Total energy is constant (for undamped SHM). KE = ½mω²(A² − x²) and PE = ½mω²x²; both oscillate with frequency 2× the SHM frequency. Average KE = average PE = ¼mω²A² = E/2.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy11-04",
+  "subject": "Physics",
+  "chapter": "Oscillations",
+  "type": "fact",
+  "front": "Damped and forced oscillations; resonance?",
+  "back": "Damping: amplitude decays exponentially (A = A₀e^{−bt/2m}), energy decays faster. Forced: steady amplitude depends on driving frequency; resonance when driving frequency equals natural frequency (max amplitude). Examples: soldiers break step on bridges, earthquake building design.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy11-05",
+  "subject": "Physics",
+  "chapter": "Oscillations",
+  "type": "formula",
+  "front": "Physical pendulum and torsional oscillator?",
+  "back": "Physical pendulum: T = 2π√(I/mgd) where I is about the pivot, d = distance from pivot to COM. Torsional: T = 2π√(I/κ), κ = torsional constant. Both reduce to simple formulas; I replaces m, restoring torque ∝ θ.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy12-01",
+  "subject": "Physics",
+  "chapter": "Electromagnetic Induction",
+  "type": "formula",
+  "front": "Faraday-Lenz law, flux and induced charge?",
+  "back": "Φ = B·A = BA cosθ (weber). e = −N dΦ/dt; induced charge q = NΔΦ/R_total. Lenz's law: induced current opposes the change in flux (consequence of energy conservation). For a moving rod: e = Blv, I = Blv/R.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy12-02",
+  "subject": "Physics",
+  "chapter": "Electromagnetic Induction",
+  "type": "formula",
+  "front": "Self and mutual inductance, magnetic energy?",
+  "back": "e = −L dI/dt; self-inductance of solenoid L = μ₀N²A/l = μ₀n²Al. Energy stored U = ½LI²; energy density = B²/2μ₀. Mutual: e₂ = −M dI₁/dt; M = μ₀N₁N₂A/l for coaxial coils; M = k√(L₁L₂).",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy12-03",
+  "subject": "Physics",
+  "chapter": "Electromagnetic Induction",
+  "type": "formula",
+  "front": "AC generator and eddy currents?",
+  "back": "Coil rotating with angular speed ω in field B: Φ = NBA cos ωt, e = NBAω sin ωt, peak emf e₀ = NBAω (area A of coil). Eddy currents: induced currents in bulk conductors; reduced by laminations; used in induction furnace, electromagnetic braking, moving-coil galvanometer damping.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy12-04",
+  "subject": "Physics",
+  "chapter": "Electromagnetic Induction",
+  "type": "fact",
+  "front": "Energy conservation check in motional EMF?",
+  "back": "Rod of length l moving at v on rails: induced current I = Blv/R; opposing force F = B²l²v/R; mechanical power P = Fv = B²l²v²/R = electrical power I²R. Work done against magnetic force → electrical energy.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy12-05",
+  "subject": "Physics",
+  "chapter": "Electromagnetic Induction",
+  "type": "fact",
+  "front": "Self-inductance as inertia of current?",
+  "back": "Inductor opposes change of current; grows L to slow current rise; at break, the large emf can cause a spark. L depends on geometry and core permeability; Henry = V s A⁻¹ = Wb A⁻¹.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy13-01",
+  "subject": "Physics",
+  "chapter": "Electromagnetic Waves",
+  "type": "fact",
+  "front": "Maxwell's idea and properties of EM waves?",
+  "back": "Changing electric field produces a magnetic field and vice versa. EM waves are transverse: E ⊥ B ⊥ direction of propagation; E and B in phase; no medium required; carry energy and momentum; speed in vacuum c = 1/√(μ₀ε₀) = 3×10⁸ m/s, and c/n in a medium.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy13-02",
+  "subject": "Physics",
+  "chapter": "Electromagnetic Waves",
+  "type": "formula",
+  "front": "Relation between E₀ and B₀; energy density and intensity?",
+  "back": "E₀/B₀ = c; E_rms = E₀/√2; average energy density u_avg = ½ε₀E₀² = B₀²/(2μ₀) (electric and magnetic contributions are equal). Average intensity I = ½ε₀E₀²c = ε₀E_rms²c. Momentum p = U/c; radiation pressure = I/c (absorbed), 2I/c (perfect reflector).",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy13-03",
+  "subject": "Physics",
+  "chapter": "Electromagnetic Waves",
+  "type": "fact",
+  "front": "EM spectrum order and sources/uses?",
+  "back": "Increasing frequency: radio < microwave < IR < visible (red→violet ~700→400 nm) < UV < X-rays < gamma. Microwave ovens use water-molecule resonance; UV: sterilisation, vitamin D; X-rays: imaging and crystal diffraction; gamma: cancer therapy; IR: heating, remote controls.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy13-04",
+  "subject": "Physics",
+  "chapter": "Electromagnetic Waves",
+  "type": "fact",
+  "front": "Intensity, momentum and radiation pressure?",
+  "back": "EM waves carry energy U and linear momentum U/c (or 2U/c after reflection). Radiation pressure p = I/c for perfect absorber and 2I/c for perfect reflector. Light exerts force on surfaces (e.g., solar sails, comet tails).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy13-05",
+  "subject": "Physics",
+  "chapter": "Electromagnetic Waves",
+  "type": "fact",
+  "front": "Displacement current and Maxwell's modification?",
+  "back": "Ampere's law needs displacement current I_d = ε₀ dΦ_E/dt between capacitor plates, making currents continuous and predicting EM waves. EM wave speed in medium v = 1/√(με) = c/n; E/B = v.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy14-01",
+  "subject": "Physics",
+  "chapter": "Work, Energy & Power",
+  "type": "formula",
+  "front": "Work-energy theorem and variable force work?",
+  "back": "W_net = ΔK = K_f − K_i. W = ∫F·dr = area under F-x graph. Conservative forces: gravity, spring, electrostatic (path-independent, have PE); friction and drag are non-conservative (work depends on path).",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy14-02",
+  "subject": "Physics",
+  "chapter": "Work, Energy & Power",
+  "type": "formula",
+  "front": "Spring potential energy, power and collisions?",
+  "back": "Spring: F = −kx, U = ½kx². Power P = dW/dt = F·v; 1 hp ≈ 746 W. Collisions (no external force): momentum always conserved; KE conserved only if elastic. Elastic equal masses in 1-D exchange velocities; perfectly inelastic: e = 0, final common velocity.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy14-03",
+  "subject": "Physics",
+  "chapter": "Work, Energy & Power",
+  "type": "formula",
+  "front": "Coefficient of restitution and vertical circle?",
+  "back": "e = speed of separation/speed of approach along line of impact; e = 1 elastic, e = 0 perfectly inelastic. Vertical circle (string): min speed at top v_top = √(gR); at bottom v_bottom = √(5gR); tension at bottom 6mg (for critical case) and at top 0.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy14-04",
+  "subject": "Physics",
+  "chapter": "Work, Energy & Power",
+  "type": "fact",
+  "front": "Potential energy and equilibrium?",
+  "back": "Gravitational PE near Earth: U = mgh; general U = −GMm/r (zero at infinity). Spring U = ½kx². Equilibrium: dU/dx = 0; stable Δ U'' > 0 (minimum), unstable maximum, neutral flat. Work done by conservative force = −ΔU.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy14-05",
+  "subject": "Physics",
+  "chapter": "Work, Energy & Power",
+  "type": "fact",
+  "front": "Vertical circle: tension difference and conditions?",
+  "back": "For a string, minimum speed at top √(gR) (tension ≥ 0); if it is a light rod, minimum speed at top can be 0 with v_bottom ≥ √(4gR). For critical string motion T_bottom − T_top = 6mg.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy15-01",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Fluids",
+  "type": "formula",
+  "front": "Pressure, Pascal's law and hydraulic lift?",
+  "back": "P = F/A; P_abs = P_atm + ρgh; gauge = ρgh. Hydraulic lift: F₂ = F₁(A₂/A₁), distance ratio inversely; energy conserved (F₁d₁ = F₂d₂). Atmospheric pressure = 1.013×10⁵ Pa = 760 mm Hg.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy15-02",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Fluids",
+  "type": "formula",
+  "front": "Continuity equation and Bernoulli's principle?",
+  "back": "A₁v₁ = A₂v₂ (incompressible). Bernoulli: P + ½ρv² + ρgh = constant (steady, incompressible, non-viscous, streamline flow). Torricelli efflux v = √(2gh); Venturimeter and pitot tube applications; dynamic lift on aerofoil.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy15-03",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Fluids",
+  "type": "formula",
+  "front": "Viscosity, Stoke's law and terminal velocity?",
+  "back": "Newton's law: F = −ηA(dv/dx); η unit Pa s. Stoke's drag F = 6πηrv. Terminal velocity v_t = 2r²(ρ − σ)g/(9η): ∝ r². Reynolds number Re = ρvd/η: low laminar, high turbulent.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy15-04",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Fluids",
+  "type": "formula",
+  "front": "Surface tension, capillary rise and excess pressure?",
+  "back": "γ = F/L (N/m), surface energy = γΔA. Capillary rise h = 2γ cosθ/(ρgr). Excess pressure: drop/bubble in liquid 2γ/r; soap bubble 4γ/r (two surfaces). Small drops are round to minimise surface energy; detergents lower γ.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy15-05",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Fluids",
+  "type": "fact",
+  "front": "Archimedes' principle and floatation?",
+  "back": "Upthrust = weight of displaced fluid = ρ_fluid V_submerged g. Floats when upthrust = weight; fraction submerged = ρ_body/ρ_fluid. Apparent weight = W − upthrust; hydrometer, ships, submarines applications. For floating in a liquid, centre of buoyancy matters for stability.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy16-01",
+  "subject": "Physics",
+  "chapter": "Alternating Current",
+  "type": "formula",
+  "front": "RMS values, average power and power factor?",
+  "back": "V_rms = V₀/√2, I_rms = I₀/√2. Average power over full AC cycle P = V_rms I_rms cosφ; cosφ = R/Z. Pure L or C: φ = π/2, average power zero (wattless current). Average value of AC over a full cycle = 0.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy16-02",
+  "subject": "Physics",
+  "chapter": "Alternating Current",
+  "type": "formula",
+  "front": "Reactance, impedance and resonance?",
+  "back": "X_L = ωL, X_C = 1/ωC, both in Ω. Z = √(R² + (X_L − X_C)²), tanφ = (X_L − X_C)/R. Resonance: X_L = X_C → f₀ = 1/(2π√(LC)), Z = R minimum, I maximum, power factor 1. Q = (1/R)√(L/C) = ω₀L/R.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy16-03",
+  "subject": "Physics",
+  "chapter": "Alternating Current",
+  "type": "formula",
+  "front": "Transformer ratio and losses?",
+  "back": "Ideal: V_s/V_p = N_s/N_p = I_p/I_s. Step-up: N_s > N_p, raises V, lowers I. Losses: copper (I²R), eddy currents (use laminations), hysteresis (soft iron core), flux leakage. A transformer works only on AC.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy16-04",
+  "subject": "Physics",
+  "chapter": "Alternating Current",
+  "type": "fact",
+  "front": "Choke coil and series LCR circuit?",
+  "back": "Choke coil: high L, low R; controls AC current with little power loss. In series LCR, impedance is minimum at resonance, current max; below resonance capacitive (current leads emf), above resonance inductive (current lags). Q factor measures sharpness of resonance.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy16-05",
+  "subject": "Physics",
+  "chapter": "Alternating Current",
+  "type": "formula",
+  "front": "AC through R, L, C (peak and phase)?",
+  "back": "Resistor: I and V in phase. Inductor: current lags voltage by π/2, I₀ = V₀/ωL. Capacitor: current leads voltage by π/2, I₀ = V₀ωC. Instantaneous power p = VI; average for pure L or C over a cycle is zero.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy17-01",
+  "subject": "Physics",
+  "chapter": "Laws of Motion",
+  "type": "formula",
+  "front": "Newton's laws and impulse-momentum?",
+  "back": "Newton's 2nd: F_net = dp/dt = ma (constant mass); 1st: inertia, no net force → constant velocity; 3rd: action-reaction equal, opposite, on different bodies. Impulse J = FΔt = Δp = area under F-t graph.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy17-02",
+  "subject": "Physics",
+  "chapter": "Laws of Motion",
+  "type": "formula",
+  "front": "Friction, banking of roads?",
+  "back": "Static friction f_s ≤ μ_sN; kinetic f_k = μ_kN (μ_k < μ_s). Friction independent of area of contact (approx.). Frictionless banking: v = √(rg tanθ); with friction: v_max = √[rg(μ + tanθ)/(1 − μ tanθ)]. Banked roads avoid relying on friction.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy17-03",
+  "subject": "Physics",
+  "chapter": "Laws of Motion",
+  "type": "formula",
+  "front": "Lift (elevator) and pulley systems?",
+  "back": "Apparent weight: N = m(g + a) for lift accelerating up; m(g − a) accelerating down; a = g → 0 (free fall, weightlessness). Atwood: a = (m₂ − m₁)g/(m₁ + m₂), T = 2m₁m₂g/(m₁ + m₂) for massless pulley.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy17-04",
+  "subject": "Physics",
+  "chapter": "Laws of Motion",
+  "type": "fact",
+  "front": "Non-inertial frames and Lami's theorem?",
+  "back": "In an accelerating frame add pseudo force −ma (opposite to frame's acceleration); pseudo force has no reaction pair. Lami's theorem: for three concurrent forces in equilibrium, F₁/sinα = F₂/sinβ = F₃/sinγ (α, β, γ angles opposite to the forces).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy17-05",
+  "subject": "Physics",
+  "chapter": "Laws of Motion",
+  "type": "fact",
+  "front": "Rocket propulsion and horse-cart paradox?",
+  "back": "Rocket: thrust F = u(dm/dt) (u = exhaust speed relative to rocket); Newton's 3rd law. Horse-cart: horse pulls cart, cart pulls horse equally, but motion occurs because ground friction on horse's feet propels the horse-cart system; internal forces cancel.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy18-01",
+  "subject": "Physics",
+  "chapter": "Thermodynamics",
+  "type": "formula",
+  "front": "First law and thermodynamic processes?",
+  "back": "ΔQ = ΔU + ΔW; ΔU = nC_vΔT for ideal gas in any process; W = ∫P dV. Isothermal: ΔU = 0, W = nRT ln(V₂/V₁). Adiabatic: Q = 0, PV^γ = const, W = (P₁V₁ − P₂V₂)/(γ − 1) = nR(T₁ − T₂)/(γ − 1).",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy18-02",
+  "subject": "Physics",
+  "chapter": "Thermodynamics",
+  "type": "formula",
+  "front": "Isobaric, isochoric, Cp, Cv and γ?",
+  "back": "Isochoric: W = 0, ΔQ = ΔU = nC_vΔT. Isobaric: W = PΔV = nRΔT, Q = nC_pΔT. Cp − Cv = R; γ = Cp/Cv. Monatomic: Cv = 3R/2, γ = 5/3; diatomic: Cv = 5R/2, γ = 7/5.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy18-03",
+  "subject": "Physics",
+  "chapter": "Thermodynamics",
+  "type": "formula",
+  "front": "Carnot engine and refrigerator?",
+  "back": "Carnot efficiency η = 1 − T₂/T₁ (T in kelvin); Carnot cycle: isothermal expansion, adiabatic expansion, isothermal compression, adiabatic compression. Refrigerator: COP β = Q₂/W = T₂/(T₁ − T₂); heat pump COP = Q₁/W.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy18-04",
+  "subject": "Physics",
+  "chapter": "Thermodynamics",
+  "type": "fact",
+  "front": "Second law, cyclic process and PV slope?",
+  "back": "Kelvin-Planck: no engine converts all heat into work (100% efficiency impossible). Clausius: heat cannot flow from cold to hot without external work. Cyclic: ΔU = 0, Q_net = W_net (area inside P-V loop; clockwise → engine). On P-V graph, adiabatic is steeper than isothermal.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy18-05",
+  "subject": "Physics",
+  "chapter": "Thermodynamics",
+  "type": "fact",
+  "front": "Zeroth law, entropy and reversibility?",
+  "back": "Zeroth law → temperature exists; thermal equilibrium transitive. Entropy S: ΔS = Q_rev/T; for isolated system ΔS ≥ 0 (reversible = 0, irreversible > 0). Third law: entropy of pure crystalline solid → 0 as T → 0 K. Reversible processes are quasi-static and frictionless.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy19-01",
+  "subject": "Physics",
+  "chapter": "Motion in a Straight Line",
+  "type": "formula",
+  "front": "Uniformly accelerated motion equations?",
+  "back": "v = u + at; s = ut + ½at²; v² = u² + 2as (constant a). Displacement in nth second: s_nth = u + a(2n − 1)/2. Free fall: a = g downward (take g ≈ 9.8 m/s², or 10 m/s² if stated).",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy19-02",
+  "subject": "Physics",
+  "chapter": "Motion in a Straight Line",
+  "type": "formula",
+  "front": "Graphs and average speed/velocity?",
+  "back": "Slope of x-t = velocity; slope of v-t = acceleration; area under v-t = displacement; area under a-t = change in velocity. Average speed = total distance/time ≥ average velocity = displacement/time. For uniform motion, x-t is straight line.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy19-03",
+  "subject": "Physics",
+  "chapter": "Motion in a Straight Line",
+  "type": "fact",
+  "front": "Sign conventions and choosing equations?",
+  "back": "Choose origin and positive direction first; take upward positive if convenient, then g = −9.8 m/s². Deceleration means a is opposite v. In variable acceleration use calculus: v = dx/dt, a = dv/dt = v dv/dx; area/slope interpretation works for non-uniform motion.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy19-04",
+  "subject": "Physics",
+  "chapter": "Motion in a Straight Line",
+  "type": "fact",
+  "front": "Relative motion in 1-D and stopping distance?",
+  "back": "v_AB = v_A − v_B (opposite directions → add speeds). Two bodies meet/cross when relative displacement equals initial separation. Stopping distance from speed u with braking a: d = u²/2a (independent of mass, depends on speed squared and reaction time adds ut).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy20-01",
+  "subject": "Physics",
+  "chapter": "Wave Optics",
+  "type": "formula",
+  "front": "Young's double slit: fringe width and interference conditions?",
+  "back": "β = λD/d (D = slit-screen distance, d = slit separation). Bright: Δ = d sinθ = nλ (path difference nλ); dark: (2n − 1)λ/2. For phase difference δ: I = 4I₀ cos²(δ/2) (I_max = 4I₀); with white light the central fringe is white.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy20-02",
+  "subject": "Physics",
+  "chapter": "Wave Optics",
+  "type": "formula",
+  "front": "Single-slit diffraction and grating?",
+  "back": "Minima for slit width a: a sinθ = nλ (n = 1, 2, ...). Central maximum width (linear) = 2λD/a; central maximum is twice as broad as other maxima. Grating: d sinθ = nλ. Diffraction limits resolution: telescope resolving power = D/1.22λ.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy20-03",
+  "subject": "Physics",
+  "chapter": "Wave Optics",
+  "type": "formula",
+  "front": "Polarisation: Malus's law and Brewster's angle?",
+  "back": "Unpolarised light through a polaroid → I₀/2, plane polarised. Through analyser at angle θ: I = (I₀/2) cos²θ (Malus). Brewster: tan θ_B = n₂/n₁; reflected and refracted rays perpendicular; reflected light is plane polarised. Only transverse waves can be polarised.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy20-04",
+  "subject": "Physics",
+  "chapter": "Wave Optics",
+  "type": "fact",
+  "front": "Coherent sources and conditions for sustained interference?",
+  "back": "Same frequency, same plane of polarisation, constant phase difference (or same initial phase), narrow slits. Random phase sources do not produce sustained interference. In interference, light redistributes energy; at dark fringes energy is not lost but appears at bright fringes (energy conserved).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy20-05",
+  "subject": "Physics",
+  "chapter": "Wave Optics",
+  "type": "fact",
+  "front": "Huygens' principle and wavefronts?",
+  "back": "Every point on a wavefront acts as a secondary source emitting spherical secondary wavelets; their tangent envelope is the new wavefront. Wavefront is perpendicular to rays. Refraction/reflection derived from Huygens; no ether needed. Light travels slower in denser medium.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy21-01",
+  "subject": "Physics",
+  "chapter": "Kinetic Theory",
+  "type": "formula",
+  "front": "Ideal gas equation and pressure in kinetic theory?",
+  "back": "PV = nRT = NkT; n = mass/M; k = R/N_A = 1.38×10⁻²³ J K⁻¹. P = (1/3)ρ v_rms² = (1/3)(mN/V) v_rms² (ideal gas, isotropic), so PV = (1/3)M v_rms² with M = total mass.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy21-02",
+  "subject": "Physics",
+  "chapter": "Kinetic Theory",
+  "type": "formula",
+  "front": "RMS, average and most probable speeds?",
+  "back": "v_rms = √(3RT/M) = √(3P/ρ); v_avg = √(8RT/πM); v_mp = √(2RT/M). For the same gas at same T: v_rms > v_avg > v_mp in ratio √3 : √(8/π) : √2. Gas with lower M has higher speeds at same T.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy21-03",
+  "subject": "Physics",
+  "chapter": "Kinetic Theory",
+  "type": "formula",
+  "front": "Kinetic energy and degrees of freedom?",
+  "back": "Average translational KE per molecule = (3/2)kT, independent of gas; per mole = (3/2)RT. Equipartition: (1/2)kT per degree of freedom. Total internal energy for f degrees of freedom = (f/2)nRT. Monatomic f = 3, diatomic f = 5 (at room T, no vibration), polyatomic f = 6.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy21-04",
+  "subject": "Physics",
+  "chapter": "Kinetic Theory",
+  "type": "fact",
+  "front": "Mean free path and gas laws?",
+  "back": "λ = 1/(√2 πd²n) where n is number density; depends on size and density, not on molecular speed. Boyle's law PV = constant at constant T; Charles V/T = constant at constant P; Avogadro equal volumes equal moles; Dalton partial pressure P = ΣPᵢ.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy21-05",
+  "subject": "Physics",
+  "chapter": "Kinetic Theory",
+  "type": "fact",
+  "front": "Dalton's law and temperature interpretation?",
+  "back": "P_total = ΣPᵢ (non-reacting ideal gases) = Σ nᵢRT/V. Average KE ∝ absolute T; temperature is a measure of average translational KE per molecule. Real gases deviate at high pressure/low T; liquefaction; vapour pressure of saturated liquid independent of volume at constant T.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy22-01",
+  "subject": "Physics",
+  "chapter": "Electric Charges & Fields",
+  "type": "formula",
+  "front": "Coulomb's law and electric field?",
+  "back": "F = kq₁q₂/r², k = 9×10⁹ N m² C⁻²; in medium k/ε_r. Electric field E = F/q₀ = kQ/r² (point charge), vector from + and toward − charge. Superposition: E_net = ΣEᵢ vectorially; field lines never intersect.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy22-02",
+  "subject": "Physics",
+  "chapter": "Electric Charges & Fields",
+  "type": "formula",
+  "front": "Electric dipole: field and torque?",
+  "back": "p = q(2a), direction − to +. On axis (short dipole): E = 2kp/r³; equator: E = kp/r³ (opposite to p). Torque τ = pE sinθ; PE U = −pE cosθ; net force in uniform field zero; in non-uniform field net force exists.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy22-03",
+  "subject": "Physics",
+  "chapter": "Electric Charges & Fields",
+  "type": "formula",
+  "front": "Gauss's law and standard electric fields?",
+  "back": "Φ = ∮E·dA = q_enclosed/ε₀. Infinite line charge: E = λ/(2πε₀r). Infinite plane sheet (non-conducting): E = σ/(2ε₀); charged conductor surface: σ/ε₀. Spherical shell: E = 0 inside, kQ/r² outside. Solid sphere: inside E = kQr/R³.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy22-04",
+  "subject": "Physics",
+  "chapter": "Electric Charges & Fields",
+  "type": "fact",
+  "front": "Some standard field results and flux?",
+  "back": "Total flux through a closed surface depends only on enclosed charge (independent of shape/position); charge outside contributes zero net flux. Uniformly charged ring on axis: E = kQx/(R² + x²)^{3/2}. Uniformly charged disc: E = σ/2ε₀(1 − x/√(x² + R²)).",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy22-05",
+  "subject": "Physics",
+  "chapter": "Electric Charges & Fields",
+  "type": "fact",
+  "front": "Charge properties: quantisation and conservation?",
+  "back": "Charge is quantised: q = ne (e = 1.6×10⁻¹⁹ C) and conserved (isolated system). Charging by friction/induction/conduction; induction produces opposite charges on near and far sides. Coulomb's law follows inverse-square; forces add by vector superposition.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy23-01",
+  "subject": "Physics",
+  "chapter": "Magnetism & Matter",
+  "type": "formula",
+  "front": "Bar magnet fields on axis and equator?",
+  "back": "Magnetic dipole moment m = pole strength × 2l. Axial field B = (μ₀/4π)·2m/r³; equatorial field B = (μ₀/4π)·m/r³; direction along m on axis, opposite to m on equator. Torque τ = mB sinθ; PE U = −mB cosθ.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy23-02",
+  "subject": "Physics",
+  "chapter": "Magnetism & Matter",
+  "type": "fact",
+  "front": "Earth's magnetism: elements and components?",
+  "back": "Magnetic declination (angle between geographic and magnetic meridians), dip/inclination δ, horizontal component B_H. Components: B_H = B cosδ, B_V = B sinδ, tanδ = B_V/B_H. Earth's field ~ 10⁻⁵ T; neutral points where field cancels.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy23-03",
+  "subject": "Physics",
+  "chapter": "Magnetism & Matter",
+  "type": "fact",
+  "front": "Dia-, para- and ferromagnetism?",
+  "back": "Dia: χ small negative, μ_r < 1, weakly repelled, e.g. Cu, Bi, water, N₂; no permanent moment. Para: χ small positive, μ_r > 1, weakly attracted, e.g. Al, O₂, CuCl₂; Curie law χ ∝ 1/T. Ferro: domains, large χ, strongly attracted, e.g. Fe, Co, Ni; above Curie temperature becomes paramagnetic.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy23-04",
+  "subject": "Physics",
+  "chapter": "Magnetism & Matter",
+  "type": "fact",
+  "front": "Hysteresis loop, retentivity and coercivity?",
+  "back": "Loop area = energy lost per cycle. Soft iron: narrow loop, high permeability, low coercivity → electromagnets and transformer cores. Steel: wide loop, high coercivity → permanent magnets. Retentivity = residual B when H = 0; coercivity = reverse H to reduce B to zero.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy23-05",
+  "subject": "Physics",
+  "chapter": "Magnetism & Matter",
+  "type": "fact",
+  "front": "Bohr magneton and Gauss's law for magnetism?",
+  "back": "μ_B = eh/(4πm_e) ≈ 9.27×10⁻²⁴ A m² (electron spin magnetic moment ~1 μ_B). ∮B·dA = 0: magnetic monopoles do not exist; magnetic field lines are continuous closed loops. Magnetism arises from moving charges/electron spin, not from \"magnetic charges\".",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy24-01",
+  "subject": "Physics",
+  "chapter": "Nuclei",
+  "type": "formula",
+  "front": "Nuclear radius and density?",
+  "back": "R = R₀A^{1/3}, R₀ = 1.2 fm = 1.2×10⁻¹⁵ m (NCERT). Nuclear volume ∝ A, so nuclear density is approximately constant (~2.3×10¹⁷ kg/m³) and independent of mass number.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy24-02",
+  "subject": "Physics",
+  "chapter": "Nuclei",
+  "type": "formula",
+  "front": "Mass defect, binding energy and nuclear reaction energy?",
+  "back": "BE = Δm c²; Δm = [Zm_p + (A − Z)m_n − M_nucleus]. 1 u = 931.5 MeV/c². BE/A rises to ~8.8 MeV near ⁵⁶Fe (maximum stability), lower for light and heavy nuclei. E = Δm c² in J or MeV.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy24-03",
+  "subject": "Physics",
+  "chapter": "Nuclei",
+  "type": "formula",
+  "front": "Radioactive decay law, half-life and mean life?",
+  "back": "N = N₀e^{−λt}; A = λN = A₀e^{−λt}; T₁/₂ = ln2/λ = 0.693/λ; mean life τ = 1/λ = T₁/₂/0.693 = 1.44 T₁/₂. After n half-lives remaining fraction = (1/2)ⁿ. Activity units: becquerel (1 decay/s), curie (3.7×10¹⁰ Bq).",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy24-04",
+  "subject": "Physics",
+  "chapter": "Nuclei",
+  "type": "fact",
+  "front": "Alpha, beta, gamma decays; conservation laws?",
+  "back": "α decay: A − 4, Z − 2 (He-4 nucleus). β⁻: Z + 1, A same (electron + antineutrino); β⁺: Z − 1 (positron + neutrino). γ: photon emission, A and Z same. Conserve A, charge, momentum, energy; Q value appears as kinetic energy.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy24-05",
+  "subject": "Physics",
+  "chapter": "Nuclei",
+  "type": "fact",
+  "front": "Nuclear force and fusion/fission?",
+  "back": "Nuclear force: strongest, short range (~1–3 fm), charge independent, spin dependent, saturates. Fusion needs ~10⁷ K to overcome Coulomb repulsion (stars, hydrogen bomb, future reactors); fission of U-235 releases ~200 MeV per event; chain reaction needs critical mass. Fusion per unit mass releases more energy.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy24-06",
+  "subject": "Physics",
+  "chapter": "Nuclei",
+  "type": "fact",
+  "front": "Isotopes, isobars and isotones?",
+  "back": "Isotopes: same Z, different A (same element). Isobars: same A, different Z. Isotones: same number of neutrons N. Nuclear forces are charge-independent, so mirror nuclei properties similar. Radioactive decay is random and spontaneous per nucleus.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy25-01",
+  "subject": "Physics",
+  "chapter": "Thermal Properties of Matter",
+  "type": "formula",
+  "front": "Thermal expansion and calorimetry?",
+  "back": "ΔL = LαΔT; β = 2α, γ = 3α (area and volume). Q = mcΔT; latent heat Q = mL (no temperature change during phase change). Calorimetry: heat lost = heat gained (isolated system). Water has unusually high specific heat capacity.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy25-02",
+  "subject": "Physics",
+  "chapter": "Thermal Properties of Matter",
+  "type": "formula",
+  "front": "Conduction and equivalent thermal conductivity?",
+  "back": "H = kA(T₁ − T₂)/L (W); thermal resistance R_th = L/(kA). For rods in series same H: R_eq = ΣR_i; parallel: 1/R_eq = Σ1/R_i. Steady state: same heat current; temperature gradient linear in each rod.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy25-03",
+  "subject": "Physics",
+  "chapter": "Thermal Properties of Matter",
+  "type": "formula",
+  "front": "Stefan-Boltzmann, Wien's law and Newton's cooling?",
+  "back": "Stefan-Boltzmann: E = σeT⁴ (W m⁻²), σ = 5.67×10⁻⁸ W m⁻² K⁻⁴; net loss σe(T⁴ − T₀⁴). Wien: λ_max T = b = 2.9×10⁻³ m K. Newton's cooling (small ΔT): dT/dt = −K(T − T₀). Kirchhoff: good absorber = good emitter; black body e = 1.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy25-04",
+  "subject": "Physics",
+  "chapter": "Thermal Properties of Matter",
+  "type": "fact",
+  "front": "Conduction, convection, radiation and thermal stress?",
+  "back": "Conduction requires medium, no bulk motion; convection is bulk fluid motion (natural/forced); radiation needs no medium, travels at c. Thermal stress (clamped rod) = YAαΔT (tensile on heating if constrained). Water anomaly: density maximum at 4 °C; ice floats.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy25-05",
+  "subject": "Physics",
+  "chapter": "Thermal Properties of Matter",
+  "type": "fact",
+  "front": "Temperature scales and modes of heat transfer?",
+  "back": "C/100 = (F − 32)/180 = (K − 273.15)/100; −40 °C = −40 °F; 0 K = −273.15 °C. Black body: absorbs and emits all wavelengths; bodies at room temperature radiate mostly in the infrared.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy26-01",
+  "subject": "Physics",
+  "chapter": "Waves",
+  "type": "formula",
+  "front": "Wave equation, speed and particle velocity?",
+  "back": "y = A sin(ωt − kx + φ); v = νλ = ω/k; string speed v = √(T/μ) (μ = mass/length). Particle velocity v_p = ∂y/∂t = Aω cos(...); slope ∂y/∂x = −Ak cos(...); for a wave, v_p = −v × slope.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy26-02",
+  "subject": "Physics",
+  "chapter": "Waves",
+  "type": "formula",
+  "front": "Standing waves in strings and pipes?",
+  "back": "String fixed both ends: f_n = nv/2L (n = 1, 2, ...). Open organ pipe: f_n = nv/2L (all harmonics). Closed pipe: f_n = (2n − 1)v/4L (odd harmonics only), fundamental v/4L. Distance between adjacent nodes or antinodes = λ/2.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy26-03",
+  "subject": "Physics",
+  "chapter": "Waves",
+  "type": "formula",
+  "front": "Beats and speed of sound in gases?",
+  "back": "Beats frequency = |ν₁ − ν₂| (audible when small, < ~10 Hz). Speed in gas v = √(γP/ρ) = √(γRT/M) (Laplace, adiabatic; Newton's isothermal value was too low). In air at STP ≈ 332 m/s; in liquids/solids larger; v ∝ √T.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy26-04",
+  "subject": "Physics",
+  "chapter": "Waves",
+  "type": "formula",
+  "front": "Doppler effect for sound?",
+  "back": "When source and observer move along the line joining them: f' = f₀(v ± v_o)/(v ∓ v_s); upper signs for motion toward. Source moving toward → higher pitch; observer moving away → lower. Doppler shift in light (red shift = receding) used in astronomy.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy26-05",
+  "subject": "Physics",
+  "chapter": "Waves",
+  "type": "fact",
+  "front": "Transverse vs longitudinal waves and reflection?",
+  "back": "Transverse: particles perpendicular to propagation, needs shear (solids/surface), can be polarised. Longitudinal: particles parallel, needs compressibility. Sound in air is longitudinal. Reflection from rigid boundary: phase change π (crest → trough); from open/free end: no phase change; echo needs reflecting surface.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy27-01",
+  "subject": "Physics",
+  "chapter": "Motion in a Plane",
+  "type": "formula",
+  "front": "Projectile motion: range, height, time of flight?",
+  "back": "T = 2u sinθ/g; H = u² sin²θ/(2g); R = u² sin2θ/g; range max at 45°; same range for θ and 90° − θ. Horizontal projectile from height h: t = √(2h/g), horizontal range = u√(2h/g). Trajectory: y = x tanθ − gx²/(2u²cos²θ).",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy27-02",
+  "subject": "Physics",
+  "chapter": "Motion in a Plane",
+  "type": "fact",
+  "front": "Projectile velocity components and relative motion?",
+  "back": "v_x = u cosθ constant; v_y = u sinθ − gt; speed at height h: v = √(u² − 2gh); at maximum height v = u cosθ. Relative velocity: v_AB = v_A − v_B. River crossing: shortest time = d/v_b directly across (drift = v_r d/v_b); zero drift: head upstream so velocity resultant is perpendicular.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy27-03",
+  "subject": "Physics",
+  "chapter": "Motion in a Plane",
+  "type": "formula",
+  "front": "Uniform circular motion and centripetal acceleration?",
+  "back": "ω = Δθ/Δt = 2π/T = v/r; a_c = v²/r = ω²r directed to centre; tangential acceleration a_t = dv/dt changes speed. Centripetal force F = mv²/r; in non-uniform circular motion acceleration has both components. Conical pendulum: T cosθ = mg, T sinθ = mv²/r.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy27-04",
+  "subject": "Physics",
+  "chapter": "Motion in a Plane",
+  "type": "formula",
+  "front": "Vectors: dot product, cross product and unit vectors?",
+  "back": "A·B = AB cosθ (scalar); A×B = AB sinθ n̂ (vector, right-hand rule); |A×B| = area of parallelogram. In i, j, k: i·i = 1, i·j = 0, i×j = k, j×k = i, k×i = j. Projectile coordinates x = (u cosθ)t, y = (u sinθ)t − ½gt².",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy27-05",
+  "subject": "Physics",
+  "chapter": "Motion in a Plane",
+  "type": "fact",
+  "front": "Relative velocity rain/boat problems?",
+  "back": "Rain falling vertically at v_r, person moving horizontally at v_p: apparent rain speed = √(v_r² + v_p²) and direction tilts from vertical with tanθ = v_p/v_r; person should tilt umbrella forward. Boat crossing: aim upstream to cancel current drift; resultant speed = √(v_b² − v_r²) for zero drift.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy28-01",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "type": "formula",
+  "front": "Stress, strain and elastic moduli?",
+  "back": "Stress = F/A (N m⁻²); strain = ΔL/L (dimensionless). Young's modulus Y = (F/A)/(ΔL/L); bulk modulus K = −ΔP/(ΔV/V); shear modulus G = shear stress/shear strain. Stress-strain curve: proportional limit, yield point, fracture; steel ductile, glass brittle.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy28-02",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "type": "formula",
+  "front": "Extension of a wire, energy density and thermal stress?",
+  "back": "ΔL = FL/(AY); wire stiffness k = AY/L; elastic PE = ½FΔL = ½k(ΔL)². Energy density u = ½ × stress × strain = ½Y(strain)² = stress²/(2Y). Thermal stress (clamped) = YAαΔT; thermal strain if free = αΔT.",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy28-03",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "type": "formula",
+  "front": "Relations between elastic constants and Poisson's ratio?",
+  "back": "Y = 3K(1 − 2σ) = 2G(1 + σ); σ = Poisson's ratio = lateral strain/longitudinal strain. Theoretically −1 to 0.5; practical solids 0.2–0.4. For σ = 0.5, volume unchanged (rubber-like).",
+  "tags": [
+   "formula",
+   "deck"
+  ]
+ },
+ {
+  "id": "deck-phy28-04",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "type": "fact",
+  "front": "Elastic hysteresis, elastomers and material types?",
+  "back": "Elastomers (rubber): non-Hookean, large elastic strain, no plastic region; elastic hysteresis loop area = energy lost per cycle (damping). Ductile: large plastic region before fracture (copper, steel); brittle: fracture before plastic (glass, cast iron). Elastic fatigue: repeated stress weakens even below breaking stress; beams/columns design considerations.",
+  "tags": [
+   "fact",
+   "deck"
+  ]
+ }
+]

@@ -1,0 +1,393 @@
+[
+  {
+    "id": "bio-c001",
+    "subject": "Biology",
+    "chapter": "The Living World",
+    "front": "Who proposed binomial nomenclature, and what are the rules for writing a scientific name?",
+    "back": "Carolus Linnaeus proposed binomial nomenclature. The genus name begins with a capital letter and the species epithet with a small letter; both are italicised (underlined separately when handwritten), and the author's name is written after the species epithet in abbreviated Roman form.",
+    "tags": [
+      "ncert",
+      "taxonomy",
+      "nomenclature"
+    ]
+  },
+  {
+    "id": "bio-c002",
+    "subject": "Biology",
+    "chapter": "Biological Classification",
+    "front": "What is the cell wall composition of bacteria, fungi and plants?",
+    "back": "Bacteria — peptidoglycan; Fungi — chitin and polysaccharides; Plants — cellulose.",
+    "tags": [
+      "ncert",
+      "cell-wall"
+    ]
+  },
+  {
+    "id": "bio-c003",
+    "subject": "Biology",
+    "chapter": "Biological Classification",
+    "front": "What are viroids and prions? Give one example of each.",
+    "back": "Viroids are free RNA molecules of low molecular weight without a protein coat (potato spindle tuber disease). Prions are abnormally folded proteins of identical size that cause bovine spongiform encephalopathy and Creutzfeldt–Jakob disease.",
+    "tags": [
+      "ncert",
+      "viroids",
+      "prions"
+    ]
+  },
+  {
+    "id": "bio-c004",
+    "subject": "Biology",
+    "chapter": "Plant Kingdom",
+    "front": "Name the pigments and stored food of brown algae (Phaeophyceae) and red algae (Rhodophyceae).",
+    "back": "Phaeophyceae — chlorophyll a, c and fucoxanthin; stored food is laminarin and mannitol. Rhodophyceae — chlorophyll a, d and phycoerythrin; stored food is floridean starch.",
+    "tags": [
+      "ncert",
+      "algae",
+      "pigments"
+    ]
+  },
+  {
+    "id": "bio-c005",
+    "subject": "Biology",
+    "chapter": "Animal Kingdom",
+    "front": "List the characteristic features of Ctenophora (comb jellies).",
+    "back": "Radially symmetrical, diploblastic, acoelomate, tissue-level organisation; eight external rows of ciliated comb plates for locomotion; bioluminescence present; reproduction is only sexual with external fertilisation and indirect development.",
+    "tags": [
+      "ncert",
+      "ctenophora"
+    ]
+  },
+  {
+    "id": "bio-c006",
+    "subject": "Biology",
+    "chapter": "Animal Kingdom",
+    "front": "Name the phylum with a water vascular system, its function and two examples.",
+    "back": "Echinodermata; the water vascular system helps in locomotion, capture and transport of food. Examples: Asterias (starfish), Echinus (sea urchin), Antedon (sea lily), Cucumaria (sea cucumber), Ophiura (brittle star).",
+    "tags": [
+      "ncert",
+      "echinodermata"
+    ]
+  },
+  {
+    "id": "bio-c007",
+    "subject": "Biology",
+    "chapter": "Morphology of Flowering Plants",
+    "front": "Define phyllotaxy and give an example each of alternate, opposite and whorled phyllotaxy.",
+    "back": "Phyllotaxy is the pattern of arrangement of leaves on a stem or branch. Alternate — single leaf at each node (China rose, mustard, sunflower); Opposite — a pair of leaves at each node (Calotropis, guava); Whorled — more than two leaves in a whorl at a node (Alstonia).",
+    "tags": [
+      "ncert",
+      "phyllotaxy"
+    ]
+  },
+  {
+    "id": "bio-c008",
+    "subject": "Biology",
+    "chapter": "Anatomy of Flowering Plants",
+    "front": "What is the Casparian strip and what is its function?",
+    "back": "It is the deposition of suberin (a waxy material) in the radial and inner tangential walls of root endodermal cells. It blocks the apoplastic movement of water, forcing water to enter the vascular cylinder through the symplast (cell membranes).",
+    "tags": [
+      "ncert",
+      "endodermis"
+    ]
+  },
+  {
+    "id": "bio-c009",
+    "subject": "Biology",
+    "chapter": "Structural Organisation in Animals",
+    "front": "How do the circulatory fluid and circulation type of earthworm differ from those of cockroach?",
+    "back": "Earthworm has closed circulation with red blood containing haemoglobin dissolved in plasma. Cockroach has open circulation with colourless haemolymph that lacks any respiratory pigment.",
+    "tags": [
+      "ncert",
+      "earthworm",
+      "cockroach"
+    ]
+  },
+  {
+    "id": "bio-c010",
+    "subject": "Biology",
+    "chapter": "Cell: The Unit of Life",
+    "front": "What is the fluid mosaic model of the plasma membrane?",
+    "back": "Proposed by Singer and Nicolson, it describes the plasma membrane as a fluid lipid bilayer with proteins arranged in it like a mosaic. The quasi-fluid nature of lipids allows lateral movement of proteins within the bilayer.",
+    "tags": [
+      "ncert",
+      "plasma-membrane"
+    ]
+  },
+  {
+    "id": "bio-c011",
+    "subject": "Biology",
+    "chapter": "Biomolecules",
+    "front": "Differentiate apoenzyme, cofactor and holoenzyme.",
+    "back": "Apoenzyme is the inactive protein part of an enzyme. Cofactor is the non-protein part (metal ions, coenzymes such as NAD/NADP, or prosthetic groups such as haem). Holoenzyme = apoenzyme + cofactor, the catalytically active enzyme.",
+    "tags": [
+      "ncert",
+      "enzymes"
+    ]
+  },
+  {
+    "id": "bio-c012",
+    "subject": "Biology",
+    "chapter": "Cell Cycle & Cell Division",
+    "front": "What is the chromosome number and DNA content at G1 and G2 in a diploid cell?",
+    "back": "At G1: 2n chromosomes and 2C DNA. After S phase (at G2): 2n chromosomes and 4C DNA — DNA doubles but the chromosome number does not change.",
+    "tags": [
+      "ncert",
+      "cell-cycle"
+    ]
+  },
+  {
+    "id": "bio-c013",
+    "subject": "Biology",
+    "chapter": "Photosynthesis in Higher Plants",
+    "front": "Where do the light reaction and Calvin cycle occur, and what links them?",
+    "back": "Light reaction occurs in the thylakoid membranes (grana) and releases O2 while forming ATP and NADPH. The Calvin cycle occurs in the stroma and uses ATP and NADPH (the assimilatory power) to fix CO2 into carbohydrate.",
+    "tags": [
+      "ncert",
+      "photosynthesis"
+    ]
+  },
+  {
+    "id": "bio-c014",
+    "subject": "Biology",
+    "chapter": "Respiration in Plants",
+    "front": "Give the site of glycolysis, Krebs cycle and electron transport system in a plant cell.",
+    "back": "Glycolysis — cytoplasm; Krebs cycle — mitochondrial matrix; electron transport system and oxidative phosphorylation — inner mitochondrial membrane.",
+    "tags": [
+      "ncert",
+      "respiration"
+    ]
+  },
+  {
+    "id": "bio-c015",
+    "subject": "Biology",
+    "chapter": "Plant Growth & Development",
+    "front": "What is apical dominance and which hormone is responsible for it?",
+    "back": "Apical dominance is the suppression of growth of lateral (axillary) buds by the terminal bud. It is caused by auxin produced in the apical bud; cytokinin promotes the growth of lateral buds.",
+    "tags": [
+      "ncert",
+      "plant-hormones"
+    ]
+  },
+  {
+    "id": "bio-c016",
+    "subject": "Biology",
+    "chapter": "Breathing & Exchange of Gases",
+    "front": "Which enzyme in RBCs speeds up CO2 transport, and how much CO2 is carried as bicarbonate?",
+    "back": "Carbonic anhydrase, present in high concentration in RBCs, catalyses the interconversion of CO2 and water with carbonic acid/bicarbonate. About 70% of CO2 is transported as bicarbonate.",
+    "tags": [
+      "ncert",
+      "co2-transport"
+    ]
+  },
+  {
+    "id": "bio-c017",
+    "subject": "Biology",
+    "chapter": "Body Fluids & Circulation",
+    "front": "How does erythroblastosis foetalis develop?",
+    "back": "When an Rh-negative mother carries an Rh-positive foetus, foetal Rh+ RBCs may enter the maternal blood during delivery and sensitise her to produce anti-Rh antibodies. In a subsequent pregnancy with an Rh-positive foetus, these antibodies cross the placenta and destroy foetal RBCs, causing erythroblastosis foetalis.",
+    "tags": [
+      "ncert",
+      "rh-factor"
+    ]
+  },
+  {
+    "id": "bio-c018",
+    "subject": "Biology",
+    "chapter": "Excretory Products & Elimination",
+    "front": "State the normal GFR and urine output in humans, and the main reabsorptive role of the PCT.",
+    "back": "GFR is about 125 mL/min (about 180 litres per day); urine output is about 1.5 litres per day. The PCT reabsorbs about 70–80% of electrolytes and water and almost all glucose and amino acids.",
+    "tags": [
+      "ncert",
+      "nephron"
+    ]
+  },
+  {
+    "id": "bio-c019",
+    "subject": "Biology",
+    "chapter": "Locomotion & Movement",
+    "front": "What triggers skeletal muscle contraction, and what is the role of the troponin–tropomyosin complex?",
+    "back": "Ca2+ released from the sarcoplasmic reticulum binds troponin, causing the troponin–tropomyosin complex to shift and expose active sites on actin. Myosin heads then bind actin and pull the thin filaments (sliding), powered by ATP hydrolysis; relaxation occurs when Ca2+ is pumped back.",
+    "tags": [
+      "ncert",
+      "muscle-contraction"
+    ]
+  },
+  {
+    "id": "bio-c020",
+    "subject": "Biology",
+    "chapter": "Neural Control & Coordination",
+    "front": "How is the resting membrane potential maintained in a neuron?",
+    "back": "The membrane is more permeable to K+ than Na+, and the Na+/K+ ATPase pumps 3 Na+ out for every 2 K+ in. This keeps the inside of the axon negatively charged relative to the outside — the resting potential.",
+    "tags": [
+      "ncert",
+      "resting-potential"
+    ]
+  },
+  {
+    "id": "bio-c021",
+    "subject": "Biology",
+    "chapter": "Chemical Coordination & Integration",
+    "front": "Which gland secretes melatonin and what is its function?",
+    "back": "The pineal gland secretes melatonin, which regulates the 24-hour diurnal rhythm of the body — sleep–wake cycle, body temperature, metabolism, pigmentation and the menstrual cycle.",
+    "tags": [
+      "ncert",
+      "pineal-gland"
+    ]
+  },
+  {
+    "id": "bio-c022",
+    "subject": "Biology",
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "front": "What is double fertilisation in angiosperms?",
+    "back": "One male gamete fuses with the egg (syngamy) to form the diploid zygote, while the other male gamete fuses with the two polar nuclei (triple fusion) to form the triploid primary endosperm nucleus. Both events together constitute double fertilisation.",
+    "tags": [
+      "ncert",
+      "double-fertilisation"
+    ]
+  },
+  {
+    "id": "bio-c023",
+    "subject": "Biology",
+    "chapter": "Human Reproduction",
+    "front": "Name the hormones secreted by the human placenta.",
+    "back": "Human chorionic gonadotropin (hCG), human placental lactogen (hPL), oestrogens and progestogens; relaxin is secreted in the later phase of pregnancy.",
+    "tags": [
+      "ncert",
+      "placenta"
+    ]
+  },
+  {
+    "id": "bio-c024",
+    "subject": "Biology",
+    "chapter": "Reproductive Health",
+    "front": "What is lactational amenorrhoea and how long is it effective?",
+    "back": "It is the absence of ovulation and menstruation during breastfeeding. As a natural method of contraception it is effective only up to a maximum of six months after parturition, provided the mother breastfeeds the child exclusively.",
+    "tags": [
+      "ncert",
+      "contraception"
+    ]
+  },
+  {
+    "id": "bio-c025",
+    "subject": "Biology",
+    "chapter": "Principles of Inheritance & Variation",
+    "front": "Give the karyotypes of Down's syndrome, Klinefelter's syndrome and Turner's syndrome.",
+    "back": "Down's syndrome — trisomy of chromosome 21 (47, XX or XY, +21); Klinefelter's syndrome — 47, XXY (male with an extra X chromosome); Turner's syndrome — 45, X0 (female lacking one X chromosome).",
+    "tags": [
+      "ncert",
+      "chromosomal-disorders"
+    ]
+  },
+  {
+    "id": "bio-c026",
+    "subject": "Biology",
+    "chapter": "Molecular Basis of Inheritance",
+    "front": "What is semiconservative DNA replication and who proved it experimentally?",
+    "back": "Each daughter DNA molecule retains one parental strand and one newly synthesised strand. Meselson and Stahl (1958) proved it in E. coli grown in 15NH4Cl medium using CsCl density-gradient centrifugation.",
+    "tags": [
+      "ncert",
+      "dna-replication"
+    ]
+  },
+  {
+    "id": "bio-c027",
+    "subject": "Biology",
+    "chapter": "Molecular Basis of Inheritance",
+    "front": "What is the central dogma of molecular biology?",
+    "back": "Genetic information flows from DNA to RNA to protein (DNA → RNA → Protein): DNA is replicated, DNA is transcribed into RNA, and RNA is translated into protein. Reverse transcription (RNA → DNA) occurs in retroviruses.",
+    "tags": [
+      "ncert",
+      "central-dogma"
+    ]
+  },
+  {
+    "id": "bio-c028",
+    "subject": "Biology",
+    "chapter": "Evolution",
+    "front": "Differentiate homologous and analogous structures with one example each.",
+    "back": "Homologous structures have similar structure and origin but different functions (divergent evolution), e.g. forelimbs of whale, bat and human. Analogous structures have different structure and origin but similar function (convergent evolution), e.g. wings of butterfly and bird, or eyes of octopus and mammal.",
+    "tags": [
+      "ncert",
+      "homology",
+      "analogy"
+    ]
+  },
+  {
+    "id": "bio-c029",
+    "subject": "Biology",
+    "chapter": "Human Health & Disease",
+    "front": "Name the causative agents of typhoid, amoebiasis and ringworm.",
+    "back": "Typhoid — Salmonella typhi (bacterium); Amoebiasis — Entamoeba histolytica (protozoan); Ringworm — Microsporum, Trichophyton and Epidermophyton (fungi).",
+    "tags": [
+      "ncert",
+      "pathogens"
+    ]
+  },
+  {
+    "id": "bio-c030",
+    "subject": "Biology",
+    "chapter": "Microbes in Human Welfare",
+    "front": "Name the microbes that produce cyclosporin A, statins and streptokinase.",
+    "back": "Cyclosporin A — Trichoderma polysporum (immunosuppressant); Statins — Monascus purpureus (blood-cholesterol lowering agent); Streptokinase — Streptococcus (used as a clot dissolver).",
+    "tags": [
+      "ncert",
+      "microbial-products"
+    ]
+  },
+  {
+    "id": "bio-c031",
+    "subject": "Biology",
+    "chapter": "Biotechnology: Principles & Processes",
+    "front": "Which organism is the source of Taq polymerase and why is it used in PCR?",
+    "back": "Thermus aquaticus, a thermophilic bacterium. Taq polymerase is thermostable and remains active during the high-temperature denaturation step of PCR.",
+    "tags": [
+      "ncert",
+      "pcr"
+    ]
+  },
+  {
+    "id": "bio-c032",
+    "subject": "Biology",
+    "chapter": "Biotechnology & Its Applications",
+    "front": "What is GEAC and what is its role?",
+    "back": "GEAC (Genetic Engineering Approval Committee) is the Indian regulatory body that decides on the validity of GM research and the safety of introducing genetically modified organisms for public services.",
+    "tags": [
+      "ncert",
+      "biosafety",
+      "geac"
+    ]
+  },
+  {
+    "id": "bio-c033",
+    "subject": "Biology",
+    "chapter": "Organisms & Populations",
+    "front": "Write the sign of each species in mutualism, competition, predation, parasitism and commensalism.",
+    "back": "Mutualism (+, +); Competition (−, −); Predation (+, −); Parasitism (+, −); Commensalism (+, 0).",
+    "tags": [
+      "ncert",
+      "population-interactions"
+    ]
+  },
+  {
+    "id": "bio-c034",
+    "subject": "Biology",
+    "chapter": "Ecosystem",
+    "front": "Why can the pyramid of biomass be inverted in a sea ecosystem while the pyramid of energy never is?",
+    "back": "In the sea, phytoplankton (producers) have a small standing biomass but a high turnover rate, so the biomass pyramid can be inverted. The energy pyramid is always upright because energy flow is one-way and about 90% of energy is lost as heat at each trophic level.",
+    "tags": [
+      "ncert",
+      "ecological-pyramids"
+    ]
+  },
+  {
+    "id": "bio-c035",
+    "subject": "Biology",
+    "chapter": "Biodiversity & Conservation",
+    "front": "Name the biodiversity hotspots present in India.",
+    "back": "Western Ghats and Sri Lanka, Indo-Burma, and Himalaya.",
+    "tags": [
+      "ncert",
+      "biodiversity-hotspots"
+    ]
+  }
+]

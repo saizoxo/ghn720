@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sakura — offline NEET UG 2027 study cockpit: 5-year PYQ heatmap, 81-chapter syllabus tracker, NCERT library, 650 flashcards, 10-hour daily plan, playbooks, visual lab and research notes.">
+<meta name="theme-color" content="#0d5c55">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sakura">
+<title>Sakura · NEET UG 2027 Command Center</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <symbol id="i-sakura" viewBox="0 0 56 56">
+    <g fill="#f4b6c2">
+      <path d="M28 27C21 22 20 12 25 6l3 3 3-3c5 6 4 16-3 21z"/>
+      <path d="M28 27C21 22 20 12 25 6l3 3 3-3c5 6 4 16-3 21z" transform="rotate(72 28 28)"/>
+      <path d="M28 27C21 22 20 12 25 6l3 3 3-3c5 6 4 16-3 21z" transform="rotate(144 28 28)"/>
+      <path d="M28 27C21 22 20 12 25 6l3 3 3-3c5 6 4 16-3 21z" transform="rotate(216 28 28)"/>
+      <path d="M28 27C21 22 20 12 25 6l3 3 3-3c5 6 4 16-3 21z" transform="rotate(288 28 28)"/>
+    </g>
+    <circle cx="28" cy="28" r="4" fill="#d8aa4e"/>
+    <g fill="#fff6e0"><circle cx="28" cy="22.2" r="1.1"/><circle cx="33.5" cy="26.2" r="1.1"/><circle cx="31.4" cy="32.8" r="1.1"/><circle cx="24.6" cy="32.8" r="1.1"/><circle cx="22.5" cy="26.2" r="1.1"/></g>
+  </symbol>
+  <symbol id="i-today" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></symbol>
+  <symbol id="i-plan" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M7 9h10M7 13h6M7 17h8"/></symbol>
+  <symbol id="i-syllabus" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h6"/></symbol>
+  <symbol id="i-pyq" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-playbook" viewBox="0 0 24 24"><path d="M12 3l2.3 5 5.4.6-4 3.7 1.1 5.3L12 15l-4.8 2.6 1.1-5.3-4-3.7 5.4-.6z"/></symbol>
+  <symbol id="i-mocks" viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 6-8 3 4"/><path d="M3 21h18"/></symbol>
+  <symbol id="i-revision" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6"/><path d="M20 4v7h-7"/></symbol>
+  <symbol id="i-sources" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2M8 11h6M11 8v6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 8l5-5 5 5M4 21h16"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 9v5M12 17h.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 2.3 5.7M4 20v-6h6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></symbol>
+  <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h3v16H6a2 2 0 0 0-2 .5zM9 3h4v16H9zM13 5l4-1 4 15-4 1z"/><path d="M3 21h19"/></symbol>
+  <symbol id="i-journal" viewBox="0 0 24 24"><path d="M5 4a2 2 0 0 1 2-2h11v18H7a2 2 0 0 0-2 2z"/><path d="M5 4v18M9 7h6M9 11h6M9 15h4"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+</svg>
+
+<div class="app">
+  <aside class="rail">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#i-sakura"/></svg></div>
+      <div>
+        <div class="brand-name">Sakura</div>
+        <div class="brand-sub">NEET 2027 Command Center</div>
+      </div>
+    </div>
+    <div class="rail-label">Study desk</div>
+    <nav class="nav" id="mainNav" aria-label="Primary">
+      <button data-tab="today"><svg class="icon"><use href="#i-today"/></svg>Today</button>
+      <button data-tab="library"><svg class="icon"><use href="#i-library"/></svg>Library</button>
+      <button data-tab="plan"><svg class="icon"><use href="#i-plan"/></svg>Plan</button>
+      <button data-tab="syllabus"><svg class="icon"><use href="#i-syllabus"/></svg>Syllabus</button>
+      <button data-tab="journal"><svg class="icon"><use href="#i-journal"/></svg>Journal</button>
+      <button data-tab="pyq"><svg class="icon"><use href="#i-pyq"/></svg>PYQ Lab</button>
+      <button data-tab="playbook"><svg class="icon"><use href="#i-playbook"/></svg>Playbook</button>
+      <button data-tab="mocks"><svg class="icon"><use href="#i-mocks"/></svg>Mocks</button>
+      <button data-tab="revision"><svg class="icon"><use href="#i-revision"/></svg>Revision <span class="nav-count hidden" id="navDueCount">0</span></button>
+      <button data-tab="sources"><svg class="icon"><use href="#i-sources"/></svg>Research</button>
+    </nav>
+    <div class="rail-foot">
+      <div class="offline-note" id="railNet"><span class="dot"></span> <span>Offline-first · saved locally</span></div>
+      <button class="btn sm" id="themeBtnRail"><svg class="icon sm"><use href="#i-moon"/></svg><span>Dark mode</span></button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb">
+        <span class="hide-sm">Workspace</span><span class="sep hide-sm">/</span>
+        <strong id="crumbTab">Today</strong><span class="sep">·</span><span id="crumbDate"></span>
+      </div>
+      <div class="top-actions">
+        <span class="saved-badge" id="savedBadge">Saved locally</span>
+        <span class="net-chip" id="netChip" title="Offline-first: everything works without internet"><span class="dot"></span><span id="netChipText">Online</span></span>
+        <div class="count-chip" title="Days to NEET UG 2027 (target date)"><b id="topCount">—</b> days</div>
+        <button class="btn icon-btn ghost notif-btn" id="notifBtn" title="Notifications" aria-label="Open notifications"><svg class="icon"><use href="#i-bell"/></svg><span class="notif-dot hidden" id="notifDot">0</span></button>
+        <button class="btn icon-btn ghost hide-sm" id="printBtn" title="Print this view" aria-label="Print this view"><svg class="icon"><use href="#i-print"/></svg></button>
+        <button class="btn icon-btn ghost hide-sm" id="backupBtn" title="Quick backup (JSON)" aria-label="Download backup"><svg class="icon"><use href="#i-download"/></svg></button>
+        <button class="btn icon-btn ghost" id="themeBtnTop" title="Toggle theme" aria-label="Toggle light or dark theme"><svg class="icon"><use href="#i-moon"/></svg></button>
+      </div>
+    </header>
+    <main class="view" id="view" tabindex="-1"></main>
+  </div>
+</div>
+<div id="modalRoot"></div>
+<div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+<script src="library/manifest.js"></script>
+<script>/*__LIBRARY__*/</script>
+<script>/*__DATA__*/</script>
+<script>/*__JS__*/</script>
+</body>
+</html>
