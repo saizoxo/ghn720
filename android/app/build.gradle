@@ -2,6 +2,12 @@ plugins {
     id 'com.android.application'
 }
 
+// CI passes -PversionCode=${{ github.run_number }} so every published APK gets a higher versionCode.
+def appVersionCode = 2
+if (project.hasProperty('versionCode')) {
+    appVersionCode = project.property('versionCode').toString().toInteger()
+}
+
 android {
     namespace 'com.n720.app'
     compileSdk 34
@@ -10,8 +16,7 @@ android {
         applicationId 'com.n720.app'
         minSdk 26
         targetSdk 34
-        // CI passes -PversionCode=${{ github.run_number }} so every published APK has a higher versionCode.
-        versionCode (project.findProperty('versionCode') ?: 2) as Integer
+        versionCode appVersionCode
         versionName '1.1.0'
     }
 
