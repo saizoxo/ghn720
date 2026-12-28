@@ -6,11 +6,13 @@
 
   const RENDER = {
     today: () => N.renderToday(),
+    course: () => N.renderCourse(),
     plan: () => N.renderPlan(),
     syllabus: () => N.renderSyllabus(),
     journal: () => N.renderJournal(),
     pyq: () => N.renderPYQ(),
-    playbook: () => N.renderPlaybook(),
+    approach: () => N.renderApproach ? N.renderApproach() : N.renderPlaybook(),
+    playbook: () => N.renderApproach ? N.renderApproach() : N.renderPlaybook(),
     mocks: () => N.renderMocks(),
     revision: () => N.renderRevision(),
     sources: () => N.renderSources(),
@@ -33,8 +35,11 @@
   function boot() {
     applyTheme(); applyThemeIcons();
     syncSmartNotifications();
+    N.save();
     updateTopbar(); updateNetStatus(); N.renderView();
     const saved = $('#savedBadge'); if (saved) saved.textContent = 'Saved locally';
+    // Ask the browser to keep this origin's storage (web preview / PWA). Android already mirrors state to a private file.
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) { /* optional */ }
     // If the calendar day rolls over while the app is open, reload once so "Today" stays true.
     setInterval(() => { if (N.dstr(new Date()) !== N.TODAY) location.reload(); }, 60000);
     // Make the file input label keyboard-activatable everywhere
@@ -42,6 +47,16 @@
       if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('label[role="button"]')) { e.preventDefault(); const id = e.target.getAttribute('for'); const el = id && document.getElementById(id); if (el) el.click(); }
     });
     window.addEventListener('beforeprint', () => { $$('#view details').forEach(d => d.open = true); });
+    // Very light scroll parallax for the decorative layers (disabled when the user prefers reduced motion).
+    try {
+      if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let syRaf = 0;
+        window.addEventListener('scroll', () => {
+          if (syRaf) return;
+          syRaf = requestAnimationFrame(() => { syRaf = 0; document.documentElement.style.setProperty('--sy', String(Math.min(window.scrollY || 0, 900))); });
+        }, { passive: true });
+      }
+    } catch (e) { /* optional */ }
     // Installable web app: the service worker caches the shell and every library item you open.
     // It only exists over http(s); the Android APK and a saved local index.html skip this silently.
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {

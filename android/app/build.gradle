@@ -10,13 +10,25 @@ android {
         applicationId 'com.n720.app'
         minSdk 26
         targetSdk 34
-        versionCode 1
-        versionName '1.0.0'
+        // CI passes -PversionCode=${{ github.run_number }} so every published APK has a higher versionCode.
+        versionCode (project.findProperty('versionCode') ?: 2) as Integer
+        versionName '1.1.0'
+    }
+
+    signingConfigs {
+        release {
+            // Committed app key so every CI build updates the installed Sakura app in place (no uninstall, no data loss).
+            storeFile rootProject.file('sakura.keystore')
+            storePassword 'sakura2027'
+            keyAlias 'sakura'
+            keyPassword 'sakura2027'
+        }
     }
 
     buildTypes {
         release {
             minifyEnabled false
+            signingConfig signingConfigs.release
         }
     }
 

@@ -80,7 +80,7 @@
               <div class="field"><label for="mkPhy">Physics · −45 to 180</label><input type="number" id="mkPhy" min="0" max="180" step="1" placeholder="0–180"></div>
               <div class="field"><label for="mkChem">Chemistry · 0 to 180</label><input type="number" id="mkChem" min="0" max="180" step="1" placeholder="0–180"></div>
               <div class="field"><label for="mkBio">Biology · 0 to 360</label><input type="number" id="mkBio" min="0" max="360" step="1" placeholder="0–360"></div>
-              <div class="field"><label>Total preview</label><div class="row" style="height:38px;border:1px solid var(--line);border-radius:6px;background:var(--panel-2);padding:0 10px;justify-content:space-between"><b class="mono" id="mkTotal">— / 720</b><span class="mono" id="mkPct" style="font-size:11px;color:var(--muted)">—%</span></div></div>
+              <div class="field"><label>Total preview</label><div class="row" style="height:38px;border:1px solid var(--line);border-radius:6px;background:var(--panel-2);padding:0 10px;justify-content:space-between"><b class="mono" id="mkTotal">— / 720</b><span class="mono" id="mkPct" style="font-size:12px;color:var(--muted)">—%</span></div></div>
               <div class="field span-2"><button class="btn primary" id="mkAdd" style="width:100%">${ic('plus', 'sm')} Save mock score</button></div>
             </div>
             <div class="note-box" style="margin-top:12px">Silly errors are cheaper to fix than concept errors. Count them separately: if you lost 40+ marks to silly mistakes, your next two weeks are about accuracy habits, not new theory.</div>
@@ -96,7 +96,7 @@
             <tbody>${ms.slice().reverse().map(m => {
               const p = (m.total / 720) * 100, b = bandFor(p);
               return `<tr>
-                <td class="mono" style="font-size:11.5px;white-space:nowrap">${esc(fmtShort(m.date))}</td>
+                <td class="mono" style="font-size:12px;white-space:nowrap">${esc(fmtShort(m.date))}</td>
                 <td style="font-weight:600">${esc(m.name || 'Full mock')}</td>
                 <td class="right mono">${Number(m.phy)}</td><td class="right mono">${Number(m.chem)}</td><td class="right mono">${Number(m.bio)}</td>
                 <td class="right mono" style="font-weight:700">${m.total}</td>

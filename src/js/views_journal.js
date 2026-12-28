@@ -88,7 +88,7 @@
               <div><div class="eyebrow">Last 30 d</div><div class="serif" style="font-size:28px;line-height:1">${last30}<span class="muted" style="font-size:12px;font-family:var(--sans)"> entries</span></div></div>
               <div><div class="eyebrow">Avg energy</div><div class="serif" style="font-size:28px;line-height:1">${avgEnergy ? avgEnergy.toFixed(1) : '—'}<span class="muted" style="font-size:12px;font-family:var(--sans)"> /5</span></div></div>
             </div>
-            <p class="muted" style="font-size:11.5px;margin-top:11px;line-height:1.5">Average focus ${avgFocus ? avgFocus.toFixed(1) : '—'} /5. If energy is low for three days in a row, fix sleep and food before adding hours.</p>
+            <p class="muted" style="font-size:12px;margin-top:11px;line-height:1.5">Average focus ${avgFocus ? avgFocus.toFixed(1) : '—'} /5. If energy is low for three days in a row, fix sleep and food before adding hours.</p>
           </section>
 
           <section class="card">

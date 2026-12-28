@@ -1,5 +1,6 @@
-/* Sakura service worker: keeps the installed web app usable with no network. */
-const CACHE = 'sakura-n720-v1';
+/* Sakura service worker: keeps the installed web app usable with no network.
+   __BUILD_ID__ is stamped by build.py, so every deploy activates a fresh cache and old ones are dropped. */
+const CACHE = 'sakura-__BUILD_ID__';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png', './library/manifest.js', './library/search.js'];
 
 self.addEventListener('install', event => {
@@ -18,20 +19,22 @@ self.addEventListener('activate', event => {
   );
 });
 
+function sameOrigin(url) { return url.origin === self.location.origin; }
+
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
+  if (!sameOrigin(url)) return;
 
-  // App shell: fresh copy when online, cached shell when offline.
+  // App shell: fresh copy when online, cached shell when offline. Keep the SW alive until the cache is updated.
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req)
         .then(res => {
           if (res && res.ok) {
             const copy = res.clone();
-            caches.open(CACHE).then(cache => cache.put('./index.html', copy));
+            event.waitUntil(caches.open(CACHE).then(cache => cache.put('./index.html', copy)).catch(() => {}));
           }
           return res;
         })
@@ -40,17 +43,18 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Library assets: cache first, remember what has been read/opened for offline use.
+  // Library assets: serve cache instantly, refresh it in the background (stale-while-revalidate).
   event.respondWith(
     caches.match(req).then(hit => {
-      if (hit) return hit;
-      return fetch(req).then(res => {
+      const refresh = fetch(req).then(res => {
         if (res && res.ok && res.type === 'basic') {
           const copy = res.clone();
-          caches.open(CACHE).then(cache => cache.put(req, copy));
+          event.waitUntil(caches.open(CACHE).then(cache => cache.put(req, copy)).catch(() => {}));
         }
         return res;
       });
+      if (hit) { event.waitUntil(refresh.catch(() => {})); return hit; }
+      return refresh.catch(() => caches.match('./index.html'));
     })
   );
 });

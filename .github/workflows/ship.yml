@@ -34,6 +34,19 @@ jobs:
       - name: Verify built deck pool
         run: python3 src/tools/check_decks.py
 
+      - name: Verify service worker stamp and Inline manifest
+        run: |
+          python3 - <<'PY'
+          import json, re, pathlib
+          meta = json.loads(pathlib.Path('dist/build-meta.json').read_text())
+          sw = pathlib.Path('dist/sw.js').read_text()
+          assert meta['build'] in sw and '__BUILD_ID__' not in sw, 'SW build stamp missing'
+          html = pathlib.Path('dist/index.html').read_text()
+          assert '__DATA__' not in html and '__JS__' not in html and '__CSS__' not in html, 'unreplaced placeholder'
+          assert not re.search(r'<script[^>]+src=["\']https?://', html), 'external script tag'
+          print('build', meta['build'], 'ok')
+          PY
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
@@ -60,18 +73,19 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build debug APK
-        run: gradle -p android assembleDebug --no-daemon --stacktrace
+      - name: Build signed release APK
+        run: gradle -p android assembleRelease --no-daemon --stacktrace -PversionCode=${{ github.run_number }}
 
       - name: Publish APK to rolling release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk Sakura-debug.apk
-          gh release view apk-latest >/dev/null 2>&1 || gh release create apk-latest --target main --title "Sakura Android APK (latest)" --notes "Debug-signed offline build of Sakura — NEET UG 2027 Command Center. Web app: https://saizoxo.github.io/ghn720/"
-          gh release upload apk-latest Sakura-debug.apk --clobber
-          echo "APK: https://github.com/${{ github.repository }}/releases/download/apk-latest/Sakura-debug.apk"
-          ls -lh Sakura-debug.apk
+          cp android/app/build/outputs/apk/release/app-release.apk Sakura.apk
+          gh release view apk-latest >/dev/null 2>&1 || gh release create apk-latest --target main --title "Sakura Android APK (latest)" --notes "Signed offline build of Sakura — NEET UG 2027. Web app: https://saizoxo.github.io/ghn720/"
+          gh release upload apk-latest Sakura.apk --clobber
+          gh release delete-asset apk-latest Sakura-debug.apk -y >/dev/null 2>&1 || true
+          echo "APK: https://github.com/${{ github.repository }}/releases/download/apk-latest/Sakura.apk"
+          ls -lh Sakura.apk
 
   deploy:
     needs: build

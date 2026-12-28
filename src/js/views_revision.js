@@ -48,8 +48,8 @@
               return `<tr>
                 <td><div class="row" style="align-items:flex-start;gap:9px"><span class="prio ${c.priority}">${c.priority}</span><div><div class="ch-title" style="cursor:pointer" data-action="open-chapter" data-id="${c.id}">${esc(c.title)}</div><div class="ch-meta"><span>${esc(c.subject)} · Class ${esc(c.cls)}</span></div></div></div></td>
                 <td>${od > 0 ? `<span class="due-flag">${od} day${od > 1 ? 's' : ''} late</span>` : '<span class="tag">Due today</span>'}</td>
-                <td class="mono" style="font-size:11.5px">${st.rev.stage || 0} / 5</td>
-                <td class="mono" style="font-size:11px;color:var(--muted)">${st.rev.last ? esc(fmtShort(st.rev.last)) : '—'}</td>
+                <td class="mono" style="font-size:12px">${st.rev.stage || 0} / 5</td>
+                <td class="mono" style="font-size:12px;color:var(--muted)">${st.rev.last ? esc(fmtShort(st.rev.last)) : '—'}</td>
                 <td class="right"><div class="row" style="justify-content:flex-end;gap:6px"><button class="btn xs" data-action="open-chapter" data-id="${c.id}">Read notes</button><button class="btn xs primary" data-action="review-chapter" data-id="${c.id}">${ic('check', 'sm')} Revised</button></div></td>
               </tr>`;
             }).join('')}</tbody></table></div>` : `<div class="empty">${ic('revision')}<strong>Queue is clear</strong><p>${N.learnedCount() ? 'No chapter is due today. Next up in the 7-day list below.' : 'Mark chapters Learned in Syllabus or tick PYQ years to start the spaced revision ladder.'}</p></div>`}
@@ -59,7 +59,7 @@
       ${upcoming.length ? `<section class="card" style="margin-bottom:18px">
         <div class="card-head"><div><h3>Coming up in the next 7 days</h3><p>Glance, don’t cram — these enter the queue automatically.</p></div></div>
         <div class="card-body" style="padding-top:0"><div class="row wrap" style="gap:7px">
-          ${upcoming.map(c => `<span class="tag" style="padding:5px 8px;font-family:var(--sans);font-size:11.5px"><b class="mono" style="color:var(--gold)">${esc(fmtShort(N.csPeek(c.id).rev.next))}</b> ${esc(c.title)} <span class="muted">· ${esc(c.subject)}</span></span>`).join('')}
+          ${upcoming.map(c => `<span class="tag" style="padding:5px 8px;font-family:var(--sans);font-size:12px"><b class="mono" style="color:var(--gold)">${esc(fmtShort(N.csPeek(c.id).rev.next))}</b> ${esc(c.title)} <span class="muted">· ${esc(c.subject)}</span></span>`).join('')}
         </div></div>
       </section>` : ''}
 

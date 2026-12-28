@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const N = window.NEET;
-  const { DATA, CHAPTERS, byId, $, $$, esc, pct, hm, ic, fmtDate, fmtShort, TODAY, addDays, weekdayIdx, daysBetween } = N;
+  const { DATA, CHAPTERS, byId, $, $$, esc, pct, hm, ic, fmtDate, fmtShort, TODAY, addDays, weekdayIdx } = N;
 
   function sparkBars(counts) {
     const max = Math.max(1, ...Object.values(counts));
@@ -31,17 +31,6 @@
     </svg>`;
   }
 
-  function highYieldNow() {
-    const due = N.revisionDue().slice(0, 3);
-    const picked = due.map(c => ({ c, why: 'Revision due', due: true }));
-    const ids = new Set(picked.map(x => x.c.id));
-    CHAPTERS.filter(c => c.priority === 'S' && !ids.has(c.id))
-      .sort((a, b) => N.csPeek(a.id).status - N.csPeek(b.id).status || b.avg - a.avg)
-      .slice(0, Math.max(3, 6 - picked.length))
-      .forEach(c => picked.push({ c, why: N.csPeek(c.id).status === 0 ? 'Not started · S priority' : 'S priority · consolidate', due: false }));
-    return picked.slice(0, 6);
-  }
-
   function dayRouteList(tpl, editable = true) {
     const d = N.state.days[TODAY] || {};
     return tpl.map(b => {
@@ -55,131 +44,168 @@
     }).join('');
   }
 
+  function approachSnippet(c) {
+    if (!c || !N.approachForChapter) return null;
+    const a = N.approachForChapter(c.id);
+    if (!a || !a.pq) return null;
+    return `<div class="focus-approach">
+      <div class="lbl">How to approach it · ${esc(a.pq.id)} ${esc(a.pq.title)}</div>
+      <p>${esc(a.pq.first)}</p>
+      <p class="focus-trap"><b>Trap:</b> ${esc(a.pq.watch)}</p>
+    </div>`;
+  }
+
+  function lessonMeta(c, item) {
+    const carry = item && item.carriedDays > 0;
+    return `<div class="focus-meta">
+      <span class="subj ${c.subject.toLowerCase()}">${esc(c.subject)}</span>
+      <span class="tag">${c.avg.toFixed(1)} Q/paper</span>
+      <span class="tag">${c.priority} band</span>
+      ${carry ? `<span class="tag carry">Carried over ${item.carriedDays} day${item.carriedDays > 1 ? 's' : ''} · was due ${fmtShort(item.from)}</span>` : ''}
+    </div>`;
+  }
+
   function renderToday() {
     const ph = N.getPhase(), dl = N.daysLeft(), hours = N.dayHours(TODAY), tpl = N.dayTemplate(TODAY);
     const totalH = tpl.reduce((a, b) => a + b.hours, 0);
-    const learned = N.learnedCount(), mastery = N.weightedMastery(), pyq = N.pyqCoverage(), ready = N.readiness(), ms = N.mockStats();
+    const pl = N.planFor(TODAY);
+    const due = pl.due;
+    const next = pl.items[0] || null;
+    const rest = pl.items.slice(1);
+    const upcoming = N.revisionUpcoming(3).slice(0, 2);
     const day = N.ensureDay(TODAY);
     const name = (N.state.profile.name || '').trim();
     const hour = new Date().getHours();
     const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
-    const dayTpl = weekdayIdx(TODAY) === 0 ? 'Sunday mock day' : 'Weekday route';
     const doneBlocks = tpl.filter(b => day.blocks[b.id]).length;
-    const hy = highYieldNow();
-    const dueCount = N.revisionDue().length;
     const doneHabits = Object.values(day.habits).filter(Boolean).length;
-    const upcoming = N.revisionUpcoming(3).slice(0, 2);
+    const learned = N.learnedCount();
+    const sBand = CHAPTERS.filter(c => c.priority === 'S').length;
+    const walk = !N.state.profile.walkthroughDone;
+
+    const revisionBanner = due.length ? `<section class="rev-banner card">
+      <div>
+        <div class="lbl">Revision first · ${due.length} due</div>
+        <b>${esc(due[0].title)}</b>
+        <span class="muted">${esc(due[0].subject)}${N.revisionOverdueDays(due[0]) > 0 ? ` · ${N.revisionOverdueDays(due[0])} day${N.revisionOverdueDays(due[0]) > 1 ? 's' : ''} late` : ' · due today'}</span>
+      </div>
+      <div class="row wrap">
+        <button class="btn sm" data-goto="revision">Open queue</button>
+        <button class="btn sm primary" data-action="review-chapter" data-id="${due[0].id}">${ic('check', 'sm')} Revised</button>
+      </div>
+    </section>` : '';
+
+    const focusCard = next ? `<section class="focus-card card">
+      <div class="focus-main">
+        <div class="focus-kicker">${due.length ? 'Then start the next lesson' : 'Do this now'}</div>
+        <h2>${esc(next.chapter.title)}</h2>
+        ${lessonMeta(next.chapter, next)}
+        <p class="focus-lede">Read the NCERT pages with a pencil, read the approach, recall one card, solve 5 PYQs — then mark it learned. About 75–90 minutes.</p>
+        ${approachSnippet(next.chapter) || ''}
+        <div class="row wrap" style="margin-top:14px">
+          <button class="btn primary lg" data-today-lesson="${next.chapter.id}">${ic('play', 'sm')} Start lesson</button>
+          <button class="btn" data-action="mark-learned" data-id="${next.chapter.id}">${ic('check', 'sm')} Mark learned</button>
+        </div>
+      </div>
+      <div class="focus-side">
+        <div class="focus-ring" style="--p:${pct(pl.doneCount, pl.poolCount).toFixed(1)}%" aria-hidden="true"><b>${pl.doneCount}</b><span>of ${pl.poolCount} learned</span></div>
+        <div class="focus-facts">
+          <span><b>${pl.pace}</b> new chapter${pl.pace === 1 ? '' : 's'} / day</span>
+          <span>until <b>${fmtShort(pl.deadline)}</b></span>
+          <span><b>${pl.pendingCount}</b> still to learn${pl.hy ? ' · S band' : ''}</span>
+        </div>
+      </div>
+    </section>` : `<section class="focus-card card done"><div class="focus-main">
+        <div class="focus-kicker">Course complete</div>
+        <h2>Every scheduled chapter is learned.</h2>
+        <p class="focus-lede">Keep the revision ladder and PYQ practice going${pl.hy ? ', or switch High-yield only off to add the other chapters.' : '.'}</p>
+        <div class="row wrap" style="margin-top:12px"><button class="btn primary" data-goto="revision">Open revision queue</button><button class="btn" data-goto="pyq">Practice PYQs</button>${pl.hy ? `<button class="btn" id="todayHyOff">Show all 81 chapters</button>` : ''}</div>
+      </div></section>`;
+
+    const upNext = (rest.length || upcoming.length) ? `<section class="upnext">
+      ${rest.length ? `<div class="upnext-col"><div class="lbl">Also queued today</div>${rest.map(it => `<button class="upnext-row" data-today-lesson="${it.chapter.id}"><span class="subj ${it.chapter.subject.toLowerCase()}">${esc(it.chapter.subject)}</span><span class="upnext-title">${esc(it.chapter.title)}</span><span class="upnext-go">${ic('chev', 'sm')}</span></button>`).join('')}</div>` : ''}
+      ${upcoming.length ? `<div class="upnext-col"><div class="lbl">Coming up for revision</div>${upcoming.map(c => `<button class="upnext-row" data-goto="revision"><span class="tag">${fmtShort(N.csPeek(c.id).rev.next)}</span><span class="upnext-title">${esc(c.title)}</span><span class="upnext-go">${ic('chev', 'sm')}</span></button>`).join('')}</div>` : ''}
+    </section>` : '';
+
+    const planNote = pl.overflow > 0 ? `<div class="note-box warn" style="margin-bottom:14px"><b>Your plan is trimmed to stay achievable.</b> ${pl.overflow} lower-priority chapter${pl.overflow > 1 ? 's are' : ' is'} marked “stretch” in Course because only ${pl.span} days remain until ${fmtShort(pl.deadline)} at ${pl.cap} new chapters a day. Stay with the scheduled lessons first.</div>` : '';
+
+    const onboard = walk ? `<section class="onboard card">
+      <div>
+        <div class="lbl">New here? Start with this</div>
+        <h3>Three things make Sakura work</h3>
+        <ol class="onboard-list">
+          <li><b>Open Today.</b> It names the one lesson to do now.</li>
+          <li><b>Finish the lesson.</b> Read, check the approach, solve, then tap <em>Mark learned</em>.</li>
+          <li><b>Come back tomorrow.</b> Revisions are scheduled for you, and a missed day is re-spread — nothing piles up silently.</li>
+        </ol>
+        <div class="row wrap" style="margin-top:10px">
+          <button class="btn primary sm" id="twStart">Start first lesson</button>
+          <button class="btn sm" id="twShow">Show the full walkthrough</button>
+          <button class="btn sm ghost" id="twDismiss">I know my way around</button>
+        </div>
+      </div>
+    </section>` : '';
 
     $('#view').innerHTML = `
-      <section class="hero">
+      <section class="today-top">
         <div>
-          <div class="eyebrow">${esc(fmtDate(TODAY, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))} · ${esc(dayTpl)}</div>
-          <h1>${greet}${name ? ', ' + esc(name) : ''}.<br>Own every mark.</h1>
-          <p>${esc(ph.state === 'active' ? `Phase ${ph.phase.id} · ${ph.phase.name}: ${ph.phase.goal}` : ph.state === 'upcoming' ? `Plan starts ${fmtShort(ph.phase.start)}. Use today to set up and begin Phase 1.` : 'The exam window is here. Trust your revision ladder and stay calm.')}</p>
-          <div class="phase-line">
-            <span>${dl > 0 ? dl + ' days to 2 May 2027' : 'Exam window'}</span>
-            <span>${hm(studyStreakSafe())} study streak</span>
-            <span>${ready.score}/100 readiness</span>
-            <span>Target ${N.state.profile.goalScore || 720}/720</span>
-          </div>
-          <div class="phase-bar"><i style="width:${ph.state === 'upcoming' ? 0 : ph.pct}%"></i></div>
+          <div class="today-kicker">${esc(fmtDate(TODAY, { weekday: 'long', day: 'numeric', month: 'long' }))} · Day ${ph.day || 0} of ${ph.len} · Phase ${ph.phase.id}: ${esc(ph.phase.name)}</div>
+          <h1 class="today-h1">${greet}${name ? ', ' + esc(name) : ''}.</h1>
+          <p class="today-sub"><b>${dl}</b> days to NEET UG 2027 · <b>${pl.doneCount}</b> of ${pl.poolCount} chapters learned · revision due <b>${due.length}</b></p>
         </div>
-        <div class="hero-count">
-          <span class="num">${dl}</span>
-          <span class="lbl">days left</span>
-        </div>
+        <label class="switch-label" for="todayHy" title="S-band chapters appeared in every 2022–2026 paper; off shows all 81 chapters">
+          <input class="switch" id="todayHy" type="checkbox" role="switch" ${pl.hy ? 'checked' : ''}>
+          <span><b>High-yield only</b><span class="switch-sub">${pl.hy ? sBand + ' of ' + CHAPTERS.length + ' chapters' : 'all ' + CHAPTERS.length + ' chapters'}</span></span>
+        </label>
       </section>
 
-      <div class="grid cols-4" style="margin-top:16px">
-        <div class="card kpi"><div class="k-label"><span>Today’s focused hours</span><span>${hm(hours)}</span></div><div class="k-value">${hours.toFixed(1)}<small> / ${totalH.toFixed(0)} h</small></div><div class="meter"><i style="width:${pct(hours, totalH)}%"></i></div><div class="k-note">${doneBlocks}/${tpl.length} blocks checked${day.extraMin ? ` · +${day.extraMin}m extra` : ''}</div></div>
-        <div class="card kpi"><div class="k-label"><span>Syllabus mastery</span><span>${learned}/81 learned</span></div><div class="k-value">${mastery.toFixed(0)}<small>%</small></div><div class="meter"><i style="width:${mastery}%"></i></div><div class="k-note">Weighted by exam marks, not chapter count</div></div>
-        <div class="card kpi"><div class="k-label"><span>PYQ coverage</span><span>2022–2026 pool</span></div><div class="k-value">${pyq.pct.toFixed(0)}<small>%</small></div><div class="meter coral"><i style="width:${pyq.pct}%"></i></div><div class="k-note">${N.pyqCoveredCount()} of ${Math.round(pyq.pool)} estimated questions ticked</div></div>
-        <div class="card kpi"><div class="k-label"><span>Mock average</span><span>${ms.n} logged</span></div><div class="k-value">${ms.n ? Math.round(ms.avg) : '—'}<small> / 720</small></div><div class="meter gold"><i style="width:${ms.avgPct}%"></i></div><div class="k-note">${ms.n ? `Best ${ms.best}/720 · last ${ms.last}/720` : 'Log your first full mock in Mocks'}</div></div>
-      </div>
+      ${onboard}
+      ${revisionBanner}
+      ${planNote}
+      ${focusCard}
+      ${upNext}
 
-      <div class="dash-grid" style="margin-top:18px">
-        <div class="stack">
-          <section class="card">
-            <div class="card-head">
-              <div><h3>${weekdayIdx(TODAY) === 0 ? 'Sunday mock route' : 'Today’s 10-hour route'}</h3><p>${weekdayIdx(TODAY) === 0 ? 'Test, analyse, repair, review. The score is feedback, not identity.' : 'Tick blocks as you finish. Deep work is hours × attention, not hours × presence.'}</p></div>
-              <div class="route-progress" style="min-width:150px"><div class="meter"><i id="routeMeter" style="width:${pct(doneBlocks, tpl.length)}%"></i></div><span class="mono" style="font-size:11px;color:var(--muted)">${doneBlocks}/${tpl.length}</span></div>
-            </div>
-            <div class="card-body">
-              <div class="route-list" id="routeList">${dayRouteList(tpl, true)}</div>
-            </div>
-            <div class="card-foot">
-              <div class="spread wrap">
-                <div class="quick-log"><span>Extra focused minutes</span>
-                  ${[15, 30, 45, 60].map(m => `<button class="btn xs" data-extra="${m}">+${m}m</button>`).join('')}
-                  ${day.extraMin ? `<button class="btn xs ghost" id="extraReset">Reset +${day.extraMin}m</button>` : ''}
-                </div>
-                <span class="mono" style="font-size:11px">Evening note autosaves</span>
+      <section class="today-tools">
+        <details class="today-details card" ${doneBlocks && doneBlocks < tpl.length ? 'open' : ''}>
+          <summary><span>${weekdayIdx(TODAY) === 0 ? 'Sunday mock route' : 'Today’s study blocks'}</span><span class="sum-meta">${doneBlocks}/${tpl.length} checked · ${hours.toFixed(1)} of ${totalH.toFixed(0)} h</span></summary>
+          <div class="today-details-body">
+            <div class="route-list" id="routeList">${dayRouteList(tpl, true)}</div>
+            <div class="route-foot">
+              <div class="quick-log"><span>Extra focused minutes</span>
+                ${[15, 30, 45, 60].map(m => `<button class="btn xs" data-extra="${m}">+${m}m</button>`).join('')}
+                ${day.extraMin ? `<button class="btn xs ghost" id="extraReset">Reset +${day.extraMin}m</button>` : ''}
               </div>
-              <textarea id="dayNote" rows="2" style="margin-top:10px;min-height:58px" placeholder="One line for tonight: what actually got done, what needs fixing tomorrow…">${esc(day.note || '')}</textarea>
-            </div>
-          </section>
-
-          <section class="grid cols-2">
-            <div class="card">
-              <div class="card-head"><div><h3>Next 72 hours</h3><p>Spaced revision queue from your syllabus tracker</p></div><button class="btn xs" data-goto="revision">Open Revision</button></div>
-              <div class="card-body">
-                ${dueCount ? `<div class="note-box warn" style="margin-bottom:10px"><b>${dueCount} chapter${dueCount > 1 ? 's' : ''} due now.</b> Clear them before new theory — this queue is your memory insurance.</div>` : `<div class="note-box info" style="margin-bottom:10px"><b>Nothing overdue.</b> Mark a chapter Learned/Revised in Syllabus to start its 1–3–7–15–30-day ladder.</div>`}
-                ${upcoming.length ? upcoming.map(c => `<div class="next-due" style="margin-top:6px"><span><b>${esc(c.title)}</b> <span class="muted">· ${esc(c.subject)}</span></span><span class="mono" style="color:var(--gold)">${fmtShort(N.csPeek(c.id).rev.next)}</span></div>`).join('') : `<p class="muted" style="font-size:12px">${N.learnedCount() === 0 ? 'No chapters started yet. Open Syllabus → set status → your revision dates appear automatically.' : 'No revisions due in the next 3 days.'}</p>`}
+              <div class="habit-grid">
+                <label class="habit-row"><span class="check-label"><input type="checkbox" class="check js-habit" data-habit="ncert" ${day.habits.ncert ? 'checked' : ''}><span>NCERT: 20 pages read with a pencil</span></span></label>
+                <label class="habit-row"><span class="check-label"><input type="checkbox" class="check js-habit" data-habit="pyq" ${day.habits.pyq ? 'checked' : ''}><span>30+ timed PYQs attempted</span></span></label>
+                <label class="habit-row"><span class="check-label"><input type="checkbox" class="check js-habit" data-habit="errors" ${day.habits.errors ? 'checked' : ''}><span>Error log updated with a fix</span></span></label>
+                <label class="habit-row"><span class="check-label"><input type="checkbox" class="check js-habit" data-habit="sleep" ${day.habits.sleep ? 'checked' : ''}><span>Lights out by 22:15 · 7–8 h sleep</span></span></label>
               </div>
+              <p class="muted" style="font-size:12px;margin:10px 0 4px">${doneHabits}/4 daily anchors done. One line for tonight:</p>
+              <textarea id="dayNote" rows="2" placeholder="What actually got done, what needs fixing tomorrow…">${esc(day.note || '')}</textarea>
             </div>
-            <div class="card">
-              <div class="card-head"><div><h3>Seven-day rhythm</h3><p>Focused hours per day against your ${N.state.profile.dailyGoal || 10}h goal</p></div></div>
-              <div class="card-body">${sevenDayChart()}<div class="row spread" style="margin-top:8px"><span class="muted" style="font-size:11.5px">7-day total <b class="mono" style="color:var(--ink)">${hm(N.study7())}</b></span><span class="muted" style="font-size:11.5px">Streak <b class="mono" style="color:var(--ink)">${studyStreakSafe()} days</b></span></div></div>
-            </div>
-          </section>
-        </div>
+          </div>
+        </details>
 
-        <div class="stack dash-side">
-          <section class="ready-card">
-            <div class="ready-top"><div><div class="eyebrow">Readiness index</div><div class="ready-score">${ready.score}<small>/100</small></div></div><span class="ready-band">${esc(ready.band)}</span></div>
-            <div class="ready-parts">${ready.parts.map(p => `<div class="ready-part"><span>${esc(p[0])} <span class="muted">· ${p[2]}%</span></span><div class="meter"><i style="width:${p[1]}%"></i></div><span class="rp-val">${Math.round(p[1])}%</span></div>`).join('')}</div>
-            <div class="ready-note">A coaching-style readiness signal, not a predicted score. Syllabus mastery 35% · PYQ coverage 25% · mock average 25% · 7-day consistency 15%. To move it fastest: log mocks and tick PYQ years you have actually solved.</div>
-          </section>
-
-          <section class="card">
-            <div class="card-head"><div><h3>High-yield now</h3><p>Due revisions first, then the heaviest untouched S chapters</p></div></div>
-            <div class="card-body">
-              <div class="hy-list">
-                ${hy.map(x => `<div class="hy-row" data-action="open-chapter" data-id="${x.c.id}" role="button" tabindex="0">
-                  <span class="prio ${x.c.priority}">${x.c.priority}</span>
-                  <div><div class="hy-title">${esc(x.c.title)}</div><div class="hy-sub">${esc(x.c.subject)} · ${x.c.avg} Q/paper · ${x.due ? 'revision due' : esc(x.why)}</div></div>
-                  <span class="tag">${x.due ? fmtShort(N.csPeek(x.c.id).rev.next) : 'Open'}</span>
-                </div>`).join('')}
-              </div>
-              <button class="btn sm" style="width:100%;margin-top:12px" data-goto="syllabus">Open all 81 chapters</button>
+        <details class="today-details card">
+          <summary><span>Progress &amp; readiness</span><span class="sum-meta">${N.readiness().score}/100 readiness · ${learned}/${CHAPTERS.length} learned</span></summary>
+          <div class="today-details-body">
+            <div class="grid cols-4" style="margin-bottom:14px">
+              <div class="card kpi"><div class="k-label"><span>Today’s hours</span><span>${hm(hours)}</span></div><div class="k-value">${hours.toFixed(1)}<small> / ${totalH.toFixed(0)} h</small></div><div class="meter"><i style="width:${pct(hours, totalH)}%"></i></div></div>
+              <div class="card kpi"><div class="k-label"><span>Weighted mastery</span><span>${learned}/${CHAPTERS.length}</span></div><div class="k-value">${N.weightedMastery().toFixed(0)}<small>%</small></div><div class="meter"><i style="width:${N.weightedMastery()}%"></i></div></div>
+              <div class="card kpi"><div class="k-label"><span>PYQ coverage</span><span>2022–2026</span></div><div class="k-value">${N.pyqCoverage().pct.toFixed(0)}<small>%</small></div><div class="meter coral"><i style="width:${N.pyqCoverage().pct}%"></i></div></div>
+              <div class="card kpi"><div class="k-label"><span>Mock average</span><span>${N.mockStats().n} logged</span></div><div class="k-value">${N.mockStats().n ? Math.round(N.mockStats().avg) : '—'}<small> / 720</small></div><div class="meter gold"><i style="width:${N.mockStats().avgPct}%"></i></div></div>
             </div>
-          </section>
-
-          <section class="card">
-            <div class="card-head"><div><h3>Daily anchors</h3><p>${doneHabits}/4 done · protect these before adding more</p></div></div>
-            <div class="card-body">
-              <label class="habit-row"><span class="check-label"><input type="checkbox" class="check js-habit" data-habit="ncert" ${day.habits.ncert ? 'checked' : ''}><span>NCERT: 20 pages read with a pencil</span></span></label>
-              <label class="habit-row"><span class="check-label"><input type="checkbox" class="check js-habit" data-habit="pyq" ${day.habits.pyq ? 'checked' : ''}><span>30+ timed PYQs attempted</span></span></label>
-              <label class="habit-row"><span class="check-label"><input type="checkbox" class="check js-habit" data-habit="errors" ${day.habits.errors ? 'checked' : ''}><span>Error log updated with a fix</span></span></label>
-              <label class="habit-row"><span class="check-label"><input type="checkbox" class="check js-habit" data-habit="sleep" ${day.habits.sleep ? 'checked' : ''}><span>Lights out by 22:15 · 7–8 h sleep</span></span></label>
+            <div class="grid cols-2">
+              <div>${sevenDayChart()}<div class="row spread" style="margin-top:8px"><span class="muted" style="font-size:12px">7-day total <b class="mono" style="color:var(--ink)">${hm(N.study7())}</b></span><span class="muted" style="font-size:12px">Streak <b class="mono" style="color:var(--ink)">${N.studyStreak()} days</b></span></div></div>
+              <div class="ready-parts">${N.readiness().parts.map(p => `<div class="ready-part"><span>${esc(p[0])} <span class="muted">· ${p[2]}%</span></span><div class="meter"><i style="width:${p[1]}%"></i></div><span class="rp-val">${Math.round(p[1])}%</span></div>`).join('')}<p class="muted" style="font-size:12px;margin-top:10px;line-height:1.5">A coaching-style readiness signal, not a predicted score. Log mocks and tick PYQ years you have actually solved to move it fastest.</p></div>
             </div>
-          </section>
-
-          <section class="card card-pad">
-            <div class="eyebrow" style="margin-bottom:9px">Non-negotiables for 720</div>
-            <div class="mini-rule">
-              <div><b>01</b><span>NCERT Biology is the question paper. Read the lines, not just the chapter.</span></div>
-              <div><b>02</b><span>Every wrong PYQ returns in 48 hours. A marked mistake is not a fixed mistake.</span></div>
-              <div><b>03</b><span>Accuracy before speed. In NEET, three blind guesses can erase one solid chapter.</span></div>
-            </div>
-          </section>
-        </div>
-      </div>`;
+          </div>
+        </details>
+      </section>`;
 
     bindToday();
   }
-
-  function studyStreakSafe() { return N.studyStreak(); }
 
   function bindToday() {
     const view = $('#view');
@@ -195,6 +221,39 @@
     const reset = $('#extraReset'); if (reset) reset.addEventListener('click', () => { const d = N.ensureDay(TODAY); d.extraMin = 0; N.save(); N.refresh(); });
     const note = $('#dayNote'); if (note) note.addEventListener('change', () => { const d = N.ensureDay(TODAY); d.note = note.value; N.save(); N.toast('Evening note saved'); });
     $$('[data-goto]', view).forEach(b => b.addEventListener('click', () => N.navigate(b.dataset.goto)));
+    $$('[data-today-lesson]', view).forEach(b => b.addEventListener('click', () => { if (N.openLesson) N.openLesson(b.dataset.todayLesson); }));
+    $('#todayHy')?.addEventListener('change', e => {
+      N.state.profile.highYieldOnly = e.target.checked;
+      N.save(); N.refresh(false);
+      N.toast(e.target.checked ? 'High-yield only: S-band chapters' : 'Showing all 81 chapters');
+    });
+    const hyOff = $('#todayHyOff'); if (hyOff) hyOff.addEventListener('click', () => { N.state.profile.highYieldOnly = false; N.save(); N.refresh(false); });
+    const twDismiss = $('#twDismiss'); if (twDismiss) twDismiss.addEventListener('click', () => { N.state.profile.walkthroughDone = true; N.save(); N.refresh(false); });
+    const twShow = $('#twShow'); if (twShow) twShow.addEventListener('click', () => openWalkthrough());
+    const twStart = $('#twStart'); if (twStart) twStart.addEventListener('click', () => {
+      N.state.profile.walkthroughDone = true; N.save(); N.refresh(false);
+      const first = N.planFor(TODAY).items[0];
+      if (first && N.openLesson) N.openLesson(first.chapter.id);
+    });
+  }
+
+  function openWalkthrough() {
+    const sBand = CHAPTERS.filter(c => c.priority === 'S').length;
+    N.openModal(`<div class="modal-head"><div><div class="eyebrow">Sakura walkthrough</div><h2>How to use the app, start to finish</h2></div><button class="close-x" data-close="1" aria-label="Close">${ic('close')}</button></div>
+      <div class="modal-body">
+        <ol class="guide-steps">
+          <li><b>Open Today.</b><p>It shows one thing to do now: revision if something is due, then the next lesson. Next lessons are also on the Course tab as a subject-wise path.</p></li>
+          <li><b>Do the lesson.</b><p>Tap <em>Start lesson</em>. The sheet walks you through four steps: read the NCERT pages offline, read the approach for that chapter, reveal one flashcard, solve 5 PYQs. The lesson also links to the interactive diagram, flashcards, the chapter sheet and the full Approach page.</p></li>
+          <li><b>Tap “Mark learned”.</b><p>The chapter leaves your course queue and enters the revision ladder: 1 → 3 → 7 → 15 → 30 → 45 days. When a revision is due it appears at the top of Today and in Revision. Tap “Revised” after you have actually recalled it without notes; the next date moves out automatically.</p></li>
+          <li><b>Practise and log.</b><p>In Practice, tick a PYQ year only after you have truly solved that chapter’s questions from that paper. Log every wrong or guessed question in Revision → Error log, then re-solve it 48 hours later and mark it fixed.</p></li>
+          <li><b>When you want to know how to think about a question.</b><p>Approach has the 4-step routine, ${DATA.practice.questionTypes.length} question types each with a solved example, ${DATA.playbooks.length} subject playbooks, ${DATA.repeated.length} repeated concepts and 8 interactive diagrams in the Visual Lab.</p></li>
+          <li><b>If you miss a day or a chapter, nothing breaks.</b><p>The lesson stays at the front of the queue and is labelled “carried over”; the rest are re-spread over the remaining days up to ${N.planCapacity(TODAY).cap} new chapters a day. If the days left cannot fit everything, extra chapters are clearly marked as stretch instead of silently piling up.</p></li>
+          <li><b>High-yield only.</b><p>The switch on Today, Course, Syllabus and Practice is ON by default and shows the ${sBand} S-band chapters that appeared in every 2022–2026 paper. Switch it off to see all ${CHAPTERS.length} chapters; your choice is remembered.</p></li>
+          <li><b>Your data is saved on this device.</b><p>Every tap saves automatically to browser storage plus a rolling backup copy; the Android app also mirrors the state to a private file and survives WebView storage resets. Notifications appear in the bell icon and in the Android tray. Export a backup from Research → Backup &amp; restore before changing phones.</p></li>
+        </ol>
+      </div>
+      <div class="modal-foot"><button class="btn" data-close="1">Close</button><button class="btn primary" id="guideDone">Got it — mark walkthrough seen</button></div>`, 'wide');
+    $('#guideDone')?.addEventListener('click', () => { N.state.profile.walkthroughDone = true; N.save(); N.closeModal(); N.refresh(false); });
   }
 
   function templateRows(blocks) {
@@ -206,8 +265,8 @@
     const todayName = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][weekdayIdx(TODAY)];
     $('#view').innerHTML = `
       <div class="page-head">
-        <div><div class="eyebrow">Macro plan · 28 Dec 2026 → 2 May 2027</div><h1>Eighteen weeks, one direction.</h1><p class="lede">A 10-hour day only works when the week has a job. This plan moves from coverage → high-yield mastery → PYQ language → mock repair → calm recall. Dates are fixed; the daily blocks are a template, not a cage.</p></div>
-        <button class="btn" id="printPlan">${ic('print')} Print plan</button>
+        <div><div class="eyebrow">Macro plan · 28 Dec 2026 → 2 May 2027</div><h1>Eighteen weeks, one direction.</h1><p class="lede">A 10-hour day only works when the week has a job. This plan moves from coverage → high-yield mastery → PYQ language → mock repair → calm recall. Dates are fixed; the daily blocks are a template, not a cage. Your day-to-day lessons live in Course.</p></div>
+        <div class="row wrap"><button class="btn primary" data-goto="course">Course roadmap</button><button class="btn" id="printPlan">${ic('print')} Print plan</button></div>
       </div>
 
       <section class="card card-pad" style="margin-bottom:16px">
@@ -283,12 +342,14 @@
       </div>`;
 
     const btn = $('#printPlan'); if (btn) btn.addEventListener('click', () => window.print());
+    $$('[data-goto]', $('#view')).forEach(b => b.addEventListener('click', () => N.navigate(b.dataset.goto)));
     $('#saveProfile')?.addEventListener('click', () => { N.state.profile.name = ($('#profileName').value || '').trim(); N.save(); N.refresh(); N.toast('Saved'); });
     $('#saveGoal')?.addEventListener('click', () => { const v = Number($('#goalHours').value); if (!isFinite(v) || v < 6 || v > 14) { N.toast('Enter a goal between 6 and 14 hours', 'err'); return; } N.state.profile.dailyGoal = v; N.save(); N.refresh(); N.toast('Daily goal updated'); });
   }
 
   N.renderToday = renderToday;
   N.renderPlan = renderPlan;
+  N.openWalkthrough = openWalkthrough;
   N.sparkBars = sparkBars;
   N.escape = esc;
 })();

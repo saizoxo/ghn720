@@ -1,5 +1,5 @@
 /* ============================================================
-   Sakura · NEET UG 2027 Command Center — core state & helpers
+   Sakura — NEET UG 2027. Core state, adaptive plan & helpers.
    Offline-first. All progress stays on this device (localStorage + native file bridge on Android).
    ============================================================ */
 (function () {
@@ -53,10 +53,20 @@
     lib.hlColors = lib.hlColors || {};
     return lib;
   }
+  function defaultPlan() { return { firstAssigned: {}, doneOn: {}, seenOn: null, missedDays: 0, lastGap: 0 }; }
+  function normalizePlan(p) {
+    const d = defaultPlan();
+    if (!p || typeof p !== 'object' || Array.isArray(p)) return d;
+    const out = Object.assign(d, p);
+    if (!out.firstAssigned || typeof out.firstAssigned !== 'object' || Array.isArray(out.firstAssigned)) out.firstAssigned = {};
+    if (!out.doneOn || typeof out.doneOn !== 'object' || Array.isArray(out.doneOn)) out.doneOn = {};
+    out.missedDays = Number(out.missedDays) || 0; out.lastGap = Number(out.lastGap) || 0;
+    return out;
+  }
   function defaultState() {
     return {
-      version: 2, profile: { name: '', targetDate: DATA.meta.targetDate, dailyGoal: 10, goalScore: 720 },
-      theme: 'light', chapters: {}, days: {}, sessions: [], mocks: [], errors: [], journal: {},
+      version: 2, profile: { name: '', targetDate: DATA.meta.targetDate, dailyGoal: 10, goalScore: 720, highYieldOnly: true },
+      theme: 'light', chapters: {}, days: {}, sessions: [], mocks: [], errors: [], journal: {}, plan: defaultPlan(),
       library: defaultLibrary(),
       notifications: [], online: { lastCheck: null, summary: '', ntaTitle: '', status: '', statusText: '', examDate: null, papers: [], knownPaperUrls: [], examFingerprint: null, error: '' }
     };
@@ -83,14 +93,19 @@
     } catch (e) { return null; }
   }
   function hydrateState(parsed) {
+    parsed = parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
     const base = defaultState();
     const s = Object.assign(base, parsed);
     s.profile = Object.assign(base.profile, parsed.profile || {});
+    s.profile.highYieldOnly = s.profile.highYieldOnly !== false;
     s.online = Object.assign(base.online, parsed.online || {});
     s.library = normalizeLibrary(parsed.library);
-    ['chapters', 'days', 'errors', 'journal', 'notifications'].forEach(k => { if (!s[k] || typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = {}; });
-    ['sessions', 'mocks'].forEach(k => { if (!Array.isArray(s[k])) s[k] = []; });
+    s.plan = normalizePlan(parsed.plan);
+    ['chapters', 'days', 'journal'].forEach(k => { if (!s[k] || typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = {}; });
+    // v1 bug: errors was object-coerced on boot. Heal legacy {} / object maps back to an array.
+    if (!Array.isArray(s.errors)) s.errors = s.errors && typeof s.errors === 'object' ? Object.values(s.errors).filter(e => e && typeof e === 'object' && e.topic) : [];
     if (!Array.isArray(s.notifications)) s.notifications = [];
+    ['sessions', 'mocks'].forEach(k => { if (!Array.isArray(s[k])) s[k] = []; });
     if (!Array.isArray(s.online.knownPaperUrls)) s.online.knownPaperUrls = [];
     if (!Array.isArray(s.online.papers)) s.online.papers = [];
     return s;
@@ -152,6 +167,90 @@
     const tpl = dayTemplate(date); let h = 0;
     tpl.forEach(b => { if (d.blocks && d.blocks[b.id]) h += b.hours; });
     return h + (Number(d.extraMin) || 0) / 60;
+  }
+
+  /* ---------- adaptive study plan ----------
+     The plan is derived, not fixed: pending chapters (S-band only while High-yield is ON) are
+     re-spread over the remaining days every time you open the app. Miss a day or a chapter and
+     it stays at the front of the queue with a "carried over" label; the daily pace rises up to
+     the cap. If the remaining days cannot fit everything, lower-priority chapters are explicitly
+     marked as overflow instead of creating a fake backlog. */
+  function ensurePlanState() {
+    if (!state.plan || typeof state.plan !== 'object') state.plan = defaultPlan();
+    const p = state.plan;
+    if (!p.firstAssigned || typeof p.firstAssigned !== 'object' || Array.isArray(p.firstAssigned)) p.firstAssigned = {};
+    if (!p.doneOn || typeof p.doneOn !== 'object' || Array.isArray(p.doneOn)) p.doneOn = {};
+    return p;
+  }
+  function interleaveSubjects(list) {
+    const buckets = SUBJECTS.map(s => list.filter(c => c.subject === s).sort((a, b) => b.avg - a.avg || a.title.localeCompare(b.title)));
+    const out = []; let more = true;
+    for (let i = 0; more; i++) { more = false; buckets.forEach(b => { if (b[i]) { out.push(b[i]); more = true; } }); }
+    return out;
+  }
+  function planPool() {
+    const hy = state.profile.highYieldOnly !== false;
+    return CHAPTERS.filter(c => !hy || c.priority === 'S');
+  }
+  function planPending(pool) {
+    const pending = (pool || planPool()).filter(c => csPeek(c.id).status === 0);
+    return ['S', 'A', 'B'].flatMap(band => interleaveSubjects(pending.filter(c => c.priority === band)));
+  }
+  function planDeadline(today) {
+    const target = state.profile.targetDate || DATA.meta.targetDate;
+    const taper = addDays(target, -14);
+    const firstMilestone = DATA.phases[0] && DATA.phases[0].end ? DATA.phases[0].end : taper;
+    if (today <= firstMilestone) return firstMilestone < taper ? firstMilestone : taper;
+    return addDays(target, -1);
+  }
+  function planCapacity(today) {
+    const pool = planPool(), pending = planPending(pool);
+    const deadline = planDeadline(today);
+    const span = Math.max(1, daysBetween(today, deadline) + 1);
+    const cap = state.profile.highYieldOnly !== false ? 2 : 3;
+    const pace = pending.length ? clamp(Math.ceil(pending.length / span), 1, cap) : 0;
+    const feasible = Math.min(pending.length, pace * span);
+    return { pool, pending, deadline, span, cap, pace, feasible, overflow: Math.max(0, pending.length - feasible) };
+  }
+  function adaptivePlan(today = TODAY, opts = {}) {
+    const x = planCapacity(today);
+    const plan = ensurePlanState();
+    const items = x.pending.slice(0, x.pace).map(c => {
+      if (!opts.preview && !plan.firstAssigned[c.id]) plan.firstAssigned[c.id] = today;
+      const from = plan.firstAssigned[c.id] || today;
+      return { chapter: c, from, carriedDays: Math.max(0, daysBetween(from, today)) };
+    });
+    return {
+      hy: state.profile.highYieldOnly !== false, poolCount: x.pool.length, doneCount: x.pool.length - x.pending.length,
+      pendingCount: x.pending.length, deadline: x.deadline, span: x.span, cap: x.cap, pace: x.pace,
+      feasible: x.feasible, overflow: x.overflow, items, carried: items.filter(i => i.carriedDays > 0),
+      overflowChapters: x.pending.slice(x.feasible), due: revisionDue(), overdue: revisionDue(), upcoming: revisionUpcoming(3)
+    };
+  }
+  function notePlanDay(today = TODAY) {
+    const plan = ensurePlanState();
+    if (!plan.seenOn) { plan.seenOn = today; plan.lastGap = 0; return 0; }
+    if (today > plan.seenOn) {
+      const gap = daysBetween(plan.seenOn, today);
+      plan.lastGap = gap; plan.missedDays = (Number(plan.missedDays) || 0) + gap; plan.seenOn = today;
+      return gap;
+    }
+    return 0;
+  }
+  function nextPlanDays(days = 5, today = TODAY) {
+    // Pure preview: assumes each day's targets are completed; never mutates saved state.
+    const out = []; const plan = ensurePlanState();
+    let pending = planPending(planPool());
+    const cap = state.profile.highYieldOnly !== false ? 2 : 3;
+    for (let i = 0; i < days; i++) {
+      const d = addDays(today, i);
+      const span = Math.max(1, daysBetween(d, planDeadline(d)) + 1);
+      const pace = pending.length ? clamp(Math.ceil(pending.length / span), 1, cap) : 0;
+      const take = pending.slice(0, pace);
+      out.push({ date: d, pace, pendingBefore: pending.length, items: take.map(c => ({ chapter: c, carriedDays: i === 0 && plan.firstAssigned[c.id] ? Math.max(0, daysBetween(plan.firstAssigned[c.id], d)) : 0 })) });
+      pending = pending.slice(take.length);
+    }
+    return out;
   }
 
   /* ---------- derived metrics ---------- */
@@ -262,9 +361,18 @@
     if (state.notifications.some(n => n.id === id)) return false;
     state.notifications.unshift({ id, type, title, body, tab, time: new Date().toISOString(), read: false });
     state.notifications = state.notifications.slice(0, 60);
+    // Mirror fresh reminders to the Android notification tray when available.
+    try { if (window.AndroidN720 && typeof window.AndroidN720.notify === 'function') window.AndroidN720.notify(title, body); } catch (e) { /* optional */ }
     return true;
   }
   function syncSmartNotifications() {
+    notePlanDay();
+    const ap = adaptivePlan(TODAY);
+    if (ap.carried.length) {
+      const names = ap.carried.slice(0, 2).map(x => x.chapter.title).join(', ');
+      pushNotif(`carry-${TODAY}`, 'system', `${ap.carried.length} chapter${ap.carried.length > 1 ? 's' : ''} moved into today`, `${names}${ap.carried.length > 2 ? ' + more' : ''} stayed at the top of your queue. Your plan re-spread the rest automatically — nothing is lost.`, 'today');
+    }
+    if (ap.overflow > 0) pushNotif(`overflow-${TODAY}`, 'system', `Plan trimmed to stay achievable`, `${ap.overflow} lower-priority chapter${ap.overflow > 1 ? 's are' : ' is'} beyond the remaining days at ${ap.cap} new chapters/day. Focus on the scheduled ones first.`, 'course');
     const due = revisionDue().length;
     if (due > 0) pushNotif(`rev-${TODAY}`, 'revision', `${due} revision${due > 1 ? 's' : ''} due today`, 'Clear overdue revisions before starting a new theory block. The 1–3–7–15–30-day ladder protects what you already learned.', 'revision');
     const ph = getPhase();
@@ -276,7 +384,7 @@
     if (d && d.blocks && dayTemplate(TODAY).every(b => d.blocks[b.id]) && dayHours(TODAY) >= totalH * 0.9) pushNotif(`done-${TODAY}`, 'streak', 'Full route complete today', `${hm(dayHours(TODAY))} logged. Close the books, write three lines in the journal, and sleep.`, 'journal');
     const lc = learnedCount();
     [20, 40, 60, 80].forEach(n => { if (lc >= n) pushNotif(`learned-${n}`, 'milestone', `${n} of 81 chapters learned`, 'Keep the PYQ coverage moving with the theory — don’t let coverage run ahead of practice.', 'syllabus'); });
-    if (state.notifications.length === 0) pushNotif('welcome', 'system', 'Your 720/720 command center is ready', 'Start with Today. Everything works offline and saves on this device automatically; use Research for NCERT links, NTA updates and backups.', 'today');
+    if (state.notifications.length === 0) pushNotif('welcome', 'system', 'Your Sakura study plan is ready', 'Open Today for the one lesson to do now. Everything works offline and saves on this device automatically. Approach has the thinking method, solved examples, playbooks and interactive diagrams.', 'today');
   }
   function unreadCount() { return state.notifications.filter(n => !n.read).length; }
   function openNotifications() {
@@ -304,7 +412,7 @@
   }
 
   /* ---------- theme, routing, topbar ---------- */
-  const TABS = { today: 'Today', library: 'Library', plan: 'Plan', syllabus: 'Syllabus', journal: 'Journal', pyq: 'PYQ Lab', playbook: 'Playbook', mocks: 'Mocks', revision: 'Revision', sources: 'Research' };
+  const TABS = { today: 'Today', course: 'Course', approach: 'Approach', library: 'Library', plan: 'Plan', syllabus: 'Syllabus', journal: 'Journal', pyq: 'Practice', playbook: 'Approach', mocks: 'Mocks', revision: 'Revision', sources: 'Research' };
   function applyTheme() {
     document.documentElement.setAttribute('data-theme', state.theme === 'dark' ? 'dark' : 'light');
     const dark = state.theme === 'dark';
@@ -316,7 +424,8 @@
   function navigate(tab) { if (!TABS[tab]) tab = 'today'; if (location.hash === '#' + tab) { closeModal(); refresh(); } else location.hash = tab; }
   function updateTopbar() {
     const tab = currentTab();
-    $$('#mainNav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    const activeTab = tab === 'playbook' ? 'approach' : tab;
+    $$('.rail button[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === activeTab));
     const ct = $('#crumbTab'); if (ct) ct.textContent = TABS[tab];
     const cd = $('#crumbDate'); if (cd) cd.textContent = fmtDate(TODAY);
     const tc = $('#topCount'); if (tc) tc.textContent = daysLeft();
@@ -337,20 +446,23 @@
 
   /* ---------- downloads / backup ---------- */
   function downloadFile(name, content, mime = 'application/json') {
-    // Android WebView bridge saves into the app's Documents folder (blob downloads do not work in WebView).
+    // Android WebView bridge saves into Downloads/Sakura (or the app Download folder on API 26-28) and returns the path.
     if (window.AndroidN720 && typeof window.AndroidN720.saveTextFile === 'function') {
       try {
-        if (window.AndroidN720.saveTextFile(name, String(content), mime) !== false) { toast('Saved ' + name + ' to Downloads/n720'); return; }
-      } catch (e) { /* fall through */ }
+        const res = window.AndroidN720.saveTextFile(name, String(content), mime);
+        if (typeof res === 'string' && res) { toast('Saved to ' + res); return true; }
+        if (res === true) { toast('Saved ' + name); return true; }
+        toast('Could not save ' + name + ' on this device. Open the web app to download it.', 'err'); return false;
+      } catch (e) { toast('Could not save ' + name + ' on this device.', 'err'); return false; }
     }
     const blob = new Blob([content], { type: mime }); const url = URL.createObjectURL(blob);
     const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1500);
+    return true;
   }
   function exportBackup() {
-    const data = Object.assign({}, state, { exportedAt: new Date().toISOString(), app: 'Sakura · NEET 2027 Command Center', appVersion: APP_VERSION });
-    downloadFile(`neet-2027-backup-${TODAY}.json`, JSON.stringify(data, null, 2));
-    toast('Backup downloaded. Keep it safe; restore from Research → Backup.');
+    const data = Object.assign({}, state, { exportedAt: new Date().toISOString(), app: 'Sakura · NEET UG 2027', appVersion: APP_VERSION });
+    if (downloadFile(`sakura-backup-${TODAY}.json`, JSON.stringify(data, null, 2))) toast('Backup saved. Keep it safe; restore from Research → Backup.');
   }
   function saveAppCopy() {
     try {
@@ -359,8 +471,7 @@
       const mr = clone.querySelector('#modalRoot'); if (mr) mr.innerHTML = '';
       const tw = clone.querySelector('#toastWrap'); if (tw) tw.innerHTML = '';
       clone.setAttribute('data-theme', state.theme === 'dark' ? 'dark' : 'light');
-      downloadFile('neet-ug-2027-command-center.html', '<!doctype html>\n' + clone.outerHTML, 'text/html');
-      toast('Fresh app copy downloaded. It opens offline with your data stored separately.');
+      if (downloadFile('sakura-app-shell.html', '<!doctype html>\n' + clone.outerHTML, 'text/html')) toast('App shell saved. It needs the library/ folder beside it for the NCERT books; progress stays in this device’s storage.');
     } catch (e) { toast('Could not create app copy in this browser.', 'err'); }
   }
   function importBackup(file) {
@@ -368,13 +479,11 @@
     reader.onload = () => {
       try {
         const obj = JSON.parse(String(reader.result));
-        if (!obj || typeof obj !== 'object' || (!obj.chapters && !obj.mocks && !obj.sessions)) throw new Error('Not a Command Center backup');
+        if (!obj || typeof obj !== 'object' || (!obj.chapters && !obj.mocks && !obj.sessions && !obj.profile)) throw new Error('Not a Sakura backup');
         confirmDialog('Replace all local data?', 'This will overwrite every chapter status, journal entry, mock, PYQ log and setting on this device with the backup file. Export your current data first if unsure.', 'Import & replace', () => {
-          const keep = { theme: state.theme };
-          state = Object.assign(defaultState(), obj, keep);
-          state.profile = Object.assign(defaultState().profile, obj.profile || {});
-          state.online = Object.assign(defaultState().online, obj.online || {});
-          state.library = normalizeLibrary(obj.library);
+          const keep = state.theme;
+          state = hydrateState(obj);
+          state.theme = keep;
           syncSmartNotifications(); save(); applyTheme(); applyThemeIcons(); refresh(false); toast('Backup restored');
         });
       } catch (e) { toast('Invalid backup file: ' + e.message, 'err'); }
@@ -397,7 +506,7 @@
       if (closer.classList.contains('modal-back') && e.target !== closer) { /* fall through to other actions */ }
       else { e.preventDefault(); closeModal(); return; }
     }
-    const nav = e.target.closest('#mainNav button[data-tab]');
+    const nav = e.target.closest('.rail button[data-tab]');
     if (nav) { e.preventDefault(); navigate(nav.dataset.tab); return; }
     const themeBtn = e.target.closest('#themeBtnRail, #themeBtnTop'); if (themeBtn) { toggleTheme(); return; }
     if (e.target.closest('#printBtn')) { window.print(); return; }
@@ -409,6 +518,7 @@
       if (action === 'open-chapter') { e.preventDefault(); if (window.NEET.openChapter) window.NEET.openChapter(id); return; }
       if (action === 'toggle-year') { e.preventDefault(); e.stopPropagation(); toggleYear(id, actEl.dataset.year); return; }
       if (action === 'review-chapter') { e.preventDefault(); const next = markRevised(id); save(); refresh(); toast(`${byId.get(id).title} revised · next check ${fmtShort(next)}`); return; }
+      if (action === 'mark-learned') { e.preventDefault(); markLearned(id); return; }
       if (action === 'journal-edit') { e.preventDefault(); journalSelected = actEl.dataset.date; navigate('journal'); return; }
       if (action === 'journal-delete') { e.preventDefault(); const date = actEl.dataset.date; confirmDialog('Delete this journal entry?', `The entry for ${fmtDate(date)} will be removed from this device.`, 'Delete entry', () => { delete state.journal[date]; save(); refresh(); toast('Journal entry deleted'); }); return; }
       if (action === 'error-toggle') { e.preventDefault(); const err = state.errors.find(x => x.id === id); if (err) { err.resolved = !err.resolved; save(); refresh(); } return; }
@@ -431,7 +541,16 @@
   function toggleYear(id, year) {
     const c = cs(id), y = String(year); c.years[y] = !c.years[y];
     if (c.years[y] && c.status === 0) { c.status = 1; if (!c.rev.next) { c.rev.stage = 1; c.rev.next = addDays(TODAY, 1); c.rev.last = TODAY; } }
-    syncSmartNotifications(); save(); refresh(); 
+    syncSmartNotifications(); save(); refresh();
+  }
+  function markLearned(id) {
+    const ch = byId.get(id); if (!ch) return;
+    const c = cs(id);
+    if (c.status === 0) c.status = 1;
+    if (!c.rev.next) { c.rev.stage = 1; c.rev.last = TODAY; c.rev.next = addDays(TODAY, 1); }
+    ensurePlanState().doneOn[id] = TODAY;
+    syncSmartNotifications(); save(); refresh();
+    toast(`${ch.title} · learned. Revision check ${fmtShort(c.rev.next)}`);
   }
 
   /* expose internals for view modules */
@@ -439,6 +558,7 @@
     DATA, CHAPTERS, byId, SUBJECTS, STATUS, REV_INTERVALS, APP_VERSION, KEY,
     $, $$, esc, clamp, pct, hm, ic, uid, sortChapters, pad, dstr, parseDate, addDays, daysBetween, fmtDate, fmtShort, weekdayIdx, TODAY,
     get state() { return state; }, set state(v) { state = v; }, save, cs, csPeek, ensureDay, dayTemplate, dayHours, getPhase, daysLeft, learnedCount, weightedMastery, pyqCoverage, pyqCoveredCount, mockStats, study7, readiness, revisionDue, revisionUpcoming, revisionOverdueDays, markRevised, studyStreak, sessionStats, openErrors, journalStreak,
+    planFor: adaptivePlan, planDays: nextPlanDays, planCapacity, notePlanDay, planPool, planPending, planDeadline, markLearned, hydrateState, cs,
     openModal, closeModal, confirmDialog, toast, pushNotif, syncSmartNotifications, unreadCount, openNotifications, timeAgo, updateNotifBadge,
     applyTheme, applyThemeIcons, toggleTheme, currentTab, navigate, updateTopbar, refresh, updateNetStatus,
     downloadFile, exportBackup, saveAppCopy, importBackup, resetAll, toggleYear,
@@ -452,6 +572,8 @@
     sylMode: 'chapters',
     pyq: { subject: 'All', sort: 'avg' },
     pb: { subject: 'All', q: '', tab: 'concepts' },
+    ap: { tab: 'method', subject: 'All', q: '' },
+    plan: { tab: 'roadmap' },
     err: { show: 'open' }
   };
 })();

@@ -24,7 +24,9 @@
   function renderPYQ() {
     const sub = F.pyq.subject;
     const stats = SUBJECTS.map(subjStats);
-    const list = CHAPTERS.filter(c => sub === 'All' || c.subject === sub).slice().sort((a, b) => N.sortChapters(a, b));
+    const hy = N.state.profile.highYieldOnly !== false;
+    const sBand = CHAPTERS.filter(c => c.priority === 'S').length;
+    const list = CHAPTERS.filter(c => (sub === 'All' || c.subject === sub) && (!hy || c.priority === 'S')).slice().sort((a, b) => N.sortChapters(a, b));
     const sessions = N.state.sessions.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '') || String(b.id).localeCompare(String(a.id)));
     const ss = N.sessionStats();
     const totalMin = N.state.sessions.reduce((a, s) => a + (Number(s.minutes) || 0), 0);
@@ -39,7 +41,13 @@
           <h1>Learn the paper’s habits, not just its chapters.</h1>
           <p class="lede">NEET repeats ideas, not exact questions. This board shows where the marks have lived in the last five measured papers, how the paper changed since 2016, and what the longer record can honestly say. Tick a year when you have truly solved that chapter’s questions from that paper.</p>
         </div>
-        <button class="btn" id="pyqPrint">${ic('print')} Print</button>
+        <div class="row wrap" style="justify-content:flex-end">
+          <label class="switch-label" for="pyqHy" title="S-band chapters appeared in every 2022–2026 paper; off shows all 81 chapters">
+            <input class="switch" id="pyqHy" type="checkbox" role="switch" ${hy ? 'checked' : ''}>
+            <span><b>High-yield only</b><span class="switch-sub">S band · ${hy ? sBand + ' of ' + CHAPTERS.length : CHAPTERS.length + ' shown'}</span></span>
+          </label>
+          <button class="btn" id="pyqPrint">${ic('print')} Print</button>
+        </div>
       </div>
 
       <div class="subject-strip">
@@ -53,7 +61,7 @@
 
       <section class="card" style="margin-bottom:18px">
         <div class="card-head">
-          <div><h3>Five-year chapter heatmap</h3><p>Raw question counts per year — click any cell to mark “solved”. Hover for details; use Syllabus for notes and status.</p></div>
+          <div><h3>Five-year chapter heatmap</h3><p>Raw question counts per year${hy ? ' for the ' + list.length + ' S-band chapters (high-yield mode)' : ''} — click any cell to mark “solved”. Hover for details; use Syllabus for notes and status.</p></div>
           <div class="seg" id="pyqSeg" role="tablist" aria-label="Filter heatmap by subject">
             ${['All', ...SUBJECTS].map(s => `<button class="${sub === s ? 'active' : ''}" data-sub="${s}">${s}</button>`).join('')}
           </div>
@@ -61,7 +69,7 @@
         <div class="card-body">
           <div class="row wrap" style="justify-content:space-between;margin-bottom:10px">
             <div class="heat-legend"><span>fewer</span>${[0, 1, 2, 3, 4, 5].map(n => `<span class="heat ${heatCls(n)}" style="border:0">${n === 5 ? '5+' : n}</span>`).join('')}<span>more Qs</span></div>
-            <span class="muted" style="font-size:11.5px">Gold outline = year ticked as solved</span>
+            <span class="muted" style="font-size:12px">Gold outline = year ticked as solved</span>
           </div>
           <div class="table-scroll">
             <table class="data">
@@ -88,7 +96,7 @@
               </tbody>
             </table>
           </div>
-          <p class="muted" style="font-size:11.5px;margin-top:10px;line-height:1.55">*2026 = 21 June 2026 re-examination. Source: Vishnu Smart Info 2022–2026 chapter count (one paper per year), cross-checked with PW, ALLEN, Selfstudys and Unacademy. Raw counts sum to ${rawBySub.map(x => x.s + ' ' + x.raw).join(', ')} (~908) against the stated paper total of 960 (5 × 192); averages per paper do sum cleanly to 45 / 45 / 90, so placement of a single question between chapters may be off. Treat every cell as ±1 question. NTA publishes no official chapter-wise weightage.</p>
+          <p class="muted" style="font-size:12px;margin-top:10px;line-height:1.55">*2026 = 21 June 2026 re-examination. Source: Vishnu Smart Info 2022–2026 chapter count (one paper per year), cross-checked with PW, ALLEN, Selfstudys and Unacademy. Raw counts sum to ${rawBySub.map(x => x.s + ' ' + x.raw).join(', ')} (~908) against the stated paper total of 960 (5 × 192); averages per paper do sum cleanly to 45 / 45 / 90, so placement of a single question between chapters may be off. Treat every cell as ±1 question. NTA publishes no official chapter-wise weightage.</p>
         </div>
       </section>
 
@@ -116,7 +124,7 @@
       </div>
       <div class="row" style="margin-top:12px"><button class="btn primary" data-goto="playbook">Open the full Playbook · ${DATA.repeated.length} repeated concepts + ${DATA.playbooks.length} subject playbooks</button></div>
 
-      <div class="section-title"><h2>Chapter-wise frequency &amp; subtopic lens</h2><p>${list.length} chapters${sub === 'All' ? '' : ' in ' + esc(sub)} ranked by 5-year average. Open a chapter for frequently tested subtopics, lower-frequency syllabus areas and the classic trap.</p></div>
+      <div class="section-title"><h2>Chapter-wise frequency &amp; subtopic lens</h2><p>${list.length} ${hy ? 'S-band ' : ''}chapters${sub === 'All' ? '' : ' in ' + esc(sub)} ranked by 5-year average. Open a chapter for frequently tested subtopics, lower-frequency syllabus areas and the classic trap.</p></div>
       <div class="card"><div class="card-body" style="padding-top:14px">
         ${list.slice().sort((a, b) => b.avg - a.avg).map((c, i) => `<details class="concept">
           <summary>
@@ -160,7 +168,7 @@
             ${sessions.length ? `<div class="table-scroll" style="border:0"><table class="data" style="min-width:520px">
               <thead><tr><th>Date</th><th>Session</th><th class="right">Correct</th><th class="right">Acc.</th><th class="right">Min</th><th></th></tr></thead>
               <tbody>${sessions.slice(0, 40).map(s => `<tr>
-                <td class="mono" style="font-size:11px;white-space:nowrap">${esc(fmtShort(s.date))}</td>
+                <td class="mono" style="font-size:12px;white-space:nowrap">${esc(fmtShort(s.date))}</td>
                 <td><div class="row" style="gap:6px"><span class="subj ${String(s.subject).toLowerCase()}">${esc(s.subject)}</span><span style="font-size:12px">${esc(s.source)}</span></div></td>
                 <td class="right mono">${s.correct}/${s.questions}</td>
                 <td class="right">${accuracyPill(s.correct, s.questions)}</td>
@@ -173,6 +181,11 @@
       </div>`;
 
     $$('#pyqSeg button').forEach(b => b.addEventListener('click', () => { F.pyq.subject = b.dataset.sub; renderPYQ(); }));
+    $('#pyqHy')?.addEventListener('change', e => {
+      N.state.profile.highYieldOnly = e.target.checked;
+      N.save(); renderPYQ();
+      N.toast(e.target.checked ? 'High-yield only: S-band chapters' : 'Showing all 81 chapters');
+    });
     $('#pyqPrint')?.addEventListener('click', () => window.print());
     $$('[data-goto]', $('#view')).forEach(b => b.addEventListener('click', () => N.navigate(b.dataset.goto)));
 

@@ -1,6 +1,6 @@
-# Sakura — NEET UG 2027 Command Center
+# Sakura — NEET UG 2027
 
-Sakura is an offline-first study cockpit for NEET UG 2027: 81-chapter PYQ board, 10 NCERT textbooks in a reader with highlights and sticky notes, 650 flashcards, 150 MCQs, an 18-week question-practice plan, and 8 interactive concept simulators. No account, no server, no CDN — every feature works with the network off.
+Sakura is an offline-first NEET UG 2027 study app built around one guided course. Today names the single lesson to do now; if you miss a day or a chapter it carries over and the remaining lessons are re-spread over the days left (with any overflow marked as stretch instead of piling up). Each lesson opens the offline NCERT pages, the question approach, a quick-recall card, worked examples, interactive diagrams and PYQ practice. Everything works with the network off: 10 NCERT textbooks, 650 flashcards, 150 MCQs, 81-chapter PYQ heatmap, revision ladder and mocks. No account, no server, no CDN.
 
 **Exam target:** 2 May 2027 (NTA indicative date at build time; editable in the app).
 
@@ -9,23 +9,25 @@ Sakura is an offline-first study cockpit for NEET UG 2027: 81-chapter PYQ board,
 | | |
 |---|---|
 | **Web app (installable / works offline)** | https://saizoxo.github.io/ghn720/ |
-| **Android APK (latest CI build)** | https://github.com/saizoxo/ghn720/releases/download/apk-latest/Sakura-debug.apk |
+| **Android APK (latest CI build)** | https://github.com/saizoxo/ghn720/releases/download/apk-latest/Sakura.apk |
 | **Source** | https://github.com/saizoxo/ghn720 |
 
-- **Web:** open the Pages link, then use the browser menu → *Install app* (it is a PWA: the service worker caches the app shell and each library chapter/page as you open it, so it keeps working offline). For a no-install offline copy, *Save page as* → complete webpage — `index.html` needs only the sibling `library/` folder.
-- **Android (launcher name “Sakura”):** open the APK link on the phone, allow *Install unknown apps* for the browser, and install. The file is `Sakura-debug.apk`, a debug-signed build produced by GitHub Actions on every push (min Android 8.0 / API 26). It is large (~115 MB) because all 1,753 NCERT pages are bundled for offline reading.
+- **Web:** open the Pages link, then use the browser menu → *Install app*. It is a PWA: the service worker caches the app shell, the library index and every chapter/page you open, and drops the old cache whenever a new build is deployed. For a no-install offline copy, use Research → *Save app shell* — the saved HTML needs the sibling `library/` folder to open NCERT chapters.
+- **Android (launcher name “Sakura”):** open the APK link on the phone, allow *Install unknown apps* for the browser, and install. The file `Sakura.apk` is a signed release build produced by GitHub Actions on every push (min Android 8.0 / API 26). It uses the same committed signing key each build and an increasing `versionCode`, so a newer APK updates the installed app in place without losing progress. It is large (~115 MB) because all 1,753 NCERT pages are bundled for offline reading.
 
 ## What is inside
 
 | Area | Details |
 |---|---|
-| **Today** | 10-hour daily template, today's blocks, habits, streak and readiness. |
+| **Today** | Action-first: revision due first, then the single next lesson with its approach and a *Start lesson* button. Study blocks, habits, 7-day chart, readiness and other KPIs sit in collapsed *details* panels below. |
+| **Course** | Duolingo-style roadmap of per-subject paths (done / today / next / stretch). Lesson sheet: read NCERT offline → check what is tested and the first move + trap + worked example → reveal a quick-recall card → solve PYQs → mark learned. Opens the interactive diagram, flashcards, Approach and chapter sheet directly. |
 | **Library** | 10 NCERT books (Class 11 & 12, reprint 2026-27), 87 chapter/answer entries, 1,753 page images; search, zoom, bookmarks, mark-finished, highlights (4 colours), sticky notes, make-a-flashcard-from-highlight. |
 | **Flashcards** | **650 cards** — 91 curated, 162 auto focus/trap (2 per chapter), 397 authored deck cards (Physics 140, Chemistry 111, Biology 146; formula + fact cards). Every chapter has at least 7 cards. Spaced repetition (6 boxes, Again/Hard/Good/Easy), custom cards. |
 | **Quiz** | 150 curated MCQs with explanations; practice mode and timed test mode; question palette, review, history, custom questions. |
-| **Plan / Syllabus** | Phase plan, 18-week schedule, all 81 chapters with status, confidence, PYQ year ticks, revision dates. |
+| **Approach** | How to think when stuck: the 4-step question routine, 16 question types each with question analysis, first move, trap and a fully worked solved example; 15 subject playbooks; 20 repeated concepts; 8 interactive Visual Lab diagrams (openable directly from any lesson). |
+| **Plan / Syllabus** | Phase plan, 18-week schedule, High-yield only switch (persisted; ON = 27 S-band chapters, OFF = all 81), chapter table with status, confidence, PYQ year ticks and revision dates. |
 | **PYQ Lab** | 2022–2026 solved-count heatmap, 2016–2026 exam timeline, **10–15 year lens** (what the record can and cannot say), **chapter-wise frequency + subtopic lens** (frequently tested subtopics and lower-frequency areas still in the 2026 syllabus), session log. |
-| **Playbook** | Three sub-tabs: **Concepts & playbooks** (20 repeated concepts + 15 subject playbooks), **Visual Lab** (8 offline simulators: projectile motion, SHM, convex lens ray diagram, photoelectric effect, VSEPR shapes, Punnett square, cardiac cycle/ECG, oxygen–haemoglobin curve), **Practice plan** (phase targets, 18-week question schedule, weekly rhythm, 16 must-practise question types, top-15 priority chapters with frequent vs lower-frequency subtopics, revision ladder, 6 rules). |
+| **Visual Lab** (inside Approach) | 8 offline simulators: projectile motion, SHM, convex lens ray diagram, photoelectric effect, VSEPR shapes, Punnett square, cardiac cycle/ECG, oxygen–haemoglobin curve. Practice plan (phase targets, 18-week schedule, 16 question types, revision ladder) remains available under the legacy playbook data and in Plan. |
 | **Mocks / Revision / Journal** | Full-mock logging out of 720, mistake log with open/resolved states and re-solve dates, daily journal and wins. |
 | **Research** | Sources, evidence caveats, backup export/import, app-copy export, reset. |
 
@@ -33,11 +35,11 @@ Sakura is an offline-first study cockpit for NEET UG 2027: 81-chapter PYQ board,
 
 - Everything is stored **on the device**; nothing is uploaded.
 - **Web:** `localStorage` key `neet27_command_v2` plus a rolling copy `neet27_command_v2_bak`.
-- **Android:** the same JSON is also written to the app's private file `n720-state.json` (write to `.tmp`, then atomic rename) through the `AndroidN720` bridge, and WebView DOM storage is enabled.
-- On boot the app loads the **newest valid copy** of the three (main / backup / native), normalises it, and immediately re-saves. A corrupted or half-written copy is skipped instead of wiping data; pre-envelope saves migrate automatically.
-- **Web offline cache:** `sw.js` pre-caches the app shell, library manifest and search index, and caches each NCERT chapter JSON and page image you open; unopened chapters on the web need one online visit first. The Android APK bundles all pages. Clearing site data removes progress, backups and the cache.
-- **Backup:** Research → *Your data* → Export backup (JSON) and Import backup. On Android exports land in `Downloads/n720`.
-- The only network use is the optional NTA update check and opening external source links in the browser.
+- **Android:** the same JSON is also written to the app's private file `sakura-state.json` (write to `.tmp`, then atomic rename) through the `AndroidN720` bridge, and WebView DOM storage is enabled. Reminders are posted to the Android notification tray (`POST_NOTIFICATIONS` is requested on Android 13+).
+- On boot the app loads the **newest valid copy** of the three (main / backup / native), normalises it, and immediately re-saves. A corrupted or half-written copy is skipped instead of wiping data; legacy saves (including the old object-shaped error log) migrate automatically. The app also asks the browser for persistent storage.
+- **Web offline cache:** `sw.js` pre-caches the app shell, library manifest and search index, caches each NCERT chapter file and page image you open, and refreshes cached library files in the background. Its cache name is stamped with the build ID, so a new deploy activates a fresh cache and deletes old ones. Unopened chapters on the web need one online visit first; the Android APK bundles all pages. Clearing site data removes progress, backups and the cache.
+- **Backup:** Research → *Your data* → Export backup (JSON) and Import backup. On Android exports land in `Downloads/Sakura/` (API 29+) or the app's own `Android/data/com.n720.app/files/Download/Sakura/` folder (API 26–28, shown in the confirmation message).
+- The only network use is the optional NTA update check and opening external source links in the browser. In the Android app the check reads NTA's public API directly; in a plain web browser NTA blocks cross-site reads, so the app explains that and links to the official page instead.
 
 ## Evidence and honesty
 
@@ -61,7 +63,7 @@ python3 -m http.server -d dist 8080    # open http://localhost:8080/
 ```
 
 - **Web deploy:** `.github/workflows/ship.yml` rebuilds `dist/` on every push to `main` and deploys it to GitHub Pages.
-- **APK:** the same workflow copies `dist/` into `android/app/src/main/assets/www/`, builds the debug APK with Gradle, and replaces the `Sakura-debug.apk` asset on the rolling `apk-latest` release.
+- **APK:** the same workflow copies `dist/` into `android/app/src/main/assets/www/`, builds the signed release APK with Gradle (`android/sakura.keystore`, `-PversionCode=${{ github.run_number }}`), and replaces `Sakura.apk` on the rolling `apk-latest` release. Because the signing key is committed, do not reuse it for a public Play Store listing; keep it private to this single-user app.
 
 ## Layout
 
@@ -69,7 +71,7 @@ python3 -m http.server -d dist 8080    # open http://localhost:8080/
 src/
   build.py                 single-file bundler (inlines CSS, data, JS, flashcards, quiz)
   template.html, app.css, data.js
-  js/                      core.js, boot.js, views_*.js (today, plan, syllabus, library, pyq, lab, practice, playbook, ...)
+  js/                      core.js, boot.js, approach_data.js, views_*.js (today/plan, course, approach, syllabus, library, pyq, lab, practice, mocks, revision, journal, sources)
   content/                 quiz_*.json, cards_*.json, deck_*.json (generated)
   tools/                   build_appdata.py, extra_data.py, chapters_enriched.json, gen_decks.py, check_decks.py, decks/*.tsv
   library/                 manifest.js, search.js, data/*.json, img/** (1,753 WebP pages)

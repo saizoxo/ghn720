@@ -27,7 +27,7 @@
     if (!st.status && !st.rev.next) return '<span class="muted">—</span>';
     if (!st.rev.next) return '<span class="muted">Set at Learned</span>';
     if (st.rev.next <= TODAY) return `<span class="due-flag">Due ${fmtShort(st.rev.next)}</span>`;
-    return `<span class="mono" style="font-size:11px;color:var(--muted)">${fmtShort(st.rev.next)}</span>`;
+    return `<span class="mono" style="font-size:12px;color:var(--muted)">${fmtShort(st.rev.next)}</span>`;
   }
 
   function subjectStats() {
@@ -44,9 +44,12 @@
   function renderSyllabus() {
     const f = F.syl;
     const q = f.q.trim().toLowerCase();
+    const hy = N.state.profile.highYieldOnly !== false;
+    const sBand = CHAPTERS.filter(c => c.priority === 'S').length;
     let list = CHAPTERS.filter(c => {
       if (f.subject !== 'All' && c.subject !== f.subject) return false;
-      if (f.prio !== 'All' && c.priority !== f.prio) return false;
+      if (hy && c.priority !== 'S') return false;
+      if (!hy && f.prio !== 'All' && c.priority !== f.prio) return false;
       const st = N.csPeek(c.id);
       if (f.status === 'due') { if (!(st.status > 0 && st.rev.next && st.rev.next <= TODAY)) return false; }
       else if (f.status === 'not') { if (st.status !== 0) return false; }
@@ -77,7 +80,7 @@
         <div>
           <div class="eyebrow">Syllabus tracker · 81 chapters · NMC 2026 syllabus</div>
           <h1>Every chapter, its weight, your status.</h1>
-          <p class="lede">Chapters are ranked S / A / B from five-year average questions. Tick PYQ years when you have genuinely solved that chapter’s questions; set status when you have learned or revised it. The revision ladder starts automatically at “Learned”.</p>
+          <p class="lede">Chapters are ranked S / A / B from five-year average questions. Tick PYQ years when you have genuinely solved that chapter’s questions; set status when you have learned or revised it. The revision ladder starts automatically at “Learned”.<br>${hy ? `<b>High-yield mode is ON:</b> showing only the ${sBand} S-band chapters — each appeared in every 2022–2026 paper (≈3.3 Q/paper). Switch it off to see all ${CHAPTERS.length}.` : `<b>High-yield mode is OFF:</b> showing all ${CHAPTERS.length} chapters. The ${sBand} S-band chapters are the repeatedly tested core.`}</p>
         </div>
         <div class="row wrap">
           <button class="btn" id="sylPrint">${ic('print')} Print</button>
@@ -102,16 +105,20 @@
 
       <div class="filter-bar">
         <div class="search-wrap">${ic('search')}<input id="sylSearch" type="search" placeholder="Search chapters, topics, traps…  (press /)" value="${esc(f.q)}" aria-label="Search chapters"></div>
+        <label class="switch-label" for="sylHy" title="S-band chapters appeared in every 2022–2026 paper; off shows all 81 chapters">
+          <input class="switch" id="sylHy" type="checkbox" role="switch" ${hy ? 'checked' : ''}>
+          <span><b>High-yield only</b><span class="switch-sub">S band · ${hy ? sBand + ' of ' + CHAPTERS.length : CHAPTERS.length + ' shown'}</span></span>
+        </label>
         <select id="sylSubject" aria-label="Filter by subject">
           <option value="All"${f.subject === 'All' ? ' selected' : ''}>All subjects</option>
           ${SUBJECTS.map(s => `<option value="${s}"${f.subject === s ? ' selected' : ''}>${s}</option>`).join('')}
         </select>
-        <select id="sylPrio" aria-label="Filter by priority">
+        ${hy ? '' : `<select id="sylPrio" aria-label="Filter by priority">
           <option value="All"${f.prio === 'All' ? ' selected' : ''}>All priorities</option>
           <option value="S"${f.prio === 'S' ? ' selected' : ''}>S · highest yield</option>
           <option value="A"${f.prio === 'A' ? ' selected' : ''}>A · solid yield</option>
           <option value="B"${f.prio === 'B' ? ' selected' : ''}>B · niche</option>
-        </select>
+        </select>`}
         <select id="sylStatus" aria-label="Filter by status">
           <option value="All"${f.status === 'All' ? ' selected' : ''}>All statuses</option>
           <option value="not"${f.status === 'not' ? ' selected' : ''}>Not started</option>
@@ -157,16 +164,22 @@
                 <td>${revCell(c, st)}</td>
                 <td class="right"><button class="btn xs" data-action="open-chapter" data-id="${c.id}">Open</button></td>
               </tr>`;
-            }).join('') : `<tr><td colspan="10"><div class="empty">${ic('book')}<strong>No chapters match</strong><p>Clear the search or reset the filters.</p></div></td></tr>`}
+            }).join('') : `<tr><td colspan="10"><div class="empty">${ic('book')}<strong>No chapters match</strong><p>${hy ? 'No S-band chapters match. Switch off High-yield only to search all 81.' : 'Clear the search or reset the filters.'}</p></div></td></tr>`}
           </tbody>
         </table>
       </div>
-      <p class="muted" style="font-size:11.5px;margin-top:9px;line-height:1.5">*2026 counts use the 21 June 2026 re-examination. Counts are third-party estimates compiled from one paper per year (Vishnu Smart Info) and cross-checked with PW, ALLEN, Selfstudys and Unacademy — NTA publishes no official chapter-wise weightage. Raw counts do not always sum to the exact paper total; plan with the Avg Q and pool numbers, and treat year cells as a heatmap (±1 question).</p>
+      <p class="muted" style="font-size:12px;margin-top:9px;line-height:1.5">*2026 counts use the 21 June 2026 re-examination. Counts are third-party estimates compiled from one paper per year (Vishnu Smart Info) and cross-checked with PW, ALLEN, Selfstudys and Unacademy — NTA publishes no official chapter-wise weightage. Raw counts do not always sum to the exact paper total; plan with the Avg Q and pool numbers, and treat year cells as a heatmap (±1 question).</p>
     `;
 
     const view = $('#view');
     const search = $('#sylSearch');
     search?.addEventListener('input', () => { F.syl.q = search.value; renderSyllabus(); const s2 = $('#sylSearch'); if (s2) { s2.focus(); s2.setSelectionRange(s2.value.length, s2.value.length); } });
+    $('#sylHy')?.addEventListener('change', e => {
+      N.state.profile.highYieldOnly = e.target.checked;
+      if (e.target.checked) F.syl.prio = 'All';
+      N.save(); renderSyllabus();
+      N.toast(e.target.checked ? 'High-yield only: S-band chapters' : 'Showing all 81 chapters');
+    });
     $('#sylSubject')?.addEventListener('change', e => { F.syl.subject = e.target.value; renderSyllabus(); });
     $('#sylPrio')?.addEventListener('change', e => { F.syl.prio = e.target.value; renderSyllabus(); });
     $('#sylStatus')?.addEventListener('change', e => { F.syl.status = e.target.value; renderSyllabus(); });
@@ -225,7 +238,7 @@
               ${STATUS.map((s, i) => `<button class="${st.status === i ? 'active' : ''}" data-status="${i}">${s}</button>`).join('')}
             </div>
             <div class="row" style="gap:8px">
-              <span class="muted" style="font-size:11.5px">Confidence</span>
+              <span class="muted" style="font-size:12px">Confidence</span>
               <span class="conf-stars" id="chConf">
                 ${[1, 2, 3, 4, 5].map(i => `<button class="${i <= st.conf ? 'on' : ''}" data-conf="${i}" aria-label="Confidence ${i} of 5">${ic('star', 'sm')}</button>`).join('')}
               </span>
@@ -235,7 +248,7 @@
             <span><b>Revision:</b> ${esc(revTxt)} <span class="muted">· stage ${st.rev.stage || 0}/5</span></span>
             <button class="btn sm primary" id="chRevise" ${st.status > 0 || st.rev.next ? '' : 'disabled'}>${ic('check', 'sm')} Mark revised today</button>
           </div>
-          ${st.status === 0 ? '<p class="muted" style="font-size:11.5px;margin-top:6px">Tip: tick any PYQ year below or choose “Learned” to start the revision ladder.</p>' : ''}
+          ${st.status === 0 ? '<p class="muted" style="font-size:12px;margin-top:6px">Tip: tick any PYQ year below or choose “Learned” to start the revision ladder.</p>' : ''}
         </div>
 
         <div class="detail-section">
@@ -243,7 +256,7 @@
           <div class="year-checks">
             ${years.map(y => `<label class="year-check"><input type="checkbox" class="js-yr" data-year="${y}" ${st.years[y] ? 'checked' : ''}><span><b class="mono">${y}</b> · ${c.counts[y]} Q${c.counts[y] === 1 ? '' : 's'}</span></label>`).join('')}
           </div>
-          <p class="muted" style="font-size:11.5px;margin-top:8px">Only tick a year if you have actually solved that year’s questions for this chapter. Older papers (2016–2021) are still useful, but filter out topics removed from the current NMC syllabus.</p>
+          <p class="muted" style="font-size:12px;margin-top:8px">Only tick a year if you have actually solved that year’s questions for this chapter. Older papers (2016–2021) are still useful, but filter out topics removed from the current NMC syllabus.</p>
         </div>
 
         <div class="detail-section">
@@ -254,14 +267,14 @@
           </div>
           <div class="row wrap" style="margin-top:9px;gap:6px">
             ${links.map(b => `<a class="btn xs" href="${ncertUrl(b)}" target="_blank" rel="noopener">${ic('external', 'sm')} NCERT ${esc(b.label)}</a>`).join('')}
-            <span class="muted" style="font-size:11px;align-self:center">Official NCERT pages (need internet).</span>
+            <span class="muted" style="font-size:12px;align-self:center">Official NCERT pages (need internet).</span>
           </div>
         </div>
 
         <div class="detail-section">
           <h4>Your notes & mistakes for this chapter</h4>
           <textarea id="chNotes" rows="3" placeholder="Write the one idea you keep forgetting, the trap you fell for, a mnemonic, or a formula you must recall in 5 seconds…">${esc(st.notes || '')}</textarea>
-          <div class="row" style="margin-top:8px;justify-content:space-between"><span class="muted" style="font-size:11.5px" id="chNoteState">Saved automatically when you click outside the box.</span><button class="btn sm primary" id="chNoteSave">Save note</button></div>
+          <div class="row" style="margin-top:8px;justify-content:space-between"><span class="muted" style="font-size:12px" id="chNoteState">Saved automatically when you click outside the box.</span><button class="btn sm primary" id="chNoteSave">Save note</button></div>
         </div>
       </div>
       <div class="modal-foot">

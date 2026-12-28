@@ -232,9 +232,11 @@
 
   const OUT = { proj: outProj, shm: outShm, lens: outLens, photo: outPhoto, vsepr: outVsepr, punnett: outPunnett, cardiac: outCardiac, o2: outO2 };
 
-  function labHtml() {
-    return `<div class="note-box info" style="margin-bottom:14px"><b>Visual Lab:</b> move the sliders and watch the formula change shape. Each simulation is a high-frequency NEET concept where the marks come from seeing the relation, not memorising the statement. Everything runs offline.</div>
-      <div class="lab-grid" id="labRoot">${SIMS.map(s => `<section class="card lab-card" data-lab-card="${s.id}">
+  function labHtml(onlyId) {
+    const only = onlyId && SIMS.some(s => s.id === onlyId) ? SIMS.filter(s => s.id === onlyId) : null;
+    const list = only || SIMS;
+    return `${only ? `<div class="row wrap" style="margin-bottom:12px"><button class="btn sm" id="labBack">${ic('chev', 'sm flip')} All 8 interactive diagrams</button></div>` : `<div class="note-box info" style="margin-bottom:14px"><b>Visual Lab:</b> move the sliders and watch the formula change shape. Each simulation is a high-frequency NEET concept where the marks come from seeing the relation, not memorising the statement. Everything runs offline.</div>`}
+      <div class="lab-grid${only ? ' lab-single' : ''}" id="labRoot">${list.map(s => `<section class="card lab-card" data-lab-card="${s.id}">
         <div class="card-head"><div><div class="eyebrow">${esc(s.subject)} · interactive</div><h3>${esc(s.title)}</h3></div><span class="tag">${esc(s.chip)}</span></div>
         <div class="card-body">
           <div class="lab-controls">${s.controls}</div>

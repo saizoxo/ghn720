@@ -259,7 +259,7 @@
           <button class="btn" id="bookQuiz">${ic('target', 'sm')} Quiz this subject</button>
         </div>
       </div>
-      <div class="card" style="margin-bottom:16px"><div class="card-body" style="padding:14px 18px"><div class="n-meter meter"><i style="width:${prog * 100}%"></i></div><div class="muted" style="font-size:11.5px;margin-top:6px">${done} of ${chs.length} sections marked finished · ${annotCount(UI.key || '') ? '' : ''}${chs.reduce((a, c) => a + annotCount(c.key), 0)} annotations in this book</div></div></div>
+      <div class="card" style="margin-bottom:16px"><div class="card-body" style="padding:14px 18px"><div class="n-meter meter"><i style="width:${prog * 100}%"></i></div><div class="muted" style="font-size:12px;margin-top:6px">${done} of ${chs.length} sections marked finished · ${annotCount(UI.key || '') ? '' : ''}${chs.reduce((a, c) => a + annotCount(c.key), 0)} annotations in this book</div></div></div>
       <div class="lib-chapters">
         ${chs.map((c, i) => {
           const r = readOf(c.key), p = chapterProgress(c.key), isRead = r.done;
@@ -296,10 +296,24 @@
   }
   N.openLibrary = openChapter;
   N.openNCERTFor = function (chapterId, key) {
-    let keys = key ? [key] : [];
-    if (!keys.length && chapterId) { const m = man().map || {}; keys = m[chapterId] || []; }
-    if (!keys.length) { N.toast('No matching chapter in the current rationalised NCERT. See the Library scope note.', 'err'); return; }
+    let keys = key && chInfo(key) ? [key] : [];
+    if (!keys.length && chapterId) {
+      const m = man().map || {}, all = man().chapters || {};
+      keys = (m[chapterId] || []).filter(k => chInfo(k));
+      if (!keys.length) {
+        // Fallback: a library chapter whose id or title matches the app chapter id/title.
+        const ch = N.byId.get(chapterId);
+        if (ch) { const t = ch.title.toLowerCase(); const hit = Object.keys(all).map(k => chInfo(k)).find(c => c && c.kind === 'ch' && c.title.toLowerCase() === t); if (hit) keys = [hit.key]; }
+      }
+    }
+    if (!keys.length) { N.toast('No matching chapter in the current rationalised NCERT. Open Library to browse the bundled books.', 'err'); return; }
     openChapter(keys[0], 1);
+  };
+  // Deep-link from a lesson to the flashcard deck, pre-filtered to the subject.
+  N.openFlash = function (subject) {
+    UI.mode = 'flash'; UI.flash.tab = 'study'; UI.flash.session = null; UI.flash.subject = SUBJECTS.includes(subject) ? subject : 'All';
+    if (N.currentTab() !== 'library') { N.navigate('library'); return; }
+    paint();
   };
 
   function renderReader() {
@@ -448,7 +462,8 @@
     const bar = $('#hlBar'); if (!bar) return;
     bar.classList.remove('hidden');
     const bw = bar.offsetWidth || 330; const left = clamp(rect.left + rect.width / 2 - bw / 2, 8, Math.max(8, window.innerWidth - bw - 8));
-    let top = rect.top - 54; if (top < 8) top = Math.min(window.innerHeight - 60, rect.bottom + 10);
+    // Prefer below the selection: native Android/WebView handles and the system Copy bar sit above it.
+    let top = rect.bottom + 14; if (top + 48 > window.innerHeight - 8) top = Math.max(8, rect.top - 58);
     bar.style.left = left + 'px'; bar.style.top = Math.max(8, top) + 'px';
   }
   function updateSelBar() {
@@ -500,8 +515,15 @@
   function copySel() {
     if (!sel) return;
     const t = sel.text;
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => N.toast('Copied')).catch(() => N.toast('Copy failed', 'err'));
-    else N.toast('Copy is not available in this browser.', 'err');
+    const legacy = () => {
+      try {
+        const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+        document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove();
+        N.toast(ok ? 'Copied' : 'Copy was blocked — the text stays selected, use the phone’s Copy button.', ok ? '' : 'err');
+      } catch (e) { N.toast('Copy was blocked — the text stays selected, use the phone’s Copy button.', 'err'); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => N.toast('Copied'), legacy);
+    else legacy();
   }
 
   /* ---------- annotation modals ---------- */
@@ -655,7 +677,7 @@
       <div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="tag">Card ${s.idx + 1} of ${s.queue.length}</span><span class="tag">${esc(card.subject)}${card.chapter ? ' · ' + esc(card.chapter) : ''}${card.type ? ' · ' + esc(card.type) : ''}${st ? ' · box ' + st.box : ' · new'}</span></div>
       <div class="n-meter meter" style="margin-bottom:10px"><i style="width:${Math.round(s.idx / s.queue.length * 100)}%"></i></div>
       <div class="flash-card" id="flashCard" tabindex="0" role="button" aria-label="Flip card">
-        <div class="fc-face fc-front"><div class="eyebrow">${f.revealed ? 'Question' : 'Recall the answer'}</div><div class="fc-text">${esc(card.front)}</div>${card.chapterKey && LIB().chapters[card.chapterKey] ? `<div class="muted" style="font-size:11px;margin-top:8px">NCERT: ${esc((chInfo(card.chapterKey) || {}).title || '')}</div>` : ''}</div>
+        <div class="fc-face fc-front"><div class="eyebrow">${f.revealed ? 'Question' : 'Recall the answer'}</div><div class="fc-text">${esc(card.front)}</div>${card.chapterKey && LIB().chapters[card.chapterKey] ? `<div class="muted" style="font-size:12px;margin-top:8px">NCERT: ${esc((chInfo(card.chapterKey) || {}).title || '')}</div>` : ''}</div>
         ${f.revealed ? `<div class="fc-face fc-back"><div class="eyebrow">Answer</div><div class="fc-text">${esc(card.back)}</div></div>` : `<div class="fc-hint muted">Tap or press Space to reveal</div>`}
       </div>
       ${f.revealed ? `<div class="grade-row" id="gradeRow">
@@ -663,7 +685,7 @@
         <button class="grade-btn g1" data-grade="1"><b>Hard</b><small>${gradePreview(card.id, 1)}</small></button>
         <button class="grade-btn g2" data-grade="2"><b>Good</b><small>${gradePreview(card.id, 2)}</small></button>
         <button class="grade-btn g3" data-grade="3"><b>Easy</b><small>${gradePreview(card.id, 3)}</small></button>
-      </div><p class="muted" style="font-size:11.5px;text-align:center;margin-top:8px">Keys: Space reveal · 1 Again · 2 Hard · 3 Good · 4 Easy</p>` : `<button class="btn primary" id="fcReveal" style="width:100%;margin-top:10px">Show answer</button>`}
+      </div><p class="muted" style="font-size:12px;text-align:center;margin-top:8px">Keys: Space reveal · 1 Again · 2 Hard · 3 Good · 4 Easy</p>` : `<button class="btn primary" id="fcReveal" style="width:100%;margin-top:10px">Show answer</button>`}
       <div class="row" style="justify-content:space-between;margin-top:12px"><button class="btn ghost sm" id="fcEnd">End session</button><button class="btn ghost sm" id="fcCardList">All cards</button></div>
     </div>`;
   }
@@ -723,7 +745,7 @@
           <div class="field"><label for="cfSubj">Subject</label><select id="cfSubj"><option${selSubj === 'Physics' ? ' selected' : ''}>Physics</option><option${selSubj === 'Chemistry' ? ' selected' : ''}>Chemistry</option><option${selSubj === 'Biology' ? ' selected' : ''}>Biology</option></select></div>
           <div class="field"><label for="cfCh">Chapter (optional)</label><input type="text" id="cfCh" maxlength="80" value="${esc(p.chapter || '')}" placeholder="e.g. Photosynthesis in Higher Plants"></div>
         </div>
-        ${p.chapterKey ? `<p class="muted" style="font-size:11.5px;margin-top:4px">Linked to your NCERT chapter: ${esc((chInfo(p.chapterKey) || {}).title || '')}.</p>` : ''}
+        ${p.chapterKey ? `<p class="muted" style="font-size:12px;margin-top:4px">Linked to your NCERT chapter: ${esc((chInfo(p.chapterKey) || {}).title || '')}.</p>` : ''}
       </div>
       <div class="modal-foot"><button class="btn" data-close="1">Cancel</button><button class="btn primary" id="cfSave">${editing ? 'Save changes' : 'Add card'}</button></div>`, '');
     const root = $('#modalRoot');

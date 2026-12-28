@@ -67,7 +67,7 @@
         <thead><tr><th>Week</th><th>Dates</th><th>Phase</th><th class="right">Q/day</th><th class="right">Q/week</th><th>What to solve</th><th>Timed work</th><th>Re-solve rule</th></tr></thead>
         <tbody>${PR.schedule.map(s => `<tr class="${s.week === curWeek ? 'is-now' : ''}">
           <td class="num"><b>W${s.week}</b>${s.week === curWeek ? ' <span class="tag grade-A">now</span>' : ''}</td>
-          <td class="mono" style="font-size:11px;white-space:nowrap">${esc(weekRange(s.week))}</td>
+          <td class="mono" style="font-size:12px;white-space:nowrap">${esc(weekRange(s.week))}</td>
           <td style="font-size:12px">${esc(phaseName(s.phase))}</td>
           <td class="right num">${s.perDay}</td>
           <td class="right num">${s.perDay * 6}</td>
@@ -76,7 +76,7 @@
           <td style="font-size:12px">${esc(s.re)}</td>
         </tr>`).join('')}</tbody>
       </table></div></div>
-      <p class="muted" style="font-size:11.5px;margin-top:8px;line-height:1.55">Daily target = new questions + re-solved wrong questions. Sunday mock (180 Q) is additional. If a day slips, do not move the week forward — drop new questions first and keep the 48 h re-solve.</p>
+      <p class="muted" style="font-size:12px;margin-top:8px;line-height:1.55">Daily target = new questions + re-solved wrong questions. Sunday mock (180 Q) is additional. If a day slips, do not move the week forward — drop new questions first and keep the 48 h re-solve.</p>
 
       <div class="section-title"><h2>The weekly rhythm</h2><p>Same seven-day shape each week; only the phase target and chapter list change.</p></div>
       <div class="card" style="overflow:hidden"><div class="chart-wrap"><table class="table">

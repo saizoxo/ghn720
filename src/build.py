@@ -4,7 +4,7 @@
 - library/: static NCERT reader assets (manifest.js, search.js, data/, img/)
 Also writes .nojekyll so dist/ can be published directly with GitHub Pages.
 """
-import os, sys, re, json, glob, shutil
+import os, sys, re, json, glob, shutil, hashlib
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SRC)
@@ -12,9 +12,9 @@ OUT_DIR = os.path.join(ROOT, 'dist')
 OUT = os.path.join(OUT_DIR, 'index.html')
 
 JS_ORDER = [
-    'core.js', 'views_today_plan.js', 'views_syllabus.js', 'views_journal.js',
-    'views_pyq.js', 'views_lab.js', 'views_practice.js', 'views_playbook.js', 'views_mocks.js', 'views_revision.js',
-    'views_library.js', 'views_sources.js', 'boot.js',
+    'core.js', 'approach_data.js', 'views_today_plan.js', 'views_syllabus.js', 'views_journal.js',
+    'views_pyq.js', 'views_lab.js', 'views_practice.js', 'views_playbook.js', 'views_approach.js', 'views_course.js',
+    'views_mocks.js', 'views_revision.js', 'views_library.js', 'views_sources.js', 'boot.js',
 ]
 
 def read(path):
@@ -102,17 +102,25 @@ def main():
         shutil.rmtree(lib_out)
     if os.path.isdir(lib_src):
         shutil.copytree(lib_src, lib_out, ignore=shutil.ignore_patterns('.*', '*.pyc'))
-        with open(os.path.join(lib_out, 'build-meta.json'), 'w', encoding='utf-8') as f:
-            json.dump({'cards': len(payload['cards']), 'quiz': len(payload['quiz'])}, f)
     else:
         print('WARNING: src/library missing; dist/index.html built without NCERT books', file=sys.stderr)
+    build_id = hashlib.sha1(html.encode('utf-8')).hexdigest()[:10]
     web_src = os.path.join(SRC, 'web')
     if os.path.isdir(web_src):
         for name in os.listdir(web_src):
-            if os.path.isfile(os.path.join(web_src, name)):
-                shutil.copy2(os.path.join(web_src, name), os.path.join(OUT_DIR, name))
+            src_path = os.path.join(web_src, name)
+            if not os.path.isfile(src_path):
+                continue
+            if name == 'sw.js':
+                sw = read(src_path).replace('__BUILD_ID__', build_id)
+                with open(os.path.join(OUT_DIR, name), 'w', encoding='utf-8') as f:
+                    f.write(sw)
+            else:
+                shutil.copy2(src_path, os.path.join(OUT_DIR, name))
+    with open(os.path.join(OUT_DIR, 'build-meta.json'), 'w', encoding='utf-8') as f:
+        json.dump({'build': build_id, 'cards': len(payload['cards']), 'quiz': len(payload['quiz'])}, f)
     open(os.path.join(OUT_DIR, '.nojekyll'), 'w').close()
-    print(f'Built {OUT} ({len(html)/1024:.0f} KB)')
+    print(f'Built {OUT} ({len(html)/1024:.0f} KB) build {build_id}')
     print('External URLs in HTML (not loaded on boot):', len(re.findall(r'https?://', html)))
 
 if __name__ == '__main__':

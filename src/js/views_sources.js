@@ -31,7 +31,7 @@
         ${o.examDate ? `<div style="margin-top:5px">NTA API lists exam date: <b>${esc(fmtDate(o.examDate))}</b>${o.examDate !== N.state.profile.targetDate ? ` — your app targets <b>${esc(fmtDate(N.state.profile.targetDate))}</b>. <button class="btn xs" id="useNtaDate" style="margin-left:4px">Use NTA date</button>` : ' (matches your app target)'}</div>` : ''}
         ${o.changed ? '<div style="margin-top:5px"><b>Something changed since your last check.</b> Read it on the official page before changing your plan.</div>' : ''}
       </div>` : ''}
-      <p class="muted" style="font-size:11.5px;line-height:1.5;margin:0">This is the only part of the app that uses the internet, and only when you press the button. The app is offline-first: no account, no tracking, no server, no CDN. If the check fails, nothing is lost. NTA publishes the 2027 bulletin in February 2027; treat the 2 May 2027 date as NTA’s indicative calendar until then.</p>
+      <p class="muted" style="font-size:12px;line-height:1.5;margin:0">This is the only part of the app that uses the internet, and only when you press the button. The app is offline-first: no account, no tracking, no server, no CDN. If the check fails, nothing is lost. NTA publishes the 2027 bulletin in February 2027; treat the 2 May 2027 date as NTA’s indicative calendar until then. The live check works in the Android app; plain browsers block cross-site reads of nta.gov.in, so on the web use the official links below.</p>
     </div>`;
   }
 
@@ -82,7 +82,10 @@
     } catch (e) {
       clearTimeout(timer);
       o.lastCheck = o.lastCheck || new Date().toISOString();
-      o.error = e && e.name === 'AbortError' ? 'request timed out after 14 seconds' : (e && e.message ? e.message : 'network error');
+      const crossSite = (typeof location !== 'undefined') && /^https?:$/.test(location.protocol) && !/(^|\.)nta\.gov\.in$/.test(location.hostname);
+      o.error = e && e.name === 'AbortError' ? 'request timed out after 14 seconds'
+        : crossSite && e && e.name === 'TypeError' ? 'the browser blocks this web page from reading nta.gov.in directly (cross-site request). Open the official NTA page below, or use the Android app where this check runs outside the browser sandbox'
+        : (e && e.message ? e.message : 'network error');
       N.save(); N.toast('Could not reach NTA. Offline features unaffected.', 'err');
       if (N.currentTab() === 'sources') N.refresh(false);
     }
@@ -118,7 +121,7 @@
             <div class="dl-item"><div><div class="dl-name">NTA NEET (UG) 2027 exam page</div><div class="dl-meta">Indicative calendar, bulletin and application links</div></div><a class="btn xs" href="https://www.nta.gov.in/exams/neet/" target="_blank" rel="noopener">${ic('external', 'sm')} Open</a></div>
             <div class="eyebrow" style="margin:14px 0 6px">Question papers · official scans</div>
             ${(dynamic.length ? dynamic : OFFICIAL_PAPERS).map(p => `<div class="dl-item"><div><div class="dl-name">${esc(p.label || p.title)}</div><div class="dl-meta">${esc(String(p.year))} · NTA PDF${p.type && p.type !== 'question_paper' ? ' · ' + esc(p.type) : ''}</div></div><a class="btn xs" href="${esc(p.url)}" target="_blank" rel="noopener">${ic('download', 'sm')} PDF</a></div>`).join('')}
-            <p class="muted" style="font-size:11.5px;margin-top:10px;line-height:1.5">${dynamic.length ? 'List refreshed from NTA’s public papers API on your last check.' : 'Curated from NTA’s public papers repository. Press “Check NTA now” to fetch the live list.'} The 2025–2026 official scans are image-only PDFs; the app’s PYQ Lab tracks chapters and years so you can work through them alongside a printed/coaching question bank.</p>
+            <p class="muted" style="font-size:12px;margin-top:10px;line-height:1.5">${dynamic.length ? 'List refreshed from NTA’s public papers API on your last check.' : 'Curated from NTA’s public papers repository. Press “Check NTA now” to fetch the live list.'} The 2025–2026 official scans are image-only PDFs; the app’s PYQ Lab tracks chapters and years so you can work through them alongside a printed/coaching question bank.</p>
           </div>
         </section>
       </div>
@@ -128,7 +131,7 @@
         <div class="card-body">
           <div class="table-scroll" style="border:0"><table class="data" style="min-width:620px">
             <thead><tr><th>Subject</th><th>Book</th><th>Code</th><th class="right">Official NCERT page</th></tr></thead>
-            <tbody>${(N.NCERT_BOOKS || []).map(b => `<tr><td><span class="subj ${b.subject.toLowerCase()}">${esc(b.subject)}</span></td><td style="font-weight:600">${esc(b.label)}</td><td class="mono" style="font-size:11px;color:var(--muted)">${esc(b.code)}</td><td class="right"><a class="btn xs" href="${esc(N.ncertUrl(b))}" target="_blank" rel="noopener">${ic('external', 'sm')} ncert.nic.in</a></td></tr>`).join('')}</tbody>
+            <tbody>${(N.NCERT_BOOKS || []).map(b => `<tr><td><span class="subj ${b.subject.toLowerCase()}">${esc(b.subject)}</span></td><td style="font-weight:600">${esc(b.label)}</td><td class="mono" style="font-size:12px;color:var(--muted)">${esc(b.code)}</td><td class="right"><a class="btn xs" href="${esc(N.ncertUrl(b))}" target="_blank" rel="noopener">${ic('external', 'sm')} ncert.nic.in</a></td></tr>`).join('')}</tbody>
           </table></div>
           <div class="note-box info" style="margin-top:12px"><b>How to read NCERT for NEET:</b> Biology — every line, every diagram label, every box and every table; the exam is largely a close reading of it. Chemistry — physical chemistry concepts and numericals, inorganic chemistry facts and exceptions, organic chemistry reasoning (NCERT is necessary but not sufficient for reactions). Physics — derivations, solved examples, and back exercises; most NEET numericals are one-step versions of these. In the built-in reader, select any sentence to highlight it or turn it into a flashcard.</div>
         </div>
