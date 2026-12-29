@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Sakura — offline NEET UG 2027 study app: one clear daily plan that adapts when you miss a day or a chapter, how-to approaches for every question type, NCERT library, PYQ heatmap, revision ladder and mocks.">
+<meta name="description" content="Sakura — offline NEET UG 2027 learning app: a unit-by-unit learning path with short interactive lessons, instant feedback, XP, streaks, quests, spaced revision, NCERT library, PYQ practice and mocks.">
 <meta name="theme-color" content="#0d5c55">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -57,6 +57,7 @@
   <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h3v16H6a2 2 0 0 0-2 .5zM9 3h4v16H9zM13 5l4-1 4 15-4 1z"/><path d="M3 21h19"/></symbol>
   <symbol id="i-journal" viewBox="0 0 24 24"><path d="M5 4a2 2 0 0 1 2-2h11v18H7a2 2 0 0 0-2 2z"/><path d="M5 4v18M9 7h6M9 11h6M9 15h4"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
 </svg>
 
@@ -113,9 +114,11 @@
   </div>
 </div>
 <div id="modalRoot"></div>
+<div id="lessonRoot" class="lesson-root" hidden></div>
 <div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
 <script src="library/manifest.js"></script>
 <script>/*__LIBRARY__*/</script>
+<script>/*__LEARN__*/</script>
 <script>/*__DATA__*/</script>
 <script>/*__JS__*/</script>
 </body>

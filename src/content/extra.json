@@ -1,0 +1,222 @@
+{
+  "CHE09": {
+    "lessons": [
+      {
+        "title": "Introduction to Mole",
+        "steps": [
+          { "t": "explain", "eyebrow": "Why the mole exists", "title": "Counting by weighing", "body": "Atoms and molecules are far too small to count one by one, so chemists weigh them. A mole is a fixed count — Avogadro's number — just as a dozen means 12.\n\nOne mole of any substance is the amount that contains 6.022 × 10²³ particles. Its mass in grams is numerically equal to its relative atomic or molecular mass. That bridge between the particle world and the lab balance is the whole point of the mole." },
+          { "t": "ex", "ex": { "type": "mcq", "concept": "Definition of mole", "q": "A mole is defined as the amount of substance that contains as many elementary entities as there are atoms in:", "options": ["12 g of carbon-12 (¹²C)", "1 g of hydrogen gas", "1 L of oxygen gas at STP", "1 g of carbon-12"], "answer": 0, "explain": "One mole is the amount containing 6.022 × 10²³ entities — the number of atoms in exactly 12 g of carbon-12 (¹²C)." } },
+          { "t": "ex", "ex": { "type": "fill", "concept": "Avogadro's number", "q": "Complete the statement.", "sentence": "The number of particles present in one mole of a substance is called ____ number.", "accept": ["Avogadro's", "Avogadro", "Avogadros", "Avogadro's number"], "displayAnswer": "Avogadro's", "explain": "One mole contains 6.022 × 10²³ particles — Avogadro's number (N_A)." } }
+        ]
+      },
+      {
+        "title": "Atomic & Molecular Mass",
+        "steps": [
+          { "t": "explain", "eyebrow": "Mass on the atomic scale", "title": "Atomic mass, molecular mass and formula mass", "body": "Atomic mass is expressed in unified atomic mass units (u): 1 u is exactly 1/12 the mass of one carbon-12 atom.\n\nMolecular mass is the sum of the atomic masses of all atoms in one molecule. For ionic solids there are no discrete molecules, so we add up the ions in the formula unit and call it formula unit mass." },
+          { "t": "ex", "ex": { "type": "numeric", "concept": "Molecular mass", "q": "Calculate the molecular mass of H₂SO₄ in u (H = 1, S = 32, O = 16).", "answer": 98, "tolerance": 0.5, "unit": "u", "explain": "2(1) + 32 + 4(16) = 2 + 32 + 64 = 98 u." } },
+          { "t": "ex", "ex": { "type": "mcq", "concept": "Molecular mass vs molar mass", "q": "The mass of one molecule of a substance expressed in u is its:", "options": ["Molar mass", "Molecular mass", "Equivalent mass", "Electron mass"], "answer": 1, "explain": "Molecular mass is the sum of atomic masses in one molecule, expressed in u. Molar mass is the mass of one mole, expressed in g mol⁻¹." } }
+        ]
+      },
+      {
+        "title": "Avogadro's Number",
+        "steps": [
+          { "t": "explain", "eyebrow": "From moles to particles", "title": "N = n × N_A", "body": "Avogadro's number is N_A = 6.022 × 10²³ mol⁻¹. It converts moles into countable particles (atoms, molecules, ions or electrons):\n\nNumber of particles N = n × N_A, and n = N / N_A.\n\nRead the question carefully: 1 mol of O₂ has N_A molecules but 2 × N_A oxygen atoms." },
+          { "t": "ex", "ex": { "type": "numeric", "concept": "Moles to molecules", "q": "How many molecules are present in 0.5 mol of water? (N_A = 6.022 × 10²³ mol⁻¹) Give your answer as a multiple of 10²³.", "answer": 3.011, "tolerance": 0.01, "unit": "× 10²³", "explain": "N = n × N_A = 0.5 × 6.022 × 10²³ = 3.011 × 10²³ molecules." } },
+          { "t": "ex", "ex": { "type": "assertion", "concept": "Mole counts entities", "assertion": "One mole of oxygen gas (O₂) and one mole of ozone (O₃) contain the same number of molecules.", "reason": "One mole of any substance always contains 6.022 × 10²³ entities.", "answer": 0, "explain": "Both statements are true, and the second is exactly why the first holds. The number of atoms differs (2 N_A vs 3 N_A), but the number of molecules is the same." } }
+        ]
+      },
+      {
+        "title": "Molar Mass",
+        "steps": [
+          { "t": "explain", "eyebrow": "Mass of one mole", "title": "n = m / M", "body": "Molar mass (M) is the mass of one mole of a substance in g mol⁻¹. Numerically it equals the molecular or formula mass.\n\nThe three rearrangements you will use constantly: n = m / M, m = n × M, M = m / n.\n\nFor a gas, molar mass = 2 × vapour density." },
+          { "t": "ex", "ex": { "type": "numeric", "concept": "Mass from moles", "q": "Find the mass of 2 mol of CO₂ (C = 12, O = 16).", "answer": 88, "tolerance": 0.5, "unit": "g", "explain": "M(CO₂) = 12 + 2(16) = 44 g mol⁻¹. m = n × M = 2 × 44 = 88 g." } },
+          { "t": "ex", "ex": { "type": "fill", "concept": "Vapour density", "q": "Complete the relation for a gas.", "sentence": "Molar mass of a gas = 2 × ____.", "accept": ["vapour density", "vapor density", "vd", "its vapour density"], "displayAnswer": "vapour density", "explain": "Vapour density compares the mass of a volume of gas with the same volume of H₂, so molar mass = 2 × vapour density." } }
+        ]
+      },
+      {
+        "title": "Percentage Composition",
+        "steps": [
+          { "t": "explain", "eyebrow": "Mass share of each element", "title": "Percent by mass", "body": "Percentage composition tells you what fraction of a compound's mass comes from each element:\n\n% element = (mass of that element in one mole of compound / molar mass of compound) × 100.\n\nThis is how a fertiliser is checked for nitrogen, an ore for metal, or a compound's empirical formula is found from combustion data." },
+          { "t": "ex", "ex": { "type": "numeric", "concept": "Percentage composition", "q": "Calculate the percentage of oxygen by mass in water (H₂O, H = 1, O = 16).", "answer": 88.89, "tolerance": 0.2, "unit": "%", "explain": "M(H₂O) = 2(1) + 16 = 18. % O = (16 / 18) × 100 = 88.89%." } },
+          { "t": "ex", "ex": { "type": "mcq", "concept": "% composition to empirical formula", "q": "An organic compound contains 40% C, 6.7% H and 53.3% O by mass. Its empirical formula is:", "options": ["CH₂O", "C₂H₄O", "CH₄O", "C₂H₆O"], "answer": 0, "explain": "Divide each % by atomic mass: C = 40/12 = 3.33, H = 6.7/1 = 6.7, O = 53.3/16 = 3.33. Divide by the smallest (3.33): C : H : O = 1 : 2 : 1 → CH₂O." } }
+        ]
+      },
+      {
+        "title": "Empirical & Molecular Formula",
+        "steps": [
+          { "t": "explain", "eyebrow": "Simplest ratio vs actual atoms", "title": "n = molar mass / empirical formula mass", "body": "The empirical formula gives the simplest whole-number ratio of atoms. The molecular formula gives the actual number of atoms in one molecule:\n\nMolecular formula = n × empirical formula, where n = molar mass / empirical formula mass.\n\nCombustion analysis shortcut: moles of C = moles of CO₂ formed; moles of H = 2 × moles of H₂O formed." },
+          { "t": "ex", "ex": { "type": "numeric", "concept": "n factor", "q": "A compound has empirical formula CH₂O (empirical formula mass 30 u) and molar mass 180 g mol⁻¹. Find n.", "answer": 6, "tolerance": 0.01, "explain": "n = molar mass / empirical formula mass = 180 / 30 = 6. The molecular formula is C₆H₁₂O₆." } },
+          { "t": "ex", "ex": { "type": "fill", "concept": "Empirical vs molecular", "q": "Complete the relation.", "sentence": "Molecular formula = n × ____ formula.", "accept": ["empirical", "empirical formula", "the empirical"], "displayAnswer": "empirical", "explain": "The molecular formula is a whole-number multiple (n) of the empirical formula." } }
+        ]
+      },
+      {
+        "title": "Stoichiometry",
+        "steps": [
+          { "t": "explain", "eyebrow": "Balanced equations as recipes", "title": "Mole ratios and percentage yield", "body": "A balanced equation tells you the mole ratio in which substances react. The reliable method is:\n\nbalance the equation → convert the given quantity to moles → use the mole ratio → convert to the unit asked for.\n\nPercentage yield = (actual yield / theoretical yield) × 100." },
+          { "t": "ex", "ex": { "type": "numeric", "concept": "Mole ratio", "q": "For 2H₂ + O₂ → 2H₂O, how many moles of H₂O form from 4 mol H₂ with excess O₂?", "answer": 4, "tolerance": 0.01, "unit": "mol", "explain": "H₂ : H₂O = 2 : 2 = 1 : 1, so 4 mol H₂ produces 4 mol H₂O." } },
+          { "t": "ex", "ex": { "type": "numeric", "concept": "Percentage yield", "q": "The theoretical yield of a reaction is 50 g and the actual yield is 40 g. What is the percentage yield?", "answer": 80, "tolerance": 0.5, "unit": "%", "explain": "% yield = (actual / theoretical) × 100 = (40 / 50) × 100 = 80%." } }
+        ]
+      },
+      {
+        "title": "Limiting Reagent",
+        "steps": [
+          { "t": "explain", "eyebrow": "Which reactant runs out first", "title": "Divide moles by coefficients", "body": "When two reactants are given, the limiting reagent is the one consumed first; the other is in excess.\n\nMethod: convert both to moles, divide each by its coefficient in the balanced equation. The smallest quotient is the limiting reagent. Product amount = moles of limiting reagent × stoichiometric ratio.\n\nNever decide the limiting reagent by comparing masses alone — compare moles per coefficient." },
+          { "t": "ex", "ex": { "type": "numeric", "concept": "Identifying the limiting reagent", "q": "For 2H₂ + O₂ → 2H₂O, 4 mol H₂ reacts with 1 mol O₂. How many moles of H₂O form?", "answer": 2, "tolerance": 0.01, "unit": "mol", "explain": "H₂: 4/2 = 2; O₂: 1/1 = 1. O₂ gives the smaller quotient, so O₂ is limiting. H₂O formed = 2 × 1 = 2 mol." } },
+          { "t": "ex", "ex": { "type": "mcq", "concept": "Limiting reagent calculation", "q": "In the reaction A + 2B → C, 3 mol of A is mixed with 4 mol of B. Which is limiting and how many moles of C form?", "options": ["A; 3 mol", "B; 2 mol", "A; 1.5 mol", "B; 4 mol"], "answer": 1, "explain": "A: 3/1 = 3; B: 4/2 = 2. B gives the smaller quotient, so B is limiting. Moles of C = 1 × 2 = 2 mol." } }
+        ]
+      },
+      {
+        "title": "Concentration Terms",
+        "steps": [
+          { "t": "explain", "eyebrow": "How strong is the solution", "title": "Molarity, molality, mole fraction, mass % and normality", "body": "Molarity (M) = moles of solute / litres of solution — changes with temperature because volume does.\nMolality (m) = moles of solute / kilograms of solvent — does not change with temperature.\nMole fraction x_A = n_A / (n_A + n_B); mass % = (mass solute / mass solution) × 100; ppm = (mass solute / mass solution) × 10⁶.\nNormality = molarity × n-factor. Dilution: M₁V₁ = M₂V₂. Interconversion: M = (10 × %w/w × density) / molar mass of solute." },
+          { "t": "ex", "ex": { "type": "numeric", "concept": "Molarity", "q": "Calculate the molarity of a solution containing 5.85 g NaCl in 500 mL of solution (M(NaCl) = 58.5 g mol⁻¹).", "answer": 0.2, "tolerance": 0.005, "unit": "M", "explain": "Moles NaCl = 5.85 / 58.5 = 0.1 mol. Volume = 0.5 L. Molarity = 0.1 / 0.5 = 0.2 M." } },
+          { "t": "ex", "ex": { "type": "assertion", "concept": "Molarity vs molality", "assertion": "Molarity changes with temperature whereas molality does not.", "reason": "Molarity is defined per litre of solution, whose volume expands on heating, while molality is defined per kilogram of solvent.", "answer": 0, "explain": "Both are true and the reason explains it: solution volume depends on temperature, solvent mass does not." } },
+          { "t": "ex", "ex": { "type": "fill", "concept": "Molality definition", "q": "Complete the definition.", "sentence": "Molality is the number of moles of solute dissolved per ____ of solvent.", "accept": ["kg", "kilogram", "kilograms", "1 kg"], "displayAnswer": "kg", "explain": "Molality = moles of solute / mass of solvent in kg. Unlike molarity, it uses solvent mass, not solution volume." } }
+        ]
+      },
+      {
+        "title": "Mixed Problem Solving",
+        "steps": [
+          { "t": "explain", "eyebrow": "Putting it all together", "title": "A repeatable attack plan", "body": "Read the question, list what is given, and convert everything to moles. Write the balanced equation if a reaction occurs, find the limiting reagent when two amounts are given, then convert the answer to the unit asked for.\n\nAt STP (0 °C, 1 bar), one mole of an ideal gas occupies 22.7 L. At 0 °C and 1 atm it occupies 22.4 L — use the condition stated in the question." },
+          { "t": "ex", "ex": { "type": "numeric", "concept": "Mass-mass stoichiometry", "q": "How many grams of CO₂ are produced when 10 g of CaCO₃ decomposes completely? (CaCO₃ → CaO + CO₂; Ca = 40, C = 12, O = 16)", "answer": 4.4, "tolerance": 0.15, "unit": "g", "explain": "M(CaCO₃) = 100 g mol⁻¹ → 10/100 = 0.1 mol. Ratio CaCO₃ : CO₂ = 1 : 1 → 0.1 mol CO₂. M(CO₂) = 44 → 0.1 × 44 = 4.4 g." } },
+          { "t": "ex", "ex": { "type": "mcq", "concept": "Mass stoichiometry", "q": "What mass of oxygen is required to completely burn 12 g of carbon? (C + O₂ → CO₂; C = 12, O = 16)", "options": ["16 g", "24 g", "32 g", "44 g"], "answer": 2, "explain": "12 g C = 1 mol C. The equation requires 1 mol O₂ per mol C, and M(O₂) = 32 g mol⁻¹, so 32 g of oxygen is needed." } },
+          { "t": "ex", "ex": { "type": "assertion", "concept": "Avogadro's law", "assertion": "Equal volumes of all gases at the same temperature and pressure contain the same number of molecules.", "reason": "At STP (0 °C and 1 bar), one mole of an ideal gas occupies 22.7 L.", "answer": 1, "explain": "Both statements are true, but the second is a consequence at a specific condition, not the reason for Avogadro's law. Avogadro's law itself gives the equal-number-of-molecules result." } },
+          { "t": "ex", "ex": { "type": "fill", "concept": "Molar volume at STP", "q": "Complete the value at the stated condition.", "sentence": "At STP (0 °C and 1 bar), one mole of an ideal gas occupies ____ L.", "accept": ["22.7", "22.71", "22.7 L"], "displayAnswer": "22.7", "explain": "At 0 °C and 1 bar, molar volume is 22.7 L. At 0 °C and 1 atm it is 22.4 L." } }
+        ]
+      }
+    ]
+  },
+  "PHY01": {
+    "numeric": [
+      { "q": "A 2 μF capacitor is charged to 100 V. Find the energy stored in the capacitor (in mJ).", "answer": 10, "tolerance": 0.05, "unit": "mJ", "explain": "U = ½CV² = ½ × 2×10⁻⁶ × 100² = 0.01 J = 10 mJ.", "concept": "Energy stored in a capacitor", "diff": "moderate" }
+    ],
+    "assertion": [
+      { "assertion": "The electric field inside a conductor in electrostatic equilibrium is zero.", "reason": "Free charges in a conductor redistribute on its surface until they cancel the external field inside.", "answer": 0, "explain": "Both are true and the redistribution of free charges is exactly what makes the net field inside zero.", "concept": "Conductors in electrostatics" }
+    ]
+  },
+  "PHY02": {
+    "numeric": [
+      { "q": "Two resistors of 6 Ω and 3 Ω are connected in parallel. Find the equivalent resistance (in Ω).", "answer": 2, "tolerance": 0.01, "unit": "Ω", "explain": "1/R = 1/6 + 1/3 = 3/6 = 1/2, so R = 2 Ω.", "concept": "Parallel resistors", "diff": "easy" },
+      { "q": "A 12 V battery drives 2 A through a resistor. Find its resistance (in Ω).", "answer": 6, "tolerance": 0.01, "unit": "Ω", "explain": "R = V/I = 12/2 = 6 Ω.", "concept": "Ohm's law", "diff": "easy" }
+    ],
+    "assertion": [
+      { "assertion": "An ammeter is connected in series and a voltmeter in parallel with a circuit element.", "reason": "An ideal ammeter has very low resistance and an ideal voltmeter has very high resistance.", "answer": 0, "explain": "Both are true and the resistance values are exactly why they are connected that way: the ammeter should not drop voltage, and the voltmeter should not draw current.", "concept": "Measuring instruments" }
+    ]
+  },
+  "PHY03": {
+    "numeric": [
+      { "q": "A body travels 100 m in 10 s. Find its average speed (in m/s).", "answer": 10, "tolerance": 0.01, "unit": "m/s", "explain": "Average speed = total distance / total time = 100/10 = 10 m/s.", "concept": "Average speed", "diff": "easy" }
+    ],
+    "assertion": [
+      { "assertion": "Two physical quantities can be added only if they have the same dimensions.", "reason": "Adding quantities with different dimensions has no physical meaning.", "answer": 0, "explain": "Both are true and the reason is the justification for dimensional consistency in equations.", "concept": "Dimensional consistency" }
+    ]
+  },
+  "PHY04": {
+    "numeric": [
+      { "q": "A transistor has current gain β = 100 and base current 20 μA. Find the collector current (in mA).", "answer": 2, "tolerance": 0.01, "unit": "mA", "explain": "I_C = β I_B = 100 × 20 μA = 2000 μA = 2 mA.", "concept": "Transistor current gain", "diff": "moderate" }
+    ]
+  },
+  "PHY05": {
+    "numeric": [
+      { "q": "A solid sphere of mass 2 kg and radius 0.5 m rotates about a diameter. Find its moment of inertia (in kg m²). (I = 2/5 MR²)", "answer": 0.2, "tolerance": 0.005, "unit": "kg m²", "explain": "I = (2/5) × 2 × (0.5)² = 0.4 × 0.25 = 0.2 kg m².", "concept": "Moment of inertia of a sphere", "diff": "moderate" }
+    ]
+  },
+  "PHY06": {
+    "numeric": [
+      { "q": "A photon has energy 3.1 eV. Find its wavelength in nm (hc = 1240 eV·nm).", "answer": 400, "tolerance": 2, "unit": "nm", "explain": "E = hc/λ, so λ = hc/E = 1240 / 3.1 = 400 nm.", "concept": "Photon energy and wavelength", "diff": "easy" }
+    ]
+  },
+  "PHY07": {
+    "numeric": [
+      { "q": "A long straight wire carries 10 A. Find the magnetic field at 0.10 m from it (μ₀/2π = 2×10⁻⁷ T m A⁻¹), in μT.", "answer": 20, "tolerance": 0.5, "unit": "μT", "explain": "B = (μ₀/2π)(I/r) = 2×10⁻⁷ × 10/0.10 = 2×10⁻⁵ T = 20 μT.", "concept": "Field due to a straight current", "diff": "easy" }
+    ]
+  },
+  "PHY08": {
+    "numeric": [
+      { "q": "An object is 30 cm from a concave mirror of focal length 15 cm. Find the image distance in cm (with sign; real side negative).", "answer": -30, "tolerance": 0.5, "unit": "cm", "explain": "1/v = 1/f − 1/u = 1/(−15) − 1/(−30) = −1/30, so v = −30 cm (real, inverted, same size).", "concept": "Mirror formula", "diff": "moderate" }
+    ]
+  },
+  "CHE02": {
+    "assertion": [
+      { "assertion": "Aldehydes are generally more reactive than ketones towards nucleophilic addition.", "reason": "A ketone carbonyl carbon is less electrophilic because of two electron-donating alkyl groups and greater steric hindrance.", "answer": 0, "explain": "Both are true and the electronic plus steric effects of two alkyl groups explain the lower reactivity of ketones.", "concept": "Reactivity of carbonyl compounds" }
+    ]
+  },
+  "CHE03": {
+    "assertion": [
+      { "assertion": "The stability order of carbocations is tertiary > secondary > primary.", "reason": "Alkyl groups stabilise carbocations through the +I effect and hyperconjugation.", "answer": 0, "explain": "Both are true and alkyl stabilisation by +I and hyperconjugation is the reason for the stability order.", "concept": "Carbocation stability" }
+    ]
+  },
+  "CHE04": {
+    "numeric": [
+      { "q": "How many electron pairs (bond pairs + lone pairs) are present in the valence shell of oxygen in an H₂O molecule?", "answer": 4, "tolerance": 0.01, "unit": "pairs", "explain": "Oxygen has 2 bond pairs and 2 lone pairs = 4 electron pairs, giving an AX₂E₂ bent shape.", "concept": "VSEPR counting", "diff": "easy" }
+    ],
+    "assertion": [
+      { "assertion": "H₂O is bent while CO₂ is linear.", "reason": "In H₂O lone pairs on oxygen repel bonding pairs, whereas in CO₂ the two electron domains on carbon are both bonding regions.", "answer": 0, "explain": "Both are true. VSEPR: H₂O is AX₂E₂ (bent) and CO₂ is AX₂ (linear).", "concept": "VSEPR shapes" }
+    ]
+  },
+  "CHE05": {
+    "assertion": [
+      { "assertion": "Zinc is not regarded as a typical transition element.", "reason": "In its ground state zinc has a completely filled 3d¹⁰ configuration, and Zn²⁺ also has 3d¹⁰.", "answer": 0, "explain": "Both are true and the fully filled d subshell is exactly why zinc lacks the typical transition-metal properties.", "concept": "Transition element definition" }
+    ]
+  },
+  "CHE06": {
+    "numeric": [
+      { "q": "For a reaction, ΔH = +30 kJ mol⁻¹ and ΔS = +100 J K⁻¹ mol⁻¹. Find the minimum temperature (in K) at which it becomes spontaneous (ΔG = 0).", "answer": 300, "tolerance": 0.5, "unit": "K", "explain": "T = ΔH/ΔS = 30000 J mol⁻¹ / 100 J K⁻¹ mol⁻¹ = 300 K. Above 300 K, ΔG becomes negative.", "concept": "Gibbs energy and spontaneity", "diff": "moderate" }
+    ]
+  },
+  "CHE10": {
+    "numeric": [
+      { "q": "What is the pH of a 0.001 M HCl solution at 25 °C?", "answer": 3, "tolerance": 0.01, "explain": "HCl is a strong acid: [H⁺] = 10⁻³ M, so pH = −log(10⁻³) = 3.", "concept": "pH of strong acids", "diff": "easy" }
+    ]
+  },
+  "CHE11": {
+    "numeric": [
+      { "q": "A first-order reaction has rate constant k = 0.693 min⁻¹. Find its half-life in minutes.", "answer": 1, "tolerance": 0.01, "unit": "min", "explain": "For first order, t₁/₂ = 0.693 / k = 0.693 / 0.693 = 1 min.", "concept": "First-order half-life", "diff": "easy" }
+    ]
+  },
+  "CHE12": {
+    "numeric": [
+      { "q": "A solution contains 0.5 mol of solute dissolved in 250 g of solvent. Find its molality (in mol kg⁻¹).", "answer": 2, "tolerance": 0.01, "unit": "mol kg⁻¹", "explain": "Mass of solvent = 0.25 kg; molality = 0.5 / 0.25 = 2 mol kg⁻¹.", "concept": "Molality", "diff": "easy" }
+    ]
+  },
+  "CHE15": {
+    "assertion": [
+      { "assertion": "Atomic radius decreases across a period and increases down a group.", "reason": "Effective nuclear charge increases across a period while a new shell is added down a group.", "answer": 0, "explain": "Both are true and both trends follow directly from these two effects.", "concept": "Periodic trends in atomic radius" }
+    ]
+  },
+  "CHE16": {
+    "numeric": [
+      { "q": "A cell has E°cell = 1.10 V and 2 electrons are transferred per reaction. Find ΔG° in kJ mol⁻¹ (F = 96500 C mol⁻¹).", "answer": -212.3, "tolerance": 1, "unit": "kJ mol⁻¹", "explain": "ΔG° = −nFE° = −2 × 96500 × 1.10 = −212300 J mol⁻¹ = −212.3 kJ mol⁻¹.", "concept": "Cell potential and Gibbs energy", "diff": "moderate" }
+    ]
+  },
+  "CHE17": {
+    "numeric": [
+      { "q": "Find the number of unpaired electrons in Fe³⁺ (Z = 26).", "answer": 5, "tolerance": 0.01, "explain": "Fe is [Ar] 3d⁶ 4s²; Fe³⁺ is [Ar] 3d⁵, which has 5 unpaired electrons by Hund's rule.", "concept": "Electronic configuration of ions", "diff": "moderate" }
+    ]
+  },
+  "CHE19": {
+    "numeric": [
+      { "q": "Find the oxidation number of chromium in K₂Cr₂O₇.", "answer": 6, "tolerance": 0.01, "explain": "2(+1) + 2x + 7(−2) = 0 → 2x = 12 → x = +6.", "concept": "Oxidation number", "diff": "easy" }
+    ]
+  },
+  "BIO01": {
+    "assertion": [
+      { "assertion": "DNA replication is semiconservative.", "reason": "Each daughter DNA molecule retains one parental strand and one newly synthesised strand.", "answer": 0, "explain": "Both are true and the second statement is the definition of semiconservative replication.", "concept": "Semiconservative replication" }
+    ]
+  },
+  "BIO06": {
+    "numeric": [
+      { "q": "In the cross Aa × Aa, what percentage of offspring show the dominant phenotype?", "answer": 75, "tolerance": 0.1, "unit": "%", "explain": "Genotypes are 1 AA : 2 Aa : 1 aa, so 3 out of 4 (75%) show the dominant phenotype.", "concept": "Monohybrid cross", "diff": "easy" }
+    ]
+  },
+  "BIO07": {
+    "numeric": [
+      { "q": "How many peptide bonds are present in a tripeptide?", "answer": 2, "tolerance": 0.01, "explain": "A tripeptide has three amino acid residues joined by two peptide bonds.", "concept": "Peptide bonds", "diff": "easy" }
+    ]
+  },
+  "BIO12": {
+    "assertion": [
+      { "assertion": "C4 plants are more efficient than C3 plants at high temperatures and high light intensity.", "reason": "C4 plants concentrate CO₂ around RuBisCO using PEP carboxylase, reducing photorespiration.", "answer": 0, "explain": "Both are true and the CO₂-concentrating mechanism is the reason for the advantage under hot, bright conditions.", "concept": "C4 pathway" }
+    ]
+  }
+}

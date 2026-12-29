@@ -63,11 +63,58 @@
     out.missedDays = Number(out.missedDays) || 0; out.lastGap = Number(out.lastGap) || 0;
     return out;
   }
+  function defaultLearn() {
+    return {
+      xp: 0, dailyGoal: 60, lessons: {}, chapters: {}, srs: {}, activity: {}, quests: {}, achievements: {},
+      streak: { current: 0, longest: 0, last: null }, recent: []
+    };
+  }
+  function normalizeLearn(l) {
+    const d = defaultLearn();
+    if (!l || typeof l !== 'object' || Array.isArray(l)) return d;
+    const out = Object.assign(d, l);
+    ['lessons', 'chapters', 'srs', 'activity', 'quests', 'achievements'].forEach(k => { if (!out[k] || typeof out[k] !== 'object' || Array.isArray(out[k])) out[k] = {}; });
+    out.xp = Math.max(0, Number(out.xp) || 0);
+    out.dailyGoal = clamp(Number(out.dailyGoal) || 60, 20, 300);
+    if (!Array.isArray(out.recent)) out.recent = [];
+    if (!out.streak || typeof out.streak !== 'object') out.streak = { current: 0, longest: 0, last: null };
+    out.streak.current = Math.max(0, Number(out.streak.current) || 0);
+    out.streak.longest = Math.max(out.streak.current, Number(out.streak.longest) || 0);
+    Object.keys(out.srs).forEach(id => {
+      const it = out.srs[id]; if (!it || typeof it !== 'object') { delete out.srs[id]; return; }
+      it.box = clamp(Number(it.box) || 0, 0, 5);
+      it.seen = Number(it.seen) || 0; it.right = Number(it.right) || 0; it.wrong = Number(it.wrong) || 0;
+    });
+    Object.keys(out.activity).forEach(date => { const a = out.activity[date]; if (!a || typeof a !== 'object') out.activity[date] = {}; });
+    Object.keys(out.quests).forEach(date => { const q = out.quests[date]; if (!q || typeof q !== 'object') out.quests[date] = { claimed: [] }; if (!Array.isArray(q.claimed)) q.claimed = []; });
+    return out;
+  }
+  function defaultTimer() {
+    return { mode: 'pomodoro', running: false, startedAt: null, endsAt: null, elapsedMs: 0, workMin: 25, breakMin: 5, countMin: 30, phase: 'work', round: 0, label: '', subject: 'All', chapterId: '' };
+  }
+  function normalizeTimer(t) {
+    const d = defaultTimer();
+    if (!t || typeof t !== 'object' || Array.isArray(t)) return d;
+    const out = Object.assign(d, t);
+    if (['pomodoro', 'stopwatch', 'countdown'].indexOf(out.mode) < 0) out.mode = 'pomodoro';
+    if (['work', 'break'].indexOf(out.phase) < 0) out.phase = 'work';
+    out.workMin = clamp(Number(out.workMin) || 25, 5, 90);
+    out.breakMin = clamp(Number(out.breakMin) || 5, 1, 30);
+    out.countMin = clamp(Number(out.countMin) || 30, 5, 180);
+    out.elapsedMs = Math.max(0, Number(out.elapsedMs) || 0);
+    out.round = Math.max(0, Number(out.round) || 0);
+    out.running = !!out.running;
+    out.startedAt = Number(out.startedAt) || null;
+    out.endsAt = Number(out.endsAt) || null;
+    out.subject = out.subject || 'All'; out.label = out.label || ''; out.chapterId = out.chapterId || '';
+    return out;
+  }
   function defaultState() {
     return {
       version: 2, profile: { name: '', targetDate: DATA.meta.targetDate, dailyGoal: 10, goalScore: 720, highYieldOnly: true },
       theme: 'light', chapters: {}, days: {}, sessions: [], mocks: [], errors: [], journal: {}, plan: defaultPlan(),
       library: defaultLibrary(),
+      learn: defaultLearn(), timer: defaultTimer(), focusSessions: [],
       notifications: [], online: { lastCheck: null, summary: '', ntaTitle: '', status: '', statusText: '', examDate: null, papers: [], knownPaperUrls: [], examFingerprint: null, error: '' }
     };
   }
@@ -101,6 +148,9 @@
     s.online = Object.assign(base.online, parsed.online || {});
     s.library = normalizeLibrary(parsed.library);
     s.plan = normalizePlan(parsed.plan);
+    s.learn = normalizeLearn(parsed.learn);
+    s.timer = normalizeTimer(parsed.timer);
+    if (!Array.isArray(s.focusSessions)) s.focusSessions = [];
     ['chapters', 'days', 'journal'].forEach(k => { if (!s[k] || typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = {}; });
     // v1 bug: errors was object-coerced on boot. Heal legacy {} / object maps back to an array.
     if (!Array.isArray(s.errors)) s.errors = s.errors && typeof s.errors === 'object' ? Object.values(s.errors).filter(e => e && typeof e === 'object' && e.topic) : [];

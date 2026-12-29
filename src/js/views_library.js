@@ -763,7 +763,7 @@
   /* ============================================================
      QUIZ
      ============================================================ */
-  function builtinQuiz() { return Array.isArray(window.NCERT_QUIZ) ? window.NCERT_QUIZ : []; }
+  function builtinQuiz() { const base = Array.isArray(window.NCERT_QUIZ) ? window.NCERT_QUIZ : []; return base.concat(Array.isArray(window.SAKURA_BANK_QUIZ) ? window.SAKURA_BANK_QUIZ : []); }
   function customQuiz() { return state().customQuiz; }
   function allQuestions() { return builtinQuiz().concat(customQuiz()); }
   function stopQuizTimer() { if (quizTimer) { clearInterval(quizTimer); quizTimer = null; } }
@@ -781,7 +781,7 @@
     $('#view').innerHTML = `
       <div class="lib-crumb"><button class="btn ghost sm" id="qzBack">${ic('chev', 'sm flip')} Library</button><span class="sep">/</span><span>Quiz</span></div>
       <div class="page-head">
-        <div><div class="eyebrow">MCQ practice · NEET pattern</div><h1>Quiz</h1><p class="lede">${allQuestions().length} single-correct questions (${builtinQuiz().length} curated + ${customs.length} yours), with verified answers and explanations. Practice mode teaches immediately; Test mode hides feedback until you submit.</p></div>
+        <div><div class="eyebrow">MCQ practice · NEET pattern</div><h1>Quiz</h1><p class="lede">${allQuestions().length} single-correct questions (${builtinQuiz().length} curated + ${customs.length} yours), with answers and explanations. Wrong answers in practice are saved to smart revision. Practice mode teaches immediately; Test mode hides feedback until you submit.</p></div>
         <div class="row" style="gap:8px"><button class="btn" id="qzCardsBtn">${ic('star', 'sm')} Flashcards</button><button class="btn" id="qzAdd">${ic('plus', 'sm')} Add question</button></div>
       </div>
       <div class="grid cols-2" style="align-items:start">
@@ -893,6 +893,18 @@
     const secs = Math.max(1, Math.round((Date.now() - run.startedAt) / 1000));
     const attempt = { id: N.uid('att'), date: TODAY, at: new Date().toISOString(), subject: q.subject, mode: run.mode, total, correct, seconds: secs };
     state().quiz.attempts.push(attempt); if (state().quiz.attempts.length > 100) state().quiz.attempts = state().quiz.attempts.slice(-100);
+    // Feed every answer into the learning engine so quests count it and misses enter smart revision.
+    if (N.learn && N.learn.recordAnswer) {
+      run.questions.forEach((item, i) => {
+        if (run.answers[i] == null) return; // unanswered questions are not mistakes
+        const chId = N.resolveChapterTitle ? N.resolveChapterTitle(item.chapter || '', item.subject) : null;
+        N.learn.recordAnswer({
+          id: 'quiz:' + String(item.id || ('q:' + String(item.question || '').slice(0, 64))), ch: chId, subject: item.subject, type: 'mcq',
+          concept: item.chapter || item.subject || 'Quiz practice', q: item.question,
+          options: item.options, answer: item.answer, explain: item.explanation || ''
+        }, run.answers[i] === item.answer, 'quiz');
+      });
+    }
     N.save();
     q.result = { run, attempt };
     q.stage = 'result'; paint();

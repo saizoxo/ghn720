@@ -23,12 +23,14 @@
     $('#view').innerHTML = `
       <div class="page-head">
         <div>
-          <div class="eyebrow">Revision & error log · 1 · 3 · 7 · 15 · 30 · 45 days</div>
+          <div class="eyebrow">Revision & error log · spaced repetition + 1 · 3 · 7 · 15 · 30 · 45 days</div>
           <h1>What you revise is what you keep.</h1>
-          <p class="lede">Marking a chapter “Learned” starts a spaced ladder. Every time you revise it, the interval grows. The error log is where marks are actually recovered: one wrong question, one missing idea, one fix — then re-solve it in 48 hours.</p>
+          <p class="lede">Wrong answers from lessons, chapter tests and quizzes are saved automatically and rescheduled by how well you recalled them. The chapter ladder and the error log sit below: one wrong question, one missing idea, one fix — then re-solve it in 48 hours.</p>
         </div>
         <button class="btn" id="revPrint">${ic('print')} Print</button>
       </div>
+
+      ${N.smartRevisionHtml ? N.smartRevisionHtml() : ''}
 
       <div class="grid cols-4" style="margin-bottom:16px">
         <div class="card kpi"><div class="k-label"><span>Revision due now</span><span>today or overdue</span></div><div class="k-value" style="color:${due.length ? 'var(--coral)' : 'var(--ink)'}">${due.length}</div><div class="k-note">${scheduled} chapters on the ladder · ${upcoming.length} due in next 7 days</div></div>
@@ -37,7 +39,7 @@
         <div class="card kpi"><div class="k-label"><span>Top error type</span><span>all time</span></div><div class="k-value" style="font-size:20px;line-height:1.2">${esc(topType(errors))}</div><div class="k-note">${topTypeNote(errors)}</div></div>
       </div>
 
-      <div class="section-title"><h2>Revision queue</h2><p>Clear due items before new theory. If a chapter is due and you ignore it, it silently slips away.</p></div>
+      <div class="section-title"><h2>Chapter revision ladder</h2><p>Chapters you have passed flow through the 1 · 3 · 7 · 15 · 30 · 45-day ladder. Clear due items before new theory; if a chapter is due and you ignore it, it silently slips away.</p></div>
       <section class="card" style="margin-bottom:18px">
         <div class="card-head"><div><h3>Due now · ${due.length}</h3><p>Sorted by most overdue</p></div></div>
         <div class="card-body" style="padding-top:2px">
@@ -52,7 +54,7 @@
                 <td class="mono" style="font-size:12px;color:var(--muted)">${st.rev.last ? esc(fmtShort(st.rev.last)) : '—'}</td>
                 <td class="right"><div class="row" style="justify-content:flex-end;gap:6px"><button class="btn xs" data-action="open-chapter" data-id="${c.id}">Read notes</button><button class="btn xs primary" data-action="review-chapter" data-id="${c.id}">${ic('check', 'sm')} Revised</button></div></td>
               </tr>`;
-            }).join('')}</tbody></table></div>` : `<div class="empty">${ic('revision')}<strong>Queue is clear</strong><p>${N.learnedCount() ? 'No chapter is due today. Next up in the 7-day list below.' : 'Mark chapters Learned in Syllabus or tick PYQ years to start the spaced revision ladder.'}</p></div>`}
+            }).join('')}</tbody></table></div>` : `<div class="empty">${ic('revision')}<strong>Queue is clear</strong><p>${N.learnedCount() ? 'No chapter is due today. Next up in the 7-day list below.' : 'Pass a chapter test or tick a PYQ year to start the chapter revision ladder.'}</p></div>`}
         </div>
       </section>
 

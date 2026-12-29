@@ -1,0 +1,271 @@
+{
+ "units": [
+  {
+   "subject": "Physics",
+   "title": "Units, Measurement & Motion",
+   "chapters": [
+    "PHY03",
+    "PHY19",
+    "PHY27",
+    "PHY17",
+    "PHY14",
+    "PHY05",
+    "PHY10",
+    "PHY28",
+    "PHY15"
+   ]
+  },
+  {
+   "subject": "Physics",
+   "title": "Heat & Thermodynamics",
+   "chapters": [
+    "PHY25",
+    "PHY21",
+    "PHY18"
+   ]
+  },
+  {
+   "subject": "Physics",
+   "title": "Oscillations & Waves",
+   "chapters": [
+    "PHY11",
+    "PHY26"
+   ]
+  },
+  {
+   "subject": "Physics",
+   "title": "Electromagnetism",
+   "chapters": [
+    "PHY22",
+    "PHY01",
+    "PHY02",
+    "PHY07",
+    "PHY23",
+    "PHY12",
+    "PHY16",
+    "PHY13"
+   ]
+  },
+  {
+   "subject": "Physics",
+   "title": "Optics",
+   "chapters": [
+    "PHY08",
+    "PHY20"
+   ]
+  },
+  {
+   "subject": "Physics",
+   "title": "Modern Physics",
+   "chapters": [
+    "PHY06",
+    "PHY09",
+    "PHY24",
+    "PHY04"
+   ]
+  },
+  {
+   "subject": "Chemistry",
+   "title": "Physical Chemistry I · Fundamentals",
+   "chapters": [
+    "CHE09",
+    "CHE17",
+    "CHE15",
+    "CHE04",
+    "CHE06",
+    "CHE19"
+   ]
+  },
+  {
+   "subject": "Chemistry",
+   "title": "Physical Chemistry II · Equilibrium & Change",
+   "chapters": [
+    "CHE10",
+    "CHE12",
+    "CHE16",
+    "CHE11"
+   ]
+  },
+  {
+   "subject": "Chemistry",
+   "title": "Inorganic Chemistry",
+   "chapters": [
+    "CHE13",
+    "CHE05",
+    "CHE01"
+   ]
+  },
+  {
+   "subject": "Chemistry",
+   "title": "Organic Chemistry",
+   "chapters": [
+    "CHE03",
+    "CHE07",
+    "CHE18",
+    "CHE21",
+    "CHE02",
+    "CHE08",
+    "CHE14"
+   ]
+  },
+  {
+   "subject": "Chemistry",
+   "title": "Practical Chemistry",
+   "chapters": [
+    "CHE20"
+   ]
+  },
+  {
+   "subject": "Biology",
+   "title": "Diversity & Classification",
+   "chapters": [
+    "BIO32",
+    "BIO21",
+    "BIO16",
+    "BIO09"
+   ]
+  },
+  {
+   "subject": "Biology",
+   "title": "Structural Organisation",
+   "chapters": [
+    "BIO10",
+    "BIO27",
+    "BIO11"
+   ]
+  },
+  {
+   "subject": "Biology",
+   "title": "Cell & Biomolecules",
+   "chapters": [
+    "BIO03",
+    "BIO07",
+    "BIO15"
+   ]
+  },
+  {
+   "subject": "Biology",
+   "title": "Plant Physiology",
+   "chapters": [
+    "BIO12",
+    "BIO28",
+    "BIO18"
+   ]
+  },
+  {
+   "subject": "Biology",
+   "title": "Human Physiology",
+   "chapters": [
+    "BIO24",
+    "BIO30",
+    "BIO29",
+    "BIO23",
+    "BIO17",
+    "BIO31"
+   ]
+  },
+  {
+   "subject": "Biology",
+   "title": "Reproduction",
+   "chapters": [
+    "BIO08",
+    "BIO04",
+    "BIO25"
+   ]
+  },
+  {
+   "subject": "Biology",
+   "title": "Genetics & Evolution",
+   "chapters": [
+    "BIO06",
+    "BIO01",
+    "BIO13"
+   ]
+  },
+  {
+   "subject": "Biology",
+   "title": "Biotechnology",
+   "chapters": [
+    "BIO02",
+    "BIO22"
+   ]
+  },
+  {
+   "subject": "Biology",
+   "title": "Ecology & Environment",
+   "chapters": [
+    "BIO14",
+    "BIO20",
+    "BIO19"
+   ]
+  },
+  {
+   "subject": "Biology",
+   "title": "Human Welfare",
+   "chapters": [
+    "BIO05",
+    "BIO26"
+   ]
+  }
+ ],
+ "audit": {
+  "basis": "NMC NEET (UG) 2026 syllabus and the rationalised NCERT class 11–12 books; the 2027 bulletin is awaited (expected Feb 2027).",
+  "totalChapters": 81,
+  "requested": [
+   "CHE09",
+   "CHE12",
+   "CHE10",
+   "CHE11",
+   "CHE06",
+   "CHE03",
+   "CHE07",
+   "CHE18",
+   "CHE21",
+   "CHE02",
+   "CHE08",
+   "CHE14",
+   "CHE01",
+   "CHE05",
+   "CHE13",
+   "CHE15",
+   "CHE17",
+   "CHE04",
+   "BIO12",
+   "BIO28",
+   "BIO18",
+   "BIO24",
+   "BIO30",
+   "BIO29",
+   "BIO23",
+   "BIO17",
+   "BIO31",
+   "BIO25",
+   "BIO14",
+   "BIO20",
+   "BIO19",
+   "BIO15",
+   "BIO09",
+   "BIO11",
+   "BIO27",
+   "BIO13"
+  ],
+  "dropped": [
+   {
+    "subject": "Chemistry",
+    "topics": "States of Matter; Surface Chemistry; Polymers; Chemistry in Everyday Life; Hydrogen; s-Block Elements; General Principles of Isolation of Elements",
+    "reason": "Rationalised out of the current NCERT / NMC NEET syllabus."
+   },
+   {
+    "subject": "Biology",
+    "topics": "Transport in Plants; Mineral Nutrition; Digestion & Absorption; Environmental Issues",
+    "reason": "Rationalised out of the current NCERT / NMC NEET syllabus."
+   },
+   {
+    "subject": "Physics",
+    "topics": "Communication Systems; Experimental Skills as a separate paper",
+    "reason": "Not part of the current NEET Physics paper; experimental skills are embedded in Units, Measurements & Experimental Skills."
+   }
+  ],
+  "note": "No requested chapter is missing and there are no duplicates. Every chapter listed in the NMC 2026 syllabus is present. Chapters outside your explicit list are kept as additional recommended NEET chapters. The count for 2015 is not shown because NEET (UG) was not held that year (AIPMT was a separate exam)."
+ }
+}

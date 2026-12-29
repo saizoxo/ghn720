@@ -34,6 +34,7 @@
 
   function boot() {
     applyTheme(); applyThemeIcons();
+    if (N.learn && N.learn.learnInit) N.learn.learnInit();
     syncSmartNotifications();
     N.save();
     updateTopbar(); updateNetStatus(); N.renderView();
@@ -42,6 +43,20 @@
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) { /* optional */ }
     // If the calendar day rolls over while the app is open, reload once so "Today" stays true.
     setInterval(() => { if (N.dstr(new Date()) !== N.TODAY) location.reload(); }, 60000);
+    // Focus timer: one tick per second; only a phase/state change needs a re-render.
+    setInterval(() => {
+      if (!N.timer) return;
+      const r = N.timer.tick();
+      if (r && r.changed) { if (N.refresh) N.refresh(false); else N.timer.updateDom(); }
+      else N.timer.updateDom();
+    }, 1000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden || !N.timer) return;
+      N.timer.sync();
+      const r = N.timer.tick();
+      if (r && r.changed) N.refresh(false); else N.timer.updateDom();
+    });
+    window.addEventListener('pagehide', () => { if (N.timer) N.timer.sync(); });
     // Make the file input label keyboard-activatable everywhere
     document.addEventListener('keydown', e => {
       if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('label[role="button"]')) { e.preventDefault(); const id = e.target.getAttribute('for'); const el = id && document.getElementById(id); if (el) el.click(); }

@@ -12,8 +12,9 @@ OUT_DIR = os.path.join(ROOT, 'dist')
 OUT = os.path.join(OUT_DIR, 'index.html')
 
 JS_ORDER = [
-    'core.js', 'approach_data.js', 'views_today_plan.js', 'views_syllabus.js', 'views_journal.js',
-    'views_pyq.js', 'views_lab.js', 'views_practice.js', 'views_playbook.js', 'views_approach.js', 'views_course.js',
+    'core.js', 'learn_content.js', 'learn_engine.js', 'approach_data.js', 'views_learn.js', 'views_course.js',
+    'views_today_plan.js', 'views_syllabus.js', 'views_journal.js',
+    'views_pyq.js', 'views_lab.js', 'views_practice.js', 'views_playbook.js', 'views_approach.js',
     'views_mocks.js', 'views_revision.js', 'views_library.js', 'views_sources.js', 'boot.js',
 ]
 
@@ -70,6 +71,120 @@ def build_library_js():
     print(f'content: {len(quiz)} quiz questions, {len(cards)} flashcards')
     return blob, payload
 
+def build_learn_js():
+    """Curriculum units, authored chapter banks and curated lesson overrides.
+    Validated strictly so malformed content fails the build instead of reaching a learner."""
+    data_js = read(os.path.join(SRC, 'data.js'))
+    chapter_ids = set(re.findall(r'"id"\s*:\s*"([A-Z]{3}\d{2})"', data_js)) or set(re.findall(r"id:\s*'([A-Z]{3}\d{2})'", data_js))
+    if len(chapter_ids) < 50:
+        raise SystemExit('build_learn_js: could not read chapter ids from data.js')
+    curr = json.load(open(os.path.join(SRC, 'content', 'curriculum.json'), encoding='utf-8'))
+    units = curr.get('units', [])
+    seen = set()
+    for u in units:
+        if u.get('subject') not in ('Physics', 'Chemistry', 'Biology') or not u.get('title') or not u.get('chapters'):
+            raise SystemExit(f'curriculum: bad unit {u.get("title")}')
+        for cid in u['chapters']:
+            if cid not in chapter_ids:
+                raise SystemExit(f'curriculum: unknown chapter {cid}')
+            if cid in seen:
+                raise SystemExit(f'curriculum: duplicate chapter {cid}')
+            seen.add(cid)
+    missing = sorted(chapter_ids - seen)
+    if missing:
+        raise SystemExit('curriculum: chapters missing from units: ' + ', '.join(missing))
+
+    bank = {}
+    bank_dir = os.path.join(SRC, 'content', 'bank')
+    n_ex = n_mcq = 0
+    for path in sorted(glob.glob(os.path.join(bank_dir, '*.json'))):
+        pack = json.load(open(path, encoding='utf-8'))
+        for cid, ch in pack.items():
+            if cid not in chapter_ids:
+                raise SystemExit(f'{path}: unknown chapter {cid}')
+            if cid in bank:
+                raise SystemExit(f'{path}: chapter {cid} defined in two bank files')
+            if not ch.get('approach') or not ch['approach'].get('first'):
+                raise SystemExit(f'{path}: {cid} missing approach')
+            for i, e in enumerate(ch.get('examples', [])):
+                for k in ('q', 'plan', 'answer'):
+                    if not str(e.get(k, '')).strip():
+                        raise SystemExit(f'{path}: {cid} example {i + 1} missing {k}')
+                if not e.get('explain') and not e.get('answer'):
+                    raise SystemExit(f'{path}: {cid} example {i + 1} missing answer')
+            for i, m in enumerate(ch.get('mcqs', [])):
+                if len(m.get('options', [])) != 4 or not (0 <= m.get('answer', -1) < 4) or not str(m.get('q', '')).strip() or not str(m.get('explain', '')).strip():
+                    raise SystemExit(f'{path}: {cid} mcq {i + 1} badly formed')
+            n_ex += len(ch.get('examples', [])); n_mcq += len(ch.get('mcqs', []))
+            bank[cid] = ch
+
+    extra = json.load(open(os.path.join(SRC, 'content', 'extra.json'), encoding='utf-8'))
+    types = {'mcq', 'application', 'assertion', 'fill', 'truefalse', 'numeric', 'match'}
+    n_curated_lessons = 0
+    for cid, ex in extra.items():
+        if cid not in chapter_ids:
+            raise SystemExit(f'extra.json: unknown chapter {cid}')
+        for i, l in enumerate(ex.get('lessons', [])):
+            n_curated_lessons += 1
+            if not str(l.get('title', '')).strip() or not l.get('steps'):
+                raise SystemExit(f'extra.json: {cid} lesson {i + 1} missing title/steps')
+            for j, st in enumerate(l['steps']):
+                if st.get('t') == 'explain':
+                    if not st.get('body'):
+                        raise SystemExit(f'extra.json: {cid} lesson {i + 1} explain step missing body')
+                elif st.get('t') == 'ex':
+                    x = st.get('ex') or {}
+                    t = x.get('type') or 'mcq'
+                    if t not in types:
+                        raise SystemExit(f'extra.json: {cid} lesson {i + 1} step {j + 1} unknown type {t}')
+                    if t in ('mcq', 'application'):
+                        if len(x.get('options', [])) != 4 or not (0 <= x.get('answer', -1) < 4) or not x.get('explain'):
+                            raise SystemExit(f'extra.json: {cid} lesson {i + 1} step {j + 1} bad {t}')
+                    if t == 'assertion':
+                        if not x.get('assertion') or not x.get('reason') or not x.get('explain'):
+                            raise SystemExit(f'extra.json: {cid} lesson {i + 1} step {j + 1} missing assertion/reason')
+                        if x.get('options') is not None and len(x['options']) != 4:
+                            raise SystemExit(f'extra.json: {cid} lesson {i + 1} step {j + 1} assertion options must be 4')
+                        if not (0 <= x.get('answer', -1) < 4):
+                            raise SystemExit(f'extra.json: {cid} lesson {i + 1} step {j + 1} bad assertion answer')
+                    if t == 'numeric':
+                        if not x.get('q') or not is_number(x.get('answer')):
+                            raise SystemExit(f'extra.json: {cid} lesson {i + 1} step {j + 1} bad numeric answer')
+                    if t == 'fill' and (not x.get('sentence') or not '____' in x.get('sentence', '') or not x.get('accept')):
+                        raise SystemExit(f'extra.json: {cid} lesson {i + 1} step {j + 1} bad fill')
+                    if t == 'truefalse' and (not x.get('statement') or not isinstance(x.get('answer'), bool)):
+                        raise SystemExit(f'extra.json: {cid} lesson {i + 1} step {j + 1} bad truefalse')
+                    if t == 'match':
+                        pairs = x.get('pairs') or []
+                        if len(pairs) < 2 or any(not isinstance(p, list) or len(p) != 2 for p in pairs):
+                            raise SystemExit(f'extra.json: {cid} lesson {i + 1} step {j + 1} bad match pairs')
+                else:
+                    raise SystemExit(f'extra.json: {cid} lesson {i + 1} step {j + 1} unknown step {st.get("t")}')
+        for key, fields in (('numeric', ('q', 'answer', 'explain')), ('assertion', ('assertion', 'reason', 'explain'))):
+            for i, x in enumerate(ex.get(key, [])):
+                if any(x.get(f) in (None, '') for f in fields):
+                    raise SystemExit(f'extra.json: {cid} {key} {i + 1} missing a field')
+                if key == 'numeric' and not is_number(x.get('answer')):
+                    raise SystemExit(f'extra.json: {cid} numeric {i + 1} answer not a number')
+                if key == 'assertion' and not (0 <= x.get('answer', -1) < 4):
+                    raise SystemExit(f'extra.json: {cid} assertion {i + 1} bad answer index')
+    blob = ('window.SAKURA_CURRICULUM = ' + json.dumps(curr, ensure_ascii=False, separators=(',', ':')) + ';\n'
+            'window.SAKURA_BANK = ' + json.dumps(bank, ensure_ascii=False, separators=(',', ':')) + ';\n'
+            'window.SAKURA_EXTRA = ' + json.dumps(extra, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    print(f'learn content: {len(units)} units / {len(seen)} chapters, bank {len(bank)} chapters ({n_ex} examples, {n_mcq} MCQs), {n_curated_lessons} curated lessons')
+    return blob, {'learnChapters': len(seen), 'learnUnits': len(units), 'bankChapters': len(bank), 'bankExamples': n_ex, 'bankMcqs': n_mcq, 'curatedLessons': n_curated_lessons}
+
+
+def is_number(v):
+    if isinstance(v, bool):
+        return False
+    try:
+        float(v)
+        return True
+    except (TypeError, ValueError):
+        return False
+
+
 def escape_script(chunk):
     return re.sub(r'</script', r'<\/script', chunk, flags=re.I)
 
@@ -78,6 +193,7 @@ def main():
     css = read(os.path.join(SRC, 'app.css'))
     data = read(os.path.join(SRC, 'data.js'))
     lib, payload = build_library_js()
+    learn, learn_meta = build_learn_js()
     parts = []
     for name in JS_ORDER:
         p = os.path.join(SRC, 'js', name)
@@ -88,6 +204,7 @@ def main():
     js = '\n'.join(parts)
     html = tpl.replace('/*__CSS__*/', css)
     html = html.replace('/*__LIBRARY__*/', escape_script(lib))
+    html = html.replace('/*__LEARN__*/', escape_script(learn))
     html = html.replace('/*__DATA__*/', escape_script(data))
     html = html.replace('/*__JS__*/', escape_script(js))
     leftovers = re.findall(r'/\*__[A-Z]+__\*/', html)
@@ -118,7 +235,7 @@ def main():
             else:
                 shutil.copy2(src_path, os.path.join(OUT_DIR, name))
     with open(os.path.join(OUT_DIR, 'build-meta.json'), 'w', encoding='utf-8') as f:
-        json.dump({'build': build_id, 'cards': len(payload['cards']), 'quiz': len(payload['quiz'])}, f)
+        json.dump(dict({'build': build_id, 'cards': len(payload['cards']), 'quiz': len(payload['quiz'])}, **learn_meta), f)
     open(os.path.join(OUT_DIR, '.nojekyll'), 'w').close()
     print(f'Built {OUT} ({len(html)/1024:.0f} KB) build {build_id}')
     print('External URLs in HTML (not loaded on boot):', len(re.findall(r'https?://', html)))
