@@ -246,7 +246,7 @@
         const steps = [];
         if (i === 0) steps.push(baseExplain);
         pair.forEach((card, j) => {
-          steps.push({ t: 'explain', eyebrow: i === 0 && j === 0 ? 'Learn' : 'Key idea', title: shortText(topicOf(card.front), 80), body: card.back, meta: card.type || 'concept' });
+          steps.push({ t: 'explain', eyebrow: i === 0 && j === 0 ? 'Learn' : 'Key idea', title: card.front, body: card.back, meta: card.type || 'concept' });
           let ex = null;
           if (j === 0) ex = makeFill(card, chId) || cardMcq(card, chId, cards, i * 2 + j);
           if (!ex) ex = cardMcq(card, chId, cards, i * 2 + j);
@@ -256,7 +256,7 @@
           if (!ex) ex = makeTf(card, cards[(cards.indexOf(card) + 1) % cards.length], chId, i + j);
           if (ex) steps.push({ t: 'ex', ex });
         });
-        lessons.push({ id: `${chId}-c${i + 1}`, chId, kind: 'concept', title: `Concept ${i + 1} · ${pair.map(x => topicOf(x.front)).join(' & ')}`, shortTitle: `Concept ${i + 1}`, steps, xp: 10, test: false });
+        lessons.push({ id: `${chId}-c${i + 1}`, chId, kind: 'concept', title: `Concept ${i + 1} · ${pair.map(x => x.front).join(' & ')}`, shortTitle: `Concept ${i + 1}`, steps, xp: 10, test: false });
       });
     } else {
       // Fallback (unlikely): build a lesson from quiz + chapter focus
