@@ -69,7 +69,7 @@
   function cardsFor(c) {
     const all = Array.isArray(window.NCERT_FLASHCARDS) ? window.NCERT_FLASHCARDS : [];
     const title = c.title.toLowerCase();
-    const hits = all.filter(x => x.chapter && (x.chapter.toLowerCase() === title || title.includes(x.chapter.toLowerCase()) || x.chapter.toLowerCase().includes(title)));
+    const hits = all.filter(x => x.chapter && (!x.subject || x.subject === c.subject) && (x.chapter.toLowerCase() === title || title.includes(x.chapter.toLowerCase()) || x.chapter.toLowerCase().includes(title)));
     const formula = hits.filter(x => x.type === 'formula' || /formula/i.test(x.id));
     return formula.concat(hits.filter(x => !formula.includes(x)));
   }

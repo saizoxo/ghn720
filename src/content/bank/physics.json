@@ -1,972 +1,2541 @@
 {
-  "PHY01": {
-    "approach": {
-      "cue": "Charges, dipoles, equipotential surfaces, or capacitors (series, parallel, dielectric inserted) with or without the battery still connected.",
-      "first": "Sketch the arrangement and write what is fixed: battery connected means V fixed, battery removed means Q fixed. Then use V = kq/r (scalar with signs), C = Q/V and U = ½CV² = Q²/2C.",
-      "trap": "Potential is a scalar: add with signs. With the battery connected, inserting a dielectric keeps V fixed and increases C, Q and U; with the battery removed Q stays fixed and U falls by the factor K."
-    },
-    "examples": [
-      {
-        "q": "Point charges +4 μC and −2 μC are placed 0.20 m apart. Find the electric potential at the midpoint between them.",
-        "plan": "Potential is a scalar, so add the two kq/r terms with their signs. The midpoint is 0.10 m from each charge.",
-        "steps": [
-          "V = k(q₁/r₁ + q₂/r₂) with r₁ = r₂ = 0.10 m.",
-          "V = 9×10⁹ × (4×10⁻⁶ − 2×10⁻⁶) / 0.10.",
-          "V = 9×10⁹ × 2×10⁻⁵ = 1.8×10⁵ V."
-        ],
-        "answer": "1.8×10⁵ V (180 kV)"
-      },
-      {
-        "q": "A 2 μF parallel-plate capacitor is charged to 100 V and then disconnected from the battery. A dielectric of constant K = 5 fills the gap. Find the new potential difference and the final stored energy.",
-        "plan": "Battery disconnected means charge Q is conserved. Find Q, then use the new capacitance C′ = KC.",
-        "steps": [
-          "Q = CV = 2×10⁻⁶ × 100 = 2×10⁻⁴ C = 200 μC.",
-          "C′ = K C = 5 × 2 = 10 μF. New voltage V′ = Q/C′ = 200 μC / 10 μF = 20 V.",
-          "Initial energy U = ½CV² = ½ × 2×10⁻⁶ × 100² = 10 mJ. Final U′ = ½Q²/C′ = ½ × (2×10⁻⁴)² / 10×10⁻⁶ = 2 mJ."
-        ],
-        "answer": "V′ = 20 V; stored energy falls from 10 mJ to 2 mJ"
-      },
-      {
-        "q": "A 2 μF and a 3 μF capacitor are connected in series across a 100 V supply. Find the charge on each capacitor and the potential difference across the 2 μF capacitor.",
-        "plan": "In series the equivalent capacitance is smaller than the smallest capacitor and both carry the same charge. Find C_s, then Q = C_s V.",
-        "steps": [
-          "1/C_s = 1/2 + 1/3 = 5/6, so C_s = 1.2 μF.",
-          "Q = C_s V = 1.2×10⁻⁶ × 100 = 1.2×10⁻⁴ C = 120 μC on each capacitor.",
-          "V₂ = Q/C₂ = 120 μC / 2 μF = 60 V (and V₃ = 40 V; they add to 100 V)."
-        ],
-        "answer": "Q = 120 μC on each; p.d. across 2 μF = 60 V"
-      },
-      {
-        "q": "An electric dipole has moment p = 2×10⁻⁹ C·m. Find the potential at a point 0.30 m from the centre on its axial line.",
-        "plan": "For a short dipole on the axial line V = kp/r²; on the equatorial line V = 0. Convert r to metres and keep the sign of p.",
-        "steps": [
-          "Axial potential: V = kp / r².",
-          "V = 9×10⁹ × 2×10⁻⁹ / (0.30)² = 18 / 0.09.",
-          "V = 200 V."
-        ],
-        "answer": "200 V"
-      }
-    ],
-    "mcqs": [
-      {
-        "q": "A parallel-plate capacitor stays connected to a battery while a dielectric slab is inserted. Which quantity increases?",
-        "options": [
-          "Potential difference across the plates",
-          "Charge on the plates",
-          "Electric field between the plates",
-          "Energy stored per unit volume of the dielectric"
-        ],
-        "answer": 1,
-        "explain": "The battery fixes V. Capacitance rises to KC, so Q = CV rises to KQ, and U = ½CV² also rises. The field E = V/d stays the same.",
-        "diff": "easy"
-      },
-      {
-        "q": "The work done in moving a 2 μC charge between two points on the same equipotential surface is:",
-        "options": [
-          "Zero",
-          "2 μJ",
-          "Infinite",
-          "Equal to the potential difference times 2 μC"
-        ],
-        "answer": 0,
-        "explain": "Work = q ΔV. On an equipotential surface ΔV = 0, so no work is done whatever the path.",
-        "diff": "easy"
-      },
-      {
-        "q": "The capacitance of an isolated conducting sphere of radius 10 cm is about:",
-        "options": [
-          "1.1 pF",
-          "11 pF",
-          "110 pF",
-          "1.1 nF"
-        ],
-        "answer": 1,
-        "explain": "C = 4πε₀R = 4π × 8.85×10⁻¹² × 0.10 ≈ 1.1×10⁻¹¹ F = 11 pF.",
-        "diff": "moderate"
-      },
-      {
-        "q": "Three 6 μF capacitors are connected in series. Their equivalent capacitance is:",
-        "options": [
-          "18 μF",
-          "6 μF",
-          "2 μF",
-          "0.5 μF"
-        ],
-        "answer": 2,
-        "explain": "1/C_s = 3 × (1/6) = 1/2, so C_s = 2 μF. In parallel they would give 18 μF.",
-        "diff": "easy"
-      },
-      {
-        "q": "The electric potential due to a short electric dipole at a point on its equatorial line (distance r from centre) is:",
-        "options": [
-          "kp/r²",
-          "2kp/r²",
-          "Zero",
-          "kp/r³"
-        ],
-        "answer": 2,
-        "explain": "The two charges are equidistant from an equatorial point and contribute equal and opposite potentials, so they cancel. The electric field there is non-zero (kp/r³, opposite to p).",
-        "diff": "easy"
-      },
-      {
-        "q": "The energy stored in a 2 μF capacitor charged to 100 V is:",
-        "options": [
-          "0.1 J",
-          "0.02 J",
-          "0.01 J",
-          "0.2 J"
-        ],
-        "answer": 2,
-        "explain": "U = ½CV² = ½ × 2×10⁻⁶ × 10⁴ = 0.01 J = 10 mJ.",
-        "diff": "easy"
-      }
-    ]
+ "PHY01": {
+  "approach": {
+   "cue": "Charges, dipoles, equipotential surfaces, or capacitors (series, parallel, dielectric inserted) with or without the battery still connected.",
+   "first": "Sketch the arrangement and write what is fixed: battery connected means V fixed, battery removed means Q fixed. Then use V = kq/r (scalar with signs), C = Q/V and U = ½CV² = Q²/2C.",
+   "trap": "Potential is a scalar: add with signs. With the battery connected, inserting a dielectric keeps V fixed and increases C, Q and U; with the battery removed Q stays fixed and U falls by the factor K."
   },
-  "PHY02": {
-    "approach": {
-      "cue": "Circuits with cells and resistors, Wheatstone bridge or meter bridge, potentiometer, drift velocity, resistivity and temperature, power.",
-      "first": "Reduce the circuit: series resistors add, parallel conductances add. Label the main current I, then apply V = IR element by element. For a balanced bridge (P/Q = R/S) no current flows through the galvanometer branch.",
-      "trap": "A real cell has terminal voltage V = ε − Ir only while discharging (V = ε + Ir while charging). Internal resistance is in series, so power lost inside the cell is I²r. An ammeter goes in series with low resistance; a voltmeter in parallel with high resistance."
-    },
-    "examples": [
-      {
-        "q": "A cell of emf 12 V and internal resistance 2 Ω is connected to a 4 Ω external resistor. Find the current, terminal p.d. and power dissipated inside the cell.",
-        "plan": "The cell and external resistor form a single series loop: total resistance = R + r. Use ε = I(R + r), then V = IR.",
-        "steps": [
-          "I = ε/(R + r) = 12 / (4 + 2) = 2 A.",
-          "Terminal p.d. V = IR = 2 × 4 = 8 V (also ε − Ir = 12 − 4 = 8 V).",
-          "Power lost inside the cell P = I²r = 2² × 2 = 8 W."
-        ],
-        "answer": "I = 2 A; terminal p.d. = 8 V; internal power loss = 8 W"
-      },
-      {
-        "q": "A wire of resistivity 1.7×10⁻⁸ Ω·m has length 2.0 m and cross-sectional area 1.0×10⁻⁶ m². Find its resistance.",
-        "plan": "Use R = ρL/A. Check that area is in m², then divide.",
-        "steps": [
-          "R = ρL/A",
-          "R = (1.7×10⁻⁸ × 2.0) / 1.0×10⁻⁶",
-          "R = 3.4×10⁻² Ω = 0.034 Ω."
-        ],
-        "answer": "0.034 Ω"
-      },
-      {
-        "q": "In a balanced Wheatstone bridge P = 2 Ω and Q = 3 Ω in one branch ratio, with R = 4 Ω. Find the unknown resistance S.",
-        "plan": "Balanced bridge condition: P/Q = R/S. Cross-multiply to get S.",
-        "steps": [
-          "P/Q = R/S ⇒ S = Q R / P.",
-          "S = (3 × 4) / 2.",
-          "S = 6 Ω."
-        ],
-        "answer": "6 Ω"
-      },
-      {
-        "q": "A 6 Ω resistor and a 3 Ω resistor are connected in parallel across a 12 V battery of negligible internal resistance. Find the total current and the current through the 6 Ω resistor.",
-        "plan": "Parallel resistors share the same voltage. Find the equivalent resistance, total current, then branch current V/R.",
-        "steps": [
-          "1/R_p = 1/6 + 1/3 = 3/6 ⇒ R_p = 2 Ω.",
-          "Total current I = V/R_p = 12/2 = 6 A.",
-          "Current through 6 Ω = 12/6 = 2 A (and through 3 Ω = 4 A; the two add to 6 A)."
-        ],
-        "answer": "Total current 6 A; through the 6 Ω resistor 2 A"
-      }
+  "examples": [
+   {
+    "q": "Point charges +4 μC and −2 μC are placed 0.20 m apart. Find the electric potential at the midpoint between them.",
+    "plan": "Potential is a scalar, so add the two kq/r terms with their signs. The midpoint is 0.10 m from each charge.",
+    "steps": [
+     "V = k(q₁/r₁ + q₂/r₂) with r₁ = r₂ = 0.10 m.",
+     "V = 9×10⁹ × (4×10⁻⁶ − 2×10⁻⁶) / 0.10.",
+     "V = 9×10⁹ × 2×10⁻⁵ = 1.8×10⁵ V."
     ],
-    "mcqs": [
-      {
-        "q": "For a metallic conductor at constant temperature and fixed current, if its cross-sectional area is halved, the drift velocity of free electrons:",
-        "options": [
-          "Halves",
-          "Doubles",
-          "Stays the same",
-          "Becomes four times"
-        ],
-        "answer": 1,
-        "explain": "I = neAv_d. With I, n and e fixed, v_d ∝ 1/A. Halving A doubles the drift velocity.",
-        "diff": "moderate"
-      },
-      {
-        "q": "With increasing temperature, the resistivity of a pure semiconductor usually:",
-        "options": [
-          "Increases",
-          "Decreases",
-          "Remains unchanged",
-          "Becomes zero at all temperatures"
-        ],
-        "answer": 1,
-        "explain": "Heating a semiconductor creates many more electron–hole pairs, so n increases sharply and resistivity falls. In metals, increased lattice vibrations raise resistivity.",
-        "diff": "easy"
-      },
-      {
-        "q": "In a balanced Wheatstone bridge, the current through the galvanometer is:",
-        "options": [
-          "Maximum",
-          "Zero",
-          "Half the main current",
-          "Equal to the current in the smallest resistor"
-        ],
-        "answer": 1,
-        "explain": "At balance the potentials at the two galvanometer terminals are equal, so no current flows through it. The bridge condition is P/Q = R/S.",
-        "diff": "easy"
-      },
-      {
-        "q": "A cell of emf ε and internal resistance r is discharging with current I. Its terminal potential difference is:",
-        "options": [
-          "ε + Ir",
-          "ε − Ir",
-          "ε",
-          "Ir − ε"
-        ],
-        "answer": 1,
-        "explain": "Some emf is dropped across the internal resistance, so the terminals deliver V = ε − Ir. While charging it would be ε + Ir.",
-        "diff": "easy"
-      },
-      {
-        "q": "Which connection is correct for measuring a resistor's value?",
-        "options": [
-          "Ammeter in parallel with high resistance, voltmeter in series",
-          "Ammeter in series with low resistance, voltmeter in parallel with high resistance",
-          "Both ammeter and voltmeter in series",
-          "Both in parallel with the resistor"
-        ],
-        "answer": 1,
-        "explain": "An ammeter must carry the resistor current, so it goes in series and ideally has near-zero resistance. A voltmeter goes in parallel and ideally has infinite resistance so it draws negligible current.",
-        "diff": "easy"
-      },
-      {
-        "q": "A 4 Ω and a 6 Ω resistor are connected in parallel. The equivalent resistance is:",
-        "options": [
-          "10 Ω",
-          "5 Ω",
-          "2.4 Ω",
-          "24 Ω"
-        ],
-        "answer": 2,
-        "explain": "1/R = 1/4 + 1/6 = 5/12, so R = 12/5 = 2.4 Ω. The equivalent is always less than the smallest branch resistance.",
-        "diff": "easy"
-      }
-    ]
+    "answer": "1.8×10⁵ V (180 kV)"
+   },
+   {
+    "q": "A 2 μF parallel-plate capacitor is charged to 100 V and then disconnected from the battery. A dielectric of constant K = 5 fills the gap. Find the new potential difference and the final stored energy.",
+    "plan": "Battery disconnected means charge Q is conserved. Find Q, then use the new capacitance C′ = KC.",
+    "steps": [
+     "Q = CV = 2×10⁻⁶ × 100 = 2×10⁻⁴ C = 200 μC.",
+     "C′ = K C = 5 × 2 = 10 μF. New voltage V′ = Q/C′ = 200 μC / 10 μF = 20 V.",
+     "Initial energy U = ½CV² = ½ × 2×10⁻⁶ × 100² = 10 mJ. Final U′ = ½Q²/C′ = ½ × (2×10⁻⁴)² / 10×10⁻⁶ = 2 mJ."
+    ],
+    "answer": "V′ = 20 V; stored energy falls from 10 mJ to 2 mJ"
+   },
+   {
+    "q": "A 2 μF and a 3 μF capacitor are connected in series across a 100 V supply. Find the charge on each capacitor and the potential difference across the 2 μF capacitor.",
+    "plan": "In series the equivalent capacitance is smaller than the smallest capacitor and both carry the same charge. Find C_s, then Q = C_s V.",
+    "steps": [
+     "1/C_s = 1/2 + 1/3 = 5/6, so C_s = 1.2 μF.",
+     "Q = C_s V = 1.2×10⁻⁶ × 100 = 1.2×10⁻⁴ C = 120 μC on each capacitor.",
+     "V₂ = Q/C₂ = 120 μC / 2 μF = 60 V (and V₃ = 40 V; they add to 100 V)."
+    ],
+    "answer": "Q = 120 μC on each; p.d. across 2 μF = 60 V"
+   },
+   {
+    "q": "An electric dipole has moment p = 2×10⁻⁹ C·m. Find the potential at a point 0.30 m from the centre on its axial line.",
+    "plan": "For a short dipole on the axial line V = kp/r²; on the equatorial line V = 0. Convert r to metres and keep the sign of p.",
+    "steps": [
+     "Axial potential: V = kp / r².",
+     "V = 9×10⁹ × 2×10⁻⁹ / (0.30)² = 18 / 0.09.",
+     "V = 200 V."
+    ],
+    "answer": "200 V"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "A parallel-plate capacitor stays connected to a battery while a dielectric slab is inserted. Which quantity increases?",
+    "options": [
+     "Potential difference across the plates",
+     "Charge on the plates",
+     "Electric field between the plates",
+     "Energy stored per unit volume of the dielectric"
+    ],
+    "answer": 1,
+    "explain": "The battery fixes V. Capacitance rises to KC, so Q = CV rises to KQ, and U = ½CV² also rises. The field E = V/d stays the same.",
+    "diff": "easy"
+   },
+   {
+    "q": "The work done in moving a 2 μC charge between two points on the same equipotential surface is:",
+    "options": [
+     "Zero",
+     "2 μJ",
+     "Infinite",
+     "Equal to the potential difference times 2 μC"
+    ],
+    "answer": 0,
+    "explain": "Work = q ΔV. On an equipotential surface ΔV = 0, so no work is done whatever the path.",
+    "diff": "easy"
+   },
+   {
+    "q": "The capacitance of an isolated conducting sphere of radius 10 cm is about:",
+    "options": [
+     "1.1 pF",
+     "11 pF",
+     "110 pF",
+     "1.1 nF"
+    ],
+    "answer": 1,
+    "explain": "C = 4πε₀R = 4π × 8.85×10⁻¹² × 0.10 ≈ 1.1×10⁻¹¹ F = 11 pF.",
+    "diff": "moderate"
+   },
+   {
+    "q": "Three 6 μF capacitors are connected in series. Their equivalent capacitance is:",
+    "options": [
+     "18 μF",
+     "6 μF",
+     "2 μF",
+     "0.5 μF"
+    ],
+    "answer": 2,
+    "explain": "1/C_s = 3 × (1/6) = 1/2, so C_s = 2 μF. In parallel they would give 18 μF.",
+    "diff": "easy"
+   },
+   {
+    "q": "The electric potential due to a short electric dipole at a point on its equatorial line (distance r from centre) is:",
+    "options": [
+     "kp/r²",
+     "2kp/r²",
+     "Zero",
+     "kp/r³"
+    ],
+    "answer": 2,
+    "explain": "The two charges are equidistant from an equatorial point and contribute equal and opposite potentials, so they cancel. The electric field there is non-zero (kp/r³, opposite to p).",
+    "diff": "easy"
+   },
+   {
+    "q": "The energy stored in a 2 μF capacitor charged to 100 V is:",
+    "options": [
+     "0.1 J",
+     "0.02 J",
+     "0.01 J",
+     "0.2 J"
+    ],
+    "answer": 2,
+    "explain": "U = ½CV² = ½ × 2×10⁻⁶ × 10⁴ = 0.01 J = 10 mJ.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "PHY02": {
+  "approach": {
+   "cue": "Circuits with cells and resistors, Wheatstone bridge or meter bridge, potentiometer, drift velocity, resistivity and temperature, power.",
+   "first": "Reduce the circuit: series resistors add, parallel conductances add. Label the main current I, then apply V = IR element by element. For a balanced bridge (P/Q = R/S) no current flows through the galvanometer branch.",
+   "trap": "A real cell has terminal voltage V = ε − Ir only while discharging (V = ε + Ir while charging). Internal resistance is in series, so power lost inside the cell is I²r. An ammeter goes in series with low resistance; a voltmeter in parallel with high resistance."
   },
-  "PHY03": {
-    "approach": {
-      "cue": "Units and dimensions, checking an equation, significant figures, error propagation, vernier callipers and screw gauge readings.",
-      "first": "Write each quantity in dimensions [M^a L^b T^c]. For errors, additive quantities add absolute errors; multiplied or divided quantities add relative (percentage) errors, and a power multiplies the percentage error.",
-      "trap": "A Vernier least count is 1 MSD − 1 VSD (not 1 MSD ÷ number of divisions in general; write VSD = 19 mm/20 when it is 19 mm). A zero error is subtracted with its sign, and percentage error in xⁿ is n times the percentage error in x."
-    },
-    "examples": [
-      {
-        "q": "In the van der Waals equation (P + a/V²)(V − b) = RT, find the dimensional formula of the constant a.",
-        "plan": "Only like quantities can be added: a/V² must have the dimensions of pressure P. So a has dimensions of P × V².",
-        "steps": [
-          "[P] = ML⁻¹T⁻² and [V²] = L⁶.",
-          "[a] = [P][V²] = (ML⁻¹T⁻²)(L⁶) = ML⁵T⁻²."
-        ],
-        "answer": "[a] = [M L⁵ T⁻²]"
-      },
-      {
-        "q": "In an experiment g is calculated from g = 4π²L/T². The percentage error in length L is 1% and in time period T is 1%. Find the maximum percentage error in g.",
-        "plan": "g ∝ L T⁻². Percentage errors add with the magnitude of the exponent.",
-        "steps": [
-          "Δg/g × 100 = (ΔL/L × 100) + 2(ΔT/T × 100).",
-          "= 1% + 2 × 1% = 3%."
-        ],
-        "answer": "3%"
-      },
-      {
-        "q": "A screw gauge has pitch 1 mm and 100 divisions on its circular scale. With zero error +3 divisions, the main scale reads 5 mm and the circular scale reads 45 divisions. Find the corrected reading.",
-        "plan": "Least count = pitch / number of circular divisions. Observed = MSR + (CSR × LC); then subtract the zero error (converted to mm).",
-        "steps": [
-          "LC = 1 mm / 100 = 0.01 mm.",
-          "Observed reading = 5 mm + 45 × 0.01 mm = 5.45 mm.",
-          "Zero error = +3 × 0.01 = +0.03 mm. Corrected = 5.45 − 0.03 = 5.42 mm."
-        ],
-        "answer": "5.42 mm"
-      },
-      {
-        "q": "Add 12.11 cm, 18.0 cm and 1.012 cm and report the result to the correct number of significant figures.",
-        "plan": "Addition: the result is limited by the measurement with the fewest decimal places. Here 18.0 cm has one decimal place.",
-        "steps": [
-          "Sum = 12.11 + 18.0 + 1.012 = 31.122 cm.",
-          "Round to one decimal place (the least precise measurement, 18.0): 31.1 cm."
-        ],
-        "answer": "31.1 cm"
-      }
+  "examples": [
+   {
+    "q": "A cell of emf 12 V and internal resistance 2 Ω is connected to a 4 Ω external resistor. Find the current, terminal p.d. and power dissipated inside the cell.",
+    "plan": "The cell and external resistor form a single series loop: total resistance = R + r. Use ε = I(R + r), then V = IR.",
+    "steps": [
+     "I = ε/(R + r) = 12 / (4 + 2) = 2 A.",
+     "Terminal p.d. V = IR = 2 × 4 = 8 V (also ε − Ir = 12 − 4 = 8 V).",
+     "Power lost inside the cell P = I²r = 2² × 2 = 8 W."
     ],
-    "mcqs": [
-      {
-        "q": "The dimensional formula of Planck's constant is:",
-        "options": [
-          "[M L² T⁻²]",
-          "M L T⁻¹",
-          "[M L² T⁻¹]",
-          "[M L² T⁻³]"
-        ],
-        "answer": 2,
-        "explain": "E = hν ⇒ h = E/ν = energy × time = (ML²T⁻²)(T) = M L² T⁻¹. It is the same as angular momentum.",
-        "diff": "moderate"
-      },
-      {
-        "q": "The dimensions of impulse are the same as those of:",
-        "options": [
-          "Force",
-          "Momentum",
-          "Work",
-          "Power"
-        ],
-        "answer": 1,
-        "explain": "Impulse = F × t = (MLT⁻²)(T) = MLT⁻¹ = momentum. Impulse is also the change in momentum.",
-        "diff": "easy"
-      },
-      {
-        "q": "A Vernier scale has 1 mm main scale division and 20 Vernier divisions coinciding with 19 mm. Its least count is:",
-        "options": [
-          "0.1 mm",
-          "0.05 mm",
-          "0.01 mm",
-          "0.5 mm"
-        ],
-        "answer": 1,
-        "explain": "1 VSD = 19/20 = 0.95 mm. LC = 1 MSD − 1 VSD = 1 mm − 0.95 mm = 0.05 mm.",
-        "diff": "moderate"
-      },
-      {
-        "q": "Which of the following has a unit (radian) but is dimensionless?",
-        "options": [
-          "Strain",
-          "Plane angle",
-          "Refractive index",
-          "Relative density"
-        ],
-        "answer": 1,
-        "explain": "Plane angle is a dimensionless ratio (arc/radius) and is expressed in radians. Strain, refractive index and relative density are dimensionless ratios without a unit.",
-        "diff": "moderate"
-      },
-      {
-        "q": "The percentage error in the density of a cube is to be found from its mass and volume. If the mass has 1% error and the volume has 2% error, the maximum percentage error in density is:",
-        "options": [
-          "1%",
-          "2%",
-          "3%",
-          "1.5%"
-        ],
-        "answer": 2,
-        "explain": "ρ = m/V. Percentage errors add for a quotient: 1% + 2% = 3%.",
-        "diff": "easy"
-      },
-      {
-        "q": "A screw gauge shows a zero error of +0.02 mm and measures a wire's diameter as 4.52 mm. The true diameter is:",
-        "options": [
-          "4.54 mm",
-          "4.50 mm",
-          "4.52 mm",
-          "4.56 mm"
-        ],
-        "answer": 1,
-        "explain": "True reading = observed − zero error = 4.52 − 0.02 = 4.50 mm. A positive zero error is subtracted.",
-        "diff": "easy"
-      }
-    ]
+    "answer": "I = 2 A; terminal p.d. = 8 V; internal power loss = 8 W"
+   },
+   {
+    "q": "A wire of resistivity 1.7×10⁻⁸ Ω·m has length 2.0 m and cross-sectional area 1.0×10⁻⁶ m². Find its resistance.",
+    "plan": "Use R = ρL/A. Check that area is in m², then divide.",
+    "steps": [
+     "R = ρL/A",
+     "R = (1.7×10⁻⁸ × 2.0) / 1.0×10⁻⁶",
+     "R = 3.4×10⁻² Ω = 0.034 Ω."
+    ],
+    "answer": "0.034 Ω"
+   },
+   {
+    "q": "In a balanced Wheatstone bridge P = 2 Ω and Q = 3 Ω in one branch ratio, with R = 4 Ω. Find the unknown resistance S.",
+    "plan": "Balanced bridge condition: P/Q = R/S. Cross-multiply to get S.",
+    "steps": [
+     "P/Q = R/S ⇒ S = Q R / P.",
+     "S = (3 × 4) / 2.",
+     "S = 6 Ω."
+    ],
+    "answer": "6 Ω"
+   },
+   {
+    "q": "A 6 Ω resistor and a 3 Ω resistor are connected in parallel across a 12 V battery of negligible internal resistance. Find the total current and the current through the 6 Ω resistor.",
+    "plan": "Parallel resistors share the same voltage. Find the equivalent resistance, total current, then branch current V/R.",
+    "steps": [
+     "1/R_p = 1/6 + 1/3 = 3/6 ⇒ R_p = 2 Ω.",
+     "Total current I = V/R_p = 12/2 = 6 A.",
+     "Current through 6 Ω = 12/6 = 2 A (and through 3 Ω = 4 A; the two add to 6 A)."
+    ],
+    "answer": "Total current 6 A; through the 6 Ω resistor 2 A"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "For a metallic conductor at constant temperature and fixed current, if its cross-sectional area is halved, the drift velocity of free electrons:",
+    "options": [
+     "Halves",
+     "Doubles",
+     "Stays the same",
+     "Becomes four times"
+    ],
+    "answer": 1,
+    "explain": "I = neAv_d. With I, n and e fixed, v_d ∝ 1/A. Halving A doubles the drift velocity.",
+    "diff": "moderate"
+   },
+   {
+    "q": "With increasing temperature, the resistivity of a pure semiconductor usually:",
+    "options": [
+     "Increases",
+     "Decreases",
+     "Remains unchanged",
+     "Becomes zero at all temperatures"
+    ],
+    "answer": 1,
+    "explain": "Heating a semiconductor creates many more electron–hole pairs, so n increases sharply and resistivity falls. In metals, increased lattice vibrations raise resistivity.",
+    "diff": "easy"
+   },
+   {
+    "q": "In a balanced Wheatstone bridge, the current through the galvanometer is:",
+    "options": [
+     "Maximum",
+     "Zero",
+     "Half the main current",
+     "Equal to the current in the smallest resistor"
+    ],
+    "answer": 1,
+    "explain": "At balance the potentials at the two galvanometer terminals are equal, so no current flows through it. The bridge condition is P/Q = R/S.",
+    "diff": "easy"
+   },
+   {
+    "q": "A cell of emf ε and internal resistance r is discharging with current I. Its terminal potential difference is:",
+    "options": [
+     "ε + Ir",
+     "ε − Ir",
+     "ε",
+     "Ir − ε"
+    ],
+    "answer": 1,
+    "explain": "Some emf is dropped across the internal resistance, so the terminals deliver V = ε − Ir. While charging it would be ε + Ir.",
+    "diff": "easy"
+   },
+   {
+    "q": "Which connection is correct for measuring a resistor's value?",
+    "options": [
+     "Ammeter in parallel with high resistance, voltmeter in series",
+     "Ammeter in series with low resistance, voltmeter in parallel with high resistance",
+     "Both ammeter and voltmeter in series",
+     "Both in parallel with the resistor"
+    ],
+    "answer": 1,
+    "explain": "An ammeter must carry the resistor current, so it goes in series and ideally has near-zero resistance. A voltmeter goes in parallel and ideally has infinite resistance so it draws negligible current.",
+    "diff": "easy"
+   },
+   {
+    "q": "A 4 Ω and a 6 Ω resistor are connected in parallel. The equivalent resistance is:",
+    "options": [
+     "10 Ω",
+     "5 Ω",
+     "2.4 Ω",
+     "24 Ω"
+    ],
+    "answer": 2,
+    "explain": "1/R = 1/4 + 1/6 = 5/12, so R = 12/5 = 2.4 Ω. The equivalent is always less than the smallest branch resistance.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "PHY03": {
+  "approach": {
+   "cue": "Units and dimensions, checking an equation, significant figures, error propagation, vernier callipers and screw gauge readings.",
+   "first": "Write each quantity in dimensions [M^a L^b T^c]. For errors, additive quantities add absolute errors; multiplied or divided quantities add relative (percentage) errors, and a power multiplies the percentage error.",
+   "trap": "A Vernier least count is 1 MSD − 1 VSD (not 1 MSD ÷ number of divisions in general; write VSD = 19 mm/20 when it is 19 mm). A zero error is subtracted with its sign, and percentage error in xⁿ is n times the percentage error in x."
   },
-  "PHY04": {
-    "approach": {
-      "cue": "Doping, energy bands, p-n junction biasing, rectifiers, logic gates, transistors (α, β, IE = IB + IC), Zener regulator.",
-      "first": "Decide the bias of each junction first: forward bias ≈ 0.7 V drop for silicon and conducts, reverse bias blocks (except in Zener breakdown). Then check which branch conducts. For a transistor use IE = IB + IC and β = α/(1 − α).",
-      "trap": "A half-wave rectifier gives output ripple at the input frequency; a full-wave rectifier doubles it. Reverse bias does not mean zero current: a small minority-carrier leakage flows. In n-type, electrons are majority carriers but the crystal is still electrically neutral."
-    },
-    "examples": [
-      {
-        "q": "A full-wave rectifier is fed from a 50 Hz AC supply. What is the frequency of the output ripple?",
-        "plan": "A full-wave rectifier conducts on both half-cycles of the input, producing two output pulses per input cycle.",
-        "steps": [
-          "Input frequency f = 50 Hz.",
-          "Output ripple frequency = 2f = 2 × 50 = 100 Hz."
-        ],
-        "answer": "100 Hz"
-      },
-      {
-        "q": "For a transistor in common-emitter mode, α = 0.98 and base current IB = 20 μA. Find β and the collector current.",
-        "plan": "Use β = α/(1 − α) and IC = β IB. Check that α < 1 and β is large.",
-        "steps": [
-          "β = 0.98 / (1 − 0.98) = 0.98 / 0.02 = 49.",
-          "IC = β IB = 49 × 20 μA = 980 μA = 0.98 mA."
-        ],
-        "answer": "β = 49; IC = 0.98 mA"
-      },
-      {
-        "q": "A pure silicon crystal has intrinsic carrier concentration n_i = 2×10¹⁵ m⁻³. It is doped with donors of concentration ND = 4×10²⁰ m⁻³. Find the majority and minority carrier concentrations.",
-        "plan": "Donor doping makes electrons the majority carriers (n ≈ ND). Use the mass-action law np = n_i² for holes.",
-        "steps": [
-          "n ≈ ND = 4×10²⁰ m⁻³.",
-          "p = n_i² / n = (2×10¹⁵)² / (4×10²⁰) = 4×10³⁰ / 4×10²⁰ = 1×10¹⁰ m⁻³."
-        ],
-        "answer": "n ≈ 4×10²⁰ m⁻³; p = 1×10¹⁰ m⁻³"
-      },
-      {
-        "q": "A Zener diode of breakdown voltage 5 V is used to regulate a 10 V supply through a series resistor Rs = 1 kΩ. The load resistor RL = 2 kΩ is connected across the Zener. Find the Zener current.",
-        "plan": "The Zener holds the load at 5 V. Find the load current and the current through Rs; their difference flows through the Zener.",
-        "steps": [
-          "Voltage across Rs = 10 − 5 = 5 V, so I_s = 5 V / 1 kΩ = 5 mA.",
-          "Load current I_L = 5 V / 2 kΩ = 2.5 mA.",
-          "I_Z = I_s − I_L = 5 − 2.5 = 2.5 mA."
-        ],
-        "answer": "2.5 mA"
-      }
+  "examples": [
+   {
+    "q": "In the van der Waals equation (P + a/V²)(V − b) = RT, find the dimensional formula of the constant a.",
+    "plan": "Only like quantities can be added: a/V² must have the dimensions of pressure P. So a has dimensions of P × V².",
+    "steps": [
+     "[P] = ML⁻¹T⁻² and [V²] = L⁶.",
+     "[a] = [P][V²] = (ML⁻¹T⁻²)(L⁶) = ML⁵T⁻²."
     ],
-    "mcqs": [
-      {
-        "q": "In an intrinsic semiconductor at temperature T > 0 K, the number of free electrons is:",
-        "options": [
-          "Greater than the number of holes",
-          "Equal to the number of holes",
-          "Less than the number of holes",
-          "Zero"
-        ],
-        "answer": 1,
-        "explain": "In a pure (intrinsic) semiconductor, every excited electron leaves behind one hole, so n_e = n_h = n_i at every temperature.",
-        "diff": "easy"
-      },
-      {
-        "q": "When a p-n junction diode is forward biased, the width of the depletion layer:",
-        "options": [
-          "Increases",
-          "Decreases",
-          "Remains unchanged",
-          "Becomes infinite"
-        ],
-        "answer": 1,
-        "explain": "Forward bias reduces the potential barrier and pushes majority carriers toward the junction, narrowing the depletion region so current can flow.",
-        "diff": "easy"
-      },
-      {
-        "q": "A half-wave rectifier is supplied with 60 Hz AC. The output ripple frequency is:",
-        "options": [
-          "30 Hz",
-          "60 Hz",
-          "120 Hz",
-          "0 Hz"
-        ],
-        "answer": 1,
-        "explain": "A half-wave rectifier passes only one half-cycle per input cycle, so the output pulses at the input frequency, 60 Hz. A full-wave rectifier would give 120 Hz.",
-        "diff": "moderate"
-      },
-      {
-        "q": "Which logic gate gives a high output only when both inputs are high?",
-        "options": [
-          "OR",
-          "AND",
-          "NOT",
-          "NOR"
-        ],
-        "answer": 1,
-        "explain": "The AND gate output is Y = A·B, which is 1 only when A = 1 and B = 1. OR is high when at least one input is high.",
-        "diff": "easy"
-      },
-      {
-        "q": "Which pair of logic gates is called universal because either one can build all other gates?",
-        "options": [
-          "AND and OR",
-          "NAND and NOR",
-          "NOT and AND",
-          "XOR and OR"
-        ],
-        "answer": 1,
-        "explain": "NAND and NOR are universal gates: combinations of only NAND gates (or only NOR gates) can realise NOT, AND, OR and every other logic gate.",
-        "diff": "easy"
-      },
-      {
-        "q": "A transistor used as an amplifier must be biased in the:",
-        "options": [
-          "Cut-off region",
-          "Saturation region",
-          "Active region",
-          "Breakdown region"
-        ],
-        "answer": 2,
-        "explain": "In the active region the emitter junction is forward biased and the collector junction reverse biased, so a small base current controls a larger collector current linearly.",
-        "diff": "easy"
-      }
-    ]
+    "answer": "[a] = [M L⁵ T⁻²]"
+   },
+   {
+    "q": "In an experiment g is calculated from g = 4π²L/T². The percentage error in length L is 1% and in time period T is 1%. Find the maximum percentage error in g.",
+    "plan": "g ∝ L T⁻². Percentage errors add with the magnitude of the exponent.",
+    "steps": [
+     "Δg/g × 100 = (ΔL/L × 100) + 2(ΔT/T × 100).",
+     "= 1% + 2 × 1% = 3%."
+    ],
+    "answer": "3%"
+   },
+   {
+    "q": "A screw gauge has pitch 1 mm and 100 divisions on its circular scale. With zero error +3 divisions, the main scale reads 5 mm and the circular scale reads 45 divisions. Find the corrected reading.",
+    "plan": "Least count = pitch / number of circular divisions. Observed = MSR + (CSR × LC); then subtract the zero error (converted to mm).",
+    "steps": [
+     "LC = 1 mm / 100 = 0.01 mm.",
+     "Observed reading = 5 mm + 45 × 0.01 mm = 5.45 mm.",
+     "Zero error = +3 × 0.01 = +0.03 mm. Corrected = 5.45 − 0.03 = 5.42 mm."
+    ],
+    "answer": "5.42 mm"
+   },
+   {
+    "q": "Add 12.11 cm, 18.0 cm and 1.012 cm and report the result to the correct number of significant figures.",
+    "plan": "Addition: the result is limited by the measurement with the fewest decimal places. Here 18.0 cm has one decimal place.",
+    "steps": [
+     "Sum = 12.11 + 18.0 + 1.012 = 31.122 cm.",
+     "Round to one decimal place (the least precise measurement, 18.0): 31.1 cm."
+    ],
+    "answer": "31.1 cm"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "The dimensional formula of Planck's constant is:",
+    "options": [
+     "[M L² T⁻²]",
+     "M L T⁻¹",
+     "[M L² T⁻¹]",
+     "[M L² T⁻³]"
+    ],
+    "answer": 2,
+    "explain": "E = hν ⇒ h = E/ν = energy × time = (ML²T⁻²)(T) = M L² T⁻¹. It is the same as angular momentum.",
+    "diff": "moderate"
+   },
+   {
+    "q": "The dimensions of impulse are the same as those of:",
+    "options": [
+     "Force",
+     "Momentum",
+     "Work",
+     "Power"
+    ],
+    "answer": 1,
+    "explain": "Impulse = F × t = (MLT⁻²)(T) = MLT⁻¹ = momentum. Impulse is also the change in momentum.",
+    "diff": "easy"
+   },
+   {
+    "q": "A Vernier scale has 1 mm main scale division and 20 Vernier divisions coinciding with 19 mm. Its least count is:",
+    "options": [
+     "0.1 mm",
+     "0.05 mm",
+     "0.01 mm",
+     "0.5 mm"
+    ],
+    "answer": 1,
+    "explain": "1 VSD = 19/20 = 0.95 mm. LC = 1 MSD − 1 VSD = 1 mm − 0.95 mm = 0.05 mm.",
+    "diff": "moderate"
+   },
+   {
+    "q": "Which of the following has a unit (radian) but is dimensionless?",
+    "options": [
+     "Strain",
+     "Plane angle",
+     "Refractive index",
+     "Relative density"
+    ],
+    "answer": 1,
+    "explain": "Plane angle is a dimensionless ratio (arc/radius) and is expressed in radians. Strain, refractive index and relative density are dimensionless ratios without a unit.",
+    "diff": "moderate"
+   },
+   {
+    "q": "The percentage error in the density of a cube is to be found from its mass and volume. If the mass has 1% error and the volume has 2% error, the maximum percentage error in density is:",
+    "options": [
+     "1%",
+     "2%",
+     "3%",
+     "1.5%"
+    ],
+    "answer": 2,
+    "explain": "ρ = m/V. Percentage errors add for a quotient: 1% + 2% = 3%.",
+    "diff": "easy"
+   },
+   {
+    "q": "A screw gauge shows a zero error of +0.02 mm and measures a wire's diameter as 4.52 mm. The true diameter is:",
+    "options": [
+     "4.54 mm",
+     "4.50 mm",
+     "4.52 mm",
+     "4.56 mm"
+    ],
+    "answer": 1,
+    "explain": "True reading = observed − zero error = 4.52 − 0.02 = 4.50 mm. A positive zero error is subtracted.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "PHY04": {
+  "approach": {
+   "cue": "Doping, energy bands, p-n junction biasing, rectifiers, logic gates, transistors (α, β, IE = IB + IC), Zener regulator.",
+   "first": "Decide the bias of each junction first: forward bias ≈ 0.7 V drop for silicon and conducts, reverse bias blocks (except in Zener breakdown). Then check which branch conducts. For a transistor use IE = IB + IC and β = α/(1 − α).",
+   "trap": "A half-wave rectifier gives output ripple at the input frequency; a full-wave rectifier doubles it. Reverse bias does not mean zero current: a small minority-carrier leakage flows. In n-type, electrons are majority carriers but the crystal is still electrically neutral."
   },
-  "PHY05": {
-    "approach": {
-      "cue": "Moments of inertia, torque, angular momentum conservation, centre of mass, rolling without slipping.",
-      "first": "Fix the axis first and use I = Σmr², or I = I_cm + Md² for a parallel axis. With no external torque, L is conserved. For rolling add translation and rotation: KE = ½Mv² + ½Iω² with v = ωR.",
-      "trap": "Moment of inertia depends on the axis: a ring about its diameter is ½MR², not MR². Rolling shapes: larger I/(MR²) rolls down an incline more slowly, so the solid sphere arrives first. For rolling, friction does no work (no slipping), so mechanical energy is conserved."
-    },
-    "examples": [
-      {
-        "q": "Two particles of masses 2 kg and 3 kg are placed on the x-axis at x = 0 and x = 5 m. Find the centre of mass.",
-        "plan": "Use X_cm = (m₁x₁ + m₂x₂)/(m₁ + m₂). Take the 2 kg particle at the origin to simplify.",
-        "steps": [
-          "X_cm = (2×0 + 3×5)/(2 + 3).",
-          "X_cm = 15/5 = 3 m from the 2 kg particle."
-        ],
-        "answer": "3 m from the 2 kg particle (at x = 3 m)"
-      },
-      {
-        "q": "Find the moment of inertia of a solid sphere of mass 2 kg and radius 0.10 m about a tangent to its surface.",
-        "plan": "First find I about a diameter (through the centre), then apply the parallel-axis theorem I = I_cm + MR².",
-        "steps": [
-          "I_cm (diameter) = (2/5)MR² = (2/5) × 2 × (0.10)² = 0.008 kg m².",
-          "Tangent axis: I = I_cm + MR² = 0.008 + 2 × 0.01 = 0.028 kg m²."
-        ],
-        "answer": "0.028 kg m²"
-      },
-      {
-        "q": "A disc of mass 1 kg and radius 0.5 m rolls without slipping at 2 m/s. Find its total kinetic energy.",
-        "plan": "For a disc I = ½MR² and rolling means ω = v/R. Total KE = ½Mv² + ½Iω² = ¾Mv².",
-        "steps": [
-          "Rotational term: ½Iω² = ½ × (½MR²) × (v/R)² = ¼Mv².",
-          "Total KE = ½Mv² + ¼Mv² = ¾Mv².",
-          "KE = ¾ × 1 × 2² = 3 J."
-        ],
-        "answer": "3 J"
-      },
-      {
-        "q": "A wheel of moment of inertia 0.5 kg m² accelerates uniformly from rest to 20 rad/s in 4 s. Find the torque required and the angular momentum at 4 s.",
-        "plan": "Angular acceleration α = Δω/Δt, then τ = Iα. Angular momentum L = Iω.",
-        "steps": [
-          "α = (20 − 0)/4 = 5 rad/s².",
-          "τ = Iα = 0.5 × 5 = 2.5 N·m.",
-          "L = Iω = 0.5 × 20 = 10 kg m²/s."
-        ],
-        "answer": "τ = 2.5 N·m; L = 10 kg m²/s"
-      }
+  "examples": [
+   {
+    "q": "A full-wave rectifier is fed from a 50 Hz AC supply. What is the frequency of the output ripple?",
+    "plan": "A full-wave rectifier conducts on both half-cycles of the input, producing two output pulses per input cycle.",
+    "steps": [
+     "Input frequency f = 50 Hz.",
+     "Output ripple frequency = 2f = 2 × 50 = 100 Hz."
     ],
-    "mcqs": [
-      {
-        "q": "A solid sphere, a hollow sphere, a ring and a solid cylinder of the same mass and radius roll down the same incline without slipping. Which reaches the bottom first?",
-        "options": [
-          "Solid sphere",
-          "Hollow sphere",
-          "Ring",
-          "Solid cylinder"
-        ],
-        "answer": 0,
-        "explain": "Acceleration down the incline is a = g sinθ / (1 + I/MR²). The solid sphere has the smallest I/MR² (2/5), so it accelerates the most and reaches the bottom first; the ring (1) is last.",
-        "diff": "moderate"
-      },
-      {
-        "q": "For a disc rolling without slipping, the ratio of rotational kinetic energy to translational kinetic energy is:",
-        "options": [
-          "1 : 1",
-          "1 : 2",
-          "2 : 1",
-          "1 : 4"
-        ],
-        "answer": 1,
-        "explain": "K_rot = ½Iω² = ¼Mv² and K_trans = ½Mv², so K_rot : K_trans = 1 : 2.",
-        "diff": "moderate"
-      },
-      {
-        "q": "The parallel-axis theorem relates moments of inertia as:",
-        "options": [
-          "I = I_cm − Md²",
-          "I = I_cm + Md²",
-          "I = I_cm + ½Md²",
-          "I = 2I_cm + Md²"
-        ],
-        "answer": 1,
-        "explain": "I = I_cm + Md², where d is the perpendicular distance between the parallel axes. The theorem only applies when one axis passes through the centre of mass.",
-        "diff": "easy"
-      },
-      {
-        "q": "If a rotating body's moment of inertia is halved without any external torque, its angular velocity:",
-        "options": [
-          "Halves",
-          "Doubles",
-          "Remains the same",
-          "Becomes four times"
-        ],
-        "answer": 1,
-        "explain": "L = Iω is conserved when τ_ext = 0. If I becomes I/2, then ω must become 2ω.",
-        "diff": "easy"
-      },
-      {
-        "q": "The moment of inertia of a ring of mass M and radius R about a diameter is:",
-        "options": [
-          "MR²",
-          "½MR²",
-          "¼MR²",
-          "⅔MR²"
-        ],
-        "answer": 1,
-        "explain": "About an axis through the centre perpendicular to its plane I = MR². By the perpendicular-axis theorem, two perpendicular diameters give 2I_d = MR², so I_d = ½MR².",
-        "diff": "moderate"
-      },
-      {
-        "q": "Torque is equal to the rate of change of:",
-        "options": [
-          "Linear momentum",
-          "Angular momentum",
-          "Moment of inertia",
-          "Angular displacement"
-        ],
-        "answer": 1,
-        "explain": "τ = dL/dt, just as F = dp/dt. With τ = 0, angular momentum L stays constant.",
-        "diff": "easy"
-      }
-    ]
+    "answer": "100 Hz"
+   },
+   {
+    "q": "For a transistor in common-emitter mode, α = 0.98 and base current IB = 20 μA. Find β and the collector current.",
+    "plan": "Use β = α/(1 − α) and IC = β IB. Check that α < 1 and β is large.",
+    "steps": [
+     "β = 0.98 / (1 − 0.98) = 0.98 / 0.02 = 49.",
+     "IC = β IB = 49 × 20 μA = 980 μA = 0.98 mA."
+    ],
+    "answer": "β = 49; IC = 0.98 mA"
+   },
+   {
+    "q": "A pure silicon crystal has intrinsic carrier concentration n_i = 2×10¹⁵ m⁻³. It is doped with donors of concentration ND = 4×10²⁰ m⁻³. Find the majority and minority carrier concentrations.",
+    "plan": "Donor doping makes electrons the majority carriers (n ≈ ND). Use the mass-action law np = n_i² for holes.",
+    "steps": [
+     "n ≈ ND = 4×10²⁰ m⁻³.",
+     "p = n_i² / n = (2×10¹⁵)² / (4×10²⁰) = 4×10³⁰ / 4×10²⁰ = 1×10¹⁰ m⁻³."
+    ],
+    "answer": "n ≈ 4×10²⁰ m⁻³; p = 1×10¹⁰ m⁻³"
+   },
+   {
+    "q": "A Zener diode of breakdown voltage 5 V is used to regulate a 10 V supply through a series resistor Rs = 1 kΩ. The load resistor RL = 2 kΩ is connected across the Zener. Find the Zener current.",
+    "plan": "The Zener holds the load at 5 V. Find the load current and the current through Rs; their difference flows through the Zener.",
+    "steps": [
+     "Voltage across Rs = 10 − 5 = 5 V, so I_s = 5 V / 1 kΩ = 5 mA.",
+     "Load current I_L = 5 V / 2 kΩ = 2.5 mA.",
+     "I_Z = I_s − I_L = 5 − 2.5 = 2.5 mA."
+    ],
+    "answer": "2.5 mA"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "In an intrinsic semiconductor at temperature T > 0 K, the number of free electrons is:",
+    "options": [
+     "Greater than the number of holes",
+     "Equal to the number of holes",
+     "Less than the number of holes",
+     "Zero"
+    ],
+    "answer": 1,
+    "explain": "In a pure (intrinsic) semiconductor, every excited electron leaves behind one hole, so n_e = n_h = n_i at every temperature.",
+    "diff": "easy"
+   },
+   {
+    "q": "When a p-n junction diode is forward biased, the width of the depletion layer:",
+    "options": [
+     "Increases",
+     "Decreases",
+     "Remains unchanged",
+     "Becomes infinite"
+    ],
+    "answer": 1,
+    "explain": "Forward bias reduces the potential barrier and pushes majority carriers toward the junction, narrowing the depletion region so current can flow.",
+    "diff": "easy"
+   },
+   {
+    "q": "A half-wave rectifier is supplied with 60 Hz AC. The output ripple frequency is:",
+    "options": [
+     "30 Hz",
+     "60 Hz",
+     "120 Hz",
+     "0 Hz"
+    ],
+    "answer": 1,
+    "explain": "A half-wave rectifier passes only one half-cycle per input cycle, so the output pulses at the input frequency, 60 Hz. A full-wave rectifier would give 120 Hz.",
+    "diff": "moderate"
+   },
+   {
+    "q": "Which logic gate gives a high output only when both inputs are high?",
+    "options": [
+     "OR",
+     "AND",
+     "NOT",
+     "NOR"
+    ],
+    "answer": 1,
+    "explain": "The AND gate output is Y = A·B, which is 1 only when A = 1 and B = 1. OR is high when at least one input is high.",
+    "diff": "easy"
+   },
+   {
+    "q": "Which pair of logic gates is called universal because either one can build all other gates?",
+    "options": [
+     "AND and OR",
+     "NAND and NOR",
+     "NOT and AND",
+     "XOR and OR"
+    ],
+    "answer": 1,
+    "explain": "NAND and NOR are universal gates: combinations of only NAND gates (or only NOR gates) can realise NOT, AND, OR and every other logic gate.",
+    "diff": "easy"
+   },
+   {
+    "q": "A transistor used as an amplifier must be biased in the:",
+    "options": [
+     "Cut-off region",
+     "Saturation region",
+     "Active region",
+     "Breakdown region"
+    ],
+    "answer": 2,
+    "explain": "In the active region the emitter junction is forward biased and the collector junction reverse biased, so a small base current controls a larger collector current linearly.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "PHY05": {
+  "approach": {
+   "cue": "Moments of inertia, torque, angular momentum conservation, centre of mass, rolling without slipping.",
+   "first": "Fix the axis first and use I = Σmr², or I = I_cm + Md² for a parallel axis. With no external torque, L is conserved. For rolling add translation and rotation: KE = ½Mv² + ½Iω² with v = ωR.",
+   "trap": "Moment of inertia depends on the axis: a ring about its diameter is ½MR², not MR². Rolling shapes: larger I/(MR²) rolls down an incline more slowly, so the solid sphere arrives first. For rolling, friction does no work (no slipping), so mechanical energy is conserved."
   },
-  "PHY06": {
-    "approach": {
-      "cue": "Photoelectric effect (frequency, intensity, stopping potential, metal), photon energy, de Broglie wavelength, threshold quantities.",
-      "first": "Use Einstein's equation K_max = hν − φ = eV₀. Quick conversions: 1 eV = 1.6×10⁻¹⁹ J and E(eV) ≈ 1240/λ(nm). Always compare ν with the threshold ν₀ = φ/h before saying electrons are emitted.",
-      "trap": "Increasing intensity only increases the number of photons, so saturation current rises but K_max and stopping potential do not change. K_max and V₀ depend on frequency and the metal's work function only."
-    },
-    "examples": [
-      {
-        "q": "Light of wavelength 500 nm falls on a metal of work function 2.0 eV. Find the maximum kinetic energy of photoelectrons and the stopping potential.",
-        "plan": "Convert wavelength to photon energy in eV with E ≈ 1240/λ(nm), subtract the work function, then V₀ = K_max/e.",
-        "steps": [
-          "E = 1240 / 500 = 2.48 eV.",
-          "K_max = E − φ = 2.48 − 2.0 = 0.48 eV.",
-          "Stopping potential V₀ = K_max/e = 0.48 V."
-        ],
-        "answer": "K_max = 0.48 eV; V₀ = 0.48 V"
-      },
-      {
-        "q": "Find the threshold wavelength for a metal whose work function is 2.0 eV.",
-        "plan": "At threshold, photon energy equals φ: hc/λ₀ = φ. Use E(eV) = 1240/λ(nm).",
-        "steps": [
-          "λ₀ = 1240 / φ(eV) nm.",
-          "λ₀ = 1240 / 2.0 = 620 nm."
-        ],
-        "answer": "620 nm"
-      },
-      {
-        "q": "Find the energy of a photon of frequency 5×10¹⁴ Hz in eV (h = 6.63×10⁻³⁴ J s).",
-        "plan": "E = hν gives joules; divide by 1.6×10⁻¹⁹ to convert to eV.",
-        "steps": [
-          "E = 6.63×10⁻³⁴ × 5×10¹⁴ = 3.315×10⁻¹⁹ J.",
-          "E(eV) = 3.315×10⁻¹⁹ / 1.6×10⁻¹⁹ ≈ 2.07 eV."
-        ],
-        "answer": "≈ 2.07 eV"
-      },
-      {
-        "q": "An electron is accelerated through a potential difference of 100 V. Find its de Broglie wavelength (use λ = 12.27/√V Å for an electron).",
-        "plan": "For an electron accelerated through V volts, λ = 12.27/√V Å. Substitute V in volts.",
-        "steps": [
-          "λ = 12.27 / √100 Å.",
-          "λ = 12.27 / 10 = 1.227 Å ≈ 1.23 Å."
-        ],
-        "answer": "≈ 1.23 Å (1.23×10⁻¹⁰ m)"
-      }
+  "examples": [
+   {
+    "q": "Two particles of masses 2 kg and 3 kg are placed on the x-axis at x = 0 and x = 5 m. Find the centre of mass.",
+    "plan": "Use X_cm = (m₁x₁ + m₂x₂)/(m₁ + m₂). Take the 2 kg particle at the origin to simplify.",
+    "steps": [
+     "X_cm = (2×0 + 3×5)/(2 + 3).",
+     "X_cm = 15/5 = 3 m from the 2 kg particle."
     ],
-    "mcqs": [
-      {
-        "q": "In the photoelectric effect, increasing the frequency of incident light (above threshold) at fixed intensity increases:",
-        "options": [
-          "The saturation current only",
-          "The stopping potential",
-          "The time lag before emission",
-          "The number of photons per second"
-        ],
-        "answer": 1,
-        "explain": "Higher frequency means each photon carries more energy, so K_max = hν − φ rises and the stopping potential V₀ = K_max/e rises. Intensity controls the photon count (saturation current).",
-        "diff": "easy"
-      },
-      {
-        "q": "The photoelectric effect provides evidence for:",
-        "options": [
-          "Wave nature of light",
-          "Particle (photon) nature of light",
-          "Quantisation of charge only",
-          "Nuclear forces"
-        ],
-        "answer": 1,
-        "explain": "Emission depends on frequency, not intensity, and is almost instantaneous. This is explained only if light arrives as discrete photons of energy hν.",
-        "diff": "easy"
-      },
-      {
-        "q": "A graph of stopping potential V₀ against frequency ν for a metal is a straight line whose slope is:",
-        "options": [
-          "h",
-          "h/e",
-          "e/h",
-          "Work function φ"
-        ],
-        "answer": 1,
-        "explain": "eV₀ = hν − φ ⇒ V₀ = (h/e)ν − φ/e. The slope is h/e, the same for every metal; the intercept on the V₀ axis gives −φ/e.",
-        "diff": "moderate"
-      },
-      {
-        "q": "If the kinetic energy of a particle is increased to 4 times its original value, its de Broglie wavelength becomes:",
-        "options": [
-          "4 times",
-          "2 times",
-          "Half",
-          "One-fourth"
-        ],
-        "answer": 2,
-        "explain": "λ = h/p and p = √(2mK), so λ ∝ 1/√K. Making K four times gives p twice as large and λ half as large.",
-        "diff": "moderate"
-      },
-      {
-        "q": "The work function φ of a metal is related to its threshold frequency ν₀ by:",
-        "options": [
-          "φ = hν₀",
-          "φ = h/ν₀",
-          "φ = eV₀/ν₀",
-          "φ = hν₀²"
-        ],
-        "answer": 0,
-        "explain": "At threshold the photon of frequency ν₀ just supplies the work function: hν₀ = φ. Below ν₀ no photoelectron is emitted however intense the light.",
-        "diff": "easy"
-      },
-      {
-        "q": "Photoelectric emission from a metal surface occurs when the incident light has:",
-        "options": [
-          "Wavelength greater than the threshold wavelength",
-          "Wavelength less than the threshold wavelength",
-          "Any wavelength if intensity is large enough",
-          "Frequency less than the threshold frequency"
-        ],
-        "answer": 1,
-        "explain": "Emission requires hν ≥ φ, i.e. ν ≥ ν₀. Since ν = c/λ, this means λ ≤ λ₀: wavelength less than or equal to the threshold wavelength.",
-        "diff": "easy"
-      }
-    ]
+    "answer": "3 m from the 2 kg particle (at x = 3 m)"
+   },
+   {
+    "q": "Find the moment of inertia of a solid sphere of mass 2 kg and radius 0.10 m about a tangent to its surface.",
+    "plan": "First find I about a diameter (through the centre), then apply the parallel-axis theorem I = I_cm + MR².",
+    "steps": [
+     "I_cm (diameter) = (2/5)MR² = (2/5) × 2 × (0.10)² = 0.008 kg m².",
+     "Tangent axis: I = I_cm + MR² = 0.008 + 2 × 0.01 = 0.028 kg m²."
+    ],
+    "answer": "0.028 kg m²"
+   },
+   {
+    "q": "A disc of mass 1 kg and radius 0.5 m rolls without slipping at 2 m/s. Find its total kinetic energy.",
+    "plan": "For a disc I = ½MR² and rolling means ω = v/R. Total KE = ½Mv² + ½Iω² = ¾Mv².",
+    "steps": [
+     "Rotational term: ½Iω² = ½ × (½MR²) × (v/R)² = ¼Mv².",
+     "Total KE = ½Mv² + ¼Mv² = ¾Mv².",
+     "KE = ¾ × 1 × 2² = 3 J."
+    ],
+    "answer": "3 J"
+   },
+   {
+    "q": "A wheel of moment of inertia 0.5 kg m² accelerates uniformly from rest to 20 rad/s in 4 s. Find the torque required and the angular momentum at 4 s.",
+    "plan": "Angular acceleration α = Δω/Δt, then τ = Iα. Angular momentum L = Iω.",
+    "steps": [
+     "α = (20 − 0)/4 = 5 rad/s².",
+     "τ = Iα = 0.5 × 5 = 2.5 N·m.",
+     "L = Iω = 0.5 × 20 = 10 kg m²/s."
+    ],
+    "answer": "τ = 2.5 N·m; L = 10 kg m²/s"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "A solid sphere, a hollow sphere, a ring and a solid cylinder of the same mass and radius roll down the same incline without slipping. Which reaches the bottom first?",
+    "options": [
+     "Solid sphere",
+     "Hollow sphere",
+     "Ring",
+     "Solid cylinder"
+    ],
+    "answer": 0,
+    "explain": "Acceleration down the incline is a = g sinθ / (1 + I/MR²). The solid sphere has the smallest I/MR² (2/5), so it accelerates the most and reaches the bottom first; the ring (1) is last.",
+    "diff": "moderate"
+   },
+   {
+    "q": "For a disc rolling without slipping, the ratio of rotational kinetic energy to translational kinetic energy is:",
+    "options": [
+     "1 : 1",
+     "1 : 2",
+     "2 : 1",
+     "1 : 4"
+    ],
+    "answer": 1,
+    "explain": "K_rot = ½Iω² = ¼Mv² and K_trans = ½Mv², so K_rot : K_trans = 1 : 2.",
+    "diff": "moderate"
+   },
+   {
+    "q": "The parallel-axis theorem relates moments of inertia as:",
+    "options": [
+     "I = I_cm − Md²",
+     "I = I_cm + Md²",
+     "I = I_cm + ½Md²",
+     "I = 2I_cm + Md²"
+    ],
+    "answer": 1,
+    "explain": "I = I_cm + Md², where d is the perpendicular distance between the parallel axes. The theorem only applies when one axis passes through the centre of mass.",
+    "diff": "easy"
+   },
+   {
+    "q": "If a rotating body's moment of inertia is halved without any external torque, its angular velocity:",
+    "options": [
+     "Halves",
+     "Doubles",
+     "Remains the same",
+     "Becomes four times"
+    ],
+    "answer": 1,
+    "explain": "L = Iω is conserved when τ_ext = 0. If I becomes I/2, then ω must become 2ω.",
+    "diff": "easy"
+   },
+   {
+    "q": "The moment of inertia of a ring of mass M and radius R about a diameter is:",
+    "options": [
+     "MR²",
+     "½MR²",
+     "¼MR²",
+     "⅔MR²"
+    ],
+    "answer": 1,
+    "explain": "About an axis through the centre perpendicular to its plane I = MR². By the perpendicular-axis theorem, two perpendicular diameters give 2I_d = MR², so I_d = ½MR².",
+    "diff": "moderate"
+   },
+   {
+    "q": "Torque is equal to the rate of change of:",
+    "options": [
+     "Linear momentum",
+     "Angular momentum",
+     "Moment of inertia",
+     "Angular displacement"
+    ],
+    "answer": 1,
+    "explain": "τ = dL/dt, just as F = dp/dt. With τ = 0, angular momentum L stays constant.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "PHY06": {
+  "approach": {
+   "cue": "Photoelectric effect (frequency, intensity, stopping potential, metal), photon energy, de Broglie wavelength, threshold quantities.",
+   "first": "Use Einstein's equation K_max = hν − φ = eV₀. Quick conversions: 1 eV = 1.6×10⁻¹⁹ J and E(eV) ≈ 1240/λ(nm). Always compare ν with the threshold ν₀ = φ/h before saying electrons are emitted.",
+   "trap": "Increasing intensity only increases the number of photons, so saturation current rises but K_max and stopping potential do not change. K_max and V₀ depend on frequency and the metal's work function only."
   },
-  "PHY07": {
-    "approach": {
-      "cue": "Charged particle in a magnetic field, force on a current-carrying wire, circular path radius, torque on a current loop, parallel wires, galvanometer conversion.",
-      "first": "Draw the velocity or current direction and the field direction. Use F = qvB sinθ, r = mv/(qB), F/L = B I sinθ, τ = NIAB sinθ, and F/L = μ₀I₁I₂/(2πd) for parallel wires.",
-      "trap": "The magnetic force on a moving charge is always perpendicular to v, so it changes direction but not speed and does no work. A charge at rest or moving parallel to B feels no force. For a galvanometer, a shunt goes in parallel (ammeter) and a high resistance in series (voltmeter)."
-    },
-    "examples": [
-      {
-        "q": "A proton with speed 1.0×10⁶ m/s enters perpendicular to a uniform magnetic field of 1.0 T. Find the radius of its circular path. (m = 1.67×10⁻²⁷ kg, q = 1.6×10⁻¹⁹ C)",
-        "plan": "The magnetic force supplies centripetal force: qvB = mv²/r, so r = mv/(qB).",
-        "steps": [
-          "r = mv/(qB).",
-          "r = (1.67×10⁻²⁷ × 1.0×10⁶) / (1.6×10⁻¹⁹ × 1.0).",
-          "r = 1.67×10⁻²¹ / 1.6×10⁻¹⁹ ≈ 1.04×10⁻² m."
-        ],
-        "answer": "≈ 1.04 cm"
-      },
-      {
-        "q": "A long straight wire carries a current of 10 A. Find the magnetic field at a point 0.10 m from the wire.",
-        "plan": "Use B = μ₀I/(2πd). With μ₀ = 4π×10⁻⁷ T·m/A, μ₀/(2π) = 2×10⁻⁷, so B = 2×10⁻⁷ × I/d for a long straight wire.",
-        "steps": [
-          "B = (μ₀/2π) × I/d = 2×10⁻⁷ × (10 / 0.10).",
-          "B = 2×10⁻⁷ × 100 = 2×10⁻⁵ T."
-        ],
-        "answer": "2×10⁻⁵ T (20 μT)"
-      },
-      {
-        "q": "Two long parallel wires carry currents of 5 A and 10 A in the same direction and are 0.20 m apart. Find the force per unit length between them.",
-        "plan": "F/L = μ₀I₁I₂/(2πd) = 2×10⁻⁷ × I₁I₂/d. Same-direction currents attract.",
-        "steps": [
-          "F/L = 2×10⁻⁷ × (5 × 10) / 0.20.",
-          "F/L = 2×10⁻⁷ × 50 / 0.20 = 2×10⁻⁷ × 250.",
-          "F/L = 5×10⁻⁵ N/m, attractive."
-        ],
-        "answer": "5×10⁻⁵ N/m (attractive)"
-      },
-      {
-        "q": "A galvanometer of resistance 50 Ω gives full-scale deflection at 2 mA. Find the shunt required to convert it into an ammeter reading up to 5 A.",
-        "plan": "The shunt carries the excess current (I − Ig) and is in parallel with G, so the p.d. across both is Ig G: S = Ig G/(I − Ig).",
-        "steps": [
-          "S = (0.002 A × 50 Ω) / (5 − 0.002) A.",
-          "S = 0.1 / 4.998 ≈ 0.0200 Ω."
-        ],
-        "answer": "≈ 0.02 Ω in parallel (shunt)"
-      }
+  "examples": [
+   {
+    "q": "Light of wavelength 500 nm falls on a metal of work function 2.0 eV. Find the maximum kinetic energy of photoelectrons and the stopping potential.",
+    "plan": "Convert wavelength to photon energy in eV with E ≈ 1240/λ(nm), subtract the work function, then V₀ = K_max/e.",
+    "steps": [
+     "E = 1240 / 500 = 2.48 eV.",
+     "K_max = E − φ = 2.48 − 2.0 = 0.48 eV.",
+     "Stopping potential V₀ = K_max/e = 0.48 V."
     ],
-    "mcqs": [
-      {
-        "q": "A charged particle moves in a uniform magnetic field with its velocity perpendicular to the field. Which quantity remains constant?",
-        "options": [
-          "Velocity vector",
-          "Speed",
-          "Momentum vector",
-          "Kinetic energy and speed both change"
-        ],
-        "answer": 1,
-        "explain": "The magnetic force is perpendicular to v at every instant, so it only changes direction. Speed and kinetic energy stay constant; velocity and momentum are vectors, so they change direction.",
-        "diff": "easy"
-      },
-      {
-        "q": "Which of the following is a correct unit of magnetic field?",
-        "options": [
-          "N A⁻¹ m⁻¹",
-          "N A m⁻¹",
-          "N A⁻¹ m",
-          "N A⁻¹ m⁻²"
-        ],
-        "answer": 0,
-        "explain": "From F = BIL, B = F/(IL) ⇒ N/(A·m) = N A⁻¹ m⁻¹ = tesla. Equivalently 1 T = 1 Wb/m².",
-        "diff": "moderate"
-      },
-      {
-        "q": "A rectangular current loop is placed in a uniform magnetic field. The torque on the loop is zero when:",
-        "options": [
-          "The plane of the loop is parallel to B",
-          "The normal to the loop is parallel to B",
-          "B is perpendicular to the loop's area vector",
-          "The loop is always under zero torque"
-        ],
-        "answer": 1,
-        "explain": "τ = NIAB sinθ, where θ is the angle between the normal (area vector) and B. When the normal is parallel to B, θ = 0 and τ = 0 (maximum when θ = 90°).",
-        "diff": "moderate"
-      },
-      {
-        "q": "The cyclotron frequency of a charged particle in a uniform magnetic field is independent of:",
-        "options": [
-          "Its charge",
-          "The magnetic field strength",
-          "Its speed and radius",
-          "Its mass"
-        ],
-        "answer": 2,
-        "explain": "f = qB/(2πm). It depends on q, B and m but not on the speed or radius of the circular path, which is why the cyclotron can use a fixed-frequency oscillator.",
-        "diff": "easy"
-      },
-      {
-        "q": "A positive charge moves horizontally towards the east in a uniform magnetic field pointing vertically upward. The magnetic force on it is towards:",
-        "options": [
-          "East",
-          "West",
-          "North",
-          "South"
-        ],
-        "answer": 3,
-        "explain": "F = qv × B. With v east (x) and B up (z), east × up = −y, i.e. south. Use the right-hand rule: fingers east, curl up, thumb points south.",
-        "diff": "hard"
-      },
-      {
-        "q": "A galvanometer is converted into a voltmeter by connecting:",
-        "options": [
-          "A low resistance in series",
-          "A high resistance in parallel",
-          "A high resistance in series",
-          "A low resistance in parallel"
-        ],
-        "answer": 2,
-        "explain": "A voltmeter is placed in parallel with the circuit and should draw almost no current, so a high resistance (R = V/Ig − G) is added in series with the galvanometer.",
-        "diff": "easy"
-      }
-    ]
+    "answer": "K_max = 0.48 eV; V₀ = 0.48 V"
+   },
+   {
+    "q": "Find the threshold wavelength for a metal whose work function is 2.0 eV.",
+    "plan": "At threshold, photon energy equals φ: hc/λ₀ = φ. Use E(eV) = 1240/λ(nm).",
+    "steps": [
+     "λ₀ = 1240 / φ(eV) nm.",
+     "λ₀ = 1240 / 2.0 = 620 nm."
+    ],
+    "answer": "620 nm"
+   },
+   {
+    "q": "Find the energy of a photon of frequency 5×10¹⁴ Hz in eV (h = 6.63×10⁻³⁴ J s).",
+    "plan": "E = hν gives joules; divide by 1.6×10⁻¹⁹ to convert to eV.",
+    "steps": [
+     "E = 6.63×10⁻³⁴ × 5×10¹⁴ = 3.315×10⁻¹⁹ J.",
+     "E(eV) = 3.315×10⁻¹⁹ / 1.6×10⁻¹⁹ ≈ 2.07 eV."
+    ],
+    "answer": "≈ 2.07 eV"
+   },
+   {
+    "q": "An electron is accelerated through a potential difference of 100 V. Find its de Broglie wavelength (use λ = 12.27/√V Å for an electron).",
+    "plan": "For an electron accelerated through V volts, λ = 12.27/√V Å. Substitute V in volts.",
+    "steps": [
+     "λ = 12.27 / √100 Å.",
+     "λ = 12.27 / 10 = 1.227 Å ≈ 1.23 Å."
+    ],
+    "answer": "≈ 1.23 Å (1.23×10⁻¹⁰ m)"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "In the photoelectric effect, increasing the frequency of incident light (above threshold) at fixed intensity increases:",
+    "options": [
+     "The saturation current only",
+     "The stopping potential",
+     "The time lag before emission",
+     "The number of photons per second"
+    ],
+    "answer": 1,
+    "explain": "Higher frequency means each photon carries more energy, so K_max = hν − φ rises and the stopping potential V₀ = K_max/e rises. Intensity controls the photon count (saturation current).",
+    "diff": "easy"
+   },
+   {
+    "q": "The photoelectric effect provides evidence for:",
+    "options": [
+     "Wave nature of light",
+     "Particle (photon) nature of light",
+     "Quantisation of charge only",
+     "Nuclear forces"
+    ],
+    "answer": 1,
+    "explain": "Emission depends on frequency, not intensity, and is almost instantaneous. This is explained only if light arrives as discrete photons of energy hν.",
+    "diff": "easy"
+   },
+   {
+    "q": "A graph of stopping potential V₀ against frequency ν for a metal is a straight line whose slope is:",
+    "options": [
+     "h",
+     "h/e",
+     "e/h",
+     "Work function φ"
+    ],
+    "answer": 1,
+    "explain": "eV₀ = hν − φ ⇒ V₀ = (h/e)ν − φ/e. The slope is h/e, the same for every metal; the intercept on the V₀ axis gives −φ/e.",
+    "diff": "moderate"
+   },
+   {
+    "q": "If the kinetic energy of a particle is increased to 4 times its original value, its de Broglie wavelength becomes:",
+    "options": [
+     "4 times",
+     "2 times",
+     "Half",
+     "One-fourth"
+    ],
+    "answer": 2,
+    "explain": "λ = h/p and p = √(2mK), so λ ∝ 1/√K. Making K four times gives p twice as large and λ half as large.",
+    "diff": "moderate"
+   },
+   {
+    "q": "The work function φ of a metal is related to its threshold frequency ν₀ by:",
+    "options": [
+     "φ = hν₀",
+     "φ = h/ν₀",
+     "φ = eV₀/ν₀",
+     "φ = hν₀²"
+    ],
+    "answer": 0,
+    "explain": "At threshold the photon of frequency ν₀ just supplies the work function: hν₀ = φ. Below ν₀ no photoelectron is emitted however intense the light.",
+    "diff": "easy"
+   },
+   {
+    "q": "Photoelectric emission from a metal surface occurs when the incident light has:",
+    "options": [
+     "Wavelength greater than the threshold wavelength",
+     "Wavelength less than the threshold wavelength",
+     "Any wavelength if intensity is large enough",
+     "Frequency less than the threshold frequency"
+    ],
+    "answer": 1,
+    "explain": "Emission requires hν ≥ φ, i.e. ν ≥ ν₀. Since ν = c/λ, this means λ ≤ λ₀: wavelength less than or equal to the threshold wavelength.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "PHY07": {
+  "approach": {
+   "cue": "Charged particle in a magnetic field, force on a current-carrying wire, circular path radius, torque on a current loop, parallel wires, galvanometer conversion.",
+   "first": "Draw the velocity or current direction and the field direction. Use F = qvB sinθ, r = mv/(qB), F/L = B I sinθ, τ = NIAB sinθ, and F/L = μ₀I₁I₂/(2πd) for parallel wires.",
+   "trap": "The magnetic force on a moving charge is always perpendicular to v, so it changes direction but not speed and does no work. A charge at rest or moving parallel to B feels no force. For a galvanometer, a shunt goes in parallel (ammeter) and a high resistance in series (voltmeter)."
   },
-  "PHY08": {
-    "approach": {
-      "cue": "Mirror or lens formula, magnification, image nature, total internal reflection, prism deviation, power of lenses in contact, optical instruments.",
-      "first": "Write the sign convention: distances measured against the incident light are negative. For a mirror use 1/v + 1/u = 1/f; for a thin lens use 1/v − 1/u = 1/f. Then m = −v/u for mirrors and m = v/u for lenses; check the sign of v to decide real or virtual.",
-      "trap": "Total internal reflection needs light going from denser to rarer medium AND incidence angle greater than the critical angle C = sin⁻¹(1/μ). A convex lens forms a real image only when the object is farther than its focus; a convex mirror always gives a virtual, erect, diminished image of a real object."
-    },
-    "examples": [
-      {
-        "q": "An object is placed 30 cm from a convex lens of focal length 20 cm. Find the image position, magnification and nature.",
-        "plan": "Use 1/v − 1/u = 1/f with u = −30 cm. Then m = v/u and interpret the signs.",
-        "steps": [
-          "1/v = 1/f + 1/u = 1/20 − 1/30 = (3 − 2)/60 = 1/60 ⇒ v = +60 cm.",
-          "m = v/u = 60/(−30) = −2.",
-          "v is positive (opposite side to the object) and m is negative, so the image is real, inverted and twice as large."
-        ],
-        "answer": "60 cm on the other side of the lens; real, inverted, magnified 2×"
-      },
-      {
-        "q": "An object is placed 15 cm in front of a concave mirror of focal length 10 cm. Find the image distance, magnification and nature.",
-        "plan": "For a concave mirror f = −10 cm and u = −15 cm. Use 1/v + 1/u = 1/f, then m = −v/u.",
-        "steps": [
-          "1/v = 1/f − 1/u = −1/10 + 1/15 = (−3 + 2)/30 = −1/30 ⇒ v = −30 cm.",
-          "m = −v/u = −(−30)/(−15) = −2.",
-          "v is negative (same side as the object, where reflected light actually travels) and m is negative, so the image is real, inverted and magnified 2×."
-        ],
-        "answer": "30 cm in front of the mirror; real, inverted, 2× magnified"
-      },
-      {
-        "q": "Find the critical angle for a glass–air interface if the refractive index of glass is 1.5.",
-        "plan": "At the critical angle, the refracted ray grazes the surface (r = 90°): sin C = n₂/n₁ = 1/μ.",
-        "steps": [
-          "sin C = 1/μ = 1/1.5 = 0.667.",
-          "C = sin⁻¹(0.667) ≈ 41.8°."
-        ],
-        "answer": "≈ 41.8°"
-      },
-      {
-        "q": "Two thin lenses of powers +5 D and −2 D are placed in contact. Find the power and focal length of the combination and state its nature.",
-        "plan": "For thin lenses in contact, P = P₁ + P₂ and f = 1/P (in metres). Positive power means converging.",
-        "steps": [
-          "P = +5 D + (−2 D) = +3 D.",
-          "f = 1/P = 1/3 m ≈ 0.333 m = 33.3 cm.",
-          "P is positive, so the combination is converging."
-        ],
-        "answer": "P = +3 D; f ≈ 33.3 cm; converging"
-      }
+  "examples": [
+   {
+    "q": "A proton with speed 1.0×10⁶ m/s enters perpendicular to a uniform magnetic field of 1.0 T. Find the radius of its circular path. (m = 1.67×10⁻²⁷ kg, q = 1.6×10⁻¹⁹ C)",
+    "plan": "The magnetic force supplies centripetal force: qvB = mv²/r, so r = mv/(qB).",
+    "steps": [
+     "r = mv/(qB).",
+     "r = (1.67×10⁻²⁷ × 1.0×10⁶) / (1.6×10⁻¹⁹ × 1.0).",
+     "r = 1.67×10⁻²¹ / 1.6×10⁻¹⁹ ≈ 1.04×10⁻² m."
     ],
-    "mcqs": [
-      {
-        "q": "A convex mirror forms the image of a real object. The image is always:",
-        "options": [
-          "Real, inverted and magnified",
-          "Virtual, erect and diminished",
-          "Real, erect and diminished",
-          "Virtual, inverted and magnified"
-        ],
-        "answer": 1,
-        "explain": "A convex mirror diverges reflected rays. They appear to come from a point behind the mirror between P and F, giving a virtual, erect, diminished image for any real object distance.",
-        "diff": "easy"
-      },
-      {
-        "q": "The SI unit of the power of a lens is:",
-        "options": [
-          "Metre",
-          "Dioptre",
-          "Candela",
-          "Watt"
-        ],
-        "answer": 1,
-        "explain": "Power P = 1/f with f in metres; its unit is m⁻¹, called the dioptre (D). +1 D is the power of a converging lens of focal length 1 m.",
-        "diff": "easy"
-      },
-      {
-        "q": "Total internal reflection can occur when light travels from:",
-        "options": [
-          "Rarer to denser medium at any angle",
-          "Denser to rarer medium at an angle greater than the critical angle",
-          "Denser to rarer medium at an angle less than the critical angle",
-          "Any medium at 0° incidence"
-        ],
-        "answer": 1,
-        "explain": "Going from denser to rarer, the refracted ray bends away from the normal. Beyond the critical angle C (sin C = n₂/n₁), refraction is impossible and all light is reflected back inside.",
-        "diff": "easy"
-      },
-      {
-        "q": "A convex lens of focal length 10 cm forms a real image when the object distance is:",
-        "options": [
-          "Less than 10 cm",
-          "Exactly 10 cm",
-          "More than 10 cm",
-          "At any distance"
-        ],
-        "answer": 2,
-        "explain": "For a convex lens, objects beyond f (u > 10 cm) produce a real image on the other side. Objects inside f give a virtual, erect, magnified image; at exactly f the rays emerge parallel.",
-        "diff": "moderate"
-      },
-      {
-        "q": "A ray of light passes through a prism. At the position of minimum deviation:",
-        "options": [
-          "The ray inside the prism is parallel to the base",
-          "The angle of incidence is zero",
-          "The emergent ray is perpendicular to the base",
-          "Deviation is maximum"
-        ],
-        "answer": 0,
-        "explain": "At minimum deviation the path is symmetric: angle of incidence equals angle of emergence, and the refracted ray inside the prism runs parallel to the base.",
-        "diff": "moderate"
-      },
-      {
-        "q": "An object is placed at the centre of curvature (2f) of a concave mirror. The magnification produced is:",
-        "options": [
-          "+1",
-          "−1",
-          "0",
-          "−2"
-        ],
-        "answer": 1,
-        "explain": "At u = −2f, 1/v = 1/f − 1/(−2f)... careful: 1/v = 1/f − 1/u = −1/f + 1/(2f) = −1/(2f), so v = −2f. Then m = −v/u = −(−2f)/(−2f) = −1: real, inverted and the same size.",
-        "diff": "moderate"
-      }
-    ]
-  }
+    "answer": "≈ 1.04 cm"
+   },
+   {
+    "q": "A long straight wire carries a current of 10 A. Find the magnetic field at a point 0.10 m from the wire.",
+    "plan": "Use B = μ₀I/(2πd). With μ₀ = 4π×10⁻⁷ T·m/A, μ₀/(2π) = 2×10⁻⁷, so B = 2×10⁻⁷ × I/d for a long straight wire.",
+    "steps": [
+     "B = (μ₀/2π) × I/d = 2×10⁻⁷ × (10 / 0.10).",
+     "B = 2×10⁻⁷ × 100 = 2×10⁻⁵ T."
+    ],
+    "answer": "2×10⁻⁵ T (20 μT)"
+   },
+   {
+    "q": "Two long parallel wires carry currents of 5 A and 10 A in the same direction and are 0.20 m apart. Find the force per unit length between them.",
+    "plan": "F/L = μ₀I₁I₂/(2πd) = 2×10⁻⁷ × I₁I₂/d. Same-direction currents attract.",
+    "steps": [
+     "F/L = 2×10⁻⁷ × (5 × 10) / 0.20.",
+     "F/L = 2×10⁻⁷ × 50 / 0.20 = 2×10⁻⁷ × 250.",
+     "F/L = 5×10⁻⁵ N/m, attractive."
+    ],
+    "answer": "5×10⁻⁵ N/m (attractive)"
+   },
+   {
+    "q": "A galvanometer of resistance 50 Ω gives full-scale deflection at 2 mA. Find the shunt required to convert it into an ammeter reading up to 5 A.",
+    "plan": "The shunt carries the excess current (I − Ig) and is in parallel with G, so the p.d. across both is Ig G: S = Ig G/(I − Ig).",
+    "steps": [
+     "S = (0.002 A × 50 Ω) / (5 − 0.002) A.",
+     "S = 0.1 / 4.998 ≈ 0.0200 Ω."
+    ],
+    "answer": "≈ 0.02 Ω in parallel (shunt)"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "A charged particle moves in a uniform magnetic field with its velocity perpendicular to the field. Which quantity remains constant?",
+    "options": [
+     "Velocity vector",
+     "Speed",
+     "Momentum vector",
+     "Kinetic energy and speed both change"
+    ],
+    "answer": 1,
+    "explain": "The magnetic force is perpendicular to v at every instant, so it only changes direction. Speed and kinetic energy stay constant; velocity and momentum are vectors, so they change direction.",
+    "diff": "easy"
+   },
+   {
+    "q": "Which of the following is a correct unit of magnetic field?",
+    "options": [
+     "N A⁻¹ m⁻¹",
+     "N A m⁻¹",
+     "N A⁻¹ m",
+     "N A⁻¹ m⁻²"
+    ],
+    "answer": 0,
+    "explain": "From F = BIL, B = F/(IL) ⇒ N/(A·m) = N A⁻¹ m⁻¹ = tesla. Equivalently 1 T = 1 Wb/m².",
+    "diff": "moderate"
+   },
+   {
+    "q": "A rectangular current loop is placed in a uniform magnetic field. The torque on the loop is zero when:",
+    "options": [
+     "The plane of the loop is parallel to B",
+     "The normal to the loop is parallel to B",
+     "B is perpendicular to the loop's area vector",
+     "The loop is always under zero torque"
+    ],
+    "answer": 1,
+    "explain": "τ = NIAB sinθ, where θ is the angle between the normal (area vector) and B. When the normal is parallel to B, θ = 0 and τ = 0 (maximum when θ = 90°).",
+    "diff": "moderate"
+   },
+   {
+    "q": "The cyclotron frequency of a charged particle in a uniform magnetic field is independent of:",
+    "options": [
+     "Its charge",
+     "The magnetic field strength",
+     "Its speed and radius",
+     "Its mass"
+    ],
+    "answer": 2,
+    "explain": "f = qB/(2πm). It depends on q, B and m but not on the speed or radius of the circular path, which is why the cyclotron can use a fixed-frequency oscillator.",
+    "diff": "easy"
+   },
+   {
+    "q": "A positive charge moves horizontally towards the east in a uniform magnetic field pointing vertically upward. The magnetic force on it is towards:",
+    "options": [
+     "East",
+     "West",
+     "North",
+     "South"
+    ],
+    "answer": 3,
+    "explain": "F = qv × B. With v east (x) and B up (z), east × up = −y, i.e. south. Use the right-hand rule: fingers east, curl up, thumb points south.",
+    "diff": "hard"
+   },
+   {
+    "q": "A galvanometer is converted into a voltmeter by connecting:",
+    "options": [
+     "A low resistance in series",
+     "A high resistance in parallel",
+     "A high resistance in series",
+     "A low resistance in parallel"
+    ],
+    "answer": 2,
+    "explain": "A voltmeter is placed in parallel with the circuit and should draw almost no current, so a high resistance (R = V/Ig − G) is added in series with the galvanometer.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "PHY08": {
+  "approach": {
+   "cue": "Mirror or lens formula, magnification, image nature, total internal reflection, prism deviation, power of lenses in contact, optical instruments.",
+   "first": "Write the sign convention: distances measured against the incident light are negative. For a mirror use 1/v + 1/u = 1/f; for a thin lens use 1/v − 1/u = 1/f. Then m = −v/u for mirrors and m = v/u for lenses; check the sign of v to decide real or virtual.",
+   "trap": "Total internal reflection needs light going from denser to rarer medium AND incidence angle greater than the critical angle C = sin⁻¹(1/μ). A convex lens forms a real image only when the object is farther than its focus; a convex mirror always gives a virtual, erect, diminished image of a real object."
+  },
+  "examples": [
+   {
+    "q": "An object is placed 30 cm from a convex lens of focal length 20 cm. Find the image position, magnification and nature.",
+    "plan": "Use 1/v − 1/u = 1/f with u = −30 cm. Then m = v/u and interpret the signs.",
+    "steps": [
+     "1/v = 1/f + 1/u = 1/20 − 1/30 = (3 − 2)/60 = 1/60 ⇒ v = +60 cm.",
+     "m = v/u = 60/(−30) = −2.",
+     "v is positive (opposite side to the object) and m is negative, so the image is real, inverted and twice as large."
+    ],
+    "answer": "60 cm on the other side of the lens; real, inverted, magnified 2×"
+   },
+   {
+    "q": "An object is placed 15 cm in front of a concave mirror of focal length 10 cm. Find the image distance, magnification and nature.",
+    "plan": "For a concave mirror f = −10 cm and u = −15 cm. Use 1/v + 1/u = 1/f, then m = −v/u.",
+    "steps": [
+     "1/v = 1/f − 1/u = −1/10 + 1/15 = (−3 + 2)/30 = −1/30 ⇒ v = −30 cm.",
+     "m = −v/u = −(−30)/(−15) = −2.",
+     "v is negative (same side as the object, where reflected light actually travels) and m is negative, so the image is real, inverted and magnified 2×."
+    ],
+    "answer": "30 cm in front of the mirror; real, inverted, 2× magnified"
+   },
+   {
+    "q": "Find the critical angle for a glass–air interface if the refractive index of glass is 1.5.",
+    "plan": "At the critical angle, the refracted ray grazes the surface (r = 90°): sin C = n₂/n₁ = 1/μ.",
+    "steps": [
+     "sin C = 1/μ = 1/1.5 = 0.667.",
+     "C = sin⁻¹(0.667) ≈ 41.8°."
+    ],
+    "answer": "≈ 41.8°"
+   },
+   {
+    "q": "Two thin lenses of powers +5 D and −2 D are placed in contact. Find the power and focal length of the combination and state its nature.",
+    "plan": "For thin lenses in contact, P = P₁ + P₂ and f = 1/P (in metres). Positive power means converging.",
+    "steps": [
+     "P = +5 D + (−2 D) = +3 D.",
+     "f = 1/P = 1/3 m ≈ 0.333 m = 33.3 cm.",
+     "P is positive, so the combination is converging."
+    ],
+    "answer": "P = +3 D; f ≈ 33.3 cm; converging"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "A convex mirror forms the image of a real object. The image is always:",
+    "options": [
+     "Real, inverted and magnified",
+     "Virtual, erect and diminished",
+     "Real, erect and diminished",
+     "Virtual, inverted and magnified"
+    ],
+    "answer": 1,
+    "explain": "A convex mirror diverges reflected rays. They appear to come from a point behind the mirror between P and F, giving a virtual, erect, diminished image for any real object distance.",
+    "diff": "easy"
+   },
+   {
+    "q": "The SI unit of the power of a lens is:",
+    "options": [
+     "Metre",
+     "Dioptre",
+     "Candela",
+     "Watt"
+    ],
+    "answer": 1,
+    "explain": "Power P = 1/f with f in metres; its unit is m⁻¹, called the dioptre (D). +1 D is the power of a converging lens of focal length 1 m.",
+    "diff": "easy"
+   },
+   {
+    "q": "Total internal reflection can occur when light travels from:",
+    "options": [
+     "Rarer to denser medium at any angle",
+     "Denser to rarer medium at an angle greater than the critical angle",
+     "Denser to rarer medium at an angle less than the critical angle",
+     "Any medium at 0° incidence"
+    ],
+    "answer": 1,
+    "explain": "Going from denser to rarer, the refracted ray bends away from the normal. Beyond the critical angle C (sin C = n₂/n₁), refraction is impossible and all light is reflected back inside.",
+    "diff": "easy"
+   },
+   {
+    "q": "A convex lens of focal length 10 cm forms a real image when the object distance is:",
+    "options": [
+     "Less than 10 cm",
+     "Exactly 10 cm",
+     "More than 10 cm",
+     "At any distance"
+    ],
+    "answer": 2,
+    "explain": "For a convex lens, objects beyond f (u > 10 cm) produce a real image on the other side. Objects inside f give a virtual, erect, magnified image; at exactly f the rays emerge parallel.",
+    "diff": "moderate"
+   },
+   {
+    "q": "A ray of light passes through a prism. At the position of minimum deviation:",
+    "options": [
+     "The ray inside the prism is parallel to the base",
+     "The angle of incidence is zero",
+     "The emergent ray is perpendicular to the base",
+     "Deviation is maximum"
+    ],
+    "answer": 0,
+    "explain": "At minimum deviation the path is symmetric: angle of incidence equals angle of emergence, and the refracted ray inside the prism runs parallel to the base.",
+    "diff": "moderate"
+   },
+   {
+    "q": "An object is placed at the centre of curvature (2f) of a concave mirror. The magnification produced is:",
+    "options": [
+     "+1",
+     "−1",
+     "0",
+     "−2"
+    ],
+    "answer": 1,
+    "explain": "At u = −2f, 1/v = 1/f − 1/(−2f)... careful: 1/v = 1/f − 1/u = −1/f + 1/(2f) = −1/(2f), so v = −2f. Then m = −v/u = −(−2f)/(−2f) = −1: real, inverted and the same size.",
+    "diff": "moderate"
+   }
+  ]
+ },
+ "PHY09": {
+  "approach": {
+   "cue": "Hydrogen-like atom, spectral series, Bohr radius/energy/velocity, de Broglie wavelength of an orbiting electron.",
+   "first": "Use E_n = −13.6 Z²/n² eV, r_n = 0.529 n²/Z Å, and for a transition use ΔE = 13.6Z²(1/n₁² − 1/n₂²) eV, then λ(nm) = 1240/ΔE(eV).",
+   "trap": "Lyman ends at n = 1 (UV), Balmer at n = 2 (visible), Paschen at n = 3 (IR). Bohr's model works only for one-electron species; for multi-electron atoms use effective nuclear charge and experimental data."
+  },
+  "examples": [
+   {
+    "q": "Find the wavelength of the photon emitted when a hydrogen atom transitions from n = 3 to n = 2.",
+    "plan": "Use ΔE = 13.6(1/2² − 1/3²) eV and λ = 1240/ΔE nm; this is the Hα line of the Balmer series.",
+    "steps": [
+     "ΔE = 13.6(1/4 − 1/9) = 13.6 × 5/36 = 1.89 eV.",
+     "λ = 1240/1.89 ≈ 656 nm.",
+     "The line lies in the visible red region (Balmer series)."
+    ],
+    "answer": "≈ 656 nm (visible red, Hα)"
+   },
+   {
+    "q": "Calculate the de Broglie wavelength of the electron in the first Bohr orbit of hydrogen (r₁ = 0.529 Å).",
+    "plan": "Bohr's quantisation condition says the orbit circumference contains one whole de Broglie wavelength: 2πr₁ = λ.",
+    "steps": [
+     "λ = 2πr₁ = 2 × 3.14 × 0.529 Å.",
+     "λ ≈ 3.32 Å = 0.332 nm."
+    ],
+    "answer": "≈ 3.32 Å (0.332 nm)"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Which transition of the hydrogen atom produces a spectral line in the ultraviolet region?",
+    "options": [
+     "n = 3 → 2",
+     "n = 2 → 1",
+     "n = 4 → 3",
+     "n = 5 → 3"
+    ],
+    "answer": 1,
+    "explain": "Lines ending at n = 1 form the Lyman series, which lies in the UV. Transitions to n = 2 are Balmer (visible); to n = 3 are Paschen (IR).",
+    "diff": "easy"
+   },
+   {
+    "q": "The ratio of the radius of the first Bohr orbit of hydrogen to that of He⁺ is:",
+    "options": [
+     "2 : 1",
+     "1 : 2",
+     "1 : 4",
+     "4 : 1"
+    ],
+    "answer": 0,
+    "explain": "r_n ∝ n²/Z. For n = 1, r_H = 0.529 Å and r_He⁺ = 0.529/2 = 0.2645 Å, so r_H : r_He⁺ = 2 : 1.",
+    "diff": "moderate"
+   },
+   {
+    "q": "How many different spectral lines are emitted when hydrogen atoms in the n = 4 state de-excite to the ground state?",
+    "options": [
+     "3",
+     "4",
+     "6",
+     "10"
+    ],
+    "answer": 2,
+    "explain": "Number of lines = n(n − 1)/2 = 4 × 3/2 = 6.",
+    "diff": "easy"
+   },
+   {
+    "q": "The energy required to ionise a hydrogen atom from its n = 2 state is:",
+    "options": [
+     "3.4 eV",
+     "6.8 eV",
+     "10.2 eV",
+     "13.6 eV"
+    ],
+    "answer": 0,
+    "explain": "E₂ = −13.6/2² = −3.4 eV; ionisation to E = 0 needs 3.4 eV.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "PHY10": {
+  "approach": {
+   "cue": "g at height/depth, satellite orbit, escape speed, gravitational potential/energy, Kepler period/radius.",
+   "first": "Decide which formula applies: g_h = g(R/(R+h))², g_d = g(1 − d/R), v_e = √(2GM/R), v_orbit = √(GM/r), E_total = −GMm/(2r). Keep r measured from the planet's centre.",
+   "trap": "Approximate g_h ≈ g(1 − 2h/R) is valid only for h ≪ R. Escape speed is independent of the body's mass and launch direction. For a satellite, KE = −E_total and PE = 2E_total."
+  },
+  "examples": [
+   {
+    "q": "At what height above the Earth's surface does the acceleration due to gravity become one-fourth of its surface value?",
+    "plan": "Use g_h = g(R/(R+h))² and set the ratio equal to 1/4.",
+    "steps": [
+     "g_h/g = [R/(R+h)]² = 1/4.",
+     "Taking the positive root: R/(R+h) = 1/2.",
+     "R + h = 2R, so h = R (about 6400 km)."
+    ],
+    "answer": "h = R ≈ 6400 km above the surface"
+   },
+   {
+    "q": "A satellite orbits Earth at a radius twice Earth's radius. Find its orbital speed in terms of the speed near Earth's surface √(gR).",
+    "plan": "Orbital speed v = √(GM/r). Near the surface v₀ = √(GM/R) = √(gR). Since r = 2R, v = v₀/√2.",
+    "steps": [
+     "v = √(GM/(2R)) = (1/√2)√(GM/R).",
+     "√(GM/R) = √(gR) ≈ 7.9 km/s.",
+     "v ≈ 7.9/1.414 ≈ 5.6 km/s."
+    ],
+    "answer": "v = √(gR)/√2 ≈ 5.6 km/s"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "At a depth equal to half the radius of Earth, the acceleration due to gravity is (neglect density variation):",
+    "options": [
+     "g/4",
+     "g/2",
+     "3g/4",
+     "g"
+    ],
+    "answer": 1,
+    "explain": "g_d = g(1 − d/R) = g(1 − 1/2) = g/2.",
+    "diff": "easy"
+   },
+   {
+    "q": "If the orbital radius of a planet around the Sun becomes 4 times its present value, its orbital period becomes:",
+    "options": [
+     "2 times",
+     "4 times",
+     "8 times",
+     "16 times"
+    ],
+    "answer": 2,
+    "explain": "Kepler's third law: T² ∝ r³, so T ∝ r^{3/2}. For 4r, T multiplies by 4^{3/2} = 8.",
+    "diff": "moderate"
+   },
+   {
+    "q": "The total mechanical energy of a satellite of mass m in a circular orbit of radius r around a planet of mass M is:",
+    "options": [
+     "+GMm/(2r)",
+     "−GMm/(2r)",
+     "−GMm/r",
+     "+GMm/r"
+    ],
+    "answer": 1,
+    "explain": "PE = −GMm/r and KE = +GMm/(2r), so total E = −GMm/(2r).",
+    "diff": "moderate"
+   },
+   {
+    "q": "The escape velocity from Earth's surface is independent of:",
+    "options": [
+     "Mass of Earth",
+     "Radius of Earth",
+     "Mass of the projectile",
+     "Gravitational constant"
+    ],
+    "answer": 2,
+    "explain": "v_e = √(2GM/R) contains only Earth's mass/radius and G; the projectile's mass cancels out.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "PHY11": {
+  "approach": {
+   "cue": "SHM equation, spring–mass, simple pendulum, energy at a displacement, damped/forced oscillations, resonance.",
+   "first": "Write ω = 2π/T, compare with a = −ω²x, then use v = ω√(A² − x²), total energy E = ½mω²A² = ½kA², T = 2π√(m/k) or 2π√(L/g_eff).",
+   "trap": "In a lift, replace g by g_eff = g ± a (upward acceleration increases g_eff). Cutting a spring into n equal parts multiplies its stiffness by n. At x = A/2, KE = 3/4 E and PE = 1/4 E."
+  },
+  "examples": [
+   {
+    "q": "A 0.5 kg block attached to a spring of stiffness 200 N/m oscillates with amplitude 2 cm. Find its time period, maximum speed and total energy.",
+    "plan": "Find ω = √(k/m), then T = 2π/ω, v_max = ωA, and E = ½kA².",
+    "steps": [
+     "ω = √(200/0.5) = √400 = 20 rad/s.",
+     "T = 2π/20 = 0.314 s; v_max = 20 × 0.02 = 0.40 m/s.",
+     "E = ½ × 200 × (0.02)² = 0.04 J."
+    ],
+    "answer": "T ≈ 0.31 s, v_max = 0.40 m/s, E = 0.04 J"
+   },
+   {
+    "q": "A simple pendulum has period T on the ground. What is its period inside a lift accelerating upward with acceleration g/2?",
+    "plan": "Effective gravity becomes g_eff = g + g/2 = 3g/2. Since T ∝ 1/√g_eff, compare with the ground period.",
+    "steps": [
+     "T = 2π√(L/g); T′ = 2π√(L/(3g/2)).",
+     "T′/T = √(g/(3g/2)) = √(2/3).",
+     "T′ = T√(2/3) ≈ 0.816 T."
+    ],
+    "answer": "T′ = T√(2/3) ≈ 0.82 T (period decreases)"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "In simple harmonic motion, the phase difference between displacement and velocity is:",
+    "options": [
+     "0",
+     "π/2",
+     "π",
+     "2π"
+    ],
+    "answer": 1,
+    "explain": "v = dx/dt = ωA cos(ωt) while x = A sin(ωt), so velocity leads displacement by π/2.",
+    "diff": "easy"
+   },
+   {
+    "q": "The time period of a spring–mass oscillator is T. If the mass is replaced by four times the mass, the new period is:",
+    "options": [
+     "T/2",
+     "T",
+     "2T",
+     "4T"
+    ],
+    "answer": 2,
+    "explain": "T = 2π√(m/k) ∝ √m. Quadrupling m doubles the period.",
+    "diff": "easy"
+   },
+   {
+    "q": "In SHM with amplitude A, the ratio of kinetic energy to potential energy at x = A/2 is:",
+    "options": [
+     "1 : 1",
+     "2 : 1",
+     "3 : 1",
+     "4 : 1"
+    ],
+    "answer": 2,
+    "explain": "PE = ½kx² = ¼ × ½kA² and KE = E − PE = ¾ E, so KE : PE = 3 : 1.",
+    "diff": "moderate"
+   },
+   {
+    "q": "Resonance in a forced oscillator occurs when the frequency of the driving force equals:",
+    "options": [
+     "Twice the natural frequency",
+     "Half the natural frequency",
+     "The natural frequency",
+     "Zero"
+    ],
+    "answer": 2,
+    "explain": "At the natural frequency the driving force transfers energy most efficiently and amplitude is maximum (limited by damping).",
+    "diff": "easy"
+   }
+  ]
+ },
+ "PHY12": {
+  "approach": {
+   "cue": "Changing flux, moving conductor, rotating rod, coil in a changing B, self/mutual inductance, energy stored in an inductor.",
+   "first": "Use Faraday's law ε = −N dΦ/dt (magnitude N ΔΦ/Δt for uniform change). For a rod moving with velocity v use ε = Bvl sinθ; for a rod rotating about one end ε = ½Bωl².",
+   "trap": "Lenz's law opposes the change in flux, not the flux itself. The induced emf depends on the rate of change, not the magnitude of flux. Mutual inductance M = k√(L₁L₂) and induced emf in the secondary = M dI/dt."
+  },
+  "examples": [
+   {
+    "q": "A coil of 100 turns and area 0.02 m² lies perpendicular to a uniform magnetic field. The field decreases uniformly from 0.5 T to 0.1 T in 0.2 s. Find the magnitude of the induced emf.",
+    "plan": "For uniform change, ε = N ΔΦ/Δt = N A ΔB/Δt because the area and orientation stay fixed.",
+    "steps": [
+     "ΔB = 0.5 − 0.1 = 0.4 T.",
+     "ΔΦ = AΔB = 0.02 × 0.4 = 8×10⁻³ Wb per turn.",
+     "ε = 100 × 8×10⁻³ / 0.2 = 4 V."
+    ],
+    "answer": "4 V"
+   },
+   {
+    "q": "A 1.0 m long metallic rod rotates about one end at 20 rad/s in a uniform magnetic field of 0.5 T perpendicular to the plane of rotation. Find the emf induced between its ends.",
+    "plan": "Each element dr has speed ωr, so the motional emf integrates to ½Bωl².",
+    "steps": [
+     "ε = ½ B ω l².",
+     "ε = 0.5 × 0.5 × 20 × (1.0)².",
+     "ε = 5 V."
+    ],
+    "answer": "5 V"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Lenz's law is a direct consequence of the conservation of:",
+    "options": [
+     "Charge",
+     "Momentum",
+     "Energy",
+     "Mass"
+    ],
+    "answer": 2,
+    "explain": "The induced current opposes the change producing it; work done against that opposing effect is the source of electrical energy.",
+    "diff": "easy"
+   },
+   {
+    "q": "The SI unit of mutual inductance is:",
+    "options": [
+     "Weber",
+     "Henry",
+     "Tesla",
+     "Ohm"
+    ],
+    "answer": 1,
+    "explain": "Mutual inductance is flux linkage per unit current: Wb/A = henry (H).",
+    "diff": "easy"
+   },
+   {
+    "q": "The energy stored in a 2 H inductor carrying a current of 3 A is:",
+    "options": [
+     "6 J",
+     "9 J",
+     "18 J",
+     "36 J"
+    ],
+    "answer": 1,
+    "explain": "U = ½LI² = ½ × 2 × 3² = 9 J.",
+    "diff": "easy"
+   },
+   {
+    "q": "A magnet is dropped through a vertical copper tube. It falls more slowly than in free air because:",
+    "options": [
+     "Copper is magnetic",
+     "Eddy currents in the tube oppose the motion by Lenz's law",
+     "Air resistance inside the tube is larger",
+     "The magnet loses its magnetism"
+    ],
+    "answer": 1,
+    "explain": "Changing flux induces eddy currents in the copper; their magnetic fields oppose the magnet's motion, producing a braking force.",
+    "diff": "moderate"
+   }
+  ]
+ },
+ "PHY13": {
+  "approach": {
+   "cue": "E/B ratio, intensity or energy density of an EM wave, displacement current, EM spectrum order, uses of a band.",
+   "first": "Use E₀/B₀ = c, I = ½ε₀E₀²c, u = ε₀E² = B²/μ₀. For spectrum questions recall frequency increases and wavelength decreases from radio → microwave → IR → visible → UV → X-ray → gamma.",
+   "trap": "E and B are in phase and both oscillate perpendicular to each other and to the propagation direction. Average energy density is half the peak value. EM waves need no medium and carry momentum U/c."
+  },
+  "examples": [
+   {
+    "q": "A plane electromagnetic wave in vacuum has peak electric field E₀ = 30 V/m. Find the peak magnetic field and the intensity of the wave.",
+    "plan": "Use B₀ = E₀/c for the magnetic amplitude, then I = ½ε₀cE₀².",
+    "steps": [
+     "B₀ = 30/(3×10⁸) = 1.0×10⁻⁷ T.",
+     "I = ½ × 8.85×10⁻¹² × 3×10⁸ × 30².",
+     "I ≈ 1.19 W/m² (≈ 1.2 W/m²)."
+    ],
+    "answer": "B₀ = 1.0×10⁻⁷ T; I ≈ 1.2 W/m²"
+   },
+   {
+    "q": "A radar beam has frequency 30 MHz. Find its wavelength in vacuum.",
+    "plan": "For an EM wave c = fλ, so λ = c/f.",
+    "steps": [
+     "λ = (3×10⁸ m/s)/(30×10⁶ Hz).",
+     "λ = 10 m.",
+     "This lies in the radio-wave region of the spectrum."
+    ],
+    "answer": "10 m"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "In an electromagnetic wave propagating in vacuum, the electric field, magnetic field and propagation direction are:",
+    "options": [
+     "All parallel to one another",
+     "E and B parallel, propagation perpendicular",
+     "Mutually perpendicular, with E × B along propagation",
+     "Mutually perpendicular, with E × B opposite to propagation"
+    ],
+    "answer": 2,
+    "explain": "EM waves are transverse: E ⊥ B ⊥ v, and the Poynting vector E × B gives the propagation direction.",
+    "diff": "easy"
+   },
+   {
+    "q": "Displacement current in a capacitor during charging is produced by:",
+    "options": [
+     "Actual flow of electrons between the plates",
+     "A changing electric field between the plates",
+     "A steady magnetic field between the plates",
+     "Ionisation of the dielectric"
+    ],
+    "answer": 1,
+    "explain": "Maxwell's displacement current I_d = ε₀ dΦ_E/dt arises from the changing electric flux between the plates.",
+    "diff": "moderate"
+   },
+   {
+    "q": "Which of the following is the correct order of increasing frequency?",
+    "options": [
+     "Gamma rays < X-rays < UV < visible",
+     "Visible < IR < microwave < radio",
+     "Radio < microwave < IR < visible",
+     "UV < visible < IR < microwave"
+    ],
+    "answer": 2,
+    "explain": "Frequency increases from radio waves through microwaves and IR to visible, then UV, X-rays and gamma rays.",
+    "diff": "easy"
+   },
+   {
+    "q": "The momentum carried by an electromagnetic wave of energy U in vacuum is:",
+    "options": [
+     "Uc",
+     "U/c",
+     "U/c²",
+     "Zero"
+    ],
+    "answer": 1,
+    "explain": "Radiation momentum p = U/c; this is why EM waves exert radiation pressure.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "PHY14": {
+  "approach": {
+   "cue": "Work done by a force, work–energy theorem, spring energy, collisions, vertical circle, power.",
+   "first": "Draw the forces and use W_net = ΔKE. For conservative forces use ΔKE + ΔPE = 0; for springs PE = ½kx². For vertical circles compare required centripetal force at top/bottom.",
+   "trap": "Centripetal force does no work because it is perpendicular to velocity. In an elastic collision between equal masses, velocities exchange. For a string vertical circle v_top ≥ √(gR) and v_bottom ≥ √(5gR); a rod allows v_top ≥ 0."
+  },
+  "examples": [
+   {
+    "q": "A 2 kg block at rest is pulled 5 m along a rough floor by a 10 N horizontal force. The coefficient of friction is 0.2 (g = 10 m/s²). Find the final speed.",
+    "plan": "Find friction, net work from the work–energy theorem, then v = √(2W_net/m).",
+    "steps": [
+     "Friction f = μmg = 0.2 × 2 × 10 = 4 N.",
+     "Net force = 10 − 4 = 6 N; W_net = 6 × 5 = 30 J.",
+     "W_net = ½mv² → v = √(2 × 30/2) = √30 ≈ 5.5 m/s."
+    ],
+    "answer": "≈ 5.5 m/s"
+   },
+   {
+    "q": "A small ball attached to a string of length 0.5 m is whirled in a vertical circle. Find the minimum speed at the lowest point needed to complete the circle (g = 10 m/s²).",
+    "plan": "At the top the string tension can just reach zero: v_top² = gR. Conserve energy from bottom to top: v_bottom² = v_top² + 4gR = 5gR.",
+    "steps": [
+     "R = 0.5 m; v_top = √(gR).",
+     "v_bottom = √(5gR) = √(5 × 10 × 0.5).",
+     "v_bottom = √25 = 5 m/s."
+    ],
+    "answer": "5 m/s"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "If the extension of a spring is doubled, the elastic potential energy stored in it becomes:",
+    "options": [
+     "2 times",
+     "4 times",
+     "8 times",
+     "Unchanged"
+    ],
+    "answer": 1,
+    "explain": "PE = ½kx² ∝ x²; doubling x multiplies PE by 4.",
+    "diff": "easy"
+   },
+   {
+    "q": "A moving ball makes a head-on elastic collision with an identical stationary ball. After the collision the first ball:",
+    "options": [
+     "Bounces back with the same speed",
+     "Stops and the second moves with the original speed",
+     "Moves on with half the original speed",
+     "Sticks to the second ball"
+    ],
+    "answer": 1,
+    "explain": "In a one-dimensional elastic collision between equal masses, the velocities are exchanged.",
+    "diff": "easy"
+   },
+   {
+    "q": "A pump lifts 100 kg of water per minute to a height of 10 m (g = 10 m/s²). Its useful power output is nearest to:",
+    "options": [
+     "100 W",
+     "167 W",
+     "1000 W",
+     "6000 W"
+    ],
+    "answer": 1,
+    "explain": "P = mgh/t = (100 × 10 × 10)/60 ≈ 167 W.",
+    "diff": "moderate"
+   },
+   {
+    "q": "The work done by the centripetal force on a body in uniform circular motion is:",
+    "options": [
+     "Zero",
+     "Positive",
+     "Negative",
+     "Equal to mv²/r"
+    ],
+    "answer": 0,
+    "explain": "The centripetal force is always perpendicular to the velocity, so its instantaneous power and total work are zero.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "PHY15": {
+  "approach": {
+   "cue": "Pressure at depth, hydraulic lift, Bernoulli/continuity, Torricelli efflux, Stokes terminal velocity, surface tension, capillary rise.",
+   "first": "Identify the fluid law: P = P₀ + ρgh; A₁v₁ = A₂v₂; P + ½ρv² + ρgh = constant; v = √(2gh); v_t = 2r²(ρ − σ)g/(9η); h = 2S cosθ/(ρgr).",
+   "trap": "Excess pressure is 2S/R for a liquid drop or air bubble in liquid but 4S/R for a soap bubble (two surfaces). Terminal velocity scales as r². Bernoulli requires steady, incompressible, non-viscous, streamline flow."
+  },
+  "examples": [
+   {
+    "q": "Water stands to a height of 5 m in a large tank open at the top. Find the speed of efflux from a small hole near the bottom (g = 10 m/s²).",
+    "plan": "Torricelli's law from Bernoulli for a large tank: v = √(2gh).",
+    "steps": [
+     "v = √(2 × 10 × 5).",
+     "v = √100 = 10 m/s."
+    ],
+    "answer": "10 m/s"
+   },
+   {
+    "q": "Water rises to a height h in a capillary tube of radius 0.2 mm. Find h if surface tension is 0.072 N/m, contact angle 0°, density 1000 kg/m³ and g = 10 m/s².",
+    "plan": "Use h = 2S cosθ/(ρgr) with r in metres.",
+    "steps": [
+     "r = 0.2 mm = 2×10⁻⁴ m.",
+     "h = (2 × 0.072 × 1)/(1000 × 10 × 2×10⁻⁴).",
+     "h = 0.144/2 = 0.072 m = 7.2 cm."
+    ],
+    "answer": "7.2 cm"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "The excess pressure inside a soap bubble of radius R and surface tension S is:",
+    "options": [
+     "S/R",
+     "2S/R",
+     "4S/R",
+     "8S/R"
+    ],
+    "answer": 2,
+    "explain": "A soap bubble has two surfaces (inner and outer), so excess pressure = 4S/R. A liquid drop has one surface and excess pressure 2S/R.",
+    "diff": "moderate"
+   },
+   {
+    "q": "If the radius of a spherical ball falling through a viscous liquid is doubled, its terminal velocity becomes:",
+    "options": [
+     "2 times",
+     "4 times",
+     "8 times",
+     "16 times"
+    ],
+    "answer": 1,
+    "explain": "Stokes' law gives v_t ∝ r², so doubling r multiplies terminal velocity by 4.",
+    "diff": "easy"
+   },
+   {
+    "q": "Which of the following is NOT an assumption of Bernoulli's theorem?",
+    "options": [
+     "Flow is steady",
+     "Fluid is incompressible",
+     "Fluid is non-viscous",
+     "Flow is turbulent"
+    ],
+    "answer": 3,
+    "explain": "Bernoulli's equation applies to streamline (non-turbulent), steady, incompressible, non-viscous flow.",
+    "diff": "easy"
+   },
+   {
+    "q": "In a hydraulic lift, a force of 100 N is applied on a piston of area 0.01 m². The pressure transmitted to a piston of area 0.5 m² is:",
+    "options": [
+     "100 Pa",
+     "1×10⁴ Pa",
+     "5×10⁴ Pa",
+     "2×10² Pa"
+    ],
+    "answer": 1,
+    "explain": "P = F/A = 100/0.01 = 1×10⁴ Pa; by Pascal's law this pressure acts on the larger piston, giving a force of 5000 N.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "PHY16": {
+  "approach": {
+   "cue": "RMS/peak values, reactances X_L = ωL and X_C = 1/(ωC), series LCR impedance/resonance, average power, transformer turns ratio.",
+   "first": "Compute ω = 2πf, find X_L and X_C, then Z = √(R² + (X_L − X_C)²), I_rms = V_rms/Z, cosφ = R/Z. At resonance X_L = X_C, Z = R and f₀ = 1/(2π√(LC)).",
+   "trap": "RMS = peak/√2, not peak/2. Pure inductor/capacitor average power is zero over a full cycle. In an ideal transformer V_s/V_p = N_s/N_p and I_p/I_s = N_s/N_p, so power is conserved."
+  },
+  "examples": [
+   {
+    "q": "A series LCR circuit has R = 20 Ω, L = 0.1 H and C = 10 μF, connected to a 200 V (rms) variable-frequency supply. Find the resonant frequency, impedance and rms current at resonance.",
+    "plan": "At resonance X_L = X_C, so ω₀ = 1/√(LC), Z = R, and I = V_rms/R. Convert ω₀ to f if needed.",
+    "steps": [
+     "LC = 0.1 × 10×10⁻⁶ = 10⁻⁶ s²; √(LC) = 10⁻³ s.",
+     "ω₀ = 1/10⁻³ = 1000 rad/s → f₀ = ω₀/(2π) ≈ 159 Hz.",
+     "At resonance Z = R = 20 Ω; I_rms = 200/20 = 10 A."
+    ],
+    "answer": "f₀ ≈ 159 Hz, Z = 20 Ω, I_rms = 10 A"
+   },
+   {
+    "q": "An ideal step-down transformer has 1000 turns in the primary and 100 turns in the secondary. It is connected to 220 V (rms) mains and supplies 2 A to the secondary load. Find the secondary voltage, input current and output power.",
+    "plan": "Use V_s/V_p = N_s/N_p and N_p I_p = N_s I_s for an ideal transformer.",
+    "steps": [
+     "V_s = 220 × (100/1000) = 22 V.",
+     "I_p = (N_s/N_p) × I_s = 0.1 × 2 = 0.2 A.",
+     "P_out = V_s I_s = 22 × 2 = 44 W."
+    ],
+    "answer": "V_s = 22 V, I_p = 0.2 A, P_out = 44 W"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "An alternating voltage has peak value V₀. Its rms value is:",
+    "options": [
+     "V₀",
+     "V₀/2",
+     "V₀/√2",
+     "2V₀"
+    ],
+    "answer": 2,
+    "explain": "For a sinusoidal AC waveform, V_rms = V₀/√2 ≈ 0.707 V₀.",
+    "diff": "easy"
+   },
+   {
+    "q": "In a series LCR circuit at resonance, the power factor is:",
+    "options": [
+     "0",
+     "0.5",
+     "1",
+     "−1"
+    ],
+    "answer": 2,
+    "explain": "At resonance X_L = X_C, so Z = R and cosφ = R/Z = 1; the circuit behaves as purely resistive.",
+    "diff": "easy"
+   },
+   {
+    "q": "The average power consumed over a complete cycle in a pure inductor connected to AC is:",
+    "options": [
+     "Zero",
+     "V_rms I_rms",
+     "V_rms I_rms/2",
+     "2V_rms I_rms"
+    ],
+    "answer": 0,
+    "explain": "Current lags voltage by 90°, so cosφ = 0 and average power P = V_rms I_rms cosφ = 0. Energy is stored and returned each half cycle.",
+    "diff": "easy"
+   },
+   {
+    "q": "A 220 V (rms) AC supply drives a 110 Ω resistor. The peak current is nearest to:",
+    "options": [
+     "2.0 A",
+     "2.8 A",
+     "1.4 A",
+     "4.0 A"
+    ],
+    "answer": 1,
+    "explain": "I_rms = 220/110 = 2 A; I_peak = √2 × 2 ≈ 2.8 A.",
+    "diff": "moderate"
+   }
+  ]
+ },
+ "PHY17": {
+  "approach": {
+   "cue": "Free-body diagram, connected blocks/pulley, impulse, friction, circular turn or banked road, pseudo force.",
+   "first": "Draw a separate FBD for each body, choose positive directions, write ΣF = ma (component-wise) and solve. For circular motion use net inward force = mv²/r.",
+   "trap": "Action–reaction pairs act on different bodies and never cancel on the same body. Friction opposes relative sliding tendency, not necessarily motion. On a frictionless banked road tanθ = v²/(rg), independent of mass."
+  },
+  "examples": [
+   {
+    "q": "Masses of 3 kg and 2 kg hang from a light frictionless pulley (Atwood machine). Find the acceleration and tension in the string (g = 10 m/s²).",
+    "plan": "Let a be the acceleration of the heavier side downward. Write Newton's second law for each mass and eliminate T.",
+    "steps": [
+     "3 kg: 3g − T = 3a; 2 kg: T − 2g = 2a (same magnitude a).",
+     "Add: (3 − 2)g = (3 + 2)a → a = 10/5 = 2 m/s².",
+     "T = 2(g + a) = 2(10 + 2) = 24 N."
+    ],
+    "answer": "a = 2 m/s², T = 24 N"
+   },
+   {
+    "q": "A car negotiates a flat curve of radius 100 m. If the coefficient of static friction is 0.5, find the maximum safe speed (g = 10 m/s²).",
+    "plan": "Friction provides the centripetal force: μmg = mv²/r, so v_max = √(μrg).",
+    "steps": [
+     "v_max = √(0.5 × 100 × 10).",
+     "v_max = √500 ≈ 22.4 m/s.",
+     "That is about 80 km/h."
+    ],
+    "answer": "≈ 22.4 m/s (≈ 80 km/h)"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Which statement about action and reaction forces is correct?",
+    "options": [
+     "They are equal, opposite and act on the same body",
+     "They are equal, opposite and act on different bodies",
+     "They are equal, opposite and always cancel each other",
+     "They are equal and act in the same direction"
+    ],
+    "answer": 1,
+    "explain": "Newton's third law pairs act on the two different bodies involved; they never cancel on one body.",
+    "diff": "easy"
+   },
+   {
+    "q": "A 0.5 kg ball strikes a wall normally at 10 m/s and rebounds normally with the same speed. The magnitude of the impulse on the ball is:",
+    "options": [
+     "0",
+     "5 N·s",
+     "10 N·s",
+     "20 N·s"
+    ],
+    "answer": 2,
+    "explain": "Taking the final direction as positive, Δp = m(v_f − v_i) = 0.5(10 − (−10)) = 10 N·s.",
+    "diff": "moderate"
+   },
+   {
+    "q": "For a vehicle on a frictionless banked road, the angle of banking θ satisfies:",
+    "options": [
+     "tanθ = v²/(rg)",
+     "tanθ = v/(rg)",
+     "sinθ = v²/(rg)",
+     "cosθ = rg/v²"
+    ],
+    "answer": 0,
+    "explain": "The horizontal component of the normal force supplies centripetal force: N sinθ = mv²/r and N cosθ = mg, giving tanθ = v²/(rg).",
+    "diff": "moderate"
+   },
+   {
+    "q": "A man walks forward on the ground. The friction force exerted by the ground on his feet is directed:",
+    "options": [
+     "Backward",
+     "Forward",
+     "Vertically upward",
+     "Zero"
+    ],
+    "answer": 1,
+    "explain": "His foot tends to slip backward, so static friction from the ground acts forward, accelerating him.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "PHY18": {
+  "approach": {
+   "cue": "First law train, isothermal/adiabatic/cyclic process, PV diagram area, heat engine efficiency, Carnot temperatures.",
+   "first": "Use ΔQ = ΔU + ΔW (work by the gas). Identify the process: isothermal ΔU = 0; adiabatic Q = 0; isochoric W = 0; cyclic ΔU = 0. Use temperatures in kelvin for Carnot efficiency η = 1 − T_C/T_H.",
+   "trap": "Work done by the gas is positive when the volume increases (expansion). Clockwise cycle on a PV diagram = positive net work. An adiabatic expansion cools the gas because it does work at the cost of internal energy."
+  },
+  "examples": [
+   {
+    "q": "One mole of an ideal gas expands isothermally at 300 K from 1 L to 2 L. Find the work done by the gas and the change in internal energy (R = 8.314 J/mol·K).",
+    "plan": "Isothermal process: ΔU = 0 and W = nRT ln(V₂/V₁).",
+    "steps": [
+     "W = 1 × 8.314 × 300 × ln 2.",
+     "ln 2 ≈ 0.693, so W ≈ 1729 J.",
+     "Since T is constant for an ideal gas, ΔU = 0; by the first law Q = W ≈ 1.73 kJ."
+    ],
+    "answer": "W = Q ≈ 1.73 kJ; ΔU = 0"
+   },
+   {
+    "q": "A Carnot engine operates between 600 K and 300 K and absorbs 1200 J of heat from the hot reservoir per cycle. Find its efficiency, work output and heat rejected.",
+    "plan": "η = 1 − T_C/T_H; W = ηQ_H; Q_C = Q_H − W.",
+    "steps": [
+     "η = 1 − 300/600 = 0.50 (50%).",
+     "W = 0.50 × 1200 = 600 J.",
+     "Q_C = 1200 − 600 = 600 J."
+    ],
+    "answer": "η = 50%, W = 600 J, Q_C = 600 J"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "An ideal gas expands adiabatically. Its temperature falls because:",
+    "options": [
+     "Heat escapes to the surroundings",
+     "The gas does work at the expense of its internal energy",
+     "The number of moles decreases",
+     "The gas absorbs heat from the surroundings"
+    ],
+    "answer": 1,
+    "explain": "In an adiabatic process Q = 0, so ΔU = −W. When the gas does positive work, internal energy and hence temperature fall.",
+    "diff": "moderate"
+   },
+   {
+    "q": "For a thermodynamic process that returns the system to its initial state (cyclic process), which statement is correct?",
+    "options": [
+     "ΔU = 0 and Q = W",
+     "ΔU > 0 and Q = 0",
+     "W = 0 and Q = ΔU",
+     "Q = 0 and ΔU = W"
+    ],
+    "answer": 0,
+    "explain": "Internal energy is a state function, so for a cycle ΔU = 0 and the first law gives Q = W.",
+    "diff": "easy"
+   },
+   {
+    "q": "A gas absorbs 100 J of heat and does 40 J of work on its surroundings. The change in internal energy is:",
+    "options": [
+     "40 J",
+     "60 J",
+     "100 J",
+     "140 J"
+    ],
+    "answer": 1,
+    "explain": "ΔU = Q − W = 100 − 40 = 60 J.",
+    "diff": "easy"
+   },
+   {
+    "q": "Which of the following is true for a spontaneous process in an isolated system?",
+    "options": [
+     "Entropy of the system decreases",
+     "Total entropy of the universe increases",
+     "Total entropy of the universe remains constant for every spontaneous process",
+     "The process must be exothermic"
+    ],
+    "answer": 1,
+    "explain": "The second law requires ΔS_universe > 0 for any spontaneous (irreversible) process; it equals zero only for a reversible process.",
+    "diff": "moderate"
+   }
+  ]
+ },
+ "PHY19": {
+  "approach": {
+   "cue": "x–t/v–t/a–t graph, uniform acceleration equations, free fall, relative velocity.",
+   "first": "List u, v, a, t, s and use the equation missing the unknown: v = u + at, s = ut + ½at², v² = u² + 2as. Read graph slopes and areas for non-uniform motion.",
+   "trap": "Slope of x–t = velocity; slope of v–t = acceleration; area under v–t = displacement. Choose one positive direction and keep g = −10 or +10 consistent throughout a free-fall calculation."
+  },
+  "examples": [
+   {
+    "q": "A car starting from rest accelerates uniformly and reaches 20 m/s in 8 s. Find the acceleration and the distance covered in this time.",
+    "plan": "Use v = u + at for acceleration, then s = ut + ½at² (or average velocity × time) for distance.",
+    "steps": [
+     "a = (v − u)/t = 20/8 = 2.5 m/s².",
+     "s = 0 + ½ × 2.5 × 8² = 80 m."
+    ],
+    "answer": "a = 2.5 m/s²; s = 80 m"
+   },
+   {
+    "q": "A ball is thrown vertically upward with 20 m/s (g = 10 m/s²). Find the maximum height and total time of flight.",
+    "plan": "At maximum height v = 0. Use v² = u² − 2gh for height and v = u − gt to reach the top; total flight is twice the ascent time.",
+    "steps": [
+     "0 = 20² − 2 × 10 × h → h = 400/20 = 20 m.",
+     "t_up = (0 − 20)/(−10) = 2 s; total T = 2 × 2 = 4 s.",
+     "Speed on returning to the launch point equals 20 m/s downward."
+    ],
+    "answer": "h_max = 20 m; T = 4 s"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "The area under a velocity–time graph for one-dimensional motion gives:",
+    "options": [
+     "Acceleration",
+     "Displacement",
+     "Average speed",
+     "Jerk"
+    ],
+    "answer": 1,
+    "explain": "Displacement = ∫v dt, so the signed area under the v–t graph is displacement (magnitude of area for distance when v keeps one sign).",
+    "diff": "easy"
+   },
+   {
+    "q": "A position–time graph is a straight line parallel to the time axis. The body is:",
+    "options": [
+     "Moving with uniform velocity",
+     "At rest",
+     "Moving with uniform acceleration",
+     "In free fall"
+    ],
+    "answer": 1,
+    "explain": "Position does not change with time, so velocity = slope = 0.",
+    "diff": "easy"
+   },
+   {
+    "q": "A body starts from rest with uniform acceleration. The ratio of distances covered in the first 2 s and in the next 2 s is:",
+    "options": [
+     "1 : 1",
+     "1 : 2",
+     "1 : 3",
+     "1 : 4"
+    ],
+    "answer": 2,
+    "explain": "s ∝ t² from rest: first 2 s gives 4 units; first 4 s gives 16 units, so the next 2 s gives 12 units. Ratio 4 : 12 = 1 : 3.",
+    "diff": "moderate"
+   },
+   {
+    "q": "A stone falls freely from rest from height h and takes time t to reach the ground. The time taken to fall the first h/4 is:",
+    "options": [
+     "t/4",
+     "t/2",
+     "t/√2",
+     "t/8"
+    ],
+    "answer": 1,
+    "explain": "h = ½gt², so t ∝ √h. For h/4, time = t/2.",
+    "diff": "moderate"
+   }
+  ]
+ },
+ "PHY20": {
+  "approach": {
+   "cue": "Interference fringe width/central fringe, missing or shifted fringes, single-slit diffraction minima, polarisation/Brewster/Malus.",
+   "first": "For YDSE use β = λD/d and path difference Δx = dy/D. For single slit dark fringes a sinθ = nλ (n = 1, 2, …). For polarisation use Brewster tanθ_p = n and Malus I = I₀ cos²θ.",
+   "trap": "In a medium of refractive index n, λ and fringe width both divide by n. A phase reversal of π occurs on reflection from a denser medium. At Brewster angle the reflected and refracted rays are perpendicular."
+  },
+  "examples": [
+   {
+    "q": "In Young's double-slit experiment, the slits are 0.2 mm apart, the screen is 1 m away and the light has wavelength 600 nm. Find the fringe width.",
+    "plan": "Convert all quantities to SI units and use β = λD/d.",
+    "steps": [
+     "λ = 600×10⁻⁹ m, d = 0.2×10⁻³ m, D = 1 m.",
+     "β = (600×10⁻⁹ × 1)/(0.2×10⁻³).",
+     "β = 3×10⁻³ m = 3 mm."
+    ],
+    "answer": "3 mm"
+   },
+   {
+    "q": "For a glass of refractive index 1.5, find the polarising angle and the angle of refraction at that incidence.",
+    "plan": "Brewster's law gives tanθ_p = n; at the polarising angle reflected and refracted rays are perpendicular, so r = 90° − θ_p.",
+    "steps": [
+     "θ_p = tan⁻¹(1.5) ≈ 56.3°.",
+     "r = 90° − 56.3° = 33.7°."
+    ],
+    "answer": "θ_p ≈ 56.3°, r ≈ 33.7°"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "In Young's double-slit experiment with white light, the central fringe is:",
+    "options": [
+     "Coloured red",
+     "Coloured violet",
+     "White",
+     "Dark"
+    ],
+    "answer": 2,
+    "explain": "At the centre the path difference is zero for every wavelength, so all colours reach in phase and the central fringe is white.",
+    "diff": "easy"
+   },
+   {
+    "q": "At the polarising (Brewster) angle, the light reflected from a transparent dielectric is:",
+    "options": [
+     "Unpolarised",
+     "Completely polarised with vibrations perpendicular to the plane of incidence",
+     "Completely polarised with vibrations in the plane of incidence",
+     "Circularly polarised"
+    ],
+    "answer": 1,
+    "explain": "At Brewster incidence the reflected ray is completely plane-polarised with its electric vector perpendicular to the plane of incidence.",
+    "diff": "moderate"
+   },
+   {
+    "q": "In single-slit Fraunhofer diffraction, if the slit width is halved while wavelength stays the same, the angular width of the central maximum:",
+    "options": [
+     "Halves",
+     "Doubles",
+     "Becomes four times",
+     "Stays the same"
+    ],
+    "answer": 1,
+    "explain": "The first minimum is at sinθ = λ/a, so smaller slit width a gives a larger diffraction angle and the central maximum spreads out (doubles for a halved).",
+    "diff": "moderate"
+   },
+   {
+    "q": "When light reflects from a denser medium, the reflected wave undergoes an additional phase change of:",
+    "options": [
+     "0",
+     "π/2",
+     "π",
+     "2π"
+    ],
+    "answer": 2,
+    "explain": "Reflection at a denser medium (higher refractive index) introduces a phase change of π (a path-equivalent shift of λ/2).",
+    "diff": "easy"
+   }
+  ]
+ },
+ "PHY21": {
+  "approach": {
+   "cue": "Ideal gas relation, RMS/average/most-probable speeds, degrees of freedom, internal energy, specific heats, mean free path.",
+   "first": "Use PV = nRT, v_rms = √(3RT/M) with M in kg/mol, U = (f/2)nRT and γ = 1 + 2/f. Compare speeds at the same temperature through 1/√M.",
+   "trap": "For a mixture or same-temperature comparison, temperature alone fixes average translational KE per molecule (3/2 kT), not speed. Degrees of freedom: monatomic f = 3, rigid diatomic f = 5; vibrational modes add 2."
+  },
+  "examples": [
+   {
+    "q": "Find the rms speed of oxygen molecules at 300 K (M = 32 g/mol, R = 8.314 J/mol·K).",
+    "plan": "Use v_rms = √(3RT/M) with M in kg/mol.",
+    "steps": [
+     "M = 32 g/mol = 0.032 kg/mol.",
+     "3RT/M = 3 × 8.314 × 300 / 0.032 ≈ 2.338×10⁵.",
+     "v_rms = √(2.338×10⁵) ≈ 484 m/s."
+    ],
+    "answer": "≈ 484 m/s"
+   },
+   {
+    "q": "Two moles of a monatomic ideal gas are heated at constant volume from 300 K to 400 K. Find the heat absorbed and the work done by the gas (R = 8.314 J/mol·K).",
+    "plan": "At constant volume W = 0 and Q = ΔU = (f/2)nRΔT with f = 3 for a monatomic gas.",
+    "steps": [
+     "ΔU = (3/2) × 2 × 8.314 × (400 − 300).",
+     "ΔU = 3 × 8.314 × 100 ≈ 2494 J.",
+     "W = 0, so Q = ΔU ≈ 2.49 kJ."
+    ],
+    "answer": "Q ≈ 2.49 kJ; W = 0"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "At the same temperature, the rms speed of H₂ molecules compared with O₂ molecules is (molar masses 2 and 32 g/mol):",
+    "options": [
+     "1/4 as large",
+     "4 times as large",
+     "Same",
+     "16 times as large"
+    ],
+    "answer": 1,
+    "explain": "v_rms ∝ 1/√M at constant T. Ratio v_H2/v_O2 = √(32/2) = 4.",
+    "diff": "easy"
+   },
+   {
+    "q": "The ratio of specific heats γ = C_p/C_v for a monatomic ideal gas is:",
+    "options": [
+     "1.4",
+     "1.5",
+     "5/3 ≈ 1.67",
+     "4/3 ≈ 1.33"
+    ],
+    "answer": 2,
+    "explain": "For f = 3, γ = 1 + 2/f = 1 + 2/3 = 5/3.",
+    "diff": "easy"
+   },
+   {
+    "q": "The average translational kinetic energy of the molecules of an ideal gas depends only on:",
+    "options": [
+     "Pressure",
+     "Volume",
+     "Absolute temperature",
+     "Molar mass"
+    ],
+    "answer": 2,
+    "explain": "Per molecule the average translational KE is (3/2)kT, controlled solely by absolute temperature.",
+    "diff": "easy"
+   },
+   {
+    "q": "At constant temperature, if the pressure of a gas is doubled, its mean free path becomes:",
+    "options": [
+     "Half",
+     "Double",
+     "Four times",
+     "Unchanged"
+    ],
+    "answer": 0,
+    "explain": "Mean free path λ = kT/(√2 πd²P) ∝ 1/P at fixed T, so doubling pressure halves it.",
+    "diff": "moderate"
+   }
+  ]
+ },
+ "PHY22": {
+  "approach": {
+   "cue": "Coulomb force between point charges, field lines, electric dipole, flux and Gauss's law with sphere/cylinder/plane symmetry.",
+   "first": "Use F = kq₁q₂/r² and E = kq/r² with signs for directions; net field is the vector sum. For flux use Φ = q_enclosed/ε₀, and apply Gauss's law only where symmetry makes E constant over the surface.",
+   "trap": "Potential inside a conductor is constant but not necessarily zero; E = 0 inside a conductor in electrostatic equilibrium. Flux through a closed surface counts only enclosed charge — external charges and dipoles inside give zero net flux."
+  },
+  "examples": [
+   {
+    "q": "Two point charges 2 μC and −3 μC are placed 10 cm apart in air. Find the magnitude and nature of the Coulomb force between them.",
+    "plan": "Use F = k|q₁q₂|/r² with k = 9×10⁹ N·m²/C² and convert charges/distance to SI units.",
+    "steps": [
+     "F = (9×10⁹ × 2×10⁻⁶ × 3×10⁻⁶)/(0.10)².",
+     "F = 9×10⁹ × 6×10⁻¹² / 0.01.",
+     "F = 0.054/0.01 = 5.4 N; opposite signs → attractive."
+    ],
+    "answer": "5.4 N, attractive"
+   },
+   {
+    "q": "A sphere encloses a net charge of 2 μC. Find the total electric flux through its surface (ε₀ = 8.85×10⁻¹² C²/N·m²).",
+    "plan": "By Gauss's law, total flux through any closed surface is q_enclosed/ε₀, independent of shape and size.",
+    "steps": [
+     "Φ = q/ε₀ = 2×10⁻⁶ / 8.85×10⁻¹².",
+     "Φ ≈ 2.26×10⁵ N·m²/C."
+    ],
+    "answer": "≈ 2.26×10⁵ N·m²/C"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Inside a charged hollow conductor in electrostatic equilibrium, the electric field is:",
+    "options": [
+     "Zero",
+     "Equal to the surface field",
+     "Directed radially inward",
+     "Directed radially outward"
+    ],
+    "answer": 0,
+    "explain": "Free charges rearrange on the outer surface so that E = 0 everywhere inside the conductor material and cavity (if no charge inside the cavity).",
+    "diff": "easy"
+   },
+   {
+    "q": "An electric dipole is placed in a uniform electric field. The net force on it is:",
+    "options": [
+     "pE",
+     "Zero, but a torque may act",
+     "2pE",
+     "Directed along the field"
+    ],
+    "answer": 1,
+    "explain": "Equal and opposite forces act on the two charges, so net force is zero; they form a couple producing torque τ = pE sinθ unless aligned.",
+    "diff": "easy"
+   },
+   {
+    "q": "If the distance between two point charges is doubled, the electrostatic force between them becomes:",
+    "options": [
+     "Half",
+     "One-fourth",
+     "Double",
+     "Four times"
+    ],
+    "answer": 1,
+    "explain": "F ∝ 1/r², so doubling r gives F/4.",
+    "diff": "easy"
+   },
+   {
+    "q": "An electric dipole is completely enclosed inside a closed Gaussian surface. The net electric flux through the surface is:",
+    "options": [
+     "Zero",
+     "q/ε₀",
+     "2q/ε₀",
+     "p/ε₀"
+    ],
+    "answer": 0,
+    "explain": "The dipole has net charge +q − q = 0, so by Gauss's law the net enclosed charge and flux are zero.",
+    "diff": "moderate"
+   }
+  ]
+ },
+ "PHY23": {
+  "approach": {
+   "cue": "Bar magnet as dipole, torque/energy in uniform field, Earth's magnetism, dia/para/ferromagnetic properties, Curie law, hysteresis.",
+   "first": "For a magnetic dipole use τ = mB sinθ and U = −mB cosθ, with U = 0 at θ = 90° if you choose the zero there. For material classification use χ sign/magnitude and μ_r = 1 + χ.",
+   "trap": "Diamagnetic χ is small negative and μ_r slightly less than 1; paramagnetic χ small positive; ferromagnetic χ ≫ 1. Ferromagnetism disappears above the Curie temperature, becoming paramagnetic."
+  },
+  "examples": [
+   {
+    "q": "A bar magnet of magnetic moment 0.5 A·m² lies in a uniform field of 0.2 T at 30° to the field. Find the torque on it and its potential energy.",
+    "plan": "Use τ = mB sinθ and U = −mB cosθ (with U = 0 at 90°).",
+    "steps": [
+     "τ = 0.5 × 0.2 × sin30° = 0.1 × 0.5 = 0.05 N·m.",
+     "U = −0.5 × 0.2 × cos30° = −0.1 × 0.866 ≈ −0.087 J."
+    ],
+    "answer": "τ = 0.05 N·m; U ≈ −0.087 J"
+   },
+   {
+    "q": "Explain with reasoning what happens to a ferromagnetic sample when it is heated above its Curie temperature.",
+    "plan": "Recall the domain theory of ferromagnetism and the role of thermal agitation.",
+    "steps": [
+     "Below the Curie point, exchange interactions keep magnetic moments aligned within domains.",
+     "Above it, thermal energy disrupts this long-range alignment and domains lose their spontaneous order.",
+     "The material becomes paramagnetic, with only weak alignment in an applied field."
+    ],
+    "answer": "It becomes paramagnetic above the Curie temperature."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Which property is characteristic of a diamagnetic substance?",
+    "options": [
+     "Small negative susceptibility and μ_r slightly less than 1",
+     "Large positive susceptibility and μ_r ≫ 1",
+     "Small positive susceptibility and μ_r slightly greater than 1",
+     "Permanent magnetic moment even without a field"
+    ],
+    "answer": 0,
+    "explain": "Diamagnetic materials have χ small and negative (μ_r = 1 + χ < 1) and are weakly repelled by magnetic fields.",
+    "diff": "easy"
+   },
+   {
+    "q": "A ferromagnetic substance is heated above its Curie temperature. It becomes:",
+    "options": [
+     "Diamagnetic",
+     "Paramagnetic",
+     "Still ferromagnetic with higher susceptibility",
+     "A superconductor"
+    ],
+    "answer": 1,
+    "explain": "Thermal agitation destroys domain alignment above the Curie point; the material becomes paramagnetic.",
+    "diff": "easy"
+   },
+   {
+    "q": "The work done in rotating a magnetic dipole of moment m from the direction of a uniform field B to the opposite direction is:",
+    "options": [
+     "Zero",
+     "mB",
+     "2mB",
+     "−mB"
+    ],
+    "answer": 2,
+    "explain": "U = −mB cosθ. Aligned θ = 0 gives U = −mB; opposite θ = π gives U = +mB; work = ΔU = 2mB.",
+    "diff": "moderate"
+   },
+   {
+    "q": "A bar magnet of magnetic moment M is cut into two identical pieces by a plane perpendicular to its length. The magnetic moment of each piece is:",
+    "options": [
+     "M",
+     "M/2",
+     "M/4",
+     "2M"
+    ],
+    "answer": 1,
+    "explain": "Each half has half the length but the same pole strength, so moment = m × (L/2) = M/2.",
+    "diff": "moderate"
+   }
+  ]
+ },
+ "PHY24": {
+  "approach": {
+   "cue": "Mass defect/binding energy, half-life and decay law, alpha/beta/gamma changes in A and Z, fission vs fusion, nuclear radius/density.",
+   "first": "For binding energy find Δm = (Z m_p + N m_n) − m_nucleus in u and multiply by 931.5 MeV/u. For decay use N = N₀(1/2)^{t/T} and keep conservation of A and Z.",
+   "trap": "Binding energy per nucleon peaks near Fe-56 (~8.8 MeV), so fusion of light nuclei and fission of heavy nuclei both release energy. Nuclear density is nearly the same for all nuclei because R ∝ A^{1/3} and volume ∝ A."
+  },
+  "examples": [
+   {
+    "q": "A radioactive sample has a half-life of 10 days. What fraction remains undecayed after 30 days?",
+    "plan": "Number of half-lives n = t/T = 30/10 = 3; remaining fraction = (1/2)ⁿ.",
+    "steps": [
+     "n = 3.",
+     "Fraction = (1/2)³ = 1/8 = 0.125 = 12.5%."
+    ],
+    "answer": "1/8 (12.5%)"
+   },
+   {
+    "q": "Find the binding energy and binding energy per nucleon of a helium nucleus (⁴₂He). Given m_p = 1.00728 u, m_n = 1.00867 u, m_He = 4.00260 u and 1 u = 931.5 MeV.",
+    "plan": "Compute mass defect from 2 protons + 2 neutrons minus the helium nucleus mass, convert to MeV, then divide by A = 4.",
+    "steps": [
+     "Δm = 2(1.00728) + 2(1.00867) − 4.00260 = 4.03190 − 4.00260 = 0.02930 u.",
+     "BE = 0.02930 × 931.5 ≈ 27.29 MeV.",
+     "BE per nucleon = 27.29/4 ≈ 6.82 MeV."
+    ],
+    "answer": "BE ≈ 27.3 MeV; ≈ 6.8 MeV per nucleon"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "In beta-minus (β⁻) decay, the atomic number Z and mass number A of the nucleus change as:",
+    "options": [
+     "Z increases by 1, A unchanged",
+     "Z decreases by 1, A unchanged",
+     "Z decreases by 2, A decreases by 4",
+     "Z and A both unchanged"
+    ],
+    "answer": 0,
+    "explain": "A neutron converts to a proton, an electron and an antineutrino: Z → Z + 1 while A stays the same.",
+    "diff": "easy"
+   },
+   {
+    "q": "Nuclear density is approximately the same for all nuclei because:",
+    "options": [
+     "Nuclear mass is constant",
+     "Nuclear radius is proportional to A¹ᐟ³, so volume is proportional to A",
+     "Electrostatic repulsion balances gravity",
+     "Neutrons and protons have equal mass"
+    ],
+    "answer": 1,
+    "explain": "R = R₀A¹ᐟ³ gives volume ∝ A; mass ∝ A too, so density (mass/volume) is nearly independent of A.",
+    "diff": "moderate"
+   },
+   {
+    "q": "Which of the following nuclei has the highest binding energy per nucleon?",
+    "options": [
+     "Hydrogen-2",
+     "Helium-4",
+     "Iron-56",
+     "Uranium-235"
+    ],
+    "answer": 2,
+    "explain": "The binding-energy-per-nucleon curve peaks near Fe-56 at about 8.8 MeV; lighter and heavier nuclei are less tightly bound per nucleon.",
+    "diff": "easy"
+   },
+   {
+    "q": "After four half-lives, the fraction of a radioactive sample that remains undecayed is:",
+    "options": [
+     "1/4",
+     "1/8",
+     "1/16",
+     "1/32"
+    ],
+    "answer": 2,
+    "explain": "(1/2)⁴ = 1/16.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "PHY25": {
+  "approach": {
+   "cue": "Expansion, calorimetry mix, latent heat phase change, conduction through rods/walls, Newton's law of cooling, radiation.",
+   "first": "Use Q = mcΔT for temperature change and Q = mL for phase change at constant temperature. For composite rods in series equate the same heat current; for conduction use H = KAΔT/L.",
+   "trap": "During a phase change, heat is absorbed without a temperature change. Series rods of the same geometry have additive thermal resistance L/(KA), analogous to resistors."
+  },
+  "examples": [
+   {
+    "q": "How much heat is needed to convert 100 g of ice at 0 °C completely to water at 0 °C? (L_f = 3.34×10⁵ J/kg)",
+    "plan": "Temperature stays constant during melting, so use Q = mL_f and convert mass to kg.",
+    "steps": [
+     "m = 0.1 kg.",
+     "Q = 0.1 × 3.34×10⁵ = 3.34×10⁴ J.",
+     "Q = 33.4 kJ."
+    ],
+    "answer": "33.4 kJ"
+   },
+   {
+    "q": "Two rods of equal length and cross-section, with thermal conductivities 2K and K, are joined end to end. The free ends are at 100 °C and 0 °C. Find the temperature of the junction in steady state.",
+    "plan": "In series the heat current is the same through both rods: 2KA(100 − T)/L = KA(T − 0)/L.",
+    "steps": [
+     "2(100 − T) = T.",
+     "200 − 2T = T → 3T = 200.",
+     "T = 66.7 °C."
+    ],
+    "answer": "≈ 66.7 °C"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Water has its maximum density at:",
+    "options": [
+     "0 °C",
+     "4 °C",
+     "10 °C",
+     "100 °C"
+    ],
+    "answer": 1,
+    "explain": "Water contracts on heating from 0 °C to 4 °C and expands above 4 °C, so density is maximum at 4 °C.",
+    "diff": "easy"
+   },
+   {
+    "q": "During melting of ice at 0 °C, heat supplied is used mainly to:",
+    "options": [
+     "Increase the kinetic energy of molecules",
+     "Increase the potential energy by breaking intermolecular bonds",
+     "Increase the temperature steadily",
+     "Decrease the internal energy"
+    ],
+    "answer": 1,
+    "explain": "At constant temperature the average kinetic energy stays fixed; latent heat increases potential energy as the crystal lattice is disrupted.",
+    "diff": "moderate"
+   },
+   {
+    "q": "The SI unit of thermal conductivity is:",
+    "options": [
+     "W m⁻¹ K⁻¹",
+     "J kg⁻¹ K⁻¹",
+     "W m⁻² K⁻¹",
+     "J m⁻¹ K⁻¹"
+    ],
+    "answer": 0,
+    "explain": "From H = KAΔT/L, K = H L/(AΔT) with H in W, giving W m⁻¹ K⁻¹.",
+    "diff": "easy"
+   },
+   {
+    "q": "Newton's law of cooling states that the rate of loss of heat from a body is proportional to:",
+    "options": [
+     "Its absolute temperature",
+     "The square of its temperature",
+     "The temperature difference between the body and the surroundings",
+     "Its heat capacity"
+    ],
+    "answer": 2,
+    "explain": "For small temperature differences, dQ/dt ∝ (T_body − T_surroundings).",
+    "diff": "easy"
+   }
+  ]
+ },
+ "PHY26": {
+  "approach": {
+   "cue": "Wave speed, standing waves in strings/pipes, beats, Doppler shift, phase/particle motion in a travelling wave.",
+   "first": "For strings/tubes first identify fixed/free ends: closed pipe f₁ = v/4L only odd harmonics; open pipe f₁ = v/2L all harmonics. Then use v = fλ, beat f = |f₁ − f₂|, Doppler f′ = f(v ± v_o)/(v ∓ v_s).",
+   "trap": "In a stationary wave the distance between successive nodes (or antinodes) is λ/2, and all particles reach their extremes simultaneously though with different amplitudes. Doppler shift depends on relative velocity along the line joining source and observer."
+  },
+  "examples": [
+   {
+    "q": "A closed organ pipe is 0.5 m long. Find its fundamental frequency and the next two allowed frequencies if the speed of sound is 340 m/s.",
+    "plan": "A closed pipe supports odd harmonics with f₁ = v/(4L) and f_n = (2n − 1)f₁.",
+    "steps": [
+     "f₁ = 340/(4 × 0.5) = 170 Hz.",
+     "Next allowed harmonics: 3f₁ = 510 Hz and 5f₁ = 850 Hz."
+    ],
+    "answer": "170 Hz, 510 Hz, 850 Hz"
+   },
+   {
+    "q": "A train sounding a 500 Hz horn approaches a stationary observer at 30 m/s. Find the observed frequency if the speed of sound is 340 m/s.",
+    "plan": "Source moving toward a stationary observer: f′ = f × v/(v − v_s).",
+    "steps": [
+     "f′ = 500 × 340/(340 − 30).",
+     "f′ = 500 × 340/310 ≈ 548 Hz."
+    ],
+    "answer": "≈ 548 Hz"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "In a stationary wave, the distance between two consecutive nodes is:",
+    "options": [
+     "λ",
+     "λ/2",
+     "λ/4",
+     "2λ"
+    ],
+    "answer": 1,
+    "explain": "Nodes occur every half wavelength, so adjacent nodes are separated by λ/2.",
+    "diff": "easy"
+   },
+   {
+    "q": "Which frequency ratio is possible for the first three harmonics of a closed organ pipe?",
+    "options": [
+     "1 : 2 : 3",
+     "1 : 3 : 5",
+     "2 : 4 : 6",
+     "1 : 4 : 9"
+    ],
+    "answer": 1,
+    "explain": "A closed pipe supports only odd harmonics: f₁, 3f₁, 5f₁, …",
+    "diff": "easy"
+   },
+   {
+    "q": "Two tuning forks of frequencies 256 Hz and 260 Hz are sounded together. The number of beats per second is:",
+    "options": [
+     "2",
+     "4",
+     "8",
+     "16"
+    ],
+    "answer": 1,
+    "explain": "Beat frequency = |f₁ − f₂| = 4 Hz, so 4 beats per second.",
+    "diff": "easy"
+   },
+   {
+    "q": "If the tension in a stretched string is made four times its original value, the speed of transverse waves on it becomes:",
+    "options": [
+     "Half",
+     "Same",
+     "Double",
+     "Four times"
+    ],
+    "answer": 2,
+    "explain": "v = √(T/μ), so quadrupling T multiplies v by √4 = 2.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "PHY27": {
+  "approach": {
+   "cue": "Vector resolution/addition, projectile range/height/time, relative velocity in 2D, uniform circular motion.",
+   "first": "Resolve into x and y components. For projectiles keep u_x = u cosθ constant and use u_y = u sinθ with a_y = −g. For circular motion use v = ωr and a_c = v²/r toward the centre.",
+   "trap": "At the top of a projectile's path the vertical velocity is zero but acceleration is still g downward. Complementary launch angles (θ and 90° − θ) give the same range at the same speed."
+  },
+  "examples": [
+   {
+    "q": "A projectile is launched at 40 m/s at 30° to the horizontal (g = 10 m/s²). Find its time of flight, range and maximum height.",
+    "plan": "Resolve u_x = u cos30°, u_y = u sin30°. Use T = 2u_y/g, R = u_x T, H = u_y²/(2g).",
+    "steps": [
+     "u_x = 40 × 0.866 = 34.6 m/s; u_y = 40 × 0.5 = 20 m/s.",
+     "T = 2 × 20/10 = 4 s; H = 20²/(2 × 10) = 20 m.",
+     "R = 34.6 × 4 = 138.6 m."
+    ],
+    "answer": "T = 4 s, R ≈ 139 m, H = 20 m"
+   },
+   {
+    "q": "A 6 N force acts east and an 8 N force acts north on a particle. Find the magnitude and direction of the resultant.",
+    "plan": "Perpendicular vectors add by the Pythagorean theorem; direction θ = tan⁻¹(F_y/F_x) north of east.",
+    "steps": [
+     "R = √(6² + 8²) = √100 = 10 N.",
+     "θ = tan⁻¹(8/6) ≈ 53.1° north of east."
+    ],
+    "answer": "10 N at ≈ 53° north of east"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "At the highest point of a projectile's trajectory, which statement is correct?",
+    "options": [
+     "Velocity and acceleration are both zero",
+     "Velocity is horizontal and acceleration is g downward",
+     "Velocity is zero and acceleration is g downward",
+     "Velocity is at 45° and acceleration is zero"
+    ],
+    "answer": 1,
+    "explain": "The vertical velocity component becomes zero at the top, leaving horizontal velocity u cosθ; gravity still acts downward with acceleration g.",
+    "diff": "easy"
+   },
+   {
+    "q": "Two projectiles are launched with the same speed at 30° and 60° to the horizontal. Their horizontal ranges are:",
+    "options": [
+     "Equal",
+     "In ratio 1 : 2",
+     "In ratio √3 : 1",
+     "In ratio 1 : 3"
+    ],
+    "answer": 0,
+    "explain": "Range R = u² sin2θ/g; sin60° = sin120°, so complementary angles give equal range (neglecting air resistance).",
+    "diff": "easy"
+   },
+   {
+    "q": "In uniform circular motion, which quantity remains constant?",
+    "options": [
+     "Velocity",
+     "Speed",
+     "Acceleration",
+     "Momentum"
+    ],
+    "answer": 1,
+    "explain": "The magnitude of velocity (speed) stays constant while its direction, and hence velocity, momentum and acceleration direction, change continuously.",
+    "diff": "easy"
+   },
+   {
+    "q": "A boat can row at speed v in still water and a river flows at speed u < v. To cross the river in the shortest possible time, the boat should be headed:",
+    "options": [
+     "Perpendicular to the current",
+     "Directly upstream",
+     "At 45° downstream",
+     "Directly downstream"
+    ],
+    "answer": 0,
+    "explain": "Crossing time = width/(component of boat velocity across the river), maximised when the boat heads straight across; the current only drifts it downstream.",
+    "diff": "moderate"
+   }
+  ]
+ },
+ "PHY28": {
+  "approach": {
+   "cue": "Stress, strain, Young/bulk/shear modulus, stress–strain curve, elongation of a wire under load or own weight, elastic potential energy.",
+   "first": "Use stress = F/A, strain = ΔL/L, Y = stress/strain, and ΔL = FL/(AY). For a wire hanging under its own weight use ΔL = ρgL²/(2Y).",
+   "trap": "For the same material and force, ΔL ∝ L/A. Elongation due to own weight is half of what the full weight would produce if applied at the free end. Bulk modulus applies to all states of matter; Young's and shear moduli apply to solids."
+  },
+  "examples": [
+   {
+    "q": "A steel wire of length 2 m and radius 0.5 mm is stretched by a 100 N force. If Y = 2×10¹¹ Pa, find the extension.",
+    "plan": "Find cross-sectional area A = πr², then use ΔL = FL/(AY).",
+    "steps": [
+     "r = 5×10⁻⁴ m; A = π(5×10⁻⁴)² ≈ 7.85×10⁻⁷ m².",
+     "ΔL = (100 × 2)/(7.85×10⁻⁷ × 2×10¹¹).",
+     "ΔL = 200/(1.57×10⁵) ≈ 1.27×10⁻³ m = 1.27 mm."
+    ],
+    "answer": "≈ 1.27 mm"
+   },
+   {
+    "q": "Find the elongation due to its own weight of a 10 m long vertical steel wire (density 7800 kg/m³, Y = 2×10¹¹ Pa, g = 10 m/s²).",
+    "plan": "For a uniform wire hanging from one end, integrate the tension at distance x or use ΔL = ρgL²/(2Y), independent of area.",
+    "steps": [
+     "ΔL = (7800 × 10 × 10²)/(2 × 2×10¹¹).",
+     "ΔL = 7.8×10⁶ / 4×10¹¹ = 1.95×10⁻⁵ m."
+    ],
+    "answer": "≈ 1.95×10⁻⁵ m (0.0195 mm)"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Which elastic modulus is applicable to all three states of matter?",
+    "options": [
+     "Young's modulus",
+     "Shear modulus",
+     "Bulk modulus",
+     "None of these"
+    ],
+    "answer": 2,
+    "explain": "Bulk modulus involves volume change under pressure and applies to solids, liquids and gases; Young's and shear moduli require a fixed shape and apply to solids.",
+    "diff": "easy"
+   },
+   {
+    "q": "The statement 'steel is more elastic than rubber' means that for the same stress:",
+    "options": [
+     "Steel produces more strain than rubber",
+     "Steel produces less strain than rubber",
+     "Steel breaks earlier than rubber",
+     "Steel has lower Young's modulus than rubber"
+    ],
+    "answer": 1,
+    "explain": "Elasticity in physics is resistance to deformation. Higher Y for steel means smaller strain for the same stress.",
+    "diff": "easy"
+   },
+   {
+    "q": "A wire of length L and cross-sectional area A stretches by ΔL under a force F. Another wire of the same material with length 2L and area A/2 under the same force stretches by:",
+    "options": [
+     "ΔL",
+     "2ΔL",
+     "4ΔL",
+     "8ΔL"
+    ],
+    "answer": 2,
+    "explain": "ΔL = FL/(AY) ∝ L/A. Doubling L and halving A multiplies ΔL by 2 × 2 = 4.",
+    "diff": "moderate"
+   },
+   {
+    "q": "In the linear portion of a stress–strain graph, the slope represents:",
+    "options": [
+     "Young's modulus",
+     "Poisson's ratio",
+     "Shear modulus",
+     "Bulk modulus"
+    ],
+    "answer": 0,
+    "explain": "Slope = stress/strain = Young's modulus within the elastic limit (Hooke's law region).",
+    "diff": "easy"
+   }
+  ]
+ }
 }

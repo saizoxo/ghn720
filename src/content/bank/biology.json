@@ -1,0 +1,2536 @@
+{
+ "BIO01": {
+  "approach": {
+   "cue": "DNA structure/Chargaff, replication (leading/lagging, enzymes), transcription/translation, genetic code, lac operon, HGP, DNA fingerprinting.",
+   "first": "Identify whether the question is about structure, flow of information, or regulation. Write nucleic acid polarity 5′→3′ first; A pairs with T (2 H-bonds) and G with C (3 H-bonds). For the lac operon ask: is lactose present (inducer on) or absent (repressor bound)?",
+   "trap": "The template strand is read 3′→5′ and the coding strand has the same sequence as mRNA (T replaced by U). In replication the lagging strand is synthesised discontinuously as Okazaki fragments joined by DNA ligase. Lactose is the inducer (allolactose); glucose absence raises cAMP and CRP activates the operon."
+  },
+  "examples": [
+   {
+    "q": "In a double-stranded DNA sample, adenine makes up 30% of the bases. Find the percentages of thymine, guanine and cytosine.",
+    "plan": "Use Chargaff's rules: A = T and G = C in double-stranded DNA, and A + T + G + C = 100%.",
+    "steps": [
+     "A = 30% → T = 30%.",
+     "A + T = 60%, so G + C = 40%.",
+     "G = C = 20% each."
+    ],
+    "answer": "T = 30%, G = 20%, C = 20%"
+   },
+   {
+    "q": "A DNA molecule contains 1000 base pairs. Find its length and the number of complete helical turns (B-DNA).",
+    "plan": "In B-DNA the distance between adjacent base pairs is 0.34 nm and one turn contains 10 base pairs (pitch 3.4 nm).",
+    "steps": [
+     "Length = 1000 × 0.34 nm = 340 nm.",
+     "Turns = 1000/10 = 100."
+    ],
+    "answer": "Length = 340 nm; 100 helical turns"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "During DNA replication, Okazaki fragments on the lagging strand are joined together by:",
+    "options": [
+     "DNA polymerase",
+     "DNA ligase",
+     "Helicase",
+     "Primase"
+    ],
+    "answer": 1,
+    "explain": "DNA polymerase synthesises short Okazaki fragments; DNA ligase seals the nicks in the sugar–phosphate backbone between them.",
+    "diff": "easy"
+   },
+   {
+    "q": "In transcription, the template strand of DNA is read in the direction:",
+    "options": [
+     "5′ → 3′",
+     "3′ → 5′",
+     "Both directions simultaneously",
+     "Depends on the organism"
+    ],
+    "answer": 1,
+    "explain": "RNA polymerase reads the template 3′→5′ and synthesises mRNA 5′→3′.",
+    "diff": "easy"
+   },
+   {
+    "q": "In the lac operon, the repressor protein binds to the:",
+    "options": [
+     "Promoter",
+     "Operator",
+     "Structural gene lacZ",
+     "Ribosome-binding site of mRNA"
+    ],
+    "answer": 1,
+    "explain": "The lac repressor binds the operator and blocks RNA polymerase when lactose is absent; allolactose (inducer) releases it.",
+    "diff": "easy"
+   },
+   {
+    "q": "DNA fingerprinting uses satellite DNA regions called:",
+    "options": [
+     "VNTRs (variable number tandem repeats)",
+     "Exons",
+     "Introns only",
+     "Telomeres"
+    ],
+    "answer": 0,
+    "explain": "VNTRs show high polymorphism in copy number between individuals and form the basis of DNA profiling.",
+    "diff": "moderate"
+   }
+  ]
+ },
+ "BIO02": {
+  "approach": {
+   "cue": "Restriction enzymes/sticky ends, vectors and selectable markers, steps of rDNA technology, PCR temperatures, gel electrophoresis, bioreactor/downstream processing.",
+   "first": "Trace the workflow: isolate DNA → cut with restriction enzyme → ligate insert into vector → transform host → select recombinants → culture → downstream processing. For PCR recall the three temperatures: denaturation ~94 °C, annealing ~55 °C, extension 72 °C.",
+   "trap": "Restriction enzymes cut at specific palindromic recognition sequences; the same enzyme (or compatible ends) must be used on vector and insert to create matching sticky ends. Ori is required for replication, selectable markers for identifying transformants, and Taq polymerase is used in PCR because it is thermostable."
+  },
+  "examples": [
+   {
+    "q": "EcoRI recognises 5′-GAATTC-3′ and cuts between G and A. Show the sticky ends produced when the two strands are cut.",
+    "plan": "The recognition sequence is palindromic, so EcoRI cuts both strands at the same staggered position, leaving complementary single-stranded overhangs.",
+    "steps": [
+     "5′-G|AATTC-3′ → 5′-G   and 5′-AATTC-3′.",
+     "3′-CTTAA|G-5′ → 3′-CTTAA  and 3′-G-5′.",
+     "The overhangs 5′-AATT are complementary sticky ends that can pair and be sealed by DNA ligase."
+    ],
+    "answer": "Staggered cuts give 5′-AATT overhangs (sticky ends) on both fragments."
+   },
+   {
+    "q": "Starting from one double-stranded DNA molecule, how many copies are produced after 10 PCR cycles? State the temperature and polymerase used for the extension step.",
+    "plan": "Each cycle doubles the number of DNA molecules: copies = 2ⁿ. Taq polymerase extends at about 72 °C.",
+    "steps": [
+     "After n cycles copies = 2ⁿ.",
+     "For n = 10: 2¹⁰ = 1024 copies.",
+     "Extension step: 72 °C using thermostable Taq DNA polymerase."
+    ],
+    "answer": "1024 copies; extension at 72 °C with Taq polymerase"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "The Ti plasmid, widely used as a vector for delivering genes into plants, is obtained from:",
+    "options": [
+     "Escherichia coli",
+     "Agrobacterium tumefaciens",
+     "Bacillus thuringiensis",
+     "Thermus aquaticus"
+    ],
+    "answer": 1,
+    "explain": "The tumour-inducing (Ti) plasmid of Agrobacterium tumefaciens is disarmed and used as a vector for plant transformation.",
+    "diff": "easy"
+   },
+   {
+    "q": "In the plasmid pBR322, cloning a foreign insert at the BamHI site results in:",
+    "options": [
+     "Activation of tetracycline resistance",
+     "Insertional inactivation of tetracycline resistance",
+     "Loss of ampicillin resistance only",
+     "Cannot be selected"
+    ],
+    "answer": 1,
+    "explain": "The insert disrupts the tetracycline-resistance gene while ampicillin resistance stays intact, allowing recombinants to be identified by insertional inactivation.",
+    "diff": "moderate"
+   },
+   {
+    "q": "In agarose gel electrophoresis, DNA fragments move towards the anode because:",
+    "options": [
+     "DNA is positively charged",
+     "DNA is negatively charged due to phosphate groups",
+     "Agarose repels DNA",
+     "Ethidium bromide pulls them"
+    ],
+    "answer": 1,
+    "explain": "Each nucleotide carries a negatively charged phosphate, so DNA migrates towards the positive electrode (anode); smaller fragments move faster.",
+    "diff": "easy"
+   },
+   {
+    "q": "Taq DNA polymerase is preferred in PCR because it:",
+    "options": [
+     "Is a restriction enzyme",
+     "Remains active at the high denaturation temperature",
+     "Synthesises RNA from DNA",
+     "Has proofreading ability"
+    ],
+    "answer": 1,
+    "explain": "Taq polymerase from Thermus aquaticus is thermostable and survives the ~94 °C denaturation step repeated every cycle.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "BIO03": {
+  "approach": {
+   "cue": "Prokaryote vs eukaryote feature, cell membrane/fluid mosaic, organelle structure/function, ribosome type, nucleus/cell wall, cytoskeleton/cilia.",
+   "first": "Compare the cell type first (prokaryote/eukaryote) and list membrane-bound vs non-membrane-bound structures. For organelles link structure to function: chloroplast grana/stroma, mitochondrion cristae/matrix, ribosome subunits, ER/Golgi pathways.",
+   "trap": "70S ribosomes occur in prokaryotes, mitochondria and chloroplasts; eukaryotic cytoplasmic ribosomes are 80S. The cell membrane is a fluid mosaic of lipids and proteins (Singer & Nicolson), not a rigid covering. Grana are stacks of thylakoids, while stroma is the fluid outside them."
+  },
+  "examples": [
+   {
+    "q": "A eukaryotic ribosome is 80S. State its subunits and contrast with a prokaryotic ribosome.",
+    "plan": "Recall the Svedberg values: eukaryotic 80S = 60S + 40S; prokaryotic 70S = 50S + 30S. The S value is a sedimentation coefficient, not additive mass.",
+    "steps": [
+     "Eukaryotic: 80S made of 60S (large) + 40S (small) subunits.",
+     "Prokaryotic: 70S made of 50S + 30S subunits.",
+     "Mitochondria and chloroplasts also contain 70S ribosomes, supporting their prokaryotic origin."
+    ],
+    "answer": "Eukaryotic 80S = 60S + 40S; prokaryotic 70S = 50S + 30S."
+   },
+   {
+    "q": "Describe the fluid-mosaic model of the plasma membrane and state what makes the membrane fluid.",
+    "plan": "Explain the arrangement of lipids and proteins and the factors affecting fluidity.",
+    "steps": [
+     "Phospholipids form a bilayer with hydrophilic heads outward and hydrophobic tails inward.",
+     "Proteins are embedded (integral) or associated on the surface (peripheral), forming a mosaic.",
+     "Unsaturated fatty acid tails and cholesterol keep the bilayer fluid; the membrane can move laterally."
+    ],
+    "answer": "It is a fluid lipid bilayer with embedded proteins (Singer & Nicolson, 1972); unsaturated tails/cholesterol maintain fluidity."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Which of the following is a double-membrane-bound organelle?",
+    "options": [
+     "Ribosome",
+     "Golgi apparatus",
+     "Mitochondrion",
+     "Lysosome"
+    ],
+    "answer": 2,
+    "explain": "Mitochondria, chloroplasts and the nucleus have double membranes; ribosomes have none, and Golgi/lysosomes are single-membraned.",
+    "diff": "easy"
+   },
+   {
+    "q": "In a chloroplast, grana are:",
+    "options": [
+     "Stacks of thylakoids",
+     "Fluid-filled ribosomes",
+     "Starch-storing plastids",
+     "Double-membrane pores"
+    ],
+    "answer": 0,
+    "explain": "Grana are stacks of disc-shaped thylakoids containing chlorophyll; the surrounding fluid is the stroma.",
+    "diff": "easy"
+   },
+   {
+    "q": "70S ribosomes are found in:",
+    "options": [
+     "Only the cytoplasm of eukaryotes",
+     "Prokaryotes, mitochondria and chloroplasts",
+     "Only the nucleus",
+     "Only the Golgi apparatus"
+    ],
+    "answer": 1,
+    "explain": "Prokaryotic ribosomes are 70S; mitochondria and chloroplasts also contain 70S ribosomes, while eukaryotic cytoplasmic ribosomes are 80S.",
+    "diff": "easy"
+   },
+   {
+    "q": "Which of the following is absent in a prokaryotic cell?",
+    "options": [
+     "Ribosome",
+     "Cell wall",
+     "Membrane-bound nucleus",
+     "Plasma membrane"
+    ],
+    "answer": 2,
+    "explain": "Prokaryotes lack a true nucleus bounded by a nuclear membrane; their DNA lies in the nucleoid region.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "BIO04": {
+  "approach": {
+   "cue": "Spermatogenesis/oogenesis sequence and ploidy, hormonal control of menstrual cycle, fertilisation/implantation, placenta and its hormones, parturition/lactation.",
+   "first": "Draw the sequence with cell stages and chromosome number, then place the hormone: GnRH → FSH/LH → estrogen/progesterone; LH surge triggers ovulation; hCG maintains corpus luteum; hPL/relaxin from placenta.",
+   "trap": "One primary spermatocyte gives 4 functional sperm; one primary oocyte gives 1 ovum + 3 polar bodies. Oogenesis arrests in fetal meiosis I and again at metaphase II until fertilisation. The umbilical vein carries oxygenated blood to the fetus; the two umbilical arteries carry deoxygenated blood away."
+  },
+  "examples": [
+   {
+    "q": "How many functional gametes are produced from one primary spermatocyte and from one primary oocyte? What is the chromosome number of each gamete?",
+    "plan": "Trace meiosis with cytological differences: spermatogenesis gives four equal spermatids; oogenesis gives one large ovum and three small polar bodies. Starting diploid 2n → gametes n.",
+    "steps": [
+     "Primary spermatocyte (2n) → 2 secondary spermatocytes (n) → 4 spermatids (n) → 4 sperm.",
+     "Primary oocyte (2n) → secondary oocyte (n) + first polar body → ovum (n) + second polar body.",
+     "Thus 4 functional sperm versus 1 functional ovum."
+    ],
+    "answer": "4 sperm from one primary spermatocyte; 1 ovum (+3 polar bodies) from one primary oocyte; all gametes are haploid (n)."
+   },
+   {
+    "q": "What triggers ovulation in the human menstrual cycle, and which hormone maintains the corpus luteum after fertilisation?",
+    "plan": "Link the LH surge around day 14 to ovulation; after implantation, syncytiotrophoblast secretes hCG which rescues the corpus luteum.",
+    "steps": [
+     "A rapid rise in LH (LH surge) around day 14 induces rupture of the Graafian follicle and release of the ovum.",
+     "The remnant follicle becomes the corpus luteum and secretes progesterone.",
+     "If fertilisation occurs, hCG from the developing placenta maintains the corpus luteum so progesterone stays high."
+    ],
+    "answer": "Ovulation is triggered by the LH surge; hCG maintains the corpus luteum after fertilisation."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "In humans, fertilisation normally occurs in the:",
+    "options": [
+     "Uterus",
+     "Ampulla of the fallopian tube",
+     "Ovary",
+     "Cervix"
+    ],
+    "answer": 1,
+    "explain": "Sperm fuse with the ovum in the ampullary region of the fallopian tube; the zygote then travels to the uterus for implantation.",
+    "diff": "easy"
+   },
+   {
+    "q": "Human oogenesis is completed:",
+    "options": [
+     "Before birth",
+     "At puberty",
+     "Only after fertilisation",
+     "At menopause"
+    ],
+    "answer": 2,
+    "explain": "The secondary oocyte is arrested at metaphase II and completes meiosis II only when a sperm penetrates it at fertilisation.",
+    "diff": "moderate"
+   },
+   {
+    "q": "The hormone that maintains the corpus luteum during early pregnancy is:",
+    "options": [
+     "FSH",
+     "LH",
+     "hCG",
+     "Prolactin"
+    ],
+    "answer": 2,
+    "explain": "Human chorionic gonadotropin (hCG) secreted by the placenta maintains the corpus luteum, which continues progesterone secretion.",
+    "diff": "easy"
+   },
+   {
+    "q": "Which blood vessel in the umbilical cord carries oxygenated blood to the fetus?",
+    "options": [
+     "One umbilical artery",
+     "Two umbilical arteries",
+     "One umbilical vein",
+     "Two umbilical veins"
+    ],
+    "answer": 2,
+    "explain": "The single umbilical vein brings oxygen- and nutrient-rich blood from the placenta to the fetus; the two umbilical arteries carry deoxygenated blood back to the placenta.",
+    "diff": "moderate"
+   }
+  ]
+ },
+ "BIO05": {
+  "approach": {
+   "cue": "Pathogen–vector–disease pairing, malaria/HIV life cycle, immunity types and vaccines, allergy/autoimmunity, cancer features, adolescence/drug abuse.",
+   "first": "Match the causative agent, vector and disease precisely, then recall the key mechanism (e.g., Plasmodium sporozoites, HIV reverse transcriptase and helper T cells, IgE in allergy). For immunity distinguish innate vs acquired, active vs passive.",
+   "trap": "Malaria is caused by Plasmodium (protozoan) and transmitted by female Anopheles; the mosquito injects sporozoites. HIV is a retrovirus that attacks helper T lymphocytes (CD4+). Colostrum is rich in IgA. Cancer cells lose contact inhibition and divide uncontrollably."
+  },
+  "examples": [
+   {
+    "q": "Name the causative agent and vector of malaria. Which infective stage is injected into humans and where does the parasite multiply first?",
+    "plan": "Recall the Plasmodium life cycle: sporozoites from a female Anopheles bite enter the blood and infect liver cells first, then RBCs.",
+    "steps": [
+     "Agent: Plasmodium (P. vivax, P. malariae, P. falciparum etc.).",
+     "Vector: female Anopheles mosquito.",
+     "Infective stage: sporozoites → liver cells (exoerythrocytic cycle) → RBCs; Rupture of RBCs releases haemozoin, causing chills and fever."
+    ],
+    "answer": "Plasmodium; female Anopheles; sporozoites enter liver cells first, then red blood cells."
+   },
+   {
+    "q": "Explain why HIV infected patients suffer from repeated opportunistic infections, and name the enzyme that converts viral RNA to DNA.",
+    "plan": "HIV targets the immune system; reverse transcriptase converts its RNA genome into complementary DNA that integrates into host DNA.",
+    "steps": [
+     "HIV is a retrovirus that infects helper T lymphocytes (CD4+).",
+     "Reverse transcriptase synthesises viral DNA from RNA; the DNA integrates into the host genome.",
+     "Progressive loss of helper T cells weakens cell-mediated immunity, so opportunistic infections take hold."
+    ],
+    "answer": "HIV destroys helper T cells; reverse transcriptase makes DNA from viral RNA."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Elephantiasis (filariasis) is caused by:",
+    "options": [
+     "Plasmodium falciparum",
+     "Wuchereria bancrofti",
+     "Salmonella typhi",
+     "Trichophyton"
+    ],
+    "answer": 1,
+    "explain": "Wuchereria bancrofti is transmitted by female Culex mosquitoes and causes lymphatic filariasis (elephantiasis).",
+    "diff": "easy"
+   },
+   {
+    "q": "Colostrum, the first milk secreted after delivery, is rich in which antibody?",
+    "options": [
+     "IgG",
+     "IgM",
+     "IgA",
+     "IgE"
+    ],
+    "answer": 2,
+    "explain": "Colostrum contains abundant IgA, providing passive immunity to the newborn's gut.",
+    "diff": "easy"
+   },
+   {
+    "q": "Which property is typical of cancer cells?",
+    "options": [
+     "They lose contact inhibition and divide continuously",
+     "They stop dividing at a fixed cell number",
+     "They are always benign",
+     "They cannot spread through blood"
+    ],
+    "answer": 0,
+    "explain": "Cancer cells escape normal cell-cycle controls and contact inhibition, divide relentlessly and may metastasise.",
+    "diff": "easy"
+   },
+   {
+    "q": "Ringworm in humans is caused by:",
+    "options": [
+     "Bacteria",
+     "Fungi (Microsporum/Trichophyton)",
+     "Virus",
+     "Protozoan"
+    ],
+    "answer": 1,
+    "explain": "Ringworm is a fungal infection of skin/nails caused by Microsporum, Trichophyton or Epidermophyton.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "BIO06": {
+  "approach": {
+   "cue": "Cross ratios (mono/dihybrid, incomplete dominance, co-dominance), blood groups, pedigree logic, sex-linked inheritance, chromosomal disorders.",
+   "first": "Write parental genotypes, gametes and a Punnett square. For sex-linked traits track X and Y separately. For disorders recall the karyotype: Down 47,+21; Klinefelter 47,XXY; Turner 45,X0.",
+   "trap": "In incomplete dominance the heterozygote shows an intermediate phenotype (1:2:1 in F2) while in co-dominance both alleles are expressed (AB blood group). A colour-blind father never passes the trait to his sons; his daughters become carriers. In ABO, I^A and I^B are co-dominant and i is recessive."
+  },
+  "examples": [
+   {
+    "q": "In snapdragon, red flower (RR) crossed with white (rr) gives pink F1. What are the F1 and F2 phenotypic and genotypic ratios?",
+    "plan": "This is incomplete dominance: R is incompletely dominant over r. Self the F1 (Rr) to get F2.",
+    "steps": [
+     "P: RR (red) × rr (white) → F1 all Rr (pink).",
+     "F1 × F1: Rr × Rr → genotypes 1 RR : 2 Rr : 1 rr.",
+     "Phenotypes: 1 red : 2 pink : 1 white."
+    ],
+    "answer": "F1 all pink; F2 phenotypic ratio 1 red : 2 pink : 1 white (same as genotypic ratio 1:2:1)."
+   },
+   {
+    "q": "A man with blood group A (I^Ai) marries a woman with blood group B (I^Bi). List the possible blood groups of their children and their probabilities.",
+    "plan": "Each parent produces two gamete types: I^A or i, and I^B or i. Combine in a Punnett square.",
+    "steps": [
+     "I^A × I^B → I^AI^B = AB.",
+     "I^A × i → I^Ai = A.",
+     "i × I^B → I^Bi = B; i × i → ii = O.",
+     "Each combination has probability 1/4."
+    ],
+    "answer": "AB, A, B and O, each with probability 1/4 (25%)."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "The karyotype of a person with Turner's syndrome is:",
+    "options": [
+     "47, XXY",
+     "45, X0",
+     "47, +21",
+     "46, XY"
+    ],
+    "answer": 1,
+    "explain": "Turner's syndrome results from monosomy of the X chromosome: 45, X0, with females lacking one X.",
+    "diff": "easy"
+   },
+   {
+    "q": "A colour-blind man marries a woman who is homozygous normal for colour vision. Their children will be:",
+    "options": [
+     "All sons colour-blind, all daughters normal",
+     "All sons normal, all daughters carriers",
+     "All children colour-blind",
+     "Half the daughters colour-blind"
+    ],
+    "answer": 1,
+    "explain": "The father gives X^c to all daughters (making them carriers) and Y to sons; sons receive a normal X from the mother, so all sons are normal.",
+    "diff": "moderate"
+   },
+   {
+    "q": "Sickle-cell anaemia results from a single base substitution in the β-globin gene that changes:",
+    "options": [
+     "Valine to glutamic acid",
+     "Glutamic acid to valine",
+     "Glycine to alanine",
+     "Lysine to arginine"
+    ],
+    "answer": 1,
+    "explain": "At the sixth codon of the β-globin chain, GAG (glutamic acid) changes to GUG (valine), producing HbS.",
+    "diff": "moderate"
+   },
+   {
+    "q": "Phenylketonuria is an example of:",
+    "options": [
+     "Co-dominance",
+     "Pleiotropy",
+     "Incomplete dominance",
+     "Polygenic inheritance"
+    ],
+    "answer": 1,
+    "explain": "A single gene mutation affecting phenylalanine metabolism produces multiple phenotypic effects (mental retardation, reduced hair/skin pigmentation), so it is pleiotropic.",
+    "diff": "moderate"
+   }
+  ]
+ },
+ "BIO07": {
+  "approach": {
+   "cue": "Classification of biomolecule, reducing/non-reducing sugar, amino acid/zwitterion, protein structure levels, enzyme classification/mechanism/inhibition, factors affecting enzyme activity.",
+   "first": "Identify the class (carbohydrate/protein/enzyme/nucleic acid), then use the defining structural feature: reducing sugar needs a free anomeric carbon; amino acid has −NH₂ and −COOH; enzyme lowers activation energy. For kinetics compare Km and Vmax.",
+   "trap": "Competitive inhibitors bind the active site and increase Km with Vmax unchanged; non-competitive inhibitors bind elsewhere and lower Vmax. Sucrose is non-reducing. Protein secondary structure (α-helix, β-sheet) is stabilised by H-bonds of the backbone, while tertiary structure depends on R-group interactions and disulphide bonds."
+  },
+  "examples": [
+   {
+    "q": "Distinguish competitive and non-competitive inhibition in terms of Km and Vmax.",
+    "plan": "A competitive inhibitor competes with substrate for the active site; a non-competitive inhibitor binds an allosteric site and changes enzyme shape.",
+    "steps": [
+     "Competitive: can be overcome by raising [S], so Vmax unchanged; Km increases.",
+     "Non-competitive: cannot be overcome by more substrate; Vmax decreases while Km is unchanged in the simple model.",
+     "Both reduce the rate at a given substrate concentration."
+    ],
+    "answer": "Competitive: Km ↑, Vmax unchanged. Non-competitive: Vmax ↓, Km unchanged."
+   },
+   {
+    "q": "What is a zwitterion, and how does the net charge of an amino acid change in acidic and basic solutions?",
+    "plan": "At the isoelectric point (pI) the amino acid exists as a dipolar ion with both −NH₃⁺ and −COO⁻.",
+    "steps": [
+     "In neutral solution at pI, the zwitterion has net charge zero and does not migrate in an electric field.",
+     "In acidic solution (pH < pI), −COO⁻ accepts H⁺ → net positive cation; migrates to cathode.",
+     "In basic solution (pH > pI), −NH₃⁺ loses H⁺ → net negative anion; migrates to anode."
+    ],
+    "answer": "A zwitterion carries both + and − charges with net zero at pI; it becomes cationic in acid and anionic in base."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Which of the following is a reducing sugar?",
+    "options": [
+     "Sucrose",
+     "Maltose",
+     "Starch",
+     "Cellulose"
+    ],
+    "answer": 1,
+    "explain": "Maltose has a free anomeric carbon and reduces Tollens/Fehling reagents; sucrose and polysaccharides do not.",
+    "diff": "easy"
+   },
+   {
+    "q": "The secondary structure of a protein (α-helix and β-pleated sheet) is stabilised mainly by:",
+    "options": [
+     "Peptide bonds",
+     "Hydrogen bonds between backbone C=O and N–H groups",
+     "Disulphide bonds only",
+     "Glycosidic bonds"
+    ],
+    "answer": 1,
+    "explain": "Regular hydrogen bonding between backbone carbonyl and amide groups produces α-helices and β-sheets; the primary sequence is held by peptide bonds.",
+    "diff": "easy"
+   },
+   {
+    "q": "A competitive inhibitor of an enzyme:",
+    "options": [
+     "Lowers Vmax and leaves Km unchanged",
+     "Increases Km and leaves Vmax unchanged at high substrate",
+     "Binds only to the allosteric site",
+     "Denatures the enzyme irreversibly"
+    ],
+    "answer": 1,
+    "explain": "It competes with the substrate for the active site; saturating substrate overcomes inhibition, restoring Vmax, but more substrate is needed so Km rises.",
+    "diff": "moderate"
+   },
+   {
+    "q": "The bond that joins two monosaccharide units in sucrose is a:",
+    "options": [
+     "Peptide bond",
+     "Glycosidic bond",
+     "Phosphodiester bond",
+     "Ester bond"
+    ],
+    "answer": 1,
+    "explain": "Sucrose is a disaccharide formed by a glycosidic linkage between glucose and fructose.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "BIO08": {
+  "approach": {
+   "cue": "Microsporogenesis/megasporogenesis ploidy, pollen/embryo sac structure, pollination types, outbreeding devices, double fertilisation, endosperm/embryo, apomixis/polyembryony.",
+   "first": "Track ploidy at every stage: MMC (2n) → microspores (n); megaspore mother cell (2n) → megaspore (n) → 8-nucleate embryo sac; egg/synergids/antipodals n; polar nuclei n each; endosperm 3n; zygote 2n; nucellus/integuments 2n.",
+   "trap": "The embryo sac is 7-celled but 8-nucleate (the central cell has two polar nuclei). Double fertilisation = syngamy (one male gamete + egg) + triple fusion (second male gamete + two polar nuclei). Perisperm is persistent nucellus, not endosperm."
+  },
+  "examples": [
+   {
+    "q": "State the ploidy of the following in an angiosperm: (a) nucellus, (b) synergid, (c) primary endosperm nucleus, (d) zygote.",
+    "plan": "Recall the origin of each structure. Nucellus is maternal sporophyte tissue (2n); synergid is part of the haploid embryo sac (n); primary endosperm nucleus forms by fusion of one male gamete (n) with two polar nuclei (n + n); zygote forms from syngamy (n + n).",
+    "steps": [
+     "(a) Nucellus: 2n (maternal sporophyte).",
+     "(b) Synergid: n (haploid embryo sac cell).",
+     "(c) Primary endosperm nucleus: n + n + n = 3n.",
+     "(d) Zygote: n + n = 2n."
+    ],
+    "answer": "(a) 2n, (b) n, (c) 3n, (d) 2n"
+   },
+   {
+    "q": "Explain double fertilisation in angiosperms and name the two fusion events.",
+    "plan": "The pollen tube delivers two male gametes into the embryo sac. One fuses with the egg cell, the other with the two polar nuclei.",
+    "steps": [
+     "Syngamy: one male gamete (n) + egg (n) → diploid zygote (2n).",
+     "Triple fusion: second male gamete (n) + two polar nuclei (n + n) → triploid primary endosperm nucleus (3n).",
+     "The primary endosperm nucleus divides to form nutritive endosperm; the zygote becomes the embryo."
+    ],
+    "answer": "Syngamy (male gamete + egg → 2n zygote) and triple fusion (male gamete + two polar nuclei → 3n primary endosperm nucleus)."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "In angiosperms, the pollen tube usually enters the ovule through the:",
+    "options": [
+     "Chalaza",
+     "Micropyle",
+     "Funicle",
+     "Integument"
+    ],
+    "answer": 1,
+    "explain": "Pollen tube entry through the micropyle is called porogamy and is the usual route in angiosperms.",
+    "diff": "easy"
+   },
+   {
+    "q": "A typical mature embryo sac of an angiosperm is:",
+    "options": [
+     "8-celled and 8-nucleate",
+     "7-celled and 8-nucleate",
+     "7-celled and 7-nucleate",
+     "4-celled and 8-nucleate"
+    ],
+    "answer": 1,
+    "explain": "It has 3 antipodals, 2 synergids, 1 egg and 1 central cell containing 2 polar nuclei: 7 cells but 8 nuclei.",
+    "diff": "easy"
+   },
+   {
+    "q": "Perisperm in a seed is derived from:",
+    "options": [
+     "Endosperm",
+     "Persistent nucellus",
+     "Integuments",
+     "Embryo"
+    ],
+    "answer": 1,
+    "explain": "Perisperm is residual persistent nucellus, seen for example in black pepper and beet.",
+    "diff": "moderate"
+   },
+   {
+    "q": "The formation of seeds without fertilisation, e.g., in some Asteraceae, is called:",
+    "options": [
+     "Polyembryony",
+     "Apomixis",
+     "Parthenocarpy",
+     "Vernalisation"
+    ],
+    "answer": 1,
+    "explain": "Apomixis is asexual seed formation without fertilisation; polyembryony means more than one embryo in a seed.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "BIO09": {
+  "approach": {
+   "cue": "Identify the phylum/class from a diagnostic feature: symmetry, coelom, segmentation, notochord, respiratory organ, heart chambers, scale type.",
+   "first": "Use the hierarchy: cellular level (Porifera) → tissue level (Cnidaria) → organ level (Platyhelminthes) → organ-system (Aschelminthes onwards). Check coelom (acoelomate, pseudocoelomate, coelomate), then segmentation and unique structures.",
+   "trap": "Cnidarians have radial symmetry and cnidoblasts; comb jellies (Ctenophora) have biradial symmetry and ctenophores. Arthropods have an open circulatory system, while annelids/mollusks have closed or partly closed systems. Notochord is present in Chordata (even if replaced by vertebrae in adults)."
+  },
+  "examples": [
+   {
+    "q": "An animal has radial symmetry, a gastrovascular cavity, cnidoblasts and two body forms (polyp and medusa). Identify its phylum and give two examples.",
+    "plan": "Match the diagnostic characters: radial symmetry + cnidoblasts + polyp/medusa alternation are unique to Cnidaria (Coelenterata).",
+    "steps": [
+     "Cnidoblasts (stinging cells) are the key identifying structure.",
+     "Polyp (sessile, e.g., Hydra) and medusa (free-swimming, e.g., jellyfish) forms occur.",
+     "Examples: Hydra, Aurelia (jellyfish), Adamsia (sea anemone), Physalia."
+    ],
+    "answer": "Phylum Cnidaria; examples Hydra, Aurelia (jellyfish)."
+   },
+   {
+    "q": "Distinguish between an acoelomate, pseudocoelomate and coelomate animal with one example each.",
+    "plan": "Coelom is the body cavity lined by mesoderm. Acoelomate: no cavity; pseudocoelomate: cavity not lined by mesoderm on all sides; coelomate: true mesoderm-lined cavity.",
+    "steps": [
+     "Acoelomate: solid body between gut and epidermis, e.g., Platyhelminthes (flatworm, tapeworm).",
+     "Pseudocoelomate: cavity between mesoderm and endoderm persists, e.g., Aschelminthes (Ascaris, roundworm).",
+     "Coelomate: true coelom lined by mesoderm, e.g., Annelida (earthworm), Arthropoda, Chordata."
+    ],
+    "answer": "Acoelomate (no coelom, e.g., flatworm) < pseudocoelomate (e.g., Ascaris) < coelomate (true mesoderm-lined coelom, e.g., earthworm)."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Which phylum shows metameric segmentation for the first time?",
+    "options": [
+     "Platyhelminthes",
+     "Aschelminthes",
+     "Annelida",
+     "Arthropoda"
+    ],
+    "answer": 2,
+    "explain": "Annelida is the first phylum with true metameric segmentation (repeated body segments), e.g., earthworm.",
+    "diff": "easy"
+   },
+   {
+    "q": "Water vascular system is a distinctive feature of:",
+    "options": [
+     "Mollusca",
+     "Echinodermata",
+     "Arthropoda",
+     "Hemichordata"
+    ],
+    "answer": 1,
+    "explain": "Echinoderms (starfish, sea urchin) have a water vascular system used for locomotion, food capture and respiration.",
+    "diff": "easy"
+   },
+   {
+    "q": "Which of the following animals has a four-chambered heart?",
+    "options": [
+     "Shark",
+     "Frog",
+     "Lizard",
+     "Crocodile"
+    ],
+    "answer": 3,
+    "explain": "Crocodiles (class Reptilia) have a four-chambered heart; other reptiles have a three-chambered heart (incompletely divided ventricle).",
+    "diff": "moderate"
+   },
+   {
+    "q": "The notochord in vertebrates is replaced during development by:",
+    "options": [
+     "Cartilage",
+     "Vertebral column",
+     "Spinal cord",
+     "Notochord persists"
+    ],
+    "answer": 1,
+    "explain": "In vertebrates the notochord is replaced by the vertebral column (backbone); in Urochordata and Cephalochordata it persists.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "BIO10": {
+  "approach": {
+   "cue": "Root system, stem modification, leaf phyllotaxy/venation, inflorescence, flower parts/formula, fruit type, seed structure, placentation.",
+   "first": "Classify first: root (tap/fibrous/adventitious) → stem (herb/woody; modifications for storage/support/defence) → leaf (simple/compound, venation, phyllotaxy) → flower (symmetry, position of ovary, aestivation, placentation) → fruit/seed.",
+   "trap": "Racemose inflorescence has indeterminate growth with flowers in acropetal succession; cymose is determinate with basipetal succession. In hypogynous flowers the ovary is superior (e.g., mustard, China rose); in epigynous flowers it is inferior (e.g., sunflower, guava). Placentation types: marginal (pea), axile (China rose, tomato), parietal (mustard), free central (Dianthus), basal (marigold)."
+  },
+  "examples": [
+   {
+    "q": "Describe the floral formula of a typical Fabaceae flower (e.g., pea) and state its placentation and aestivation.",
+    "plan": "Pea flower is zygomorphic, bisexual, with 5 sepals (polysepalous), 5 petals (polypetalous) in vexillary aestivation, 10 stamens in diadelphous condition (9+1), one carpel and marginal placentation.",
+    "steps": [
+     "Symmetry: zygomorphic (%).",
+     "Calyx: 5 sepals, gamosepalous or polysepalous (K5).",
+     "Corolla: 5 petals, vexillary aestivation (1+2+(2)).",
+     "Androecium: 10 stamens, diadelphous (9)+1.",
+     "Gynoecium: monocarpellary, superior ovary, marginal placentation."
+    ],
+    "answer": "Floral formula: % ⚥ K(5) C1+2+(2) A(9)+1 G1; vexillary aestivation; marginal placentation."
+   },
+   {
+    "q": "Differentiate between racemose and cymose inflorescences.",
+    "plan": "Compare growth of the main axis, order of flower opening, and position of the oldest flower.",
+    "steps": [
+     "Racemose: main axis continues to grow indefinitely (indeterminate); flowers open acropetally; oldest flower at the base.",
+     "Cymose: main axis terminates in a flower (determinate); flowers open basipetally; oldest flower at the centre/top.",
+     "Examples: racemose — mustard, snapdragon; cymose — jasmine, Calotropis."
+    ],
+    "answer": "Racemose: indeterminate, acropetal, oldest at base. Cymose: determinate, basipetal, oldest at centre."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "The type of placentation seen in a tomato is:",
+    "options": [
+     "Marginal",
+     "Axile",
+     "Parietal",
+     "Free central"
+    ],
+    "answer": 1,
+    "explain": "Tomato is multilocular with ovules attached to the placenta on the central axis — axile placentation.",
+    "diff": "easy"
+   },
+   {
+    "q": "The aestivation in which the margin of one petal overlaps the margin of the other petal in both directions is called:",
+    "options": [
+     "Valvate",
+     "Twisted",
+     "Imbricate",
+     "Vexillary"
+    ],
+    "answer": 1,
+    "explain": "In twisted aestivation each petal overlaps the next one like a twisted rope (e.g., China rose, lady's finger).",
+    "diff": "moderate"
+   },
+   {
+    "q": "Sweet potato is a modified:",
+    "options": [
+     "Stem (tuber)",
+     "Root (tuberous root)",
+     "Leaf",
+     "Rhizome"
+    ],
+    "answer": 1,
+    "explain": "Sweet potato stores food in adventitious roots that become tuberous; potato is a stem tuber.",
+    "diff": "easy"
+   },
+   {
+    "q": "Which of the following is an example of a fibrous root system?",
+    "options": [
+     "Mustard",
+     "Wheat",
+     "Mango",
+     "Carrot"
+    ],
+    "answer": 1,
+    "explain": "Monocots such as wheat, maize and grass have fibrous roots; dicots like mustard, mango and carrot have tap roots.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "BIO11": {
+  "approach": {
+   "cue": "Epithelial tissue type/function, connective tissue (loose/dense/skeletal), muscle type (skeletal/cardiac/smooth), nervous tissue, frog or cockroach anatomy.",
+   "first": "Match structure to function: simple squamous (diffusion), cuboidal (secretion/absorption), ciliated (movement), stratified (protection). For connective tissue remember cell types (fibroblasts, mast cells, macrophages) and fibre types (collagen, elastic, reticular). For muscle: striated = skeletal, branched + intercalated discs = cardiac, spindle non-striated = smooth.",
+   "trap": "Tendon connects muscle to bone (dense regular connective tissue); ligament connects bone to bone (dense regular with elastic fibres). Cartilage and bone are specialised connective tissues with chondrocytes/osteocytes in lacunae. Cockroach has an open circulatory system, Malpighian tubules for excretion and 10 pairs of spiracles."
+  },
+  "examples": [
+   {
+    "q": "Compare skeletal, cardiac and smooth muscle on the basis of striations, branching, nuclei and control.",
+    "plan": "Distinguish the three muscle types by their microscopic structure and nervous control.",
+    "steps": [
+     "Skeletal: striated, unbranched, multinucleated, voluntary.",
+     "Cardiac: striated, branched, uninucleate, intercalated discs present, involuntary.",
+     "Smooth: unstriated, spindle-shaped, uninucleate, involuntary."
+    ],
+    "answer": "Skeletal (striated, branched no, multinucleate, voluntary); cardiac (striated, branched, uninucleate, involuntary); smooth (non-striated, spindle, uninucleate, involuntary)."
+   },
+   {
+    "q": "Describe the excretory system of a cockroach and state the function of Malpighian tubules.",
+    "plan": "Recall the insect excretory organs: Malpighian tubules remove nitrogenous wastes (uric acid) from the haemolymph.",
+    "steps": [
+     "Cockroach has 100–150 yellow, blind Malpighian tubules attached at the junction of midgut and hindgut.",
+     "They absorb uric acid, water and other wastes from haemolymph.",
+     "The hindgut reabsorbs water and the dry uric acid is excreted with faeces (uricotelic)."
+    ],
+    "answer": "Malpighian tubules at the midgut–hindgut junction absorb uric acid from haemolymph; hindgut reabsorbs water; uricotelic excretion."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Tendon is a type of:",
+    "options": [
+     "Loose connective tissue",
+     "Dense regular connective tissue",
+     "Areolar tissue",
+     "Cartilage"
+    ],
+    "answer": 1,
+    "explain": "Tendons are dense regular connective tissue with parallel collagen fibres connecting muscle to bone; ligaments show dense regular with some elastic fibres.",
+    "diff": "easy"
+   },
+   {
+    "q": "Which tissue has intercalated discs?",
+    "options": [
+     "Skeletal muscle",
+     "Smooth muscle",
+     "Cardiac muscle",
+     "Nervous tissue"
+    ],
+    "answer": 2,
+    "explain": "Intercalated discs are gap junctions and desmosomes joining cardiac muscle cells for coordinated contraction.",
+    "diff": "easy"
+   },
+   {
+    "q": "The type of epithelium best suited for absorption and secretion is:",
+    "options": [
+     "Simple squamous",
+     "Cuboidal",
+     "Stratified squamous",
+     "Keratinised"
+    ],
+    "answer": 1,
+    "explain": "Simple cuboidal epithelium with rich organelles suits secretion and absorption, e.g., renal tubules and glands.",
+    "diff": "easy"
+   },
+   {
+    "q": "In cockroaches, the number of pairs of spiracles is:",
+    "options": [
+     "8",
+     "10",
+     "12",
+     "6"
+    ],
+    "answer": 1,
+    "explain": "Cockroach has 10 pairs of spiracles (2 thoracic + 8 abdominal) on the lateral side of the body.",
+    "diff": "moderate"
+   }
+  ]
+ },
+ "BIO12": {
+  "approach": {
+   "cue": "Photosynthetic pigments, light reaction (PS I/PS II, Z-scheme, cyclic vs non-cyclic), chemiosmosis, Calvin cycle, C3/C4/CAM, photorespiration, factors affecting photosynthesis.",
+   "first": "Separate light-dependent reactions (thylakoid: water splitting at PS II, ATP/NADPH) from light-independent reactions (stroma: Calvin cycle fixing CO₂ via RuBisCO). For C4, note PEPCase fixes CO₂ in mesophyll (no oxygenase activity) and RuBisCO works in bundle-sheath cells.",
+   "trap": "In non-cyclic photophosphorylation both PS I and PS II cooperate and O₂ is released from water at PS II (Mn cluster); cyclic photophosphorylation produces ATP only. RuBisCO has affinity for both CO₂ and O₂; oxygenase activity leads to photorespiration in C3 plants. In CAM plants stomata open at night and CO₂ is stored as malate."
+  },
+  "examples": [
+   {
+    "q": "Substance X inhibits the electron transport from PS II to PS I. Predict the effect on (a) O₂ evolution, (b) ATP synthesis and (c) NADPH formation in non-cyclic photophosphorylation.",
+    "plan": "Blocking between PS II and PS I stops forward electron flow to PS I; PS II cannot be re-reduced efficiently, so water splitting and O₂ evolution stop, and PS I-dependent NADP⁺ reduction stops. Cyclic flow via PS I may still make ATP.",
+    "steps": [
+     "PS II electron donation to plastoquinone/cytochrome is blocked → electron transport chain stalled.",
+     "Water splitting at PS II (source of electrons) stops → O₂ evolution stops.",
+     "NADP⁺ reduction at PS I stops → no NADPH; cyclic photophosphorylation could still generate ATP but non-cyclic ATP falls."
+    ],
+    "answer": "O₂ evolution and NADPH formation stop; non-cyclic ATP synthesis is blocked."
+   },
+   {
+    "q": "Explain why C4 plants have little photorespiration and show higher productivity than C3 plants in hot, dry conditions.",
+    "plan": "Focus on the spatial separation of initial CO₂ fixation and Calvin cycle, and the lack of oxygenase activity of PEP carboxylase.",
+    "steps": [
+     "In mesophyll cells, PEP carboxylase fixes CO₂ to oxaloacetate (4-C) even at low CO₂ and has no oxygenase activity.",
+     "The 4-C acid moves to bundle-sheath cells and releases CO₂ near RuBisCO, raising CO₂ concentration there.",
+     "High CO₂/O₂ ratio at RuBisCO suppresses its oxygenase activity and hence photorespiration; stomata can stay partly closed in heat."
+    ],
+    "answer": "PEP carboxylase fixes CO₂ efficiently at low concentration, and bundle-sheath CO₂ enrichment suppresses RuBisCO oxygenase activity (photorespiration), giving higher productivity in hot dry climates."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Oxygen during photosynthesis is released from:",
+    "options": [
+     "CO₂",
+     "Glucose",
+     "Water",
+     "RuBP"
+    ],
+    "answer": 2,
+    "explain": "Photolysis of water at PS II (by the oxygen-evolving complex) releases electrons, protons and O₂.",
+    "diff": "easy"
+   },
+   {
+    "q": "In C4 plants, the first CO₂ acceptor is:",
+    "options": [
+     "RuBP",
+     "PEP",
+     "OAA",
+     "PGA"
+    ],
+    "answer": 1,
+    "explain": "PEP (phosphoenolpyruvate) accepts CO₂ in mesophyll cells to form oxaloacetic acid (OAA), catalysed by PEP carboxylase.",
+    "diff": "easy"
+   },
+   {
+    "q": "Which wavelength of light is least effective for photosynthesis?",
+    "options": [
+     "Blue",
+     "Red",
+     "Green",
+     "Violet"
+    ],
+    "answer": 2,
+    "explain": "Chlorophyll reflects and transmits green light rather than absorbing it, so green is the least effective photosynthetically.",
+    "diff": "easy"
+   },
+   {
+    "q": "The product of cyclic photophosphorylation is:",
+    "options": [
+     "ATP only",
+     "ATP and NADPH",
+     "NADPH only",
+     "O₂ and ATP"
+    ],
+    "answer": 0,
+    "explain": "Electrons from PS I cycle back through the ETC producing ATP only; water is not split and NADP⁺ is not reduced.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "BIO13": {
+  "approach": {
+   "cue": "Origin-of-life experiments, homology/analogy, vestigial organs, adaptive radiation, types of natural selection, Hardy–Weinberg, speciation, human evolution sequence.",
+   "first": "For evidence questions decide homologous (same origin, different function) or analogous (different origin, same function). For Hardy–Weinberg use p + q = 1 and p² + 2pq + q² = 1. For human evolution order the fossils: Australopithecus → Homo habilis → H. erectus → Neanderthal → H. sapiens.",
+   "trap": "Analogous structures show convergent evolution; homologous show divergent evolution. Industrial melanism in peppered moths is directional selection. Genetic drift operates strongly in small populations (bottleneck/founder effect); gene flow/migration tends to make populations more similar."
+  },
+  "examples": [
+   {
+    "q": "In a population at Hardy–Weinberg equilibrium, the frequency of a recessive allele is 0.4. Find the frequency of homozygous dominant, heterozygous and homozygous recessive individuals.",
+    "plan": "q = 0.4, p = 1 − q = 0.6. Use p² + 2pq + q².",
+    "steps": [
+     "q² = (0.4)² = 0.16 (aa).",
+     "p² = (0.6)² = 0.36 (AA).",
+     "2pq = 2 × 0.6 × 0.4 = 0.48 (Aa). Check: 0.36 + 0.48 + 0.16 = 1."
+    ],
+    "answer": "AA = 0.36, Aa = 0.48, aa = 0.16."
+   },
+   {
+    "q": "Wings of a bat and wings of a butterfly perform the same function but differ in structure and origin. What type of evolution does this illustrate, and how does it differ from the forelimbs of whales and bats?",
+    "plan": "Bat and butterfly wings are analogous (convergent evolution); whale flipper and bat forelimb are homologous (divergent evolution, common ancestry).",
+    "steps": [
+     "Bat wing (mammalian forelimb) and butterfly wing (insect cuticle) have different basic architecture and origin but similar flight function → analogous organs.",
+     "Whale flipper and bat forelimb share the same pentadactyl bone plan → homologous organs.",
+     "Analogous = convergent evolution; homologous = divergent evolution from a common ancestor."
+    ],
+    "answer": "Analogous organs/convergent evolution vs homologous organs/divergent evolution."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Industrial melanism in peppered moths is an example of:",
+    "options": [
+     "Stabilising selection",
+     "Directional selection",
+     "Disruptive selection",
+     "Artificial selection"
+    ],
+    "answer": 1,
+    "explain": "After soot darkened tree trunks, dark moths were favoured and increased in frequency — a directional shift in the population.",
+    "diff": "easy"
+   },
+   {
+    "q": "The Miller–Urey experiment demonstrated:",
+    "options": [
+     "Spontaneous generation of cells",
+     "Abiotic synthesis of organic molecules from simple gases",
+     "Endosymbiotic origin of mitochondria",
+     "Evolution of photosynthesis"
+    ],
+    "answer": 1,
+    "explain": "Electrical discharges in a mixture of CH₄, H₂, NH₃ and water vapour produced amino acids and other simple organic molecules abiotically.",
+    "diff": "easy"
+   },
+   {
+    "q": "Which fossil is regarded as the first human-like being (brain capacity 650–800 cc)?",
+    "options": [
+     "Homo habilis",
+     "Homo erectus",
+     "Ramapithecus",
+     "Homo sapiens"
+    ],
+    "answer": 0,
+    "explain": "Homo habilis (the 'handy man') had a brain capacity of 650–800 cc and is considered the first human-like hominid.",
+    "diff": "moderate"
+   },
+   {
+    "q": "Which of the following is a vestigial organ in humans?",
+    "options": [
+     "Appendix",
+     "Liver",
+     "Kidney",
+     "Pancreas"
+    ],
+    "answer": 0,
+    "explain": "The vermiform appendix is a vestigial remnant of the caecum; it has lost its original digestive role.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "BIO14": {
+  "approach": {
+   "cue": "Population attributes (density, natality, mortality, age pyramid), growth models (exponential vs logistic), life history strategies, population interactions (predation, competition, parasitism, mutualism, commensalism), ecosystem examples.",
+   "first": "For growth use dN/dt = rN (exponential, unlimited resources) or dN/dt = rN((K−N)/K) (logistic, carrying capacity K). For interactions classify by effect on each species: (+ +) mutualism, (+ −) predation/parasitism, (+ 0) commensalism, (− −) competition.",
+   "trap": "Exponential growth gives a J-shaped curve; logistic gives a sigmoid (S-shaped) curve. In commensalism one benefits and the other is unaffected (e.g., barnacles on whale, orchid on mango tree). In parasitism the parasite harms the host; brood parasitism (koel on crow) is an example."
+  },
+  "examples": [
+   {
+    "q": "A population of 100 bacteria doubles every 20 minutes with unlimited resources. What will its size be after 2 hours, and which growth model applies initially?",
+    "plan": "Number of doubling intervals n = 120/20 = 6; size = N₀ × 2ⁿ. Unlimited resources → exponential (J-shaped) growth.",
+    "steps": [
+     "n = 2 h / 20 min = 120/20 = 6 doublings.",
+     "N = 100 × 2⁶ = 100 × 64 = 6400.",
+     "Exponential model dN/dt = rN applies while resources are unlimited."
+    ],
+    "answer": "6400 bacteria; exponential (J-shaped) growth."
+   },
+   {
+    "q": "In a logistic growth model with carrying capacity K = 1000 and N = 500, what is the value of (K − N)/K, and how does the growth rate compare with that at N = 100?",
+    "plan": "For logistic growth dN/dt = rN(K − N)/K. At N = K/2 the population grows fastest (inflection point).",
+    "steps": [
+     "At N = 500, (K − N)/K = (1000 − 500)/1000 = 0.5.",
+     "Rate ∝ N(K − N)/K = 500 × 0.5 = 250 r.",
+     "At N = 100, rate = 100 × 0.9 = 90 r, so the rate at N = 500 is higher (maximal near K/2)."
+    ],
+    "answer": "(K − N)/K = 0.5; growth is near its maximum at N = K/2 and higher than at N = 100."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "The interaction in which one species benefits and the other is unaffected is:",
+    "options": [
+     "Mutualism",
+     "Commensalism",
+     "Parasitism",
+     "Competition"
+    ],
+    "answer": 1,
+    "explain": "Commensalism is (+/0): e.g., an orchid growing on a mango tree, or barnacles on a whale.",
+    "diff": "easy"
+   },
+   {
+    "q": "The logistic growth equation is:",
+    "options": [
+     "dN/dt = rN",
+     "dN/dt = rN(K − N)/K",
+     "dN/dt = rK(N − K)/N",
+     "dN/dt = rN²/K"
+    ],
+    "answer": 1,
+    "explain": "Logistic growth includes environmental resistance: dN/dt = rN((K − N)/K), giving a sigmoid curve.",
+    "diff": "easy"
+   },
+   {
+    "q": "An age pyramid with a broad base and narrow top indicates:",
+    "options": [
+     "Declining population",
+     "Stable population",
+     "Growing population",
+     "Extinct population"
+    ],
+    "answer": 2,
+    "explain": "A broad base means a large proportion of pre-reproductive individuals, so the population is expanding.",
+    "diff": "easy"
+   },
+   {
+    "q": "Which of the following is an example of brood parasitism?",
+    "options": [
+     "Cuscuta on hedge plants",
+     "Koel laying eggs in a crow's nest",
+     "Sea anemone and clownfish",
+     "Lichen"
+    ],
+    "answer": 1,
+    "explain": "The koel lays eggs in a crow's nest and the crow incubates them — brood parasitism. Cuscuta is a plant parasite; lichen is mutualism.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "BIO15": {
+  "approach": {
+   "cue": "Cell cycle phases and checkpoints, mitosis stages, meiosis I/II, crossing over, chromosome number, significance of meiosis, amitosis.",
+   "first": "Count DNA/chromosome/ chromatid numbers at each stage. In mitosis 2n → 2n (two identical 2n cells); in meiosis one 2n cell → four n cells. Key events: S phase DNA doubles; metaphase chromosomes align at the equator; anaphase separates chromatids (mitosis) or homologues (meiosis I).",
+   "trap": "In meiosis I homologues separate and sister chromatids stay together; in meiosis II sister chromatids separate. Crossing over occurs in pachytene of prophase I via recombinase. Cytokinesis in plant cells uses a cell plate (phragmoplast), not a cleavage furrow."
+  },
+  "examples": [
+   {
+    "q": "A diploid cell has 24 chromosomes. State the number of chromosomes and chromatids at (a) metaphase of mitosis, (b) metaphase I of meiosis, and (c) metaphase II of meiosis.",
+    "plan": "Track replication in S phase: after replication each chromosome has 2 sister chromatids. Meiosis I halves chromosome number; meiosis II separates chromatids.",
+    "steps": [
+     "(a) Mitotic metaphase: 24 chromosomes, each with 2 chromatids → 48 chromatids.",
+     "(b) Metaphase I: 24 chromosomes (12 bivalents/tetrads), 48 chromatids.",
+     "(c) Metaphase II: 12 chromosomes, 24 chromatids."
+    ],
+    "answer": "(a) 24 chromosomes/48 chromatids; (b) 24/48; (c) 12/24."
+   },
+   {
+    "q": "State the significance of crossing over and name the stage and enzyme involved.",
+    "plan": "Crossing over exchanges segments between non-sister chromatids of homologous chromosomes in prophase I (pachytene), catalysed by recombinase.",
+    "steps": [
+     "Occurs in pachytene of prophase I after synapsis (pairing) forms bivalents.",
+     "Recombinase mediates breakage and reunion, creating new allele combinations.",
+     "It increases genetic variation, important for evolution and adaptation."
+    ],
+    "answer": "Crossing over occurs in pachytene (prophase I) by recombinase and generates genetic variation by recombining alleles."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "DNA replication occurs during which phase of the cell cycle?",
+    "options": [
+     "G1",
+     "S",
+     "G2",
+     "M"
+    ],
+    "answer": 1,
+    "explain": "S (synthesis) phase is when DNA is replicated; the amount of DNA doubles though chromosome number stays the same.",
+    "diff": "easy"
+   },
+   {
+    "q": "Tetrad formation and synapsis are characteristic of:",
+    "options": [
+     "Leptotene",
+     "Zygotene",
+     "Pachytene",
+     "Diplotene"
+    ],
+    "answer": 1,
+    "explain": "In zygotene homologous chromosomes pair (synapsis) to form bivalents/tetrads; crossing over occurs later in pachytene.",
+    "diff": "moderate"
+   },
+   {
+    "q": "In plant cells, cytokinesis occurs by:",
+    "options": [
+     "Cleavage furrow",
+     "Cell plate formation",
+     "Budding",
+     "Fragmentation"
+    ],
+    "answer": 1,
+    "explain": "Plant cells form a cell plate (phragmoplast) at the equator which develops into the cell wall; animal cells use a cleavage furrow.",
+    "diff": "easy"
+   },
+   {
+    "q": "The number of chromatids in a human cell at metaphase of mitosis is:",
+    "options": [
+     "23",
+     "46",
+     "92",
+     "69"
+    ],
+    "answer": 2,
+    "explain": "Human diploid cell has 46 chromosomes, each with 2 sister chromatids after S phase → 92 chromatids at metaphase.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "BIO16": {
+  "approach": {
+   "cue": "Algae (Chlorophyceae/Phaeophyceae/Rhodophyceae), bryophytes, pteridophytes, gymnosperms, angiosperms; dominance of gametophyte/sporophyte; vascular tissue; economic importance.",
+   "first": "Place the group on the evolutionary ladder: algae (thalloid, aquatic) → bryophytes (amphibious, gametophyte dominant) → pteridophytes (first vascular, sporophyte dominant) → gymnosperms (naked seeds) → angiosperms (flowers, enclosed seeds).",
+   "trap": "In bryophytes the haploid gametophyte is the dominant free-living phase and the sporophyte is dependent on it; in pteridophytes and seed plants the diploid sporophyte dominates. Gymnosperms have naked ovules/seeds not enclosed in an ovary, so no fruit. In algae, Chlamydomonas is unicellular, Volvox colonial, Ulothrix filamentous, and Sargassum has air bladders."
+  },
+  "examples": [
+   {
+    "q": "Compare the dominance of gametophyte and sporophyte in bryophytes, pteridophytes and angiosperms, and state which group has free-living gametophytes.",
+    "plan": "Trace the haploid (n) gametophyte and diploid (2n) sporophyte and their relative size/life span in each group.",
+    "steps": [
+     "Bryophytes: gametophyte (n) is dominant and free-living; sporophyte is small and dependent on gametophyte.",
+     "Pteridophytes: sporophyte (2n) is dominant with true vascular tissue; gametophyte is small but independent (prothallus).",
+     "Angiosperms: sporophyte dominant; gametophyte highly reduced (pollen tube, embryo sac) and dependent on sporophyte."
+    ],
+    "answer": "Bryophytes — gametophyte dominant; pteridophytes — sporophyte dominant with free-living prothallus; angiosperms — sporophyte dominant with reduced gametophyte. Bryophytes and pteridophytes have free-living gametophytes."
+   },
+   {
+    "q": "Why are bryophytes called the 'amphibians of the plant kingdom'?",
+    "plan": "Link their dual dependence on land and water: they live on land but need water for reproduction.",
+    "steps": [
+     "They grow on moist soil/rocks (terrestrial habitat) but lack vascular tissue, so water absorption/transport relies on diffusion.",
+     "Sexual reproduction requires a film of water for the flagellated antherozoids to swim to the archegonium.",
+     "Thus they live on land but depend on water for fertilisation, like amphibians."
+    ],
+    "answer": "They live on land but require a water film for flagellated male gametes to swim to the egg, so they depend on both land and water."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Which of the following algae stores food as laminarin and mannitol?",
+    "options": [
+     "Chlorophyceae",
+     "Phaeophyceae",
+     "Rhodophyceae",
+     "Cyanobacteria"
+    ],
+    "answer": 1,
+    "explain": "Brown algae (Phaeophyceae), e.g., Laminaria, Sargassum, store reserve food as laminarin and mannitol.",
+    "diff": "easy"
+   },
+   {
+    "q": "The first plants to have true vascular tissue (xylem and phloem) are:",
+    "options": [
+     "Bryophytes",
+     "Pteridophytes",
+     "Gymnosperms",
+     "Angiosperms"
+    ],
+    "answer": 1,
+    "explain": "Pteridophytes (e.g., Selaginella, ferns) are the first vascular cryptogams with differentiated xylem and phloem.",
+    "diff": "easy"
+   },
+   {
+    "q": "Gymnosperms are so named because:",
+    "options": [
+     "Their seeds are covered by a fruit wall",
+     "Their ovules are not enclosed by an ovary wall",
+     "They have no seeds",
+     "They have flowers"
+    ],
+    "answer": 1,
+    "explain": "'Gymnospermae' means naked seeds — ovules are borne naked on megasporophylls and are not enclosed in an ovary, so no fruit is formed.",
+    "diff": "easy"
+   },
+   {
+    "q": "Protonema is a stage in the life cycle of:",
+    "options": [
+     "Fern",
+     "Moss",
+     "Pine",
+     "Spirogyra"
+    ],
+    "answer": 1,
+    "explain": "In mosses (Funaria) the spore germinates into a protonema, which develops into the leafy gametophyte.",
+    "diff": "moderate"
+   }
+  ]
+ },
+ "BIO17": {
+  "approach": {
+   "cue": "Endocrine gland and its hormone, target organ, hypo/hyper-secretion disorder, hormone chemical nature (peptide/steroid), mechanism of action.",
+   "first": "Match gland → hormone → target → effect: hypothalamus releasing hormones → pituitary (GH, TSH, ACTH, FSH, LH, ADH, oxytocin) → thyroid (T3/T4, calcitonin) → parathyroid (PTH) → adrenal (cortisol, aldosterone, adrenaline) → pancreas (insulin, glucagon) → gonads. Then identify the disorder from the hormone's excess or deficit.",
+   "trap": "Steroid hormones (cortisol, aldosterone, sex hormones, calcitriol) enter the cell and bind intracellular receptors; peptide hormones (insulin, glucagon, ADH, oxytocin) act via membrane receptors and second messengers. Insulin lowers blood glucose; glucagon raises it. ADH (vasopressin) increases water reabsorption in DCT/collecting duct; its deficiency causes diabetes insipidus."
+  },
+  "examples": [
+   {
+    "q": "Explain the feedback regulation of thyroid hormone secretion and name the disorder caused by its deficiency in children and in adults.",
+    "plan": "Hypothalamus secretes TRH → anterior pituitary secretes TSH → thyroid secretes T3/T4. High T3/T4 inhibits TRH and TSH (negative feedback).",
+    "steps": [
+     "Low T3/T4 stimulates TRH and TSH release; high levels suppress them via negative feedback.",
+     "Deficiency in children causes cretinism (stunted growth, mental retardation); in adults causes goitre (enlarged thyroid) and hypothyroidism.",
+     "Excess causes Graves' disease (hyperthyroidism, exophthalmic goitre)."
+    ],
+    "answer": "TRH → TSH → T3/T4 with negative feedback; deficiency: cretinism in children, goitre/hypothyroidism in adults; excess: Graves' disease."
+   },
+   {
+    "q": "Compare the mechanisms of action of a steroid hormone and a peptide hormone using cortisol and insulin as examples.",
+    "plan": "Distinguish lipid solubility: steroids cross the plasma membrane and bind intracellular receptors; peptides bind surface receptors and generate second messengers.",
+    "steps": [
+     "Cortisol (steroid): diffuses through the membrane, binds cytoplasmic receptor, hormone–receptor complex enters nucleus and regulates gene transcription.",
+     "Insulin (peptide): binds a membrane receptor tyrosine kinase on target cells, triggering phosphorylation cascades and glucose uptake.",
+     "Steroid effects are slower but longer-lasting; peptide effects are faster via second messengers."
+    ],
+    "answer": "Cortisol enters the cell and acts through an intracellular/nuclear receptor altering transcription; insulin binds a membrane receptor and triggers a signalling cascade."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Which hormone is secreted by the posterior pituitary?",
+    "options": [
+     "Growth hormone",
+     "Oxytocin",
+     "TSH",
+     "ACTH"
+    ],
+    "answer": 1,
+    "explain": "Oxytocin and vasopressin (ADH) are synthesised in the hypothalamus and released from the posterior pituitary (neurohypophysis).",
+    "diff": "easy"
+   },
+   {
+    "q": "Deficiency of ADH causes:",
+    "options": [
+     "Diabetes mellitus",
+     "Diabetes insipidus",
+     "Goitre",
+     "Addison's disease"
+    ],
+    "answer": 1,
+    "explain": "Lack of ADH reduces water reabsorption in the collecting duct, causing excessive dilute urine — diabetes insipidus.",
+    "diff": "easy"
+   },
+   {
+    "q": "Glucagon raises blood glucose by stimulating:",
+    "options": [
+     "Glycogenesis in liver",
+     "Glycogenolysis in liver",
+     "Glucose uptake in muscle",
+     "Insulin secretion"
+    ],
+    "answer": 1,
+    "explain": "Glucagon from pancreatic alpha cells promotes breakdown of liver glycogen (glycogenolysis) and gluconeogenesis, raising blood sugar.",
+    "diff": "easy"
+   },
+   {
+    "q": "Which hormone is secreted by the corpus luteum and maintains the endometrium?",
+    "options": [
+     "Estrogen",
+     "Progesterone",
+     "FSH",
+     "LH"
+    ],
+    "answer": 1,
+    "explain": "Progesterone from the corpus luteum prepares and maintains the endometrium for implantation and pregnancy.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "BIO18": {
+  "approach": {
+   "cue": "Growth phases, differentiation/dedifferentiation/redifferentiation, plasticity, photoperiodism/vernalisation, phytohormones (auxin, GA, cytokinin, ABA, ethylene) and their effects.",
+   "first": "For each hormone recall its main effects: auxin (apical dominance, cell elongation, rooting, fruit development, abscission), GA (internode elongation, bolting, seed germination, delaying senescence), cytokinin (cell division, lateral bud growth, delaying senescence), ABA (stress hormone, stomatal closure, seed dormancy), ethylene (fruit ripening, senescence, epinasty, triple response).",
+   "trap": "Apical dominance is caused by auxin from the apex suppressing lateral buds; removing the apex releases cytokinin-driven lateral growth. ABA is the antagonist of GA in seed dormancy/germination. Vernalisation is the promotion of flowering by a period of low temperature (e.g., winter wheat), while photoperiodism is flowering response to day length."
+  },
+  "examples": [
+   {
+    "q": "A gardener wants bushy growth in a hedge and also wants to delay senescence in cut flowers. Which phytohormones would you use and how?",
+    "plan": "Bushiness needs lateral bud outgrowth: reduce apical dominance by pruning the apex (removes auxin source) or apply cytokinin. Delaying senescence is a cytokinin effect.",
+    "steps": [
+     "Apical dominance: auxin from the shoot tip suppresses lateral buds; pruning the tip lowers auxin and lateral buds grow → bushier hedge.",
+     "Cytokinin promotes lateral bud growth and cell division, counteracting apical dominance.",
+     "Cytokinin also delays senescence (Richmond–Lang effect) in cut flowers by maintaining nutrient mobilisation and delaying chlorophyll breakdown."
+    ],
+    "answer": "Prune the apex (or apply cytokinin) to release lateral buds for bushiness; cytokinin spray delays senescence in cut flowers."
+   },
+   {
+    "q": "Contrast the roles of ABA and gibberellin in seed dormancy and germination.",
+    "plan": "ABA maintains dormancy and inhibits germination; GA breaks dormancy and promotes germination (e.g., in cereals, GA induces α-amylase in the aleurone layer).",
+    "steps": [
+     "ABA accumulates during seed maturation, induces dormancy and resists unfavourable conditions; it also closes stomata under stress.",
+     "GA overcomes dormancy and stimulates germination by mobilising stored food (α-amylase induction).",
+     "The ABA/GA balance determines whether the seed remains dormant or germinates."
+    ],
+    "answer": "ABA induces and maintains dormancy and inhibits germination; GA breaks dormancy and promotes germination (α-amylase); their balance controls germination."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Apical dominance is caused by:",
+    "options": [
+     "Cytokinin",
+     "Auxin",
+     "Gibberellin",
+     "Ethylene"
+    ],
+    "answer": 1,
+    "explain": "Auxin produced by the shoot apex travels downward and suppresses the growth of lateral buds.",
+    "diff": "easy"
+   },
+   {
+    "q": "The hormone that promotes fruit ripening is:",
+    "options": [
+     "Auxin",
+     "ABA",
+     "Ethylene",
+     "Cytokinin"
+    ],
+    "answer": 2,
+    "explain": "Ethylene, a gaseous hormone, promotes fruit ripening, senescence and abscission.",
+    "diff": "easy"
+   },
+   {
+    "q": "Bolting (sudden internode elongation before flowering) is induced by:",
+    "options": [
+     "Gibberellins",
+     "ABA",
+     "Ethylene",
+     "Auxin"
+    ],
+    "answer": 0,
+    "explain": "Gibberellins cause dramatic internode elongation (bolting) in rosette plants before flowering.",
+    "diff": "moderate"
+   },
+   {
+    "q": "Vernalisation refers to:",
+    "options": [
+     "Flowering response to day length",
+     "Promotion of flowering by a period of low temperature",
+     "Growth curvature in response to light",
+     "Closure of stomata under stress"
+    ],
+    "answer": 1,
+    "explain": "Vernalisation is the low-temperature treatment that promotes flowering, e.g., in winter wheat and biennials.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "BIO19": {
+  "approach": {
+   "cue": "Species–area relationship, biodiversity patterns (latitudinal gradient), loss causes (habitat loss, overexploitation, invasion, co-extinction), conservation categories (IUCN), in-situ vs ex-situ conservation, hotspots.",
+   "first": "Use the species–area equation log S = log C + Z log A. For conservation questions decide in-situ (national parks, sanctuaries, biosphere reserves) or ex-situ (zoos, botanical gardens, seed banks, cryopreservation).",
+   "trap": "The slope Z is 0.1–0.2 for small areas but 0.6–1.2 for very large areas (e.g., entire continents). Habitat loss and fragmentation is the most important cause of biodiversity loss. Sacred groves are in-situ conservation. A biodiversity hotspot must have high endemism and have lost ≥ 70% of its original habitat."
+  },
+  "examples": [
+   {
+    "q": "In a region, the species–area relationship follows log S = log C + Z log A with Z = 0.2. If the area is increased 100-fold, by what factor does species richness increase?",
+    "plan": "Take ratio: S₂/S₁ = (A₂/A₁)^Z = 100^0.2.",
+    "steps": [
+     "100^0.2 = (10²)^0.2 = 10^0.4.",
+     "10^0.4 ≈ 2.51.",
+     "Species richness increases about 2.5 times."
+    ],
+    "answer": "≈ 2.5 times."
+   },
+   {
+    "q": "Differentiate in-situ and ex-situ conservation with two examples each, and explain which is preferable in the long run.",
+    "plan": "In-situ conserves species in their natural habitat (ecosystem intact); ex-situ removes individuals from the wild and maintains them artificially.",
+    "steps": [
+     "In-situ: national parks, wild life sanctuaries, biosphere reserves, sacred groves — species evolve with the ecosystem.",
+     "Ex-situ: zoos, botanical gardens, seed banks, cryopreservation — protects threatened species in controlled conditions.",
+     "In-situ is preferable long-term because it conserves whole ecosystems and evolutionary processes, while ex-situ is a backup for critically endangered species."
+    ],
+    "answer": "In-situ (national parks, sanctuaries) conserves species in their habitats; ex-situ (zoos, seed banks) is a rescue/backup. In-situ is preferable for long-term ecosystem and evolutionary conservation."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "The most important cause of biodiversity loss is:",
+    "options": [
+     "Co-extinction",
+     "Habitat loss and fragmentation",
+     "Alien species invasion",
+     "Overexploitation"
+    ],
+    "answer": 1,
+    "explain": "Destruction and fragmentation of habitat is the primary driver of biodiversity loss (the 'evil quartet' leading cause).",
+    "diff": "easy"
+   },
+   {
+    "q": "A biodiversity hotspot is an area with:",
+    "options": [
+     "High species richness but no endemism",
+     "High endemism and severe habitat loss",
+     "Only endemic plants",
+     "Low species diversity"
+    ],
+    "answer": 1,
+    "explain": "Hotspots show high endemism and have lost at least 70% of their original habitat; e.g., Western Ghats and Sri Lanka, Himalaya, Indo-Burma.",
+    "diff": "easy"
+   },
+   {
+    "q": "Sacred groves are an example of:",
+    "options": [
+     "Ex-situ conservation",
+     "In-situ conservation",
+     "Cryopreservation",
+     "Tissue culture"
+    ],
+    "answer": 1,
+    "explain": "Sacred groves preserve forest patches in their natural state with community participation — in-situ conservation.",
+    "diff": "easy"
+   },
+   {
+    "q": "The slope Z of the species–area relationship for very large areas like entire continents is about:",
+    "options": [
+     "0.1–0.2",
+     "0.6–1.2",
+     "1.5–2.0",
+     "0"
+    ],
+    "answer": 1,
+    "explain": "For small areas Z is 0.1–0.2, but for large continental scales it ranges between 0.6 and 1.2.",
+    "diff": "moderate"
+   }
+  ]
+ },
+ "BIO20": {
+  "approach": {
+   "cue": "Trophic levels, food chain/web, ecological pyramids, energy flow (10% law), primary productivity, decomposition steps, nutrient cycles (carbon/phosphorus), ecological succession, ecosystem services.",
+   "first": "Place organisms by trophic level: producers (T1) → herbivores (T2) → primary carnivores (T3) → secondary carnivores (T4). For energy calculation use the 10% law: only ~10% of energy at one level is transferred to the next. Decomposition steps: fragmentation → leaching → catabolism → humification → mineralisation.",
+   "trap": "Energy flow is unidirectional and follows the laws of thermodynamics; only a small fraction passes to higher levels, so food chains are short (3–4 links). GPP − R = NPP. Phosphorus cycle is sedimentary (no gaseous phase); carbon cycle is gaseous. Pyramid of biomass in an ocean is inverted, whereas pyramids of energy and numbers in a tree ecosystem can also be inverted for numbers/biomass."
+  },
+  "examples": [
+   {
+    "q": "If the producers in a grassland ecosystem fix 20,000 kJ of energy, how much energy is available to the secondary consumers (T3)? State the law used.",
+    "plan": "Use Lindeman's 10% law: T1 fixed 20,000 kJ → T2 receives 10% → T3 receives 10% of T2.",
+    "steps": [
+     "Herbivores (T2): 10% × 20,000 = 2000 kJ.",
+     "Secondary consumers (T3): 10% × 2000 = 200 kJ.",
+     "Only about 10% passes between successive trophic levels because most energy is lost as heat/respiration."
+    ],
+    "answer": "≈ 200 kJ (10% law)."
+   },
+   {
+    "q": "Describe the sequence of decomposition of detritus and name the steps.",
+    "plan": "Break down detritus physically/chemically by microbes and detritivores, then convert to humus and finally inorganic nutrients.",
+    "steps": [
+     "Fragmentation: detritivores break detritus into smaller particles.",
+     "Leaching: water-soluble inorganic nutrients go into the soil.",
+     "Catabolism: bacterial/fungal enzymes degrade detritus into simpler inorganic substances.",
+     "Humification: formation of dark, amorphous humus (resistant to microbial action).",
+     "Mineralisation: humus slowly releases inorganic minerals."
+    ],
+    "answer": "Fragmentation → leaching → catabolism → humification → mineralisation."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "According to the 10% law, if the energy at the producer level is 10⁶ J, the energy reaching the tertiary consumer (T4) is:",
+    "options": [
+     "10⁵ J",
+     "10⁴ J",
+     "10³ J",
+     "10² J"
+    ],
+    "answer": 2,
+    "explain": "Each step transfers 10%: T1 10⁶ → T2 10⁵ → T3 10⁴ → T4 10³ J.",
+    "diff": "moderate"
+   },
+   {
+    "q": "Which nutrient cycle lacks a gaseous phase?",
+    "options": [
+     "Carbon cycle",
+     "Nitrogen cycle",
+     "Phosphorus cycle",
+     "Water cycle"
+    ],
+    "answer": 2,
+    "explain": "Phosphorus is mainly found in soil/rocks and sediments; its cycle is sedimentary with no significant atmospheric gaseous pool.",
+    "diff": "easy"
+   },
+   {
+    "q": "Primary productivity is defined as:",
+    "options": [
+     "Rate of energy storage by consumers",
+     "Rate of biomass production by producers",
+     "Rate of decomposition",
+     "Total biomass of an ecosystem"
+    ],
+    "answer": 1,
+    "explain": "Primary productivity is the rate at which producers capture solar energy and store it as biomass (GPP − respiration = NPP).",
+    "diff": "easy"
+   },
+   {
+    "q": "The pyramid of biomass in a marine ecosystem may be inverted because:",
+    "options": [
+     "Producers are large and few",
+     "Biomass of consumers (fishes) exceeds that of phytoplankton at a given time",
+     "Energy flows faster",
+     "There are no decomposers"
+    ],
+    "answer": 1,
+    "explain": "Phytoplankton have small standing biomass but high turnover; the biomass of zooplanktons/fishes supported can exceed it at a given moment, inverting the biomass pyramid.",
+    "diff": "moderate"
+   }
+  ]
+ },
+ "BIO21": {
+  "approach": {
+   "cue": "Whittaker's five kingdoms, Monera vs Protista vs Fungi, bacterial shape/cell wall/nutrition, cyanobacteria, viroid/prion/lichen, fungal classes and examples, Euglenoids, slime moulds, protozoans.",
+   "first": "Classify the organism into kingdom by cell type, cell wall, nuclear organisation and mode of nutrition. For fungi classify by mycelium/septation and spore type: Phycomycetes (aseptate, zoospores), Ascomycetes (septate, ascospores, e.g., Penicillium, yeast), Basidiomycetes (club fungi, basidiospores, e.g., mushroom, rust), Deuteromycetes (imperfect fungi, no sexual stage, e.g., Alternaria).",
+   "trap": "Bacteria are prokaryotic; cyanobacteria are photosynthetic autotrophs with chlorophyll a but no chloroplasts. Viruses are acellular obligate parasites with either DNA or RNA, never both; viroids have free RNA without protein coat; prions are abnormally folded proteins. Lichens are symbiotic associations of algae/cyanobacteria and fungi."
+  },
+  "examples": [
+   {
+    "q": "Classify the following into their fungal classes and state one spore type for each: Penicillium, Agaricus, Rhizopus, Alternaria.",
+    "plan": "Use mycelial septation and sexual spore type: aseptate/zoospores → Phycomycetes; septate + ascospores → Ascomycetes; basidiospores → Basidiomycetes; no known sexual stage → Deuteromycetes.",
+    "steps": [
+     "Penicillium: septate mycelium, ascospores in asci → Ascomycetes.",
+     "Agaricus (mushroom): basidiospores on basidium → Basidiomycetes.",
+     "Rhizopus (bread mould): aseptate coenocytic mycelium, zoospores → Phycomycetes.",
+     "Alternaria: septate mycelium, no sexual reproduction known, conidia → Deuteromycetes."
+    ],
+    "answer": "Penicillium — Ascomycetes; Agaricus — Basidiomycetes; Rhizopus — Phycomycetes; Alternaria — Deuteromycetes."
+   },
+   {
+    "q": "Why are viruses called obligate intracellular parasites, and how do viroids differ from them?",
+    "plan": "Recall the acellular nature of viruses, their need for host machinery, and the composition of viroids.",
+    "steps": [
+     "Viruses have no metabolic machinery; they must enter a living host cell to replicate using host ribosomes/enzymes.",
+     "Viroid particles consist only of a short, single-stranded free RNA without any protein coat (e.g., potato spindle tuber viroid).",
+     "Prions are infectious proteins (abnormally folded) causing mad cow disease."
+    ],
+    "answer": "Viruses lack enzymes/metabolism and need a host cell to replicate; viroids are smaller, naked RNA molecules with no protein coat."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Which of the following is an example of Deuteromycetes?",
+    "options": [
+     "Rhizopus",
+     "Alternaria",
+     "Agaricus",
+     "Penicillium"
+    ],
+    "answer": 1,
+    "explain": "Alternaria is an imperfect fungus (Deuteromycetes) with septate mycelium and no known sexual stage.",
+    "diff": "easy"
+   },
+   {
+    "q": "The cell wall of most bacteria is made of:",
+    "options": [
+     "Cellulose",
+     "Chitin",
+     "Peptidoglycan",
+     "Mannan"
+    ],
+    "answer": 2,
+    "explain": "Bacterial cell walls are made of peptidoglycan (murein); fungal walls are chitin and plant walls cellulose.",
+    "diff": "easy"
+   },
+   {
+    "q": "Which of the following is the smallest infectious agent consisting only of RNA?",
+    "options": [
+     "Virus",
+     "Viroid",
+     "Prion",
+     "Bacteriophage"
+    ],
+    "answer": 1,
+    "explain": "Viroids are free RNA molecules without a protein coat and are smaller than viruses.",
+    "diff": "easy"
+   },
+   {
+    "q": "Slime moulds are classified under:",
+    "options": [
+     "Monera",
+     "Protista",
+     "Fungi",
+     "Plantae"
+    ],
+    "answer": 1,
+    "explain": "Slime moulds are saprophytic protists; under unfavourable conditions their plasmodium forms spore-bearing bodies.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "BIO22": {
+  "approach": {
+   "cue": "Applications of biotechnology in agriculture, medicine, industry; Bt cotton/Bt brinjal, RNAi, GM crops, transgenic animals, molecular diagnosis (PCR/ELISA), gene therapy, biopiracy, patents.",
+   "first": "Match the application to the technology: Bt crops (cry genes from Bacillus thuringiensis), RNAi (nematode resistance in tobacco), golden rice (β-carotene), gene therapy (ADA deficiency), molecular diagnosis (PCR/ELISA), transgenic cow Rosie (human protein-enriched milk), stem cells.",
+   "trap": "The cry genes are endotoxins that become active in the alkaline gut of the insect pest, not in the plant. RNAi reduces pest mRNA by making both sense and antisense RNA forming dsRNA. Gene therapy for ADA deficiency used retroviral vectors on lymphocytes, and it is not a permanent cure unless introduced into bone-marrow stem cells. Biopiracy is the use of bio-resources by organisations without authorisation or compensation."
+  },
+  "examples": [
+   {
+    "q": "How does Bt cotton protect itself from bollworm, and why is the protein safe for the bacterium but toxic to the insect?",
+    "plan": "Explain the cry gene → inactive protoxin crystal → solubilised active toxin in insect alkaline gut → pores in midgut cells.",
+    "steps": [
+     "Bacillus thuringiensis forms crystalline inactive protoxin crystals during sporulation; the cry gene is transferred into the plant.",
+     "In the alkaline gut of the bollworm, the protoxin is solubilised and converted to active toxin.",
+     "Active toxin binds midgut epithelial receptors, creates pores, causes cell swelling/lysis and insect death. The protein is inactive in the acidic gut of humans/other organisms."
+    ],
+    "answer": "Cry genes make inactive protoxin; alkaline gut of the insect activates it, which binds midgut receptors and kills the pest; it is inactive in the acidic gut of non-target animals."
+   },
+   {
+    "q": "Explain the principle of RNA interference used to produce nematode-resistant tobacco plants.",
+    "plan": "Use dsRNA to silence a specific nematode gene essential for survival.",
+    "steps": [
+     "Introduce a gene producing both sense and antisense RNA of a nematode-specific gene into the host plant using Agrobacterium vectors.",
+     "The two RNAs pair to form double-stranded RNA (dsRNA).",
+     "dsRNA silences the nematode mRNA (RNAi), so the parasite cannot survive in the transgenic host."
+    ],
+    "answer": "Transgenic plants express dsRNA corresponding to a nematode gene; RNAi silences that mRNA and prevents nematode survival."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "The first clinical gene therapy was given in 1990 to a girl with:",
+    "options": [
+     "Haemophilia",
+     "ADA deficiency",
+     "Cystic fibrosis",
+     "Thalassaemia"
+    ],
+    "answer": 1,
+    "explain": "A 4-year-old girl with adenosine deaminase (ADA) deficiency received gene therapy using her own lymphocytes with a functional ADA cDNA via a retroviral vector.",
+    "diff": "easy"
+   },
+   {
+    "q": "Rosie, the first transgenic cow, produced milk rich in:",
+    "options": [
+     "Lactose",
+     "Human alpha-lactalbumin",
+     "Casein",
+     "Vitamin D"
+    ],
+    "answer": 1,
+    "explain": "Rosie produced human alpha-lactalbumin-enriched milk, nutritionally more balanced for human babies.",
+    "diff": "moderate"
+   },
+   {
+    "q": "Biopiracy refers to:",
+    "options": [
+     "Patenting traditional knowledge for profit without benefit sharing",
+     "Cultivation of GM crops",
+     "Use of biotechnology in medicine",
+     "Export of biological samples for research"
+    ],
+    "answer": 0,
+    "explain": "Biopiracy is the exploitation of bio-resources/traditional knowledge by organisations without proper authorisation or compensatory payment to the country/people.",
+    "diff": "easy"
+   },
+   {
+    "q": "ELISA is based on:",
+    "options": [
+     "Rapid multiplication of DNA",
+     "Antigen–antibody interaction",
+     "Gel electrophoresis of proteins",
+     "RNA interference"
+    ],
+    "answer": 1,
+    "explain": "ELISA (enzyme-linked immunosorbent assay) detects antigen or antibody using specific antibody–antigen binding coupled to an enzyme colour reaction.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "BIO23": {
+  "approach": {
+   "cue": "Skeletal system (bones, joints), muscle contraction (sliding filament, actin/myosin, Ca²⁺), red/white muscle fibres, myasthenia gravis, human skeleton regions, disorders (gout, osteoporosis, arthritis).",
+   "first": "For contraction questions trace the sequence: motor neuron ACh → sarcolemma depolarisation → Ca²⁺ release from sarcoplasmic reticulum → Ca²⁺ binds troponin → tropomyosin shifts → actin exposes myosin-binding sites → cross-bridge cycle uses ATP hydrolysis → sarcomere shortens (I band and H zone shorten, A band constant).",
+   "trap": "During contraction the A band (thick filaments) stays constant in length; I band and H zone narrow. The functional unit of contraction is the sarcomere. Red (slow-twitch) fibres are rich in myoglobin and mitochondria for endurance; white (fast-twitch) fibres rely more on glycolysis for rapid bursts. ATP is needed for both contraction (myosin ATPase) and relaxation (Ca²⁺ pump)."
+  },
+  "examples": [
+   {
+    "q": "Describe the sliding-filament mechanism of muscle contraction and state which bands/regions change during contraction.",
+    "plan": "Trace the events from nerve impulse to cross-bridge cycling and mark the band changes.",
+    "steps": [
+     "ACh released at neuromuscular junction depolarises sarcolemma; Ca²⁺ is released from sarcoplasmic reticulum.",
+     "Ca²⁺ binds troponin, shifting tropomyosin and exposing actin's myosin-binding sites.",
+     "Myosin heads bind actin, hydrolyse ATP and pull thin filaments towards the M-line (sliding filament).",
+     "I band and H zone shorten; the A band (thick filament length) remains constant; sarcomere shortens."
+    ],
+    "answer": "Ca²⁺–troponin exposes actin sites; ATP-driven cross-bridge cycling slides thin filaments over thick filaments. I band and H zone shorten; A band constant."
+   },
+   {
+    "q": "Why does rigor mortis occur after death, and what is the role of ATP in muscle relaxation?",
+    "plan": "ATP is required for the myosin head to detach from actin and for reuptake of Ca²⁺ into the sarcoplasmic reticulum; after death ATP is depleted.",
+    "steps": [
+     "Cross-bridge cycling needs ATP binding to myosin for detachment from actin.",
+     "After death, ATP production stops, so myosin heads remain attached to actin (rigor mortis).",
+     "Relaxation needs Ca²⁺ to be pumped back into the sarcoplasmic reticulum by Ca²⁺-ATPase."
+    ],
+    "answer": "ATP depletion stops detachment of myosin from actin and Ca²⁺ reuptake, leaving muscles rigid; ATP is needed for cross-bridge detachment and Ca²⁺ pumping during relaxation."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "During muscle contraction, which of the following remains unchanged in length?",
+    "options": [
+     "I band",
+     "H zone",
+     "A band",
+     "Sarcomere"
+    ],
+    "answer": 2,
+    "explain": "Thick filaments do not shorten; the A band (width of the thick filaments) stays constant while I band and H zone narrow.",
+    "diff": "easy"
+   },
+   {
+    "q": "The functional unit of contraction in a muscle fibre is:",
+    "options": [
+     "Myofibril",
+     "Sarcomere",
+     "Actin",
+     "Sarcoplasm"
+    ],
+    "answer": 1,
+    "explain": "A sarcomere, the region between two successive Z-lines, is the functional contractile unit.",
+    "diff": "easy"
+   },
+   {
+    "q": "Which protein blocks the myosin-binding sites on actin in a relaxed muscle?",
+    "options": [
+     "Troponin",
+     "Tropomyosin",
+     "Myosin",
+     "Actin"
+    ],
+    "answer": 1,
+    "explain": "Tropomyosin covers the binding sites on actin; Ca²⁺ binding to troponin shifts tropomyosin away.",
+    "diff": "moderate"
+   },
+   {
+    "q": "Red muscle fibres are red primarily because they contain:",
+    "options": [
+     "High glycogen",
+     "Abundant myoglobin",
+     "Few mitochondria",
+     "More actin"
+    ],
+    "answer": 1,
+    "explain": "Red (slow) fibres are rich in myoglobin (oxygen storage) and mitochondria, giving endurance.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "BIO24": {
+  "approach": {
+   "cue": "Blood composition/formed elements, WBC types, clotting cascade, blood groups, double circulation, heart anatomy/valves, cardiac cycle, ECG, cardiac output, lymph, disorders (hypertension, atherosclerosis).",
+   "first": "For blood counts use normal ranges: RBC ~5–5.5 million/mm³, WBC 4000–11000/mm³, platelets 1.5–3.5 lakh/mm³, haemoglobin ~12–16 g/dL. For cardiac output use CO = stroke volume × heart rate. For clotting remember Ca²⁺ + thromboplastin converts prothrombin to thrombin, which converts fibrinogen to fibrin.",
+   "trap": "Arteries carry blood away from the heart, veins carry blood to the heart (pulmonary artery carries deoxygenated blood, pulmonary vein carries oxygenated blood). The SA node is the pacemaker; the AV node delays the impulse. Diastole is longer than systole in a cardiac cycle (~0.8 s total: 0.3 s systole, 0.5 s diastole)."
+  },
+  "examples": [
+   {
+    "q": "An athlete has a stroke volume of 90 mL and a heart rate of 60 beats per minute. Calculate the cardiac output. What would it be during exercise with HR 150 bpm and SV 120 mL?",
+    "plan": "Use cardiac output = stroke volume × heart rate, converting mL to litres.",
+    "steps": [
+     "Rest: CO = 90 mL × 60 min⁻¹ = 5400 mL/min = 5.4 L/min.",
+     "Exercise: CO = 120 × 150 = 18,000 mL/min = 18 L/min.",
+     "Both stroke volume and heart rate rise in exercise, greatly increasing oxygen delivery."
+    ],
+    "answer": "Rest CO = 5.4 L/min; exercise CO = 18 L/min."
+   },
+   {
+    "q": "Describe the events of the intrinsic blood clotting pathway leading to a fibrin clot.",
+    "plan": "Trace injury → platelet factors/thromboplastin with Ca²⁺ → prothrombin activator → thrombin → fibrinogen to fibrin mesh.",
+    "steps": [
+     "Injury exposes collagen, platelets aggregate and release thromboplastin (tissue factor).",
+     "In the presence of Ca²⁺, thromboplastin converts prothrombin (inactive plasma protein) to thrombin.",
+     "Thrombin converts soluble fibrinogen into insoluble fibrin threads that mesh over platelets, forming the clot."
+    ],
+    "answer": "Injury + Ca²⁺ + thromboplastin → prothrombin → thrombin; thrombin converts fibrinogen → fibrin mesh (clot)."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "The pacemaker of the human heart is:",
+    "options": [
+     "AV node",
+     "SA node",
+     "Bundle of His",
+     "Purkinje fibres"
+    ],
+    "answer": 1,
+    "explain": "The sinoatrial (SA) node in the right atrium generates the impulse that sets the heart rate.",
+    "diff": "easy"
+   },
+   {
+    "q": "Which blood cells are involved in the immune response by producing antibodies?",
+    "options": [
+     "Erythrocytes",
+     "Platelets",
+     "B lymphocytes",
+     "Basophils"
+    ],
+    "answer": 2,
+    "explain": "B lymphocytes differentiate into plasma cells that produce antibodies (humoral immunity).",
+    "diff": "easy"
+   },
+   {
+    "q": "Which of the following carries oxygenated blood?",
+    "options": [
+     "Pulmonary artery",
+     "Pulmonary vein",
+     "Vena cava",
+     "Hepatic portal vein"
+    ],
+    "answer": 1,
+    "explain": "The pulmonary vein brings oxygen-rich blood from the lungs to the left atrium; the pulmonary artery carries deoxygenated blood to the lungs.",
+    "diff": "easy"
+   },
+   {
+    "q": "A person with blood group AB has:",
+    "options": [
+     "Antigen A only and antibody B",
+     "Antigen B only and antibody A",
+     "Both antigens A and B and no antibodies",
+     "No antigens and both antibodies"
+    ],
+    "answer": 2,
+    "explain": "Group AB has both A and B antigens on RBCs and no anti-A or anti-B antibodies in plasma (universal recipient).",
+    "diff": "easy"
+   }
+  ]
+ },
+ "BIO25": {
+  "approach": {
+   "cue": "Reproductive health: family planning methods (barrier, hormonal, IUD, surgical), STIs, infertility and ART (IVF, ZIFT, GIFT, ICSI, AI), amniocentesis, MTP, population growth.",
+   "first": "For contraception questions classify by mechanism: barrier (condom, diaphragm), hormonal (pills, implants — prevent ovulation), IUD (CuT, Cu7 — sperm motility/fertilisation), surgical (tubectomy/vasectomy — sterilisation). For ART match the technique to where fertilisation/implantation occurs.",
+   "trap": "Lactational amenorrhea is a temporary natural method effective up to about six months of exclusive breastfeeding. IUDs like CuT release copper ions that suppress sperm motility; hormone-releasing IUDs make the uterus unsuitable for implantation. IVF (test-tube baby) = fertilisation outside the body, embryo transfer (ET) into uterus; ZIFT transfers zygote/early embryo into fallopian tube; GIFT transfers ovum into fallopian tube; ICSI injects a single sperm directly into the ovum."
+  },
+  "examples": [
+   {
+    "q": "Differentiate between ZIFT and GIFT, and explain why ICSI is used in cases of male infertility.",
+    "plan": "ZIFT = zygote or early embryo (up to 8 blastomeres) transferred to the fallopian tube; GIFT = transfer of an ovum from a donor into the fallopian tube of another female who cannot produce ova. ICSI = direct injection of one sperm into the ovum when sperm count/motility is very low.",
+    "steps": [
+     "In ZIFT, fertilisation is done in vitro, and the zygote/early embryo is placed in the fallopian tube.",
+     "In GIFT, only the ovum is transferred to the fallopian tube so fertilisation occurs in vivo.",
+     "ICSI micromanipulates a single sperm into the egg cytoplasm, overcoming severe oligospermia/asthenospermia."
+    ],
+    "answer": "ZIFT transfers a zygote/early embryo to the fallopian tube; GIFT transfers an ovum to the fallopian tube (fertilisation in vivo); ICSI injects a single sperm into the ovum for severe male-factor infertility."
+   },
+   {
+    "q": "Explain how combined oral contraceptive pills prevent pregnancy and why their use may cause side effects.",
+    "plan": "Pills contain synthetic estrogen + progestogen; they inhibit FSH and LH secretion, preventing ovulation; also alter cervical mucus and endometrium.",
+    "steps": [
+     "Progestogen/estrogen combination suppresses FSH and LH surges → no ovulation.",
+     "Cervical mucus thickens (blocks sperm) and endometrium becomes unsuitable for implantation.",
+     "Hormonal side effects include nausea, weight gain, breast tenderness and risk of blood clots; they do not protect against STIs."
+    ],
+    "answer": "They suppress FSH/LH to block ovulation and thicken cervical mucus/alter the endometrium; side effects include nausea, weight gain and thromboembolic risk, and no STI protection."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Which of the following is a surgical method of contraception in females?",
+    "options": [
+     "Condom",
+     "Copper T",
+     "Tubectomy",
+     "Vasectomy"
+    ],
+    "answer": 2,
+    "explain": "Tubectomy is surgical sterilisation in females (blocking/removing a portion of the fallopian tube); vasectomy is the male method.",
+    "diff": "easy"
+   },
+   {
+    "q": "Amniocentesis is used for:",
+    "options": [
+     "Increasing sperm count",
+     "Detecting fetal chromosomal/genetic disorders",
+     "Permanent contraception",
+     "Treating infertility"
+    ],
+    "answer": 1,
+    "explain": "Amniocentesis analyses amniotic fluid cells for chromosomal/genetic abnormalities of the foetus (though it is misused for sex determination, which is illegal).",
+    "diff": "easy"
+   },
+   {
+    "q": "Lactational amenorrhea is effective as a natural contraceptive only when the mother is:",
+    "options": [
+     "Exclusively breastfeeding and within about six months of delivery",
+     "Formula feeding and more than six months after delivery",
+     "Using hormone pills",
+     "Not breastfeeding"
+    ],
+    "answer": 0,
+    "explain": "Exclusive breastfeeding delays ovulation and menstruation, giving effective contraception up to about 6 months after childbirth provided menstruation has not returned.",
+    "diff": "moderate"
+   },
+   {
+    "q": "GIFT stands for:",
+    "options": [
+     "Gamete Intra Fallopian Transfer",
+     "Gamete In-vitro Fertilisation Technique",
+     "Gamete Intra Follicular Transfer",
+     "General Infertility Treatment"
+    ],
+    "answer": 0,
+    "explain": "GIFT = Gamete Intra Fallopian Transfer: a donor ovum is transferred into the fallopian tube of a female who cannot produce ova for in-vivo fertilisation.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "BIO26": {
+  "approach": {
+   "cue": "Microbes in household products (curd, dosa, bread, cheese), industrial products (fermented beverages, antibiotics, citric acid, enzymes), sewage treatment, biogas, biocontrol, biofertilisers, microbes as food (mushroom, single-cell protein).",
+   "first": "Match microbe to product/process: Lactobacillus (curd, vitamin B12 enrichment), Saccharomyces cerevisiae (bread, ethanol), Aspergillus niger (citric acid), Clostridium butylicum (butyric acid), Trichoderma polysporum (cyclosporin A, immunosuppressant), Monascus purpureus (statins), Streptomyces (antibiotics), Rhizobium/Azospirillum/Glomus (biofertilisers), Nucleopolyhedrovirus/Bacillus thuringiensis (biocontrol).",
+   "trap": "Sewage treatment is done in two stages: primary (physical, removes solids) and secondary (biological, aerobic bacteria flocs reduce BOD); activated sludge is aerated and a part recycled as inoculum. Biogas is mainly methane (about 60–70%) produced by methanogenic archaea; anaerobic sludge digester produces it. Antibiotics are produced by moulds/bacteria (Penicillium notatum → penicillin, discovered by Fleming)."
+  },
+  "examples": [
+   {
+    "q": "Explain the role of the activated sludge process in sewage treatment and how it reduces BOD.",
+    "plan": "Describe primary treatment removal of solids, then secondary biological oxidation by aerobic microbes, floc formation and settling; BOD measures organic matter oxidised by bacteria.",
+    "steps": [
+     "Primary treatment filters and settles solids; the effluent still contains dissolved organic matter with high BOD.",
+     "In the aeration tank, aerobic bacteria form flocs (with fungal filaments) that consume organic matter, lowering BOD; aeration supplies oxygen.",
+     "The treated water is decanted; part of the activated sludge is returned as inoculum and the rest goes to anaerobic sludge digesters."
+    ],
+    "answer": "Aerobic flocs oxidise dissolved organic matter in the aerated tank, reducing BOD; sludge settles and part is recycled as inoculum, the rest is digested anaerobically."
+   },
+   {
+    "q": "How do mycorrhizal fungi and Rhizobium act as biofertilisers, and what advantage do they provide over chemical fertilisers?",
+    "plan": "Rhizobium fixes atmospheric N₂ in root nodules of legumes; mycorrhizae (Glomus) absorb phosphorus and transfer it to roots; both are eco-friendly and cheap.",
+    "steps": [
+     "Rhizobium in legume root nodules reduces atmospheric N₂ to ammonia (symbiotic nitrogen fixation), enriching soil nitrogen.",
+     "Mycorrhizal fungi (e.g., Glomus) form associations with plant roots and absorb soil phosphorus, also improving drought resistance.",
+     "They reduce dependence on chemical fertilisers, avoid pollution and are cost-effective."
+    ],
+    "answer": "Rhizobium fixes atmospheric nitrogen in legume nodules; mycorrhizae deliver phosphorus to roots. Both are eco-friendly, reduce chemical fertiliser use and improve soil health."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Cyclosporin A, an immunosuppressive drug, is obtained from:",
+    "options": [
+     "Monascus purpureus",
+     "Trichoderma polysporum",
+     "Aspergillus niger",
+     "Streptococcus"
+    ],
+    "answer": 1,
+    "explain": "The fungus Trichoderma polysporum produces cyclosporin A, used as an immunosuppressant in organ transplantation.",
+    "diff": "easy"
+   },
+   {
+    "q": "The chief component of biogas produced by methanogenic bacteria is:",
+    "options": [
+     "CO₂",
+     "H₂S",
+     "Methane",
+     "NH₃"
+    ],
+    "answer": 2,
+    "explain": "Biogas is predominantly methane (60–70%) plus CO₂ and traces of H₂/H₂S; methanogens in anaerobic digesters produce it.",
+    "diff": "easy"
+   },
+   {
+    "q": "Statins used to lower blood cholesterol are produced by:",
+    "options": [
+     "Monascus purpureus",
+     "Penicillium notatum",
+     "Clostridium butylicum",
+     "Lactobacillus"
+    ],
+    "answer": 0,
+    "explain": "Monascus purpureus (a yeast) produces statins, which competitively inhibit HMG-CoA reductase, the rate-limiting enzyme of cholesterol synthesis.",
+    "diff": "moderate"
+   },
+   {
+    "q": "Which microorganism is used to produce citric acid on an industrial scale?",
+    "options": [
+     "Aspergillus niger",
+     "Saccharomyces cerevisiae",
+     "Acetobacter aceti",
+     "Clostridium butylicum"
+    ],
+    "answer": 0,
+    "explain": "Aspergillus niger, a fungus, ferments sugar to citric acid.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "BIO27": {
+  "approach": {
+   "cue": "Meristematic vs permanent tissue, simple/permanent (parenchyma, collenchyma, sclerenchyma), complex (xylem, phloem), tissue systems (epidermal, ground, vascular), root/stem/leaf internal anatomy (dicot vs monocot), secondary growth.",
+   "first": "For tissue questions classify by cell wall and function: parenchyma (thin walls, living, storage/photosynthesis), collenchyma (uneven thickening at corners, flexible support), sclerenchyma (lignified thick walls, dead, mechanical support). For anatomy compare dicot vs monocot: vascular bundles arranged in a ring (dicot) vs scattered (monocot); dicot stem has collenchymatous hypodermis, monocot has sclerenchymatous hypodermis; closed bundles lack cambium (monocot).",
+   "trap": "Xylem conducts water/minerals upward and provides mechanical support; phloem translocates sugars and amino acids bidirectionally. Sieve tubes and companion cells are the conducting elements of angiosperm phloem; vessels and tracheids conduct xylem. In dicot roots the xylem is exarch (protoxylem towards periphery), in stems it is endarch (protoxylem towards centre)."
+  },
+  "examples": [
+   {
+    "q": "Differentiate between the internal anatomy of a dicot stem and a monocot stem under (a) hypodermis, (b) vascular bundle arrangement and (c) cambium.",
+    "plan": "Compare the three key features from transverse sections.",
+    "steps": [
+     "Hypodermis: dicot stem has collenchymatous hypodermis; monocot stem has sclerenchymatous hypodermis.",
+     "Vascular bundles: dicot bundles are arranged in a ring around the periphery; monocot bundles are scattered in the ground tissue.",
+     "Cambium: dicot bundles are conjoint, collateral and open (cambium present); monocot bundles are closed (no cambium)."
+    ],
+    "answer": "Dicot stem: collenchymatous hypodermis, ring-arranged open bundles with cambium. Monocot stem: sclerenchymatous hypodermis, scattered closed bundles without cambium."
+   },
+   {
+    "q": "Why are xylem and phloem called complex tissues, and name their conducting elements in angiosperms?",
+    "plan": "Complex tissues contain more than one cell type functioning together. Xylem: tracheids, vessels, xylem parenchyma, fibres. Phloem: sieve tubes, companion cells, phloem parenchyma, phloem fibres.",
+    "steps": [
+     "Both are made of multiple cell types performing transport plus support.",
+     "Xylem conducts water/minerals upward (tracheids and vessels) and provides support.",
+     "Phloem translocates photosynthates (sieve tubes with companion cells) bidirectionally."
+    ],
+    "answer": "They contain multiple cell types; xylem conducts via tracheids and vessels, phloem via sieve tubes and companion cells."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Which tissue provides flexible mechanical support to young dicot stems?",
+    "options": [
+     "Parenchyma",
+     "Collenchyma",
+     "Sclerenchyma",
+     "Epidermis"
+    ],
+    "answer": 1,
+    "explain": "Collenchyma has unevenly thickened cell walls (at corners) and living cells, giving flexible support to young stems and petioles.",
+    "diff": "easy"
+   },
+   {
+    "q": "Vascular bundles in a monocot stem are:",
+    "options": [
+     "Arranged in a ring, open",
+     "Scattered, closed",
+     "Arranged in a ring, closed",
+     "Scattered, open"
+    ],
+    "answer": 1,
+    "explain": "Monocot stems have scattered, conjoint, collateral and closed vascular bundles without cambium.",
+    "diff": "easy"
+   },
+   {
+    "q": "The protoxylem in a dicot stem lies towards the:",
+    "options": [
+     "Periphery (exarch)",
+     "Centre (endarch)",
+     "Both sides",
+     "Absent"
+    ],
+    "answer": 1,
+    "explain": "Stem xylem is endarch — protoxylem lies toward the centre and metaxylem toward the periphery; roots show exarch xylem.",
+    "diff": "moderate"
+   },
+   {
+    "q": "Sieve tubes in angiosperm phloem are associated with:",
+    "options": [
+     "Companion cells",
+     "Tracheids",
+     "Vessels",
+     "Xylem fibres"
+    ],
+    "answer": 0,
+    "explain": "Each sieve tube element has companion cells that help in loading and unloading sugars.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "BIO28": {
+  "approach": {
+   "cue": "Glycolysis, fermentation, link reaction, Krebs cycle, ETS/oxidative phosphorylation, ATP yield, respiratory quotient (RQ), amphibolic pathway, respiratory substrates.",
+   "first": "Locate the pathway: glycolysis in cytoplasm (glucose → 2 pyruvate, net 2 ATP + 2 NADH); pyruvate oxidation to acetyl-CoA at mitochondrial matrix; Krebs cycle in matrix; ETS on inner mitochondrial membrane. For ATP count remember 1 NADH ≈ 2.5 ATP (10 H⁺/4), 1 FADH₂ ≈ 1.5 ATP (old convention 3/2 ATP).",
+   "trap": "Glycolysis occurs in both aerobic and anaerobic conditions and does not need oxygen. Fermentation regenerates NAD⁺ so glycolysis can continue; net ATP = 2 per glucose. Only the Krebs cycle and ETS occur in mitochondria; ETS requires O₂ as the terminal electron acceptor, forming water. RQ for carbohydrate = 1, fat < 1 (~0.7)."
+  },
+  "examples": [
+   {
+    "q": "Calculate the net ATP produced from complete oxidation of one glucose molecule, assuming 2.5 ATP per NADH and 1.5 ATP per FADH₂.",
+    "plan": "Sum the ATP from glycolysis, link reaction, Krebs cycle and ETS/oxidative phosphorylation.",
+    "steps": [
+     "Glycolysis: net 2 ATP + 2 NADH → 2 + 2(2.5) = 7 ATP.",
+     "Link reaction: 2 NADH → 5 ATP.",
+     "Krebs cycle (2 turns): 2 ATP + 6 NADH + 2 FADH₂ → 2 + 15 + 3 = 20 ATP.",
+     "Total ≈ 7 + 5 + 20 = 32 ATP (about 30–32 depending on shuttle used)."
+    ],
+    "answer": "≈ 32 ATP per glucose (2 from glycolysis + 2 from Krebs substrate-level, rest from oxidative phosphorylation)."
+   },
+   {
+    "q": "Why does fermentation produce far less ATP than aerobic respiration, and why is it still important?",
+    "plan": "In fermentation, pyruvate is reduced to lactate/ethanol; the only ATP comes from glycolysis (2 net), but NAD⁺ is regenerated to keep glycolysis running.",
+    "steps": [
+     "Without O₂, pyruvate enters fermentation (lactic acid in muscles; ethanol + CO₂ in yeast).",
+     "The organic end product retains most of the bond energy; only the glucose → 2 pyruvate step yields net 2 ATP.",
+     "Fermentation regenerates NAD⁺ so glycolysis can continue, supplying ATP when oxygen is scarce (e.g., vigorous exercise, yeast under anaerobic conditions)."
+    ],
+    "answer": "Incomplete oxidation leaves most energy in the end products; only 2 net ATP from glycolysis. It regenerates NAD⁺ so ATP production can continue without oxygen."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Glycolysis takes place in:",
+    "options": [
+     "Mitochondrial matrix",
+     "Cytoplasm",
+     "Inner mitochondrial membrane",
+     "Chloroplast"
+    ],
+    "answer": 1,
+    "explain": "All ten reactions of glycolysis occur in the cytoplasm; it is oxygen-independent.",
+    "diff": "easy"
+   },
+   {
+    "q": "The terminal electron acceptor in the mitochondrial electron transport chain is:",
+    "options": [
+     "NAD⁺",
+     "O₂",
+     "FAD",
+     "CO₂"
+    ],
+    "answer": 1,
+    "explain": "Oxygen accepts electrons at complex IV and combines with protons to form water.",
+    "diff": "easy"
+   },
+   {
+    "q": "The respiratory quotient (RQ) of a fat is:",
+    "options": [
+     "More than 1",
+     "Equal to 1",
+     "Less than 1",
+     "Zero"
+    ],
+    "answer": 2,
+    "explain": "Fats need more O₂ relative to CO₂ released, so RQ is about 0.7 (less than 1); carbohydrate RQ = 1.",
+    "diff": "easy"
+   },
+   {
+    "q": "In alcoholic fermentation, one molecule of glucose yields:",
+    "options": [
+     "4 ATP and 2 ethanol",
+     "2 ATP and 2 ethanol",
+     "2 ATP and 2 lactic acid",
+     "36 ATP and 6 CO₂"
+    ],
+    "answer": 1,
+    "explain": "Yeast converts glucose to 2 ethanol + 2 CO₂ with a net gain of 2 ATP and regeneration of NAD⁺.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "BIO29": {
+  "approach": {
+   "cue": "Nephron structure/filtration, GFR, reabsorption/secretion, counter-current mechanism, ADH/aldosterone, urine concentration, disorders (uremia, glycosuria, dialysis), excretory products (ammonia/urea/uric acid), accessory organs (lungs, liver, skin).",
+   "first": "Trace filtrate through the nephron: glomerulus (ultrafiltration, GFR ≈ 125 mL/min ≈ 180 L/day) → Bowman's capsule → PCT (bulk reabsorption of glucose, Na⁺, water) → loop of Henle (counter-current: descending permeable to water, ascending to salts) → DCT (regulated reabsorption) → collecting duct (ADH-controlled water reabsorption). Peritubular capillaries and vasa recta reclaim water/solutes.",
+   "trap": "Most water reabsorption happens constitutively in the PCT; the loop of Henle maintains a medullary osmotic gradient, and ADH increases water permeability of the DCT/collecting duct (facultative reabsorption). Glucose is completely reabsorbed in the PCT under normal conditions; glycosuria means the renal threshold is exceeded (e.g., diabetes mellitus). The ascending limb of Henle's loop is impermeable to water but pumps out NaCl."
+  },
+  "examples": [
+   {
+    "q": "Explain the counter-current mechanism in the loop of Henle and vasa recta and how it produces concentrated urine.",
+    "plan": "Describe the opposing flow of filtrate in the two limbs of Henle's loop and blood in the vasa recta, and the resulting corticomedullary osmotic gradient.",
+    "steps": [
+     "The descending limb is permeable to water (not salts), so water leaves into the medullary interstitium and filtrate concentrates.",
+     "The ascending limb is impermeable to water but transports NaCl out, making the interstitium hyperosmotic.",
+     "The hairpin counter-current flow between the loop and vasa recta maintains a gradient from cortex (~300 mOsm) to inner medulla (~1200 mOsm). ADH lets water leave the collecting duct down this gradient, producing concentrated urine."
+    ],
+    "answer": "Counter-current flow in Henle's loop and vasa recta establishes a corticomedullary osmolarity gradient; ADH allows water reabsorption from the collecting duct into this hyperosmotic medulla, concentrating urine."
+   },
+   {
+    "q": "What is GFR, and how is it regulated? Why is the glomerular filtrate nearly protein-free?",
+    "plan": "GFR is the volume of filtrate formed by both kidneys per minute (~125 mL/min, ~180 L/day). Explain filtration barrier and regulation by JGA.",
+    "steps": [
+     "The glomerular filtration barrier (fenestrated endothelium + basement membrane + podocytes) retains blood cells and large proteins while allowing water and small solutes through.",
+     "GFR is regulated by the juxtaglomerular apparatus (JGA): a fall in GFR is sensed by macula densa, triggering renin release and vasoconstriction via the renin–angiotensin mechanism.",
+     "This maintains systemic blood pressure and constant GFR."
+    ],
+    "answer": "GFR ≈ 125 mL/min (~180 L/day), regulated by the JGA/renin–angiotensin system; the glomerular filtration barrier is size- and charge-selective, holding back cells and proteins."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Glomerular filtration rate in a healthy human is about:",
+    "options": [
+     "125 mL/min",
+     "1250 mL/min",
+     "18 mL/min",
+     "500 mL/min"
+    ],
+    "answer": 0,
+    "explain": "GFR is approx. 125 mL/min (about 180 litres per day), though more than 99% of filtrate is reabsorbed.",
+    "diff": "easy"
+   },
+   {
+    "q": "The part of the nephron impermeable to water but capable of transporting NaCl out is the:",
+    "options": [
+     "Descending limb of Henle",
+     "Ascending limb of Henle",
+     "Proximal convoluted tubule",
+     "Collecting duct"
+    ],
+    "answer": 1,
+    "explain": "The ascending limb of Henle's loop is impermeable to water; it pumps salts into the interstitium, helping create the medullary osmotic gradient.",
+    "diff": "moderate"
+   },
+   {
+    "q": "The hormone that increases water reabsorption in the collecting duct is:",
+    "options": [
+     "Aldosterone",
+     "ADH (vasopressin)",
+     "ANF",
+     "Renin"
+    ],
+    "answer": 1,
+    "explain": "ADH increases water permeability of the DCT and collecting duct cells, promoting facultative water reabsorption and concentrated urine.",
+    "diff": "easy"
+   },
+   {
+    "q": "Glucose is normally completely reabsorbed in the:",
+    "options": [
+     "PCT",
+     "DCT",
+     "Descending limb of Henle",
+     "Collecting duct"
+    ],
+    "answer": 0,
+    "explain": "Glucose is reabsorbed by active transport (SGLT) in the proximal convoluted tubule; glycosuria occurs if blood glucose exceeds the renal threshold.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "BIO30": {
+  "approach": {
+   "cue": "Respiratory organs, alveoli and diffusion membrane, partial pressures of O₂/CO₂, haemoglobin dissociation curve, Bohr effect, CO₂ transport, spirometry (TV, IRV, ERV, VC, TLC), respiratory disorders.",
+   "first": "Use partial pressure gradients: alveolar PO₂ ≈ 104 mmHg, blood arriving ≈ 40 → O₂ diffuses into blood; alveolar PCO₂ ≈ 40, blood ≈ 45 → CO₂ diffuses out. For lung volumes: VC = IRV + TV + ERV; TLC = VC + RV; TV ≈ 500 mL.",
+   "trap": "About 97% of O₂ is transported bound to haemoglobin and 3% dissolved in plasma; CO₂ is transported ~70% as bicarbonate, 20–25% as carbamino-haemoglobin and ~7% dissolved. The enzyme carbonic anhydrase in RBCs converts CO₂ + H₂O → H₂CO₃ → H⁺ + HCO₃⁻. Bohr effect: low pH/high CO₂ shifts the O₂ dissociation curve right, promoting O₂ unloading. Vital capacity does not include residual volume."
+  },
+  "examples": [
+   {
+    "q": "From a spirogram, a person has: tidal volume 500 mL, inspiratory reserve volume 3000 mL, expiratory reserve volume 1000 mL and residual volume 1200 mL. Calculate vital capacity and total lung capacity.",
+    "plan": "Use VC = IRV + TV + ERV; TLC = VC + RV.",
+    "steps": [
+     "VC = 3000 + 500 + 1000 = 4500 mL.",
+     "TLC = 4500 + 1200 = 5700 mL."
+    ],
+    "answer": "Vital capacity = 4500 mL; total lung capacity = 5700 mL."
+   },
+   {
+    "q": "Explain how the Bohr effect facilitates oxygen unloading in active tissues.",
+    "plan": "Active tissues produce CO₂ and H⁺, lowering pH; this reduces haemoglobin's affinity for O₂ and shifts the oxygen dissociation curve to the right.",
+    "steps": [
+     "High CO₂ and low pH in active tissues (and in blood) increase H⁺ concentration.",
+     "H⁺ binding to haemoglobin lowers its O₂ affinity (right shift of curve, Bohr effect).",
+     "O₂ is released where it is needed; in the lungs, low CO₂/higher pH reverses the shift and helps uptake."
+    ],
+    "answer": "Low pH/high CO₂ lowers Hb's O₂ affinity (right-shifted curve), so more O₂ is released in active tissues."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Transport of carbon dioxide in the blood occurs mainly as:",
+    "options": [
+     "Carbamino-haemoglobin",
+     "Bicarbonate ions in plasma",
+     "Dissolved CO₂ in plasma",
+     "Carbonic acid in RBCs"
+    ],
+    "answer": 1,
+    "explain": "About 70% of CO₂ is carried as bicarbonate (HCO₃⁻) in plasma; ~20–25% as carbamino-haemoglobin and ~7% dissolved.",
+    "diff": "easy"
+   },
+   {
+    "q": "Vital capacity is the sum of:",
+    "options": [
+     "TV + RV",
+     "IRV + TV + ERV",
+     "IRV + ERV",
+     "TV + ERV + RV"
+    ],
+    "answer": 1,
+    "explain": "VC is the maximum volume of air a person can breathe out after a forced inspiration: IRV + TV + ERV (excludes residual volume).",
+    "diff": "easy"
+   },
+   {
+    "q": "The enzyme carbonic anhydrase is present in:",
+    "options": [
+     "Plasma",
+     "Red blood cells",
+     "Platelets",
+     "Alveolar fluid"
+    ],
+    "answer": 1,
+    "explain": "Carbonic anhydrase in RBCs catalyses CO₂ + H₂O → H₂CO₃ ⇌ H⁺ + HCO₃⁻ for CO₂ transport.",
+    "diff": "easy"
+   },
+   {
+    "q": "The partial pressure of oxygen in alveolar air is about:",
+    "options": [
+     "40 mmHg",
+     "45 mmHg",
+     "104 mmHg",
+     "159 mmHg"
+    ],
+    "answer": 2,
+    "explain": "Alveolar PO₂ is ~104 mmHg (atmospheric 159), higher than deoxygenated blood (~40 mmHg), allowing diffusion into capillaries.",
+    "diff": "moderate"
+   }
+  ]
+ },
+ "BIO31": {
+  "approach": {
+   "cue": "Neuron structure/types, resting and action potential (Na⁺/K⁺ gradients, pump), saltatory conduction, synapse (chemical/electrical, neurotransmitters), brain regions, reflex arc, eye/ear structure and defects.",
+   "first": "For nerve impulses remember: resting potential ≈ −70 mV maintained by Na⁺/K⁺ ATPase (3 Na⁺ out : 2 K⁺ in); depolarisation by Na⁺ influx; repolarisation by K⁺ efflux; hyperpolarisation; refractory period. For brain match regions: cerebrum (thinking/memory), cerebellum (balance/coordination), medulla (respiration/cardiovascular reflexes), hypothalamus (thermoregulation, hunger, thirst).",
+   "trap": "Chemical synapses use neurotransmitters (ACh, dopamine, GABA, serotonin) released from the presynaptic terminal; transmission is unidirectional across the synaptic cleft. Myelinated fibres conduct by saltatory conduction (faster) jumping node to node. The blind spot has no photoreceptors (photoreceptor-free optic disc). Myopia is corrected by a concave lens, hypermetropia by convex."
+  },
+  "examples": [
+   {
+    "q": "Describe the ionic events that generate an action potential in a typical neuron, including the role of the Na⁺/K⁺ pump.",
+    "plan": "Sequence resting potential → threshold stimulus → depolarisation → repolarisation → hyperpolarisation → restoration by the pump.",
+    "steps": [
+     "Resting potential (−70 mV): Na⁺/K⁺ ATPase pumps 3 Na⁺ out and 2 K⁺ in; membrane more permeable to K⁺.",
+     "Stimulus reaches threshold → voltage-gated Na⁺ channels open → rapid Na⁺ influx → depolarisation (+30 mV).",
+     "Na⁺ channels inactivate, K⁺ channels open → K⁺ efflux → repolarisation and brief hyperpolarisation.",
+     "Na⁺/K⁺ pump restores original ionic gradients."
+    ],
+    "answer": "Resting −70 mV → Na⁺ influx causes depolarisation → K⁺ efflux causes repolarisation/hyperpolarisation → Na⁺/K⁺ ATPase restores gradients."
+   },
+   {
+    "q": "Explain how a chemical synapse transmits a signal in one direction only.",
+    "plan": "Electrical impulse → Ca²⁺ entry → neurotransmitter vesicle fusion → diffusion across cleft → receptor binding on postsynaptic membrane; vesicles only on presynaptic side.",
+    "steps": [
+     "Action potential arrives at the presynaptic knob and opens Ca²⁺ channels; Ca²⁺ influx triggers exocytosis of neurotransmitter vesicles.",
+     "Neurotransmitter diffuses across the synaptic cleft and binds receptors on the postsynaptic membrane, generating a new potential.",
+     "Because neurotransmitter vesicles are present only in the presynaptic neuron, the impulse travels only from pre- to post-synaptic neuron."
+    ],
+    "answer": "Neurotransmitter is released only from presynaptic vesicles and acts on postsynaptic receptors, so transmission is one-way."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "The resting membrane potential of a neuron is maintained mainly by:",
+    "options": [
+     "Na⁺/K⁺ ATPase pump and K⁺ leak channels",
+     "Ca²⁺ channels",
+     "Na⁺ influx",
+     "Cl⁻ channels only"
+    ],
+    "answer": 0,
+    "explain": "The Na⁺/K⁺ pump (3 Na⁺ out, 2 K⁺ in) plus greater K⁺ permeability keeps the inside negative (≈ −70 mV).",
+    "diff": "easy"
+   },
+   {
+    "q": "Which part of the brain controls balance and coordination?",
+    "options": [
+     "Cerebrum",
+     "Cerebellum",
+     "Medulla oblongata",
+     "Hypothalamus"
+    ],
+    "answer": 1,
+    "explain": "The cerebellum coordinates posture, balance and voluntary movements.",
+    "diff": "easy"
+   },
+   {
+    "q": "Myopia (near-sightedness) is corrected by using:",
+    "options": [
+     "Convex lens",
+     "Concave lens",
+     "Cylindrical lens",
+     "Bifocal lens"
+    ],
+    "answer": 1,
+    "explain": "In myopia the image falls in front of the retina (eyeball too long/too curved); a concave (diverging) lens moves the focus back onto the retina.",
+    "diff": "easy"
+   },
+   {
+    "q": "At a chemical synapse, the neurotransmitter is stored in:",
+    "options": [
+     "Postsynaptic membrane",
+     "Synaptic vesicles in the presynaptic terminal",
+     "Myelin sheath",
+     "Node of Ranvier"
+    ],
+    "answer": 1,
+    "explain": "Neurotransmitter molecules are packaged in synaptic vesicles in the presynaptic axon terminal and released by exocytosis into the cleft.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "BIO32": {
+  "approach": {
+   "cue": "Taxonomy hierarchy, binomial nomenclature rules, taxonomic aids (herbarium, botanical garden, museum, zoo, key, flora/manual/monograph), species concept, systematics, characters of living organisms.",
+   "first": "Recall the hierarchy from broad to narrow: Kingdom → Phylum/Division → Class → Order → Family → Genus → Species. For nomenclature: genus + specific epithet (both italicised/underlined), genus capitalised, species lower-case, author name abbreviated after species; names are Latinised and follow ICBN/ICZN.",
+   "trap": "Species is the lowest taxon; genus is a group of closely related species. Herbarium sheets carry labels with date, place, collector and family; botanical gardens maintain living plants; museums preserve collections of plants/animals; a key uses contrasting characters in a pair called a couplet. The number of species described so far is about 1.7–1.8 million, while estimates of total species are much higher."
+  },
+  "examples": [
+   {
+    "q": "Arrange the following taxa in proper hierarchical order from largest to smallest: Genus, Order, Kingdom, Species, Class, Phylum, Family.",
+    "plan": "Use the standard taxonomic hierarchy.",
+    "steps": [
+     "Kingdom → Phylum (Division) → Class → Order → Family → Genus → Species."
+    ],
+    "answer": "Kingdom > Phylum > Class > Order > Family > Genus > Species."
+   },
+   {
+    "q": "Mention the rules of binomial nomenclature and explain why scientific names avoid ambiguity.",
+    "plan": "State ICBN/ICZN conventions for naming species.",
+    "steps": [
+     "Names are Latinised and written in italics (or underlined when handwritten).",
+     "Genus begins with a capital letter, specific epithet with a small letter; author name may follow in abbreviated form.",
+     "Each species has only one correct scientific name, and the same name applies worldwide regardless of local language."
+    ],
+    "answer": "Latinised, two-word names: Genus capitalised + specific epithet lower-case, italicised/underlined, with author abbreviation; one universally accepted name per species removes ambiguity."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "The correct sequence of taxonomic categories from lowest to highest is:",
+    "options": [
+     "Species → Genus → Family → Order → Class → Phylum → Kingdom",
+     "Species → Family → Genus → Order → Class → Kingdom → Phylum",
+     "Genus → Species → Family → Class → Order → Phylum → Kingdom",
+     "Species → Genus → Order → Family → Class → Phylum → Kingdom"
+    ],
+    "answer": 0,
+    "explain": "The hierarchy ascends Species → Genus → Family → Order → Class → Phylum → Kingdom.",
+    "diff": "easy"
+   },
+   {
+    "q": "In binomial nomenclature, the genus name starts with:",
+    "options": [
+     "A small letter",
+     "A capital letter",
+     "A number",
+     "The author's name"
+    ],
+    "answer": 1,
+    "explain": "The genus name has an initial capital letter; the specific epithet is lower-case (e.g., Homo sapiens).",
+    "diff": "easy"
+   },
+   {
+    "q": "A herbarium is used for:",
+    "options": [
+     "Keeping living plants in gardens",
+     "Preserving dried, pressed plant specimens on sheets with labels",
+     "Preserving animals in formalin",
+     "Rearing laboratory animals"
+    ],
+    "answer": 1,
+    "explain": "Herbarium sheets store dried, pressed, labelled plant specimens as reference collections for taxonomy.",
+    "diff": "easy"
+   },
+   {
+    "q": "A taxonomic key is based on:",
+    "options": [
+     "Contrasting characters in pairs called couplets",
+     "Only molecular data",
+     "Colour of the flower alone",
+     "Geographical distribution only"
+    ],
+    "answer": 0,
+    "explain": "Keys use contrasting statements (couplets) in which one leads to acceptance and the other to rejection of a taxon.",
+    "diff": "easy"
+   }
+  ]
+ }
+}

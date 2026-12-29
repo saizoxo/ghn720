@@ -18,12 +18,18 @@
       .replace(/\b(and|the|of|in)\b/g, ' ')
       .replace(/\s+/g, ' ').trim();
   }
-  const normMap = new Map();
-  CHAPTERS.forEach(c => normMap.set(normTitle(c.title), c.id));
+  const normMap = new Map(), normBySubj = new Map();
+  CHAPTERS.forEach(c => {
+    const n = normTitle(c.title);
+    // Titles such as "Thermodynamics" and "Biomolecules" exist in two subjects; resolve by subject when given.
+    normBySubj.set(c.subject + '|' + n, c.id);
+    normMap.set(n, normMap.has(n) && normMap.get(n) !== c.id ? null : c.id);
+  });
   function resolveChapter(title, subject) {
     const n = normTitle(title);
     if (!n) return null;
-    if (normMap.has(n)) return normMap.get(n);
+    if (subject && normBySubj.has(subject + '|' + n)) return normBySubj.get(subject + '|' + n);
+    if (normMap.get(n)) return normMap.get(n);
     if (subject === 'Chemistry' && n.indexOf('organic chemistry') >= 0) return 'CHE03';
     // containment match (ignore tiny fragments)
     let best = null, bestLen = 0;

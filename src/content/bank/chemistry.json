@@ -1,555 +1,1919 @@
 {
-  "CHE01": {
-    "approach": {
-      "cue": "Complexes: IUPAC name or formula, oxidation state of the metal, geometry and hybridisation, magnetic moment, isomerism, crystal field splitting.",
-      "first": "Find the metal's oxidation state by charge balance (CN⁻ and Cl⁻ are −1; NH₃, H₂O, CO, en are neutral; ox²⁻ is −2). Then count d-electrons = (group number − oxidation state) for 3d metals, and decide the geometry from coordination number and ligand field strength.",
-      "trap": "en and ox²⁻ are bidentate: they count as ONE ligand for coordination number purposes but donate TWO donor atoms. CO is a strong-field neutral ligand. For [M(CN)₆]ⁿ⁻ type complexes CN⁻ is strong field so pairing occurs; with halides/H₂O weak field high-spin complexes result."
-    },
-    "examples": [
-      {
-        "q": "For [Co(NH₃)₆]³⁺, find the oxidation state of cobalt, the number of unpaired electrons and the geometry.",
-        "plan": "Charge balance gives Co(III). Co is group 9, so Co(III) is d⁶. NH₃ is a strong-field ligand, so pair the t₂g set first in an octahedral field.",
-        "steps": [
-          "Co³⁺: [Ar] 3d⁶. Six NH₃ ligands → octahedral, coordination number 6.",
-          "Strong-field NH₃ causes pairing: t₂g⁶ eg⁰, zero unpaired electrons (diamagnetic).",
-          "Inner-orbital (low-spin) d²sp³ hybridisation, octahedral geometry."
-        ],
-        "answer": "Co(III), d⁶ low-spin, 0 unpaired electrons, octahedral (diamagnetic)"
-      },
-      {
-        "q": "Calculate the spin-only magnetic moment of [Fe(CN)₆]³⁻.",
-        "plan": "Oxidation state: Fe(III), d⁵. CN⁻ is strong field, so in an octahedral field the fifth electron pairs up in t₂g, leaving one unpaired electron.",
-        "steps": [
-          "Fe³⁺ is 3d⁵. Strong-field octahedral configuration: t₂g⁵ eg⁰.",
-          "Unpaired electrons n = 1.",
-          "μ = √(n(n + 2)) BM = √(1 × 3) = √3 ≈ 1.73 BM."
-        ],
-        "answer": "1 unpaired electron; μ ≈ 1.73 BM"
-      },
-      {
-        "q": "Write the IUPAC name and geometry of [Pt(NH₃)₂Cl₂].",
-        "plan": "Name ligands alphabetically (ammine before chlorido) with prefixes, then the metal with its oxidation state in Roman numerals. Pt(II) d⁸ with coordination number 4 is square planar.",
-        "steps": [
-          "Charge: NH₃ neutral, Cl⁻ −1 each → Pt oxidation state +2.",
-          "Name: diamminedichloridoplatinum(II).",
-          "Pt(II) is d⁸, coordination number 4 → square planar; the compound shows cis–trans isomerism."
-        ],
-        "answer": "Diamminedichloridoplatinum(II); square planar (cis and trans isomers)"
-      },
-      {
-        "q": "For [Ni(CO)₄], find the oxidation state of nickel and state whether it is paramagnetic or diamagnetic.",
-        "plan": "CO is a neutral ligand, so the oxidation state of Ni is zero. Ni(0) is 3d¹⁰4s²; CO is a strong-field ligand and the complex is tetrahedral.",
-        "steps": [
-          "Oxidation state of Ni = 0 (neutral ligands only).",
-          "Ni⁰ has 10 d-electrons; tetrahedral arrangement with strong-field CO gives a diamagnetic, fully paired configuration.",
-          "Geometry: tetrahedral, sp³ hybridisation, 0 unpaired electrons."
-        ],
-        "answer": "Ni(0); tetrahedral; diamagnetic (0 unpaired electrons)"
-      }
-    ],
-    "mcqs": [
-      {
-        "q": "The oxidation state of iron in K₄[Fe(CN)₆] is:",
-        "options": ["+1", "+2", "+3", "+4"],
-        "answer": 1,
-        "explain": "Four K⁺ give +4 and six CN⁻ give −6, so the complex ion is [Fe(CN)₆]⁴⁻. With six CN⁻ (−6), Fe must be +2.",
-        "diff": "easy"
-      },
-      {
-        "q": "The IUPAC name of [Co(NH₃)₄Cl₂]Cl is:",
-        "options": ["Tetraamminedichloridocobalt(III) chloride", "Dichloridotetraamminecobalt(II) chloride", "Tetraamminedichloridocobalt(II) chloride", "Dichloridotetraamminecobaltate(III) chloride"],
-        "answer": 0,
-        "explain": "Ligands are named alphabetically: ammine then chlorido, with prefixes tetra and di. The complex cation has charge +1 (one Cl⁻ outside), so Co is +3: tetraamminedichloridocobalt(III) chloride.",
-        "diff": "moderate"
-      },
-      {
-        "q": "Which pair of ligands is bidentate?",
-        "options": ["NH₃ and Cl⁻", "Ethane-1,2-diamine (en) and oxalate (ox²⁻)", "H₂O and CO", "CN⁻ and OH⁻"],
-        "answer": 1,
-        "explain": "A bidentate ligand donates electron pairs through two donor atoms. en binds through two N atoms and oxalate through two O atoms; each still counts as one ligand.",
-        "diff": "easy"
-      },
-      {
-        "q": "The geometry of [Ni(CO)₄] is:",
-        "options": ["Square planar", "Tetrahedral", "Octahedral", "Trigonal bipyramidal"],
-        "answer": 1,
-        "explain": "Ni(0) is d¹⁰ with four strong-field CO ligands, giving sp³ hybridisation and a tetrahedral, diamagnetic complex.",
-        "diff": "easy"
-      },
-      {
-        "q": "In an octahedral field, a strong-field ligand produces:",
-        "options": ["High-spin complexes with more unpaired electrons", "Low-spin complexes with electrons paired in t₂g", "No crystal field splitting", "Only tetrahedral geometry"],
-        "answer": 1,
-        "explain": "Strong-field ligands (CN⁻, CO, NO₂⁻) create a large Δ₀ that exceeds the pairing energy, so electrons pair in the lower t₂g orbitals before occupying eg, giving low-spin complexes.",
-        "diff": "moderate"
-      },
-      {
-        "q": "The number of unpaired electrons in [Fe(CN)₆]³⁻ is:",
-        "options": ["5", "3", "1", "0"],
-        "answer": 2,
-        "explain": "Fe³⁺ is d⁵. Cyanide is a strong-field ligand, so the configuration is t₂g⁵ eg⁰ with one unpaired electron (μ ≈ 1.73 BM).",
-        "diff": "moderate"
-      }
-    ]
+ "CHE01": {
+  "approach": {
+   "cue": "Complexes: IUPAC name or formula, oxidation state of the metal, geometry and hybridisation, magnetic moment, isomerism, crystal field splitting.",
+   "first": "Find the metal's oxidation state by charge balance (CN⁻ and Cl⁻ are −1; NH₃, H₂O, CO, en are neutral; ox²⁻ is −2). Then count d-electrons = (group number − oxidation state) for 3d metals, and decide the geometry from coordination number and ligand field strength.",
+   "trap": "en and ox²⁻ are bidentate: they count as ONE ligand for coordination number purposes but donate TWO donor atoms. CO is a strong-field neutral ligand. For [M(CN)₆]ⁿ⁻ type complexes CN⁻ is strong field so pairing occurs; with halides/H₂O weak field high-spin complexes result."
   },
-  "CHE02": {
-    "approach": {
-      "cue": "Carbonyl compounds and carboxylic acids: nucleophilic addition, oxidation tests (Tollens, Fehling, Benedict), iodoform, aldol vs Cannizzaro, acidity order, esterification.",
-      "first": "Identify the functional group and whether an α-hydrogen is present. For reactivity toward nucleophilic addition use steric + electronic order HCHO > RCHO > ketones. For acidity, compare the stability of the conjugate base (electron-withdrawing groups stabilise it).",
-      "trap": "Tollens' (ammoniacal AgNO₃) oxidises both aliphatic and aromatic aldehydes; Fehling's solution is reduced only by aliphatic aldehydes (aromatic aldehydes such as benzaldehyde give a negative Fehling test). Iodoform needs CH₃CO– or CH₃CH(OH)–. Cannizzaro needs no α-H (HCHO, benzaldehyde); aldol needs α-H."
-    },
-    "examples": [
-      {
-        "q": "Arrange HCHO, CH₃CHO and CH₃COCH₃ in decreasing order of reactivity towards nucleophilic addition.",
-        "plan": "Compare steric hindrance around the carbonyl carbon and the electron-releasing alkyl groups that reduce the positive charge on C=O.",
-        "steps": [
-          "HCHO has two H atoms: least steric hindrance and no electron-donating alkyl group, so most reactive.",
-          "CH₃CHO has one CH₃; acetone has two CH₃ groups that hinder attack and release electrons.",
-          "Order: HCHO > CH₃CHO > CH₃COCH₃."
-        ],
-        "answer": "HCHO > CH₃CHO > CH₃COCH₃"
-      },
-      {
-        "q": "Acetone reacts with iodine in the presence of NaOH to give a yellow precipitate. Name the precipitate and write the overall reaction.",
-        "plan": "Acetone is a methyl ketone (CH₃CO–), so it gives the iodoform reaction. The yellow solid is iodoform, CHI₃.",
-        "steps": [
-          "CH₃COCH₃ + 3 I₂ + 4 NaOH → CHI₃↓ + CH₃COONa + 3 NaI + 3 H₂O.",
-          "The yellow precipitate is triiodomethane (iodoform); sodium acetate stays in solution."
-        ],
-        "answer": "Yellow precipitate of CHI₃ (iodoform); sodium acetate remains in solution"
-      },
-      {
-        "q": "Which is more acidic, acetic acid or chloroacetic acid? Give the reason.",
-        "plan": "Acidity depends on conjugate-base stability. Cl is electron-withdrawing by the −I effect, which disperses the negative charge on the carboxylate.",
-        "steps": [
-          "Chloroacetate anion is stabilised by the −I effect of chlorine; acetate has the electron-releasing +I effect of CH₃.",
-          "pKa: chloroacetic acid ≈ 2.86, acetic acid ≈ 4.76."
-        ],
-        "answer": "Chloroacetic acid is more acidic (stronger −I stabilisation of the conjugate base)"
-      },
-      {
-        "q": "Benzaldehyde is treated with concentrated NaOH. Name the reaction and the products formed.",
-        "plan": "Benzaldehyde has no α-hydrogen, so it cannot undergo aldol condensation. With concentrated NaOH it disproportionates (Cannizzaro reaction).",
-        "steps": [
-          "2 C₆H₅CHO + NaOH(conc.) → C₆H₅CH₂OH + C₆H₅COONa.",
-          "One molecule is reduced to benzyl alcohol and another is oxidised to sodium benzoate (disproportionation)."
-        ],
-        "answer": "Cannizzaro reaction; benzyl alcohol + sodium benzoate"
-      }
+  "examples": [
+   {
+    "q": "For [Co(NH₃)₆]³⁺, find the oxidation state of cobalt, the number of unpaired electrons and the geometry.",
+    "plan": "Charge balance gives Co(III). Co is group 9, so Co(III) is d⁶. NH₃ is a strong-field ligand, so pair the t₂g set first in an octahedral field.",
+    "steps": [
+     "Co³⁺: [Ar] 3d⁶. Six NH₃ ligands → octahedral, coordination number 6.",
+     "Strong-field NH₃ causes pairing: t₂g⁶ eg⁰, zero unpaired electrons (diamagnetic).",
+     "Inner-orbital (low-spin) d²sp³ hybridisation, octahedral geometry."
     ],
-    "mcqs": [
-      {
-        "q": "Which of the following gives a positive Tollens' test but a negative Fehling's test?",
-        "options": ["Acetaldehyde", "Benzaldehyde", "Acetone", "Formaldehyde"],
-        "answer": 1,
-        "explain": "Tollens' reagent oxidises both aliphatic and aromatic aldehydes, so benzaldehyde gives a silver mirror. Fehling's solution is not reduced by aromatic aldehydes, so benzaldehyde gives no red precipitate. Acetaldehyde and formaldehyde reduce both; acetone reduces neither.",
-        "diff": "hard"
-      },
-      {
-        "q": "Which compound does NOT give the iodoform test?",
-        "options": ["Acetone", "Ethanol", "Acetophenone", "Benzaldehyde"],
-        "answer": 3,
-        "explain": "Iodoform needs a CH₃CO– group or a CH₃CH(OH)– group. Acetone, acetophenone and ethanol (oxidised to acetaldehyde) give positive tests; benzaldehyde has neither and gives a negative test.",
-        "diff": "moderate"
-      },
-      {
-        "q": "The correct order of acidity is:",
-        "options": ["HCOOH > CH₃COOH > CH₃CH₂COOH", "CH₃COOH > HCOOH > CH₃CH₂COOH", "CH₃CH₂COOH > CH₃COOH > HCOOH", "HCOOH > CH₃CH₂COOH > CH₃COOH"],
-        "answer": 0,
-        "explain": "HCOOH has no electron-releasing alkyl group, so its conjugate base is most stable. Each additional alkyl group (+I effect, steric hindrance) destabilises the carboxylate, so formic > acetic > propanoic acid.",
-        "diff": "easy"
-      },
-      {
-        "q": "Which of the following undergoes the Cannizzaro reaction?",
-        "options": ["Acetaldehyde", "Benzaldehyde", "Propanone", "2-Methylpropanal"],
-        "answer": 1,
-        "explain": "Cannizzaro requires an aldehyde with NO α-hydrogen. Acetaldehyde and 2-methylpropanal have α-H (aldol instead); propanone is a ketone. Benzaldehyde has no α-H and undergoes Cannizzaro with concentrated alkali.",
-        "diff": "moderate"
-      },
-      {
-        "q": "Which compound is most reactive towards nucleophilic addition at the carbonyl carbon?",
-        "options": ["HCHO", "CH₃CHO", "CH₃COCH₃", "C₆H₅COC₆H₅"],
-        "answer": 0,
-        "explain": "Reactivity increases with smaller steric hindrance and less electron release onto the carbonyl carbon. Formaldehyde has two H atoms and is the most reactive; benzophenone, flanked by two bulky phenyl rings, is least reactive.",
-        "diff": "easy"
-      },
-      {
-        "q": "Fehling's solution is reduced by:",
-        "options": ["Benzaldehyde", "Acetaldehyde", "Acetone", "Acetic acid"],
-        "answer": 1,
-        "explain": "Fehling's solution (Cu²⁺ complex in alkaline tartrate) is reduced by aliphatic aldehydes like acetaldehyde to a red-brown Cu₂O precipitate. Aromatic aldehydes, ketones and carboxylic acids do not reduce it.",
-        "diff": "moderate"
-      }
-    ]
+    "answer": "Co(III), d⁶ low-spin, 0 unpaired electrons, octahedral (diamagnetic)"
+   },
+   {
+    "q": "Calculate the spin-only magnetic moment of [Fe(CN)₆]³⁻.",
+    "plan": "Oxidation state: Fe(III), d⁵. CN⁻ is strong field, so in an octahedral field the fifth electron pairs up in t₂g, leaving one unpaired electron.",
+    "steps": [
+     "Fe³⁺ is 3d⁵. Strong-field octahedral configuration: t₂g⁵ eg⁰.",
+     "Unpaired electrons n = 1.",
+     "μ = √(n(n + 2)) BM = √(1 × 3) = √3 ≈ 1.73 BM."
+    ],
+    "answer": "1 unpaired electron; μ ≈ 1.73 BM"
+   },
+   {
+    "q": "Write the IUPAC name and geometry of [Pt(NH₃)₂Cl₂].",
+    "plan": "Name ligands alphabetically (ammine before chlorido) with prefixes, then the metal with its oxidation state in Roman numerals. Pt(II) d⁸ with coordination number 4 is square planar.",
+    "steps": [
+     "Charge: NH₃ neutral, Cl⁻ −1 each → Pt oxidation state +2.",
+     "Name: diamminedichloridoplatinum(II).",
+     "Pt(II) is d⁸, coordination number 4 → square planar; the compound shows cis–trans isomerism."
+    ],
+    "answer": "Diamminedichloridoplatinum(II); square planar (cis and trans isomers)"
+   },
+   {
+    "q": "For [Ni(CO)₄], find the oxidation state of nickel and state whether it is paramagnetic or diamagnetic.",
+    "plan": "CO is a neutral ligand, so the oxidation state of Ni is zero. Ni(0) is 3d¹⁰4s²; CO is a strong-field ligand and the complex is tetrahedral.",
+    "steps": [
+     "Oxidation state of Ni = 0 (neutral ligands only).",
+     "Ni⁰ has 10 d-electrons; tetrahedral arrangement with strong-field CO gives a diamagnetic, fully paired configuration.",
+     "Geometry: tetrahedral, sp³ hybridisation, 0 unpaired electrons."
+    ],
+    "answer": "Ni(0); tetrahedral; diamagnetic (0 unpaired electrons)"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "The oxidation state of iron in K₄[Fe(CN)₆] is:",
+    "options": [
+     "+1",
+     "+2",
+     "+3",
+     "+4"
+    ],
+    "answer": 1,
+    "explain": "Four K⁺ give +4 and six CN⁻ give −6, so the complex ion is [Fe(CN)₆]⁴⁻. With six CN⁻ (−6), Fe must be +2.",
+    "diff": "easy"
+   },
+   {
+    "q": "The IUPAC name of [Co(NH₃)₄Cl₂]Cl is:",
+    "options": [
+     "Tetraamminedichloridocobalt(III) chloride",
+     "Dichloridotetraamminecobalt(II) chloride",
+     "Tetraamminedichloridocobalt(II) chloride",
+     "Dichloridotetraamminecobaltate(III) chloride"
+    ],
+    "answer": 0,
+    "explain": "Ligands are named alphabetically: ammine then chlorido, with prefixes tetra and di. The complex cation has charge +1 (one Cl⁻ outside), so Co is +3: tetraamminedichloridocobalt(III) chloride.",
+    "diff": "moderate"
+   },
+   {
+    "q": "Which pair of ligands is bidentate?",
+    "options": [
+     "NH₃ and Cl⁻",
+     "Ethane-1,2-diamine (en) and oxalate (ox²⁻)",
+     "H₂O and CO",
+     "CN⁻ and OH⁻"
+    ],
+    "answer": 1,
+    "explain": "A bidentate ligand donates electron pairs through two donor atoms. en binds through two N atoms and oxalate through two O atoms; each still counts as one ligand.",
+    "diff": "easy"
+   },
+   {
+    "q": "The geometry of [Ni(CO)₄] is:",
+    "options": [
+     "Square planar",
+     "Tetrahedral",
+     "Octahedral",
+     "Trigonal bipyramidal"
+    ],
+    "answer": 1,
+    "explain": "Ni(0) is d¹⁰ with four strong-field CO ligands, giving sp³ hybridisation and a tetrahedral, diamagnetic complex.",
+    "diff": "easy"
+   },
+   {
+    "q": "In an octahedral field, a strong-field ligand produces:",
+    "options": [
+     "High-spin complexes with more unpaired electrons",
+     "Low-spin complexes with electrons paired in t₂g",
+     "No crystal field splitting",
+     "Only tetrahedral geometry"
+    ],
+    "answer": 1,
+    "explain": "Strong-field ligands (CN⁻, CO, NO₂⁻) create a large Δ₀ that exceeds the pairing energy, so electrons pair in the lower t₂g orbitals before occupying eg, giving low-spin complexes.",
+    "diff": "moderate"
+   },
+   {
+    "q": "The number of unpaired electrons in [Fe(CN)₆]³⁻ is:",
+    "options": [
+     "5",
+     "3",
+     "1",
+     "0"
+    ],
+    "answer": 2,
+    "explain": "Fe³⁺ is d⁵. Cyanide is a strong-field ligand, so the configuration is t₂g⁵ eg⁰ with one unpaired electron (μ ≈ 1.73 BM).",
+    "diff": "moderate"
+   }
+  ]
+ },
+ "CHE02": {
+  "approach": {
+   "cue": "Carbonyl compounds and carboxylic acids: nucleophilic addition, oxidation tests (Tollens, Fehling, Benedict), iodoform, aldol vs Cannizzaro, acidity order, esterification.",
+   "first": "Identify the functional group and whether an α-hydrogen is present. For reactivity toward nucleophilic addition use steric + electronic order HCHO > RCHO > ketones. For acidity, compare the stability of the conjugate base (electron-withdrawing groups stabilise it).",
+   "trap": "Tollens' (ammoniacal AgNO₃) oxidises both aliphatic and aromatic aldehydes; Fehling's solution is reduced only by aliphatic aldehydes (aromatic aldehydes such as benzaldehyde give a negative Fehling test). Iodoform needs CH₃CO– or CH₃CH(OH)–. Cannizzaro needs no α-H (HCHO, benzaldehyde); aldol needs α-H."
   },
-  "CHE03": {
-    "approach": {
-      "cue": "Organic nomenclature, degree of unsaturation, isomer counting, stereochemistry (chirality, enantiomers, meso), stability of intermediates, inductive/resonance/hyperconjugation, purification and quantitative analysis.",
-      "first": "Compute degree of unsaturation first: DU = C + 1 − (H + X − N)/2. Then identify the functional group and rank stability using resonance > hyperconjugation > inductive effect. For chirality, look for a carbon with four different groups; n chiral centres with no symmetry give 2ⁿ stereoisomers.",
-      "trap": "More hyperconjugative α-H atoms stabilise carbocations and alkenes, so 3° > 2° > 1° carbocations. Kjeldahl's method fails for nitro and azo compounds and ring nitrogen (pyridine); use Dumas. Steam distillation works only for steam-volatile substances (o-nitrophenol is steam volatile due to intramolecular H-bonding; p-nitrophenol is not)."
-    },
-    "examples": [
-      {
-        "q": "Calculate the degree of unsaturation of benzene (C₆H₆).",
-        "plan": "Apply DU = C + 1 − H/2 for a hydrocarbon with no halogens or nitrogen.",
-        "steps": [
-          "DU = 6 + 1 − 6/2.",
-          "DU = 7 − 3 = 4.",
-          "Three double bonds plus one ring account for four degrees of unsaturation."
-        ],
-        "answer": "4 (three π bonds + one ring)"
-      },
-      {
-        "q": "How many stereoisomers are possible for 2-bromobutane? Are they optically active?",
-        "plan": "Locate the stereocentre. C2 is attached to H, Br, CH₃ and CH₂CH₃ — four different groups, so it is chiral.",
-        "steps": [
-          "One chiral centre (n = 1) with no internal plane of symmetry.",
-          "Number of stereoisomers = 2¹ = 2 (a pair of enantiomers).",
-          "The two enantiomers rotate plane-polarised light in opposite directions; an equimolar racemic mixture is optically inactive."
-        ],
-        "answer": "2 enantiomers (optically active individually; racemic mixture inactive)"
-      },
-      {
-        "q": "Arrange the carbocations (CH₃)₃C⁺, (CH₃)₂CH⁺, CH₃CH₂⁺ and CH₃⁺ in order of decreasing stability.",
-        "plan": "Carbocation stability increases with the number of alkyl groups that stabilise the positive carbon by hyperconjugation and +I effect.",
-        "steps": [
-          "tert-butyl cation: 3° with nine α-H atoms → most stable.",
-          "isopropyl: 2° (six α-H) > ethyl: 1° (three α-H) > methyl: no hyperconjugation.",
-          "Order: (CH₃)₃C⁺ > (CH₃)₂CH⁺ > CH₃CH₂⁺ > CH₃⁺."
-        ],
-        "answer": "3° > 2° > 1° > CH₃⁺"
-      },
-      {
-        "q": "A mixture of o-nitrophenol and p-nitrophenol is to be separated. Which one is steam volatile and why?",
-        "plan": "Check intramolecular vs intermolecular hydrogen bonding. Intramolecular H-bonding reduces association with neighbouring molecules and increases vapour pressure.",
-        "steps": [
-          "o-Nitrophenol forms an intramolecular H-bond between the OH and the nearby NO₂ group, so it is steam volatile.",
-          "p-Nitrophenol forms intermolecular H-bonds and is not steam volatile.",
-          "The mixture is separated by steam distillation; o-nitrophenol distils with steam and p-nitrophenol remains behind."
-        ],
-        "answer": "o-Nitrophenol is steam volatile (intramolecular H-bonding); separate by steam distillation"
-      }
+  "examples": [
+   {
+    "q": "Arrange HCHO, CH₃CHO and CH₃COCH₃ in decreasing order of reactivity towards nucleophilic addition.",
+    "plan": "Compare steric hindrance around the carbonyl carbon and the electron-releasing alkyl groups that reduce the positive charge on C=O.",
+    "steps": [
+     "HCHO has two H atoms: least steric hindrance and no electron-donating alkyl group, so most reactive.",
+     "CH₃CHO has one CH₃; acetone has two CH₃ groups that hinder attack and release electrons.",
+     "Order: HCHO > CH₃CHO > CH₃COCH₃."
     ],
-    "mcqs": [
-      {
-        "q": "Kjeldahl's method cannot be used to estimate nitrogen in:",
-        "options": ["Glycine", "Nitrobenzene", "Urea", "Aniline"],
-        "answer": 1,
-        "explain": "In nitrobenzene (and azo compounds and ring nitrogen such as pyridine), nitrogen is not converted to ammonium sulphate during digestion with concentrated H₂SO₄, so Kjeldahl fails. Such compounds are analysed by Dumas' method.",
-        "diff": "moderate"
-      },
-      {
-        "q": "Which carbocation is most stable?",
-        "options": ["CH₃⁺", "CH₃CH₂⁺", "(CH₃)₂CH⁺", "(CH₃)₃C⁺"],
-        "answer": 3,
-        "explain": "The tert-butyl cation is 3° and is stabilised by nine α-hydrogens through hyperconjugation plus the +I effect of three methyl groups, making it the most stable of these.",
-        "diff": "easy"
-      },
-      {
-        "q": "The number of structural (chain) isomers of C₄H₁₀ is:",
-        "options": ["1", "2", "3", "4"],
-        "answer": 1,
-        "explain": "C₄H₁₀ has two structural isomers: n-butane (straight chain) and isobutane (2-methylpropane, branched).",
-        "diff": "easy"
-      },
-      {
-        "q": "Steam distillation is best suited for isolating a compound that is:",
-        "options": ["Soluble in water with a high boiling point", "Steam volatile and immiscible with water", "A non-volatile solid with a very high melting point", "Always miscible with water in all proportions"],
-        "answer": 1,
-        "explain": "Steam distillation works for steam-volatile, water-immiscible organic substances (e.g. aniline, o-nitrophenol). The mixture boils at a temperature below 100 °C and the compound distils with water vapour.",
-        "diff": "moderate"
-      },
-      {
-        "q": "Hückel's rule states that a planar cyclic conjugated system is aromatic if it contains:",
-        "options": ["(4n + 2) π electrons", "4n π electrons", "(4n + 2) σ electrons", "n π electrons for any integer n"],
-        "answer": 0,
-        "explain": "Hückel's rule: a planar, cyclic, fully conjugated system is aromatic when it has (4n + 2) π electrons (n = 0, 1, 2, …). Benzene has 6 = 4(1) + 2 π electrons; 4n π systems are antiaromatic.",
-        "diff": "easy"
-      },
-      {
-        "q": "The presence of a chlorine atom on the aromatic ring affects benzoic acid by:",
-        "options": ["Decreasing its acidity through the +I effect", "Increasing its acidity through the −I effect", "Having no effect on acidity", "Making it a base"],
-        "answer": 1,
-        "explain": "Chlorine withdraws electron density through the −I effect, which stabilises the benzoate anion and makes chlorobenzoic acids stronger acids than benzoic acid. Electron-donating groups such as −CH₃ or −OCH₃ reduce acidity.",
-        "diff": "easy"
-      }
-    ]
+    "answer": "HCHO > CH₃CHO > CH₃COCH₃"
+   },
+   {
+    "q": "Acetone reacts with iodine in the presence of NaOH to give a yellow precipitate. Name the precipitate and write the overall reaction.",
+    "plan": "Acetone is a methyl ketone (CH₃CO–), so it gives the iodoform reaction. The yellow solid is iodoform, CHI₃.",
+    "steps": [
+     "CH₃COCH₃ + 3 I₂ + 4 NaOH → CHI₃↓ + CH₃COONa + 3 NaI + 3 H₂O.",
+     "The yellow precipitate is triiodomethane (iodoform); sodium acetate stays in solution."
+    ],
+    "answer": "Yellow precipitate of CHI₃ (iodoform); sodium acetate remains in solution"
+   },
+   {
+    "q": "Which is more acidic, acetic acid or chloroacetic acid? Give the reason.",
+    "plan": "Acidity depends on conjugate-base stability. Cl is electron-withdrawing by the −I effect, which disperses the negative charge on the carboxylate.",
+    "steps": [
+     "Chloroacetate anion is stabilised by the −I effect of chlorine; acetate has the electron-releasing +I effect of CH₃.",
+     "pKa: chloroacetic acid ≈ 2.86, acetic acid ≈ 4.76."
+    ],
+    "answer": "Chloroacetic acid is more acidic (stronger −I stabilisation of the conjugate base)"
+   },
+   {
+    "q": "Benzaldehyde is treated with concentrated NaOH. Name the reaction and the products formed.",
+    "plan": "Benzaldehyde has no α-hydrogen, so it cannot undergo aldol condensation. With concentrated NaOH it disproportionates (Cannizzaro reaction).",
+    "steps": [
+     "2 C₆H₅CHO + NaOH(conc.) → C₆H₅CH₂OH + C₆H₅COONa.",
+     "One molecule is reduced to benzyl alcohol and another is oxidised to sodium benzoate (disproportionation)."
+    ],
+    "answer": "Cannizzaro reaction; benzyl alcohol + sodium benzoate"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Which of the following gives a positive Tollens' test but a negative Fehling's test?",
+    "options": [
+     "Acetaldehyde",
+     "Benzaldehyde",
+     "Acetone",
+     "Formaldehyde"
+    ],
+    "answer": 1,
+    "explain": "Tollens' reagent oxidises both aliphatic and aromatic aldehydes, so benzaldehyde gives a silver mirror. Fehling's solution is not reduced by aromatic aldehydes, so benzaldehyde gives no red precipitate. Acetaldehyde and formaldehyde reduce both; acetone reduces neither.",
+    "diff": "hard"
+   },
+   {
+    "q": "Which compound does NOT give the iodoform test?",
+    "options": [
+     "Acetone",
+     "Ethanol",
+     "Acetophenone",
+     "Benzaldehyde"
+    ],
+    "answer": 3,
+    "explain": "Iodoform needs a CH₃CO– group or a CH₃CH(OH)– group. Acetone, acetophenone and ethanol (oxidised to acetaldehyde) give positive tests; benzaldehyde has neither and gives a negative test.",
+    "diff": "moderate"
+   },
+   {
+    "q": "The correct order of acidity is:",
+    "options": [
+     "HCOOH > CH₃COOH > CH₃CH₂COOH",
+     "CH₃COOH > HCOOH > CH₃CH₂COOH",
+     "CH₃CH₂COOH > CH₃COOH > HCOOH",
+     "HCOOH > CH₃CH₂COOH > CH₃COOH"
+    ],
+    "answer": 0,
+    "explain": "HCOOH has no electron-releasing alkyl group, so its conjugate base is most stable. Each additional alkyl group (+I effect, steric hindrance) destabilises the carboxylate, so formic > acetic > propanoic acid.",
+    "diff": "easy"
+   },
+   {
+    "q": "Which of the following undergoes the Cannizzaro reaction?",
+    "options": [
+     "Acetaldehyde",
+     "Benzaldehyde",
+     "Propanone",
+     "2-Methylpropanal"
+    ],
+    "answer": 1,
+    "explain": "Cannizzaro requires an aldehyde with NO α-hydrogen. Acetaldehyde and 2-methylpropanal have α-H (aldol instead); propanone is a ketone. Benzaldehyde has no α-H and undergoes Cannizzaro with concentrated alkali.",
+    "diff": "moderate"
+   },
+   {
+    "q": "Which compound is most reactive towards nucleophilic addition at the carbonyl carbon?",
+    "options": [
+     "HCHO",
+     "CH₃CHO",
+     "CH₃COCH₃",
+     "C₆H₅COC₆H₅"
+    ],
+    "answer": 0,
+    "explain": "Reactivity increases with smaller steric hindrance and less electron release onto the carbonyl carbon. Formaldehyde has two H atoms and is the most reactive; benzophenone, flanked by two bulky phenyl rings, is least reactive.",
+    "diff": "easy"
+   },
+   {
+    "q": "Fehling's solution is reduced by:",
+    "options": [
+     "Benzaldehyde",
+     "Acetaldehyde",
+     "Acetone",
+     "Acetic acid"
+    ],
+    "answer": 1,
+    "explain": "Fehling's solution (Cu²⁺ complex in alkaline tartrate) is reduced by aliphatic aldehydes like acetaldehyde to a red-brown Cu₂O precipitate. Aromatic aldehydes, ketones and carboxylic acids do not reduce it.",
+    "diff": "moderate"
+   }
+  ]
+ },
+ "CHE03": {
+  "approach": {
+   "cue": "Organic nomenclature, degree of unsaturation, isomer counting, stereochemistry (chirality, enantiomers, meso), stability of intermediates, inductive/resonance/hyperconjugation, purification and quantitative analysis.",
+   "first": "Compute degree of unsaturation first: DU = C + 1 − (H + X − N)/2. Then identify the functional group and rank stability using resonance > hyperconjugation > inductive effect. For chirality, look for a carbon with four different groups; n chiral centres with no symmetry give 2ⁿ stereoisomers.",
+   "trap": "More hyperconjugative α-H atoms stabilise carbocations and alkenes, so 3° > 2° > 1° carbocations. Kjeldahl's method fails for nitro and azo compounds and ring nitrogen (pyridine); use Dumas. Steam distillation works only for steam-volatile substances (o-nitrophenol is steam volatile due to intramolecular H-bonding; p-nitrophenol is not)."
   },
-  "CHE04": {
-    "approach": {
-      "cue": "VSEPR shape, hybridisation, lone pairs, bond angle, molecular orbital theory (bond order, magnetic behaviour), dipole moment, resonance, hydrogen bonding.",
-      "first": "Count valence electrons and lone pairs on the central atom first. VSEPR repulsion order: lone pair–lone pair > lone pair–bond pair > bond pair–bond pair. For O₂, N₂, B₂, NO, fill the molecular orbitals and use bond order = (N_bonding − N_antibonding)/2.",
-      "trap": "Electron geometry and molecular shape differ when lone pairs are present: NH₃ is trigonal pyramidal (not planar) and H₂O is bent. A molecule with polar bonds can still have zero net dipole if it is symmetric (CO₂, CCl₄, BF₃). Higher bond order means shorter, stronger bond."
-    },
-    "examples": [
-      {
-        "q": "Find the hybridisation and shape of H₂O and explain its bond angle of 104.5°.",
-        "plan": "O has 6 valence electrons; two form bonds with H and four remain as two lone pairs. Two bond pairs + two lone pairs = four electron domains → sp³.",
-        "steps": [
-          "Electron geometry: tetrahedral (sp³, four domains).",
-          "Two lone pairs repel more strongly than bond pairs, compressing the H–O–H angle from 109.5° to about 104.5°.",
-          "Molecular shape: bent (V-shaped)."
-        ],
-        "answer": "sp³ hybridised; bent shape; bond angle ≈ 104.5° due to two lone pairs"
-      },
-      {
-        "q": "For O₂, calculate the bond order from molecular orbital theory and state whether it is paramagnetic.",
-        "plan": "O₂ has 16 electrons. Fill MOs: σ2s² σ*2s² σ2pz² (π2px² π2py²) (π*2px¹ π*2py¹).",
-        "steps": [
-          "Bonding electrons Nb = 2 + 2 + 2 + 2? Count: σ2s² (2), σ2pz² (2), π2px² π2py² (4) = 8.",
-          "Antibonding electrons Na = σ*2s² (2) + π*2px¹ + π*2py¹ (2) = 4.",
-          "Bond order = (8 − 4)/2 = 2. Two unpaired electrons in degenerate π* orbitals make O₂ paramagnetic."
-        ],
-        "answer": "Bond order 2; paramagnetic (two unpaired electrons)"
-      },
-      {
-        "q": "BF₃ has three polar B–F bonds but a zero dipole moment, while NH₃ has a large dipole moment. Explain.",
-        "plan": "Dipole moment is a vector sum. Check the shape: BF₃ is trigonal planar, NH₃ is trigonal pyramidal.",
-        "steps": [
-          "In BF₃, the three B–F bond dipoles lie in one plane at 120° and cancel vectorially; net μ = 0.",
-          "In NH₃ the N lone pair sits above the plane of three N–H bonds, so the bond dipoles add with a component along the C₃ axis; net μ ≈ 1.47 D."
-        ],
-        "answer": "BF₃ is planar and symmetric (dipoles cancel); NH₃ is pyramidal with a lone pair (dipoles add)"
-      },
-      {
-        "q": "Arrange H₂O, NH₃ and CH₄ in increasing order of bond angle.",
-        "plan": "All three are sp³ with four electron domains, but lone pairs differ: CH₄ 0, NH₃ 1, H₂O 2.",
-        "steps": [
-          "CH₄: tetrahedral, 109.5° (no lone pairs).",
-          "NH₃: 107° (one lone pair).",
-          "H₂O: 104.5° (two lone pairs).",
-          "Increasing bond angle: H₂O < NH₃ < CH₄."
-        ],
-        "answer": "H₂O (104.5°) < NH₃ (107°) < CH₄ (109.5°)"
-      }
+  "examples": [
+   {
+    "q": "Calculate the degree of unsaturation of benzene (C₆H₆).",
+    "plan": "Apply DU = C + 1 − H/2 for a hydrocarbon with no halogens or nitrogen.",
+    "steps": [
+     "DU = 6 + 1 − 6/2.",
+     "DU = 7 − 3 = 4.",
+     "Three double bonds plus one ring account for four degrees of unsaturation."
     ],
-    "mcqs": [
-      {
-        "q": "The shape of XeF₄ is:",
-        "options": ["Tetrahedral", "Square planar", "See-saw", "Trigonal bipyramidal"],
-        "answer": 1,
-        "explain": "Xe has 8 valence electrons; four are used in Xe–F bonds and two lone pairs remain, giving sp³d² hybridisation. The two lone pairs occupy axial positions (trans to each other), so the four F atoms form a square planar shape.",
-        "diff": "moderate"
-      },
-      {
-        "q": "The bond order of N₂ is:",
-        "options": ["1", "2", "2.5", "3"],
-        "answer": 3,
-        "explain": "N₂ (14 electrons) has the configuration σ2s² σ*2s² π2px² π2py² σ2pz². Bonding electrons = 10, antibonding = 4, so bond order = (10 − 4)/2 = 3.",
-        "diff": "easy"
-      },
-      {
-        "q": "Which molecule has polar bonds but zero dipole moment?",
-        "options": ["CHCl₃", "NH₃", "H₂O", "CCl₄"],
-        "answer": 3,
-        "explain": "CCl₄ is tetrahedral with four identical polar C–Cl bonds arranged symmetrically, so their dipoles cancel. CHCl₃, NH₃ and H₂O have unsymmetrical shapes, so their bond dipoles do not cancel.",
-        "diff": "easy"
-      },
-      {
-        "q": "The molecular shape of NH₃ is:",
-        "options": ["Trigonal planar", "Tetrahedral", "Trigonal pyramidal", "T-shaped"],
-        "answer": 2,
-        "explain": "N has three bond pairs and one lone pair (sp³). The electron geometry is tetrahedral, but the molecular shape is trigonal pyramidal with a bond angle of about 107°.",
-        "diff": "easy"
-      },
-      {
-        "q": "Which hydride forms the strongest hydrogen bonds?",
-        "options": ["HF", "HCl", "HBr", "HI"],
-        "answer": 0,
-        "explain": "F is the most electronegative element, so the H–F bond is most polar and F is small enough to form strong H⋯F hydrogen bonds. Hydrogen bonding strength decreases sharply from HF to HI.",
-        "diff": "easy"
-      },
-      {
-        "q": "The bond order of NO⁺ is:",
-        "options": ["3", "2.5", "2", "1.5"],
-        "answer": 0,
-        "explain": "NO has 15 electrons and bond order 2.5 (one electron in a π* orbital). Removing that electron to give NO⁺ leaves 14 electrons, isoelectronic with N₂ and CO, with bond order 3.",
-        "diff": "moderate"
-      }
-    ]
+    "answer": "4 (three π bonds + one ring)"
+   },
+   {
+    "q": "How many stereoisomers are possible for 2-bromobutane? Are they optically active?",
+    "plan": "Locate the stereocentre. C2 is attached to H, Br, CH₃ and CH₂CH₃ — four different groups, so it is chiral.",
+    "steps": [
+     "One chiral centre (n = 1) with no internal plane of symmetry.",
+     "Number of stereoisomers = 2¹ = 2 (a pair of enantiomers).",
+     "The two enantiomers rotate plane-polarised light in opposite directions; an equimolar racemic mixture is optically inactive."
+    ],
+    "answer": "2 enantiomers (optically active individually; racemic mixture inactive)"
+   },
+   {
+    "q": "Arrange the carbocations (CH₃)₃C⁺, (CH₃)₂CH⁺, CH₃CH₂⁺ and CH₃⁺ in order of decreasing stability.",
+    "plan": "Carbocation stability increases with the number of alkyl groups that stabilise the positive carbon by hyperconjugation and +I effect.",
+    "steps": [
+     "tert-butyl cation: 3° with nine α-H atoms → most stable.",
+     "isopropyl: 2° (six α-H) > ethyl: 1° (three α-H) > methyl: no hyperconjugation.",
+     "Order: (CH₃)₃C⁺ > (CH₃)₂CH⁺ > CH₃CH₂⁺ > CH₃⁺."
+    ],
+    "answer": "3° > 2° > 1° > CH₃⁺"
+   },
+   {
+    "q": "A mixture of o-nitrophenol and p-nitrophenol is to be separated. Which one is steam volatile and why?",
+    "plan": "Check intramolecular vs intermolecular hydrogen bonding. Intramolecular H-bonding reduces association with neighbouring molecules and increases vapour pressure.",
+    "steps": [
+     "o-Nitrophenol forms an intramolecular H-bond between the OH and the nearby NO₂ group, so it is steam volatile.",
+     "p-Nitrophenol forms intermolecular H-bonds and is not steam volatile.",
+     "The mixture is separated by steam distillation; o-nitrophenol distils with steam and p-nitrophenol remains behind."
+    ],
+    "answer": "o-Nitrophenol is steam volatile (intramolecular H-bonding); separate by steam distillation"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Kjeldahl's method cannot be used to estimate nitrogen in:",
+    "options": [
+     "Glycine",
+     "Nitrobenzene",
+     "Urea",
+     "Aniline"
+    ],
+    "answer": 1,
+    "explain": "In nitrobenzene (and azo compounds and ring nitrogen such as pyridine), nitrogen is not converted to ammonium sulphate during digestion with concentrated H₂SO₄, so Kjeldahl fails. Such compounds are analysed by Dumas' method.",
+    "diff": "moderate"
+   },
+   {
+    "q": "Which carbocation is most stable?",
+    "options": [
+     "CH₃⁺",
+     "CH₃CH₂⁺",
+     "(CH₃)₂CH⁺",
+     "(CH₃)₃C⁺"
+    ],
+    "answer": 3,
+    "explain": "The tert-butyl cation is 3° and is stabilised by nine α-hydrogens through hyperconjugation plus the +I effect of three methyl groups, making it the most stable of these.",
+    "diff": "easy"
+   },
+   {
+    "q": "The number of structural (chain) isomers of C₄H₁₀ is:",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "answer": 1,
+    "explain": "C₄H₁₀ has two structural isomers: n-butane (straight chain) and isobutane (2-methylpropane, branched).",
+    "diff": "easy"
+   },
+   {
+    "q": "Steam distillation is best suited for isolating a compound that is:",
+    "options": [
+     "Soluble in water with a high boiling point",
+     "Steam volatile and immiscible with water",
+     "A non-volatile solid with a very high melting point",
+     "Always miscible with water in all proportions"
+    ],
+    "answer": 1,
+    "explain": "Steam distillation works for steam-volatile, water-immiscible organic substances (e.g. aniline, o-nitrophenol). The mixture boils at a temperature below 100 °C and the compound distils with water vapour.",
+    "diff": "moderate"
+   },
+   {
+    "q": "Hückel's rule states that a planar cyclic conjugated system is aromatic if it contains:",
+    "options": [
+     "(4n + 2) π electrons",
+     "4n π electrons",
+     "(4n + 2) σ electrons",
+     "n π electrons for any integer n"
+    ],
+    "answer": 0,
+    "explain": "Hückel's rule: a planar, cyclic, fully conjugated system is aromatic when it has (4n + 2) π electrons (n = 0, 1, 2, …). Benzene has 6 = 4(1) + 2 π electrons; 4n π systems are antiaromatic.",
+    "diff": "easy"
+   },
+   {
+    "q": "The presence of a chlorine atom on the aromatic ring affects benzoic acid by:",
+    "options": [
+     "Decreasing its acidity through the +I effect",
+     "Increasing its acidity through the −I effect",
+     "Having no effect on acidity",
+     "Making it a base"
+    ],
+    "answer": 1,
+    "explain": "Chlorine withdraws electron density through the −I effect, which stabilises the benzoate anion and makes chlorobenzoic acids stronger acids than benzoic acid. Electron-donating groups such as −CH₃ or −OCH₃ reduce acidity.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "CHE04": {
+  "approach": {
+   "cue": "VSEPR shape, hybridisation, lone pairs, bond angle, molecular orbital theory (bond order, magnetic behaviour), dipole moment, resonance, hydrogen bonding.",
+   "first": "Count valence electrons and lone pairs on the central atom first. VSEPR repulsion order: lone pair–lone pair > lone pair–bond pair > bond pair–bond pair. For O₂, N₂, B₂, NO, fill the molecular orbitals and use bond order = (N_bonding − N_antibonding)/2.",
+   "trap": "Electron geometry and molecular shape differ when lone pairs are present: NH₃ is trigonal pyramidal (not planar) and H₂O is bent. A molecule with polar bonds can still have zero net dipole if it is symmetric (CO₂, CCl₄, BF₃). Higher bond order means shorter, stronger bond."
   },
-  "CHE05": {
-    "approach": {
-      "cue": "d- and f-block: electronic configurations, oxidation states, colour and magnetism, lanthanoid contraction, redox of KMnO₄/K₂Cr₂O₇, alloys and interstitial compounds.",
-      "first": "Write the configuration using the two anomalies Cr (3d⁵4s¹) and Cu (3d¹⁰4s¹), then find the oxidation state from the formula. For redox titrations count electrons transferred: MnO₄⁻ in acid takes 5e⁻ to Mn²⁺ (equivalent weight M/5); Cr₂O₇²⁻ takes 6e⁻ (equivalent weight M/6).",
-      "trap": "Ions with d⁰ or d¹⁰ configurations (Sc³⁺, Zn²⁺) are colourless and diamagnetic. Lanthanoids are mostly +3, with Ce⁴⁺, Eu²⁺ and Yb²⁺ as exceptions; Ce⁴⁺ is a strong oxidising agent. Lanthanoid contraction is due to poor shielding by 4f electrons."
-    },
-    "examples": [
-      {
-        "q": "Write the electronic configuration of chromium (Z = 24) and explain the anomaly.",
-        "plan": "Expected filling is [Ar]3d⁴4s², but the half-filled 3d⁵ set has extra exchange stability.",
-        "steps": [
-          "Expected: [Ar]3d⁴4s².",
-          "Actual: [Ar]3d⁵4s¹ — one 4s electron shifts to 3d to give a half-filled d-subshell.",
-          "Half-filled and fully filled subshells are more stable due to exchange energy and symmetry."
-        ],
-        "answer": "[Ar]3d⁵4s¹ (half-filled stability)"
-      },
-      {
-        "q": "Find the oxidation state of chromium in K₂Cr₂O₇ and the number of electrons gained by one formula unit when it is reduced to Cr³⁺ in acidic medium.",
-        "plan": "K is +1 and O is −2. Then compare Cr(VI) with Cr(III) to find electrons gained per Cr and per formula unit (2 Cr).",
-        "steps": [
-          "2(+1) + 2x + 7(−2) = 0 ⇒ 2x = 12 ⇒ x = +6.",
-          "Each Cr goes from +6 to +3, gaining 3 electrons; two Cr atoms gain 6 electrons per Cr₂O₇²⁻.",
-          "Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O."
-        ],
-        "answer": "Cr = +6; 6 electrons gained per Cr₂O₇²⁻ (n-factor 6)"
-      },
-      {
-        "q": "25.0 mL of 0.10 M Fe²⁺ solution is titrated with 0.10 M KMnO₄ in acidic medium. What volume of KMnO₄ is needed to reach the end point?",
-        "plan": "MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O, so 1 mol MnO₄⁻ oxidises 5 mol Fe²⁺. Find moles of Fe²⁺, divide by 5 to get MnO₄⁻, then use its molarity.",
-        "steps": [
-          "Moles Fe²⁺ = 0.0250 L × 0.10 mol/L = 2.5×10⁻³ mol.",
-          "Moles MnO₄⁻ = 2.5×10⁻³ / 5 = 5.0×10⁻⁴ mol.",
-          "Volume = n/M = 5.0×10⁻⁴ / 0.10 = 5.0×10⁻³ L = 5.0 mL."
-        ],
-        "answer": "5.0 mL of 0.10 M KMnO₄"
-      },
-      {
-        "q": "Why is Ce⁴⁺ a good oxidising agent while Ce³⁺ is not?",
-        "plan": "Relate stability to electronic configuration. Ce³⁺ is 4f¹; Ce⁴⁺ is 4f⁰ (noble-gas-like Xe core), but Ce⁴⁺ is still readily reduced back to the stable +3 state.",
-        "steps": [
-          "Ce⁴⁺ has a strong tendency to gain one electron and reach the stable +3 state (4f¹).",
-          "Its high positive charge (4+) and noble-gas core make Ce⁴⁺ strongly electron-withdrawing.",
-          "Hence Ce⁴⁺ is a strong oxidant in acidic solution (used in analytical chemistry), whereas Ce³⁺ has no such tendency and is not an oxidant."
-        ],
-        "answer": "Ce⁴⁺ readily accepts an electron to form the stable Ce³⁺ state, so it is a strong oxidant"
-      }
+  "examples": [
+   {
+    "q": "Find the hybridisation and shape of H₂O and explain its bond angle of 104.5°.",
+    "plan": "O has 6 valence electrons; two form bonds with H and four remain as two lone pairs. Two bond pairs + two lone pairs = four electron domains → sp³.",
+    "steps": [
+     "Electron geometry: tetrahedral (sp³, four domains).",
+     "Two lone pairs repel more strongly than bond pairs, compressing the H–O–H angle from 109.5° to about 104.5°.",
+     "Molecular shape: bent (V-shaped)."
     ],
-    "mcqs": [
-      {
-        "q": "Which ion is colourless in aqueous solution?",
-        "options": ["Ti³⁺", "Sc³⁺", "Cu²⁺", "V³⁺"],
-        "answer": 1,
-        "explain": "Colour in transition-metal ions comes from d–d transitions of partly filled d orbitals. Sc³⁺ is 3d⁰ (empty d), so no d–d transition is possible and it is colourless and diamagnetic. Ti³⁺ (d¹), V³⁺ (d²) and Cu²⁺ (d⁹) are coloured.",
-        "diff": "easy"
-      },
-      {
-        "q": "The highest oxidation state shown by manganese is:",
-        "options": ["+2", "+4", "+6", "+7"],
-        "answer": 3,
-        "explain": "Mn has configuration 3d⁵4s²; using all seven valence electrons gives +7, as in KMnO₄ (and Mn₂O₇). +7 is the maximum for 3d transition metals up to Mn.",
-        "diff": "easy"
-      },
-      {
-        "q": "Lanthanoid contraction is mainly due to:",
-        "options": ["Poor shielding of 4f electrons", "Strong shielding of 4f electrons", "Increase in nuclear charge only without any shielding effect", "Filling of 5d orbitals before 4f"],
-        "answer": 0,
-        "explain": "As 4f electrons are added, they shield the outer 4d/5s/5p electrons poorly. The increasing nuclear charge pulls the outer shells closer, so atomic size decreases gradually across the lanthanoids — the lanthanoid contraction.",
-        "diff": "moderate"
-      },
-      {
-        "q": "Which of the following is a strong oxidising agent in aqueous acidic solution?",
-        "options": ["Ce³⁺", "La³⁺", "Ce⁴⁺", "Eu²⁺"],
-        "answer": 2,
-        "explain": "Ce⁴⁺ has a strong tendency to accept one electron and become the stable Ce³⁺, so it is a powerful oxidising agent. Ce³⁺ and La³⁺ are stable and not oxidants.",
-        "diff": "easy"
-      },
-      {
-        "q": "The colour of potassium dichromate crystals is:",
-        "options": ["Green", "Orange", "Colourless", "Deep purple"],
-        "answer": 1,
-        "explain": "K₂Cr₂O₇ crystals are orange; Cr₂O₇²⁻ is orange in acidic solution and CrO₄²⁻ (chromate) is yellow in basic solution. KMnO₄ is deep purple.",
-        "diff": "easy"
-      },
-      {
-        "q": "The number of unpaired electrons in Fe³⁺ (d⁵) is:",
-        "options": ["1", "3", "5", "0"],
-        "answer": 2,
-        "explain": "Fe³⁺ is 3d⁵. In a weak-field/aqueous environment the five electrons occupy each d orbital singly by Hund's rule, giving five unpaired electrons and μ ≈ 5.92 BM.",
-        "diff": "easy"
-      }
-    ]
+    "answer": "sp³ hybridised; bent shape; bond angle ≈ 104.5° due to two lone pairs"
+   },
+   {
+    "q": "For O₂, calculate the bond order from molecular orbital theory and state whether it is paramagnetic.",
+    "plan": "O₂ has 16 electrons. Fill MOs: σ2s² σ*2s² σ2pz² (π2px² π2py²) (π*2px¹ π*2py¹).",
+    "steps": [
+     "Bonding electrons Nb = 2 + 2 + 2 + 2? Count: σ2s² (2), σ2pz² (2), π2px² π2py² (4) = 8.",
+     "Antibonding electrons Na = σ*2s² (2) + π*2px¹ + π*2py¹ (2) = 4.",
+     "Bond order = (8 − 4)/2 = 2. Two unpaired electrons in degenerate π* orbitals make O₂ paramagnetic."
+    ],
+    "answer": "Bond order 2; paramagnetic (two unpaired electrons)"
+   },
+   {
+    "q": "BF₃ has three polar B–F bonds but a zero dipole moment, while NH₃ has a large dipole moment. Explain.",
+    "plan": "Dipole moment is a vector sum. Check the shape: BF₃ is trigonal planar, NH₃ is trigonal pyramidal.",
+    "steps": [
+     "In BF₃, the three B–F bond dipoles lie in one plane at 120° and cancel vectorially; net μ = 0.",
+     "In NH₃ the N lone pair sits above the plane of three N–H bonds, so the bond dipoles add with a component along the C₃ axis; net μ ≈ 1.47 D."
+    ],
+    "answer": "BF₃ is planar and symmetric (dipoles cancel); NH₃ is pyramidal with a lone pair (dipoles add)"
+   },
+   {
+    "q": "Arrange H₂O, NH₃ and CH₄ in increasing order of bond angle.",
+    "plan": "All three are sp³ with four electron domains, but lone pairs differ: CH₄ 0, NH₃ 1, H₂O 2.",
+    "steps": [
+     "CH₄: tetrahedral, 109.5° (no lone pairs).",
+     "NH₃: 107° (one lone pair).",
+     "H₂O: 104.5° (two lone pairs).",
+     "Increasing bond angle: H₂O < NH₃ < CH₄."
+    ],
+    "answer": "H₂O (104.5°) < NH₃ (107°) < CH₄ (109.5°)"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "The shape of XeF₄ is:",
+    "options": [
+     "Tetrahedral",
+     "Square planar",
+     "See-saw",
+     "Trigonal bipyramidal"
+    ],
+    "answer": 1,
+    "explain": "Xe has 8 valence electrons; four are used in Xe–F bonds and two lone pairs remain, giving sp³d² hybridisation. The two lone pairs occupy axial positions (trans to each other), so the four F atoms form a square planar shape.",
+    "diff": "moderate"
+   },
+   {
+    "q": "The bond order of N₂ is:",
+    "options": [
+     "1",
+     "2",
+     "2.5",
+     "3"
+    ],
+    "answer": 3,
+    "explain": "N₂ (14 electrons) has the configuration σ2s² σ*2s² π2px² π2py² σ2pz². Bonding electrons = 10, antibonding = 4, so bond order = (10 − 4)/2 = 3.",
+    "diff": "easy"
+   },
+   {
+    "q": "Which molecule has polar bonds but zero dipole moment?",
+    "options": [
+     "CHCl₃",
+     "NH₃",
+     "H₂O",
+     "CCl₄"
+    ],
+    "answer": 3,
+    "explain": "CCl₄ is tetrahedral with four identical polar C–Cl bonds arranged symmetrically, so their dipoles cancel. CHCl₃, NH₃ and H₂O have unsymmetrical shapes, so their bond dipoles do not cancel.",
+    "diff": "easy"
+   },
+   {
+    "q": "The molecular shape of NH₃ is:",
+    "options": [
+     "Trigonal planar",
+     "Tetrahedral",
+     "Trigonal pyramidal",
+     "T-shaped"
+    ],
+    "answer": 2,
+    "explain": "N has three bond pairs and one lone pair (sp³). The electron geometry is tetrahedral, but the molecular shape is trigonal pyramidal with a bond angle of about 107°.",
+    "diff": "easy"
+   },
+   {
+    "q": "Which hydride forms the strongest hydrogen bonds?",
+    "options": [
+     "HF",
+     "HCl",
+     "HBr",
+     "HI"
+    ],
+    "answer": 0,
+    "explain": "F is the most electronegative element, so the H–F bond is most polar and F is small enough to form strong H⋯F hydrogen bonds. Hydrogen bonding strength decreases sharply from HF to HI.",
+    "diff": "easy"
+   },
+   {
+    "q": "The bond order of NO⁺ is:",
+    "options": [
+     "3",
+     "2.5",
+     "2",
+     "1.5"
+    ],
+    "answer": 0,
+    "explain": "NO has 15 electrons and bond order 2.5 (one electron in a π* orbital). Removing that electron to give NO⁺ leaves 14 electrons, isoelectronic with N₂ and CO, with bond order 3.",
+    "diff": "moderate"
+   }
+  ]
+ },
+ "CHE05": {
+  "approach": {
+   "cue": "d- and f-block: electronic configurations, oxidation states, colour and magnetism, lanthanoid contraction, redox of KMnO₄/K₂Cr₂O₇, alloys and interstitial compounds.",
+   "first": "Write the configuration using the two anomalies Cr (3d⁵4s¹) and Cu (3d¹⁰4s¹), then find the oxidation state from the formula. For redox titrations count electrons transferred: MnO₄⁻ in acid takes 5e⁻ to Mn²⁺ (equivalent weight M/5); Cr₂O₇²⁻ takes 6e⁻ (equivalent weight M/6).",
+   "trap": "Ions with d⁰ or d¹⁰ configurations (Sc³⁺, Zn²⁺) are colourless and diamagnetic. Lanthanoids are mostly +3, with Ce⁴⁺, Eu²⁺ and Yb²⁺ as exceptions; Ce⁴⁺ is a strong oxidising agent. Lanthanoid contraction is due to poor shielding by 4f electrons."
   },
-  "CHE06": {
-    "approach": {
-      "cue": "Thermodynamics: ΔH vs ΔU, Hess's law, enthalpy of formation/combustion, entropy, Gibbs energy and spontaneity, work in expansion, Cp − Cv, equilibrium constants.",
-      "first": "Balance the reaction and calculate Δn_g = (moles of gaseous products) − (moles of gaseous reactants). Use ΔH = ΔU + Δn_g RT, ΔG = ΔH − TΔS, ΔG° = −RT ln K, w = −P_ext ΔV for irreversible work and w = −nRT ln(V₂/V₁) for reversible isothermal work.",
-      "trap": "Spontaneity requires ΔG < 0, not ΔH < 0 alone; an endothermic reaction with ΔS > 0 becomes spontaneous above T = ΔH/ΔS. In chemistry sign convention, expansion work is negative (system loses energy). At equilibrium ΔG = 0 and ΔS_universe = 0."
-    },
-    "examples": [
-      {
-        "q": "For N₂(g) + 3H₂(g) → 2NH₃(g), ΔH = −92.4 kJ mol⁻¹ at 298 K. Find ΔU (R = 8.314 J mol⁻¹ K⁻¹).",
-        "plan": "Δn_g = 2 − (1 + 3) = −2. Use ΔH = ΔU + Δn_g RT ⇒ ΔU = ΔH − Δn_g RT.",
-        "steps": [
-          "Δn_g RT = (−2) × 8.314 × 298 J = −4955 J = −4.96 kJ.",
-          "ΔU = −92.4 kJ − (−4.96 kJ) = −92.4 + 4.96 = −87.4 kJ mol⁻¹."
-        ],
-        "answer": "≈ −87.4 kJ mol⁻¹"
-      },
-      {
-        "q": "A reaction has ΔH = +30 kJ mol⁻¹ and ΔS = +100 J mol⁻¹ K⁻¹. Find the temperature at which the reaction becomes spontaneous.",
-        "plan": "At equilibrium ΔG = 0 ⇒ T = ΔH/ΔS. For T above this value, ΔG = ΔH − TΔS becomes negative since ΔS is positive.",
-        "steps": [
-          "T = ΔH/ΔS = (30,000 J mol⁻¹) / (100 J mol⁻¹ K⁻¹).",
-          "T = 300 K.",
-          "For T > 300 K, TΔS > ΔH, so ΔG < 0 and the reaction is spontaneous."
-        ],
-        "answer": "Spontaneous above 300 K (equilibrium at 300 K)"
-      },
-      {
-        "q": "Two moles of an ideal gas expand reversibly and isothermally at 300 K from 10 L to 20 L. Calculate the work done. (R = 8.314 J mol⁻¹ K⁻¹, ln 2 = 0.693)",
-        "plan": "For reversible isothermal expansion w = −nRT ln(V₂/V₁).",
-        "steps": [
-          "w = −nRT ln(V₂/V₁).",
-          "w = −2 × 8.314 × 300 × ln 2.",
-          "w = −2 × 8.314 × 300 × 0.693 ≈ −3457 J ≈ −3.46 kJ."
-        ],
-        "answer": "≈ −3.46 kJ (work done by the gas on the surroundings)"
-      },
-      {
-        "q": "The enthalpy of fusion of ice is 6.01 kJ mol⁻¹ at 273 K. Find the entropy of fusion.",
-        "plan": "At the melting point the process is in equilibrium, so ΔS_fus = ΔH_fus/T. Convert kJ to J.",
-        "steps": [
-          "ΔS_fus = 6010 J mol⁻¹ / 273 K.",
-          "ΔS_fus ≈ 22.0 J mol⁻¹ K⁻¹."
-        ],
-        "answer": "≈ 22.0 J mol⁻¹ K⁻¹"
-      }
+  "examples": [
+   {
+    "q": "Write the electronic configuration of chromium (Z = 24) and explain the anomaly.",
+    "plan": "Expected filling is [Ar]3d⁴4s², but the half-filled 3d⁵ set has extra exchange stability.",
+    "steps": [
+     "Expected: [Ar]3d⁴4s².",
+     "Actual: [Ar]3d⁵4s¹ — one 4s electron shifts to 3d to give a half-filled d-subshell.",
+     "Half-filled and fully filled subshells are more stable due to exchange energy and symmetry."
     ],
-    "mcqs": [
-      {
-        "q": "For the isothermal reversible expansion of an ideal gas, which is true?",
-        "options": ["ΔU = 0 and q = −w", "ΔU > 0 and q = 0", "ΔH > 0 and w = 0", "ΔS = 0 and q = 0"],
-        "answer": 0,
-        "explain": "For an ideal gas at constant T, internal energy depends only on T, so ΔU = 0. From the first law ΔU = q + w, hence q = −w: heat absorbed equals the work done by the gas. Entropy increases (ΔS = q_rev/T > 0).",
-        "diff": "easy"
-      },
-      {
-        "q": "A process is spontaneous at all temperatures if:",
-        "options": ["ΔH > 0 and ΔS > 0", "ΔH < 0 and ΔS < 0", "ΔH < 0 and ΔS > 0", "ΔH > 0 and ΔS < 0"],
-        "answer": 2,
-        "explain": "ΔG = ΔH − TΔS. When ΔH is negative and ΔS is positive, ΔG is negative at every temperature. ΔH > 0, ΔS < 0 is non-spontaneous at all temperatures; the mixed cases are spontaneous only above or below a certain temperature.",
-        "diff": "easy"
-      },
-      {
-        "q": "At equilibrium, the Gibbs energy change of a reaction is:",
-        "options": ["Positive", "Negative", "Zero", "Equal to ΔH"],
-        "answer": 2,
-        "explain": "At equilibrium the forward and reverse processes have equal free-energy driving forces, so ΔG = 0 and ΔG° = −RT ln K. There is no net change in free energy.",
-        "diff": "easy"
-      },
-      {
-        "q": "The standard enthalpy of formation of an element in its most stable state at 298 K and 1 bar is:",
-        "options": ["Always positive", "Always negative", "Zero", "Equal to its bond energy"],
-        "answer": 2,
-        "explain": "By definition, ΔH°f of an element in its standard reference state (e.g. O₂(g), graphite, N₂(g)) is zero. Compounds have non-zero values that may be positive or negative.",
-        "diff": "easy"
-      },
-      {
-        "q": "For an ideal gas, Cp − Cv equals:",
-        "options": ["0", "R", "2R", "R/M"],
-        "answer": 1,
-        "explain": "For 1 mol of ideal gas, Cp − Cv = R (Mayer's relation): Cp = Cv + R because heating at constant pressure also does expansion work.",
-        "diff": "easy"
-      },
-      {
-        "q": "Which of the following has a positive entropy change (ΔS > 0)?",
-        "options": ["Freezing of water", "Melting of ice", "Compression of a gas at constant temperature", "Condensation of steam"],
-        "answer": 1,
-        "explain": "Melting converts ordered solid water to a more disordered liquid, so ΔS > 0. Freezing and condensation increase order (ΔS < 0); isothermal compression reduces volume and lowers entropy.",
-        "diff": "easy"
-      }
-    ]
-  }
+    "answer": "[Ar]3d⁵4s¹ (half-filled stability)"
+   },
+   {
+    "q": "Find the oxidation state of chromium in K₂Cr₂O₇ and the number of electrons gained by one formula unit when it is reduced to Cr³⁺ in acidic medium.",
+    "plan": "K is +1 and O is −2. Then compare Cr(VI) with Cr(III) to find electrons gained per Cr and per formula unit (2 Cr).",
+    "steps": [
+     "2(+1) + 2x + 7(−2) = 0 ⇒ 2x = 12 ⇒ x = +6.",
+     "Each Cr goes from +6 to +3, gaining 3 electrons; two Cr atoms gain 6 electrons per Cr₂O₇²⁻.",
+     "Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O."
+    ],
+    "answer": "Cr = +6; 6 electrons gained per Cr₂O₇²⁻ (n-factor 6)"
+   },
+   {
+    "q": "25.0 mL of 0.10 M Fe²⁺ solution is titrated with 0.10 M KMnO₄ in acidic medium. What volume of KMnO₄ is needed to reach the end point?",
+    "plan": "MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O, so 1 mol MnO₄⁻ oxidises 5 mol Fe²⁺. Find moles of Fe²⁺, divide by 5 to get MnO₄⁻, then use its molarity.",
+    "steps": [
+     "Moles Fe²⁺ = 0.0250 L × 0.10 mol/L = 2.5×10⁻³ mol.",
+     "Moles MnO₄⁻ = 2.5×10⁻³ / 5 = 5.0×10⁻⁴ mol.",
+     "Volume = n/M = 5.0×10⁻⁴ / 0.10 = 5.0×10⁻³ L = 5.0 mL."
+    ],
+    "answer": "5.0 mL of 0.10 M KMnO₄"
+   },
+   {
+    "q": "Why is Ce⁴⁺ a good oxidising agent while Ce³⁺ is not?",
+    "plan": "Relate stability to electronic configuration. Ce³⁺ is 4f¹; Ce⁴⁺ is 4f⁰ (noble-gas-like Xe core), but Ce⁴⁺ is still readily reduced back to the stable +3 state.",
+    "steps": [
+     "Ce⁴⁺ has a strong tendency to gain one electron and reach the stable +3 state (4f¹).",
+     "Its high positive charge (4+) and noble-gas core make Ce⁴⁺ strongly electron-withdrawing.",
+     "Hence Ce⁴⁺ is a strong oxidant in acidic solution (used in analytical chemistry), whereas Ce³⁺ has no such tendency and is not an oxidant."
+    ],
+    "answer": "Ce⁴⁺ readily accepts an electron to form the stable Ce³⁺ state, so it is a strong oxidant"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Which ion is colourless in aqueous solution?",
+    "options": [
+     "Ti³⁺",
+     "Sc³⁺",
+     "Cu²⁺",
+     "V³⁺"
+    ],
+    "answer": 1,
+    "explain": "Colour in transition-metal ions comes from d–d transitions of partly filled d orbitals. Sc³⁺ is 3d⁰ (empty d), so no d–d transition is possible and it is colourless and diamagnetic. Ti³⁺ (d¹), V³⁺ (d²) and Cu²⁺ (d⁹) are coloured.",
+    "diff": "easy"
+   },
+   {
+    "q": "The highest oxidation state shown by manganese is:",
+    "options": [
+     "+2",
+     "+4",
+     "+6",
+     "+7"
+    ],
+    "answer": 3,
+    "explain": "Mn has configuration 3d⁵4s²; using all seven valence electrons gives +7, as in KMnO₄ (and Mn₂O₇). +7 is the maximum for 3d transition metals up to Mn.",
+    "diff": "easy"
+   },
+   {
+    "q": "Lanthanoid contraction is mainly due to:",
+    "options": [
+     "Poor shielding of 4f electrons",
+     "Strong shielding of 4f electrons",
+     "Increase in nuclear charge only without any shielding effect",
+     "Filling of 5d orbitals before 4f"
+    ],
+    "answer": 0,
+    "explain": "As 4f electrons are added, they shield the outer 4d/5s/5p electrons poorly. The increasing nuclear charge pulls the outer shells closer, so atomic size decreases gradually across the lanthanoids — the lanthanoid contraction.",
+    "diff": "moderate"
+   },
+   {
+    "q": "Which of the following is a strong oxidising agent in aqueous acidic solution?",
+    "options": [
+     "Ce³⁺",
+     "La³⁺",
+     "Ce⁴⁺",
+     "Eu²⁺"
+    ],
+    "answer": 2,
+    "explain": "Ce⁴⁺ has a strong tendency to accept one electron and become the stable Ce³⁺, so it is a powerful oxidising agent. Ce³⁺ and La³⁺ are stable and not oxidants.",
+    "diff": "easy"
+   },
+   {
+    "q": "The colour of potassium dichromate crystals is:",
+    "options": [
+     "Green",
+     "Orange",
+     "Colourless",
+     "Deep purple"
+    ],
+    "answer": 1,
+    "explain": "K₂Cr₂O₇ crystals are orange; Cr₂O₇²⁻ is orange in acidic solution and CrO₄²⁻ (chromate) is yellow in basic solution. KMnO₄ is deep purple.",
+    "diff": "easy"
+   },
+   {
+    "q": "The number of unpaired electrons in Fe³⁺ (d⁵) is:",
+    "options": [
+     "1",
+     "3",
+     "5",
+     "0"
+    ],
+    "answer": 2,
+    "explain": "Fe³⁺ is 3d⁵. In a weak-field/aqueous environment the five electrons occupy each d orbital singly by Hund's rule, giving five unpaired electrons and μ ≈ 5.92 BM.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "CHE06": {
+  "approach": {
+   "cue": "Thermodynamics: ΔH vs ΔU, Hess's law, enthalpy of formation/combustion, entropy, Gibbs energy and spontaneity, work in expansion, Cp − Cv, equilibrium constants.",
+   "first": "Balance the reaction and calculate Δn_g = (moles of gaseous products) − (moles of gaseous reactants). Use ΔH = ΔU + Δn_g RT, ΔG = ΔH − TΔS, ΔG° = −RT ln K, w = −P_ext ΔV for irreversible work and w = −nRT ln(V₂/V₁) for reversible isothermal work.",
+   "trap": "Spontaneity requires ΔG < 0, not ΔH < 0 alone; an endothermic reaction with ΔS > 0 becomes spontaneous above T = ΔH/ΔS. In chemistry sign convention, expansion work is negative (system loses energy). At equilibrium ΔG = 0 and ΔS_universe = 0."
+  },
+  "examples": [
+   {
+    "q": "For N₂(g) + 3H₂(g) → 2NH₃(g), ΔH = −92.4 kJ mol⁻¹ at 298 K. Find ΔU (R = 8.314 J mol⁻¹ K⁻¹).",
+    "plan": "Δn_g = 2 − (1 + 3) = −2. Use ΔH = ΔU + Δn_g RT ⇒ ΔU = ΔH − Δn_g RT.",
+    "steps": [
+     "Δn_g RT = (−2) × 8.314 × 298 J = −4955 J = −4.96 kJ.",
+     "ΔU = −92.4 kJ − (−4.96 kJ) = −92.4 + 4.96 = −87.4 kJ mol⁻¹."
+    ],
+    "answer": "≈ −87.4 kJ mol⁻¹"
+   },
+   {
+    "q": "A reaction has ΔH = +30 kJ mol⁻¹ and ΔS = +100 J mol⁻¹ K⁻¹. Find the temperature at which the reaction becomes spontaneous.",
+    "plan": "At equilibrium ΔG = 0 ⇒ T = ΔH/ΔS. For T above this value, ΔG = ΔH − TΔS becomes negative since ΔS is positive.",
+    "steps": [
+     "T = ΔH/ΔS = (30,000 J mol⁻¹) / (100 J mol⁻¹ K⁻¹).",
+     "T = 300 K.",
+     "For T > 300 K, TΔS > ΔH, so ΔG < 0 and the reaction is spontaneous."
+    ],
+    "answer": "Spontaneous above 300 K (equilibrium at 300 K)"
+   },
+   {
+    "q": "Two moles of an ideal gas expand reversibly and isothermally at 300 K from 10 L to 20 L. Calculate the work done. (R = 8.314 J mol⁻¹ K⁻¹, ln 2 = 0.693)",
+    "plan": "For reversible isothermal expansion w = −nRT ln(V₂/V₁).",
+    "steps": [
+     "w = −nRT ln(V₂/V₁).",
+     "w = −2 × 8.314 × 300 × ln 2.",
+     "w = −2 × 8.314 × 300 × 0.693 ≈ −3457 J ≈ −3.46 kJ."
+    ],
+    "answer": "≈ −3.46 kJ (work done by the gas on the surroundings)"
+   },
+   {
+    "q": "The enthalpy of fusion of ice is 6.01 kJ mol⁻¹ at 273 K. Find the entropy of fusion.",
+    "plan": "At the melting point the process is in equilibrium, so ΔS_fus = ΔH_fus/T. Convert kJ to J.",
+    "steps": [
+     "ΔS_fus = 6010 J mol⁻¹ / 273 K.",
+     "ΔS_fus ≈ 22.0 J mol⁻¹ K⁻¹."
+    ],
+    "answer": "≈ 22.0 J mol⁻¹ K⁻¹"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "For the isothermal reversible expansion of an ideal gas, which is true?",
+    "options": [
+     "ΔU = 0 and q = −w",
+     "ΔU > 0 and q = 0",
+     "ΔH > 0 and w = 0",
+     "ΔS = 0 and q = 0"
+    ],
+    "answer": 0,
+    "explain": "For an ideal gas at constant T, internal energy depends only on T, so ΔU = 0. From the first law ΔU = q + w, hence q = −w: heat absorbed equals the work done by the gas. Entropy increases (ΔS = q_rev/T > 0).",
+    "diff": "easy"
+   },
+   {
+    "q": "A process is spontaneous at all temperatures if:",
+    "options": [
+     "ΔH > 0 and ΔS > 0",
+     "ΔH < 0 and ΔS < 0",
+     "ΔH < 0 and ΔS > 0",
+     "ΔH > 0 and ΔS < 0"
+    ],
+    "answer": 2,
+    "explain": "ΔG = ΔH − TΔS. When ΔH is negative and ΔS is positive, ΔG is negative at every temperature. ΔH > 0, ΔS < 0 is non-spontaneous at all temperatures; the mixed cases are spontaneous only above or below a certain temperature.",
+    "diff": "easy"
+   },
+   {
+    "q": "At equilibrium, the Gibbs energy change of a reaction is:",
+    "options": [
+     "Positive",
+     "Negative",
+     "Zero",
+     "Equal to ΔH"
+    ],
+    "answer": 2,
+    "explain": "At equilibrium the forward and reverse processes have equal free-energy driving forces, so ΔG = 0 and ΔG° = −RT ln K. There is no net change in free energy.",
+    "diff": "easy"
+   },
+   {
+    "q": "The standard enthalpy of formation of an element in its most stable state at 298 K and 1 bar is:",
+    "options": [
+     "Always positive",
+     "Always negative",
+     "Zero",
+     "Equal to its bond energy"
+    ],
+    "answer": 2,
+    "explain": "By definition, ΔH°f of an element in its standard reference state (e.g. O₂(g), graphite, N₂(g)) is zero. Compounds have non-zero values that may be positive or negative.",
+    "diff": "easy"
+   },
+   {
+    "q": "For an ideal gas, Cp − Cv equals:",
+    "options": [
+     "0",
+     "R",
+     "2R",
+     "R/M"
+    ],
+    "answer": 1,
+    "explain": "For 1 mol of ideal gas, Cp − Cv = R (Mayer's relation): Cp = Cv + R because heating at constant pressure also does expansion work.",
+    "diff": "easy"
+   },
+   {
+    "q": "Which of the following has a positive entropy change (ΔS > 0)?",
+    "options": [
+     "Freezing of water",
+     "Melting of ice",
+     "Compression of a gas at constant temperature",
+     "Condensation of steam"
+    ],
+    "answer": 1,
+    "explain": "Melting converts ordered solid water to a more disordered liquid, so ΔS > 0. Freezing and condensation increase order (ΔS < 0); isothermal compression reduces volume and lowers entropy.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "CHE07": {
+  "approach": {
+   "cue": "Reaction of an alkane/alkene/alkyne or benzene; reagent, major product, Markovnikov/anti-Markovnikov, ozonolysis products, directing group in EAS.",
+   "first": "Identify the functional group and reagent type (electrophilic addition, free-radical substitution, ozonolysis, electrophilic aromatic substitution). For unsymmetrical alkenes apply Markovnikov unless peroxide is present with HBr; for benzene check whether the substituent is activating (o/p) or deactivating (m).",
+   "trap": "The peroxide effect (anti-Markovnikov) works only with HBr, not HCl or HI. Ozonolysis cleaves the C=C bond completely — each alkene carbon becomes a carbonyl carbon. -NO₂ is meta-directing and deactivating; -OH, -NH₂ and -CH₃ are o/p-directing."
+  },
+  "examples": [
+   {
+    "q": "Propene reacts with HBr (a) in the absence of peroxide and (b) in the presence of benzoyl peroxide. Give the major product in each case.",
+    "plan": "In (a) Markovnikov addition puts H on the carbon with more H and Br on the more substituted carbon. In (b) peroxide generates a bromine radical, so Br adds to the terminal carbon (anti-Markovnikov) and the more stable secondary radical forms.",
+    "steps": [
+     "(a) CH₃−CH=CH₂ + HBr → CH₃−CHBr−CH₃ (2-bromopropane, major).",
+     "(b) With peroxide, Br• adds first to C-1 giving the secondary radical; H then adds to C-2.",
+     "(b) Product: CH₃−CH₂−CH₂Br (1-bromopropane, major)."
+    ],
+    "answer": "(a) 2-bromopropane; (b) 1-bromopropane"
+   },
+   {
+    "q": "Ozonolysis of 2-methylbut-2-ene followed by reductive work-up gives which carbonyl compounds?",
+    "plan": "Write the alkene as (CH₃)₂C=CHCH₃ and cleave the double bond; each doubly bonded carbon becomes C=O.",
+    "steps": [
+     "The left carbon has two CH₃ groups → (CH₃)₂C=O (acetone).",
+     "The right carbon has one H and one CH₃ → CH₃CHO (acetaldehyde).",
+     "Reductive work-up (Zn/H₂O) stops at aldehydes/ketones, not carboxylic acids."
+    ],
+    "answer": "Acetone and acetaldehyde"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "The anti-Markovnikov addition of HBr to propene occurs in the presence of:",
+    "options": [
+     "Concentrated H₂SO₄",
+     "Benzoyl peroxide",
+     "Anhydrous AlCl₃",
+     "CsOH"
+    ],
+    "answer": 1,
+    "explain": "Peroxides initiate the free-radical chain mechanism (Kharasch effect), so Br adds to the terminal carbon giving 1-bromopropane.",
+    "diff": "easy"
+   },
+   {
+    "q": "Benzene undergoes electrophilic substitution rather than addition reactions mainly because:",
+    "options": [
+     "It is a saturated compound",
+     "Its delocalised π-electron cloud gives aromatic stability",
+     "It has no π electrons",
+     "Substitution is kinetically impossible"
+    ],
+    "answer": 1,
+    "explain": "Aromatic resonance stabilisation (about 36 kcal/mol) is preserved in substitution but lost in addition, so substitution is strongly favoured.",
+    "diff": "easy"
+   },
+   {
+    "q": "Ozonolysis of ethene followed by reductive work-up produces:",
+    "options": [
+     "Two molecules of methanal (formaldehyde)",
+     "Two molecules of ethanal",
+     "Two molecules of ethanoic acid",
+     "One molecule of CO₂"
+    ],
+    "answer": 0,
+    "explain": "CH₂=CH₂ has one H on each alkene carbon, so each gives HCHO (methanal).",
+    "diff": "moderate"
+   },
+   {
+    "q": "Propyne is converted to propanal (CH₃CH₂CHO) by:",
+    "options": [
+     "Hydration with dilute H₂SO₄ and HgSO₄",
+     "Hydroboration–oxidation (BH₃ followed by H₂O₂/OH⁻)",
+     "Treatment with HBr only",
+     "Ozonolysis"
+    ],
+    "answer": 1,
+    "explain": "Mercury-catalysed hydration follows Markovnikov to give acetone; hydroboration–oxidation places OH on the terminal carbon, giving propanal.",
+    "diff": "hard"
+   }
+  ]
+ },
+ "CHE08": {
+  "approach": {
+   "cue": "Basicity order, preparation of an amine, Hinsberg test, carbylamine test, diazotisation/coupling, distinction of 1°/2°/3° amines.",
+   "first": "For basicity compare the availability of the nitrogen lone pair (inductive +R effects) and the stability of the conjugate acid by solvation in water. For identification recall: carbylamine only 1°; Hinsberg 1° soluble in alkali, 2° insoluble, 3° no reaction; diazotisation 1° aromatic amine at 0–5 °C.",
+   "trap": "In aqueous solution the basicity order for methylamines is 2° > 1° > 3° (not 3° > 2° > 1°) because hydration of the conjugate acid and steric effects matter. Aniline is much weaker than ammonia because the N lone pair is delocalised into the ring."
+  },
+  "examples": [
+   {
+    "q": "Arrange ethylamine, ammonia and aniline in decreasing order of basicity in aqueous solution and justify the order.",
+    "plan": "Compare lone-pair availability (inductive donation vs resonance delocalisation) and conjugate-acid solvation.",
+    "steps": [
+     "Ethylamine: the +I ethyl group increases electron density on N, and the conjugate acid is well solvated → strongest.",
+     "Ammonia: no alkyl group; intermediate.",
+     "Aniline: the N lone pair participates in resonance with the benzene ring, so it is poorly available → weakest."
+    ],
+    "answer": "Ethylamine > ammonia > aniline"
+   },
+   {
+    "q": "Aniline reacts with NaNO₂ + HCl at 0–5 °C to give X; X reacts with phenol in mildly alkaline medium to give Y. Identify X and Y.",
+    "plan": "Diazotisation of a primary aromatic amine at low temperature gives a diazonium salt; coupling with phenol gives an azo dye.",
+    "steps": [
+     "Aniline → benzenediazonium chloride (C₆H₅N₂⁺Cl⁻) at 0–5 °C.",
+     "Phenol in mild alkali is activated strongly at the para position.",
+     "Coupling gives p-hydroxyazobenzene (C₆H₅−N=N−C₆H₄−OH), an orange-red dye."
+    ],
+    "answer": "X = benzenediazonium chloride; Y = p-hydroxyazobenzene (orange-red azo dye)"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "The carbylamine reaction (foul-smelling isocyanide) is given only by:",
+    "options": [
+     "Primary amines",
+     "Secondary amines",
+     "Tertiary amines",
+     "All amines"
+    ],
+    "answer": 0,
+    "explain": "Alcoholic KOH + CHCl₃ with a primary amine (aliphatic or aromatic) forms an isocyanide with a characteristic foul odour.",
+    "diff": "easy"
+   },
+   {
+    "q": "Gabriel phthalimide synthesis is used to prepare:",
+    "options": [
+     "Only primary aliphatic amines",
+     "Only secondary amines",
+     "Only tertiary amines",
+     "Aromatic primary amines"
+    ],
+    "answer": 0,
+    "explain": "Phthalimide reacts with an alkyl halide; hydrolysis gives a primary aliphatic amine. Aryl halides do not undergo the required nucleophilic substitution, so aromatic amines are not prepared this way.",
+    "diff": "moderate"
+   },
+   {
+    "q": "Aniline is a weaker base than ethylamine mainly because:",
+    "options": [
+     "Aniline has a higher molecular mass",
+     "The nitrogen lone pair in aniline is delocalised into the benzene ring",
+     "Aniline is aromatic and therefore insoluble",
+     "The ethyl group withdraws electrons"
+    ],
+    "answer": 1,
+    "explain": "Resonance delocalisation of the N lone pair over the ring makes it less available for protonation, weakening the base.",
+    "diff": "easy"
+   },
+   {
+    "q": "In the Hinsberg test, a primary amine reacts with benzenesulphonyl chloride to give a sulphonamide that is:",
+    "options": [
+     "Soluble in alkali",
+     "Insoluble in alkali",
+     "Volatile",
+     "Red in colour"
+    ],
+    "answer": 0,
+    "explain": "A primary amine forms N-alkylbenzenesulphonamide with an acidic N-H proton, so it dissolves in aqueous alkali. Secondary amines give an insoluble sulphonamide; tertiary amines do not react.",
+    "diff": "moderate"
+   }
+  ]
+ },
+ "CHE09": {
+  "approach": {
+   "cue": "Mole/mass/particle conversion, limiting reagent, empirical/molecular formula, concentration terms (molarity, molality, mole fraction, normality).",
+   "first": "Convert everything to moles first (n = mass/molar mass, n = g/22.4 L at STP, n = N/N_A). For a reaction divide moles by stoichiometric coefficients to identify the limiting reagent, then calculate product moles from it.",
+   "trap": "The limiting reagent is decided by mole ratios, not by mass. Molarity changes with temperature because solution volume changes; molality (mol solute per kg solvent) does not. Significant figures include trailing zeros after a decimal point but not leading zeros."
+  },
+  "examples": [
+   {
+    "q": "4 g of H₂ reacts with 16 g of O₂ to form water. Identify the limiting reagent and the mass of water formed.",
+    "plan": "Convert to moles, use 2H₂ + O₂ → 2H₂O, and compare moles available with the stoichiometric requirement.",
+    "steps": [
+     "n(H₂) = 4/2 = 2 mol; n(O₂) = 16/32 = 0.5 mol.",
+     "0.5 mol O₂ needs 1 mol H₂, which is available, so O₂ is limiting and 1 mol H₂ remains excess.",
+     "0.5 mol O₂ gives 2 × 0.5 = 1 mol H₂O = 18 g."
+    ],
+    "answer": "O₂ is limiting; 18 g (1 mol) of water forms"
+   },
+   {
+    "q": "5.85 g of NaCl is dissolved in water to make 500 mL of solution. Find the molarity (Na = 23, Cl = 35.5).",
+    "plan": "Moles = mass/molar mass; molarity = moles of solute / volume of solution in litres.",
+    "steps": [
+     "Molar mass of NaCl = 23 + 35.5 = 58.5 g/mol.",
+     "n = 5.85/58.5 = 0.10 mol.",
+     "Volume = 0.500 L; M = 0.10/0.500 = 0.20 mol/L."
+    ],
+    "answer": "0.20 M"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "One mole of which compound contains the largest total number of atoms?",
+    "options": [
+     "H₂O",
+     "CO₂",
+     "NH₃",
+     "CH₄"
+    ],
+    "answer": 3,
+    "explain": "CH₄ has 1 C + 4 H = 5 atoms per molecule; H₂O and CO₂ have 3, NH₃ has 4.",
+    "diff": "easy"
+   },
+   {
+    "q": "The number of significant figures in 0.00250 is:",
+    "options": [
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "answer": 1,
+    "explain": "Leading zeros are not significant; 2, 5 and the trailing zero after the decimal point are significant → 3.",
+    "diff": "easy"
+   },
+   {
+    "q": "Which concentration term is independent of temperature?",
+    "options": [
+     "Molarity",
+     "Molality",
+     "Formality",
+     "Normality"
+    ],
+    "answer": 1,
+    "explain": "Molality uses the mass of solvent, which does not change with temperature; molarity/normality use solution volume, which expands or contracts.",
+    "diff": "easy"
+   },
+   {
+    "q": "1 mol of N₂ reacts with 2 mol of H₂ to form NH₃. The limiting reagent and maximum moles of NH₃ formed are:",
+    "options": [
+     "N₂; 2 mol",
+     "H₂; 4/3 mol",
+     "H₂; 2 mol",
+     "N₂; 4/3 mol"
+    ],
+    "answer": 1,
+    "explain": "N₂ + 3H₂ → 2NH₃. 1 mol N₂ needs 3 mol H₂, so H₂ is limiting; 2 mol H₂ gives (2/3) × 2 = 4/3 mol NH₃.",
+    "diff": "moderate"
+   }
+  ]
+ },
+ "CHE10": {
+  "approach": {
+   "cue": "Equilibrium constant Kc/Kp, ICE table, Le Chatelier shift, pH/Ka/Kb, buffer, Ksp, salt hydrolysis.",
+   "first": "Write the balanced equation and an ICE table in molarity (or pressure); exclude pure solids/liquids from K. For acid–base use [H⁺] = √(Ka C) for weak acid, pH = pKa + log([salt]/[acid]) for buffers; for Ksp write the solubility expression.",
+   "trap": "Adding an inert gas at constant volume does not shift equilibrium because partial pressures of reactants/products are unchanged. Increasing T favours the endothermic direction and changes K itself; a catalyst changes neither K nor position."
+  },
+  "examples": [
+   {
+    "q": "1.0 mol of N₂O₄ is taken in a 1 L vessel and allowed to dissociate as N₂O₄(g) ⇌ 2NO₂(g). At equilibrium 20% of N₂O₄ has dissociated. Find Kc.",
+    "plan": "Set up an ICE table: if 20% of 1 mol dissociates, 0.2 mol N₂O₄ reacts to form 0.4 mol NO₂; equilibrium N₂O₄ = 0.8 M.",
+    "steps": [
+     "[N₂O₄]eq = 1.0 − 0.2 = 0.8 M; [NO₂]eq = 2 × 0.2 = 0.4 M.",
+     "Kc = [NO₂]²/[N₂O₄] = (0.4)²/0.8.",
+     "Kc = 0.16/0.8 = 0.20."
+    ],
+    "answer": "Kc = 0.20"
+   },
+   {
+    "q": "A buffer contains 0.10 M acetic acid and 0.10 M sodium acetate. If pKa(CH₃COOH) = 4.76, find the pH.",
+    "plan": "Use the Henderson–Hasselbalch equation pH = pKa + log([salt]/[acid]).",
+    "steps": [
+     "[salt]/[acid] = 0.10/0.10 = 1.",
+     "log 1 = 0.",
+     "pH = 4.76 + 0 = 4.76."
+    ],
+    "answer": "pH = 4.76"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "For N₂(g) + 3H₂(g) ⇌ 2NH₃(g) at equilibrium, adding argon gas at constant volume and temperature:",
+    "options": [
+     "Shifts equilibrium to the right",
+     "Shifts equilibrium to the left",
+     "Has no effect on the equilibrium position",
+     "Increases Kp"
+    ],
+    "answer": 2,
+    "explain": "At constant volume the partial pressures (concentrations) of N₂, H₂ and NH₃ are unchanged, so Q remains equal to K and no shift occurs.",
+    "diff": "moderate"
+   },
+   {
+    "q": "For the reaction H₂(g) + I₂(g) ⇌ 2HI(g), the relationship between Kp and Kc is:",
+    "options": [
+     "Kp = Kc(RT)²",
+     "Kp = Kc",
+     "Kp = Kc/(RT)",
+     "Kp = Kc(RT)¹ᐟ²"
+    ],
+    "answer": 1,
+    "explain": "Δn_gas = 2 − 2 = 0, so Kp = Kc(RT)^0 = Kc.",
+    "diff": "easy"
+   },
+   {
+    "q": "The pH of a 0.1 M solution of a weak acid with Ka = 1×10⁻⁵ is approximately:",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "5"
+    ],
+    "answer": 2,
+    "explain": "[H⁺] = √(Ka·C) = √(1×10⁻⁵ × 0.1) = 1×10⁻³ M, so pH = 3.",
+    "diff": "moderate"
+   },
+   {
+    "q": "For an exothermic reaction at equilibrium, increasing the temperature will:",
+    "options": [
+     "Increase K and shift the equilibrium forward",
+     "Decrease K and shift the equilibrium backward",
+     "Increase K but not shift the equilibrium",
+     "Leave K and the equilibrium unchanged"
+    ],
+    "answer": 1,
+    "explain": "By Le Chatelier's principle, added heat favours the endothermic (reverse) direction; the equilibrium constant decreases with rising T for an exothermic reaction.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "CHE11": {
+  "approach": {
+   "cue": "Rate law/order determination, zero/first-order integrated forms, half-life, units of k, Arrhenius temperature dependence, catalyst/collision theory.",
+   "first": "Determine order from experimental rate data (not the balanced equation). For first order use k = (2.303/t) log(a/(a−x)) and t₁/₂ = 0.693/k; for zero order t₁/₂ = a/(2k). For temperature change use ln(k₂/k₁) = (Ea/R)(1/T₁ − 1/T₂).",
+   "trap": "The order of a reaction is experimental and can be zero or fractional; molecularity is a theoretical integer for an elementary step. A catalyst lowers Ea for both forward and reverse reactions equally, so it speeds attainment but does not change ΔH, K or the equilibrium position."
+  },
+  "examples": [
+   {
+    "q": "A first-order reaction has a half-life of 10 min. If the initial concentration is 0.80 M, find the rate constant and the concentration after 20 min.",
+    "plan": "For a first-order reaction k = 0.693/t₁/₂. After 20 min, two half-lives have elapsed, so concentration falls by (1/2)².",
+    "steps": [
+     "k = 0.693/10 = 0.0693 min⁻¹.",
+     "20 min = 2 half-lives.",
+     "[A] = 0.80 × (1/2)² = 0.80/4 = 0.20 M."
+    ],
+    "answer": "k = 0.0693 min⁻¹; [A]₂₀ = 0.20 M"
+   },
+   {
+    "q": "The rate constant of a reaction doubles when temperature rises from 300 K to 310 K. Estimate the activation energy (R = 8.314 J/mol·K).",
+    "plan": "Use the two-point Arrhenius equation ln(k₂/k₁) = (Ea/R)(1/T₁ − 1/T₂).",
+    "steps": [
+     "ln 2 = Ea/8.314 × (1/300 − 1/310).",
+     "1/300 − 1/310 = 10/93000 = 1.075×10⁻⁴ K⁻¹.",
+     "Ea = (0.693 × 8.314)/(1.075×10⁻⁴) ≈ 53,600 J/mol ≈ 53.6 kJ/mol."
+    ],
+    "answer": "Ea ≈ 53.6 kJ/mol"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "The order of a chemical reaction is determined by:",
+    "options": [
+     "The balanced chemical equation",
+     "Experiment (rate measurements)",
+     "The number of molecules in the equation",
+     "The activation energy"
+    ],
+    "answer": 1,
+    "explain": "Order is the sum of the powers in the experimentally determined rate law; it need not match the stoichiometric coefficients.",
+    "diff": "easy"
+   },
+   {
+    "q": "For a zero-order reaction, if the initial concentration is doubled while k stays the same, the half-life:",
+    "options": [
+     "Halves",
+     "Stays the same",
+     "Doubles",
+     "Becomes four times"
+    ],
+    "answer": 2,
+    "explain": "For zero order t₁/₂ = [A]₀/(2k), so doubling the initial concentration doubles the half-life.",
+    "diff": "moderate"
+   },
+   {
+    "q": "Which statement about a catalyst is correct?",
+    "options": [
+     "It lowers the activation energy of both forward and reverse reactions",
+     "It changes the enthalpy of reaction",
+     "It shifts the equilibrium towards products",
+     "It is consumed during the reaction"
+    ],
+    "answer": 0,
+    "explain": "A catalyst provides an alternative path with lower Ea in both directions, speeding approach to equilibrium without changing ΔH, K or being consumed.",
+    "diff": "easy"
+   },
+   {
+    "q": "The units of the rate constant for a first-order reaction are:",
+    "options": [
+     "mol L⁻¹ s⁻¹",
+     "s⁻¹",
+     "L mol⁻¹ s⁻¹",
+     "L² mol⁻² s⁻¹"
+    ],
+    "answer": 1,
+    "explain": "Rate = k[A]; (mol L⁻¹ s⁻¹)/(mol L⁻¹) = s⁻¹.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "CHE12": {
+  "approach": {
+   "cue": "Raoult's law/vapour pressure lowering, ideal vs non-ideal solution, boiling/freezing elevation/depression, osmotic pressure, van't Hoff factor, azeotrope.",
+   "first": "Convert concentration to molality (colligative properties) or mole fraction (Raoult's law). Use ΔTb = iKb·m, ΔTf = iKf·m, π = iCRT, and p = p°x_solvent. Include i for electrolytes.",
+   "trap": "Relative lowering of vapour pressure = mole fraction of solute (not solvent). Osmotic pressure uses molarity (R = 0.0821 L·atm·mol⁻¹·K⁻¹), whereas boiling/freezing points need molality. Association lowers i below 1; dissociation raises it above 1."
+  },
+  "examples": [
+   {
+    "q": "2 mol of a non-volatile solute is dissolved in 18 mol of water. If the vapour pressure of pure water at that temperature is 100 mmHg, find the vapour pressure of the solution.",
+    "plan": "Mole fraction of solute x_solute = 2/(2 + 18) = 0.1; by Raoult's law p_solution = p° × x_solvent.",
+    "steps": [
+     "x_solvent = 18/20 = 0.90.",
+     "p_solution = 100 × 0.90 = 90 mmHg.",
+     "Lowering of vapour pressure = 10 mmHg."
+    ],
+    "answer": "90 mmHg"
+   },
+   {
+    "q": "0.10 mol of glucose is dissolved in 1.0 kg of water. Find the freezing point of the solution (Kf water = 1.86 K·kg/mol).",
+    "plan": "Glucose is a non-electrolyte (i = 1); ΔTf = Kf × molality.",
+    "steps": [
+     "molality = 0.10 mol / 1.0 kg = 0.10 mol/kg.",
+     "ΔTf = 1.86 × 0.10 = 0.186 °C (K).",
+     "Freezing point = 0 − 0.186 = −0.186 °C."
+    ],
+    "answer": "≈ −0.186 °C"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Which aqueous solution of equal molar concentration (0.10 M) has the highest boiling point?",
+    "options": [
+     "Glucose",
+     "NaCl",
+     "CaCl₂",
+     "Urea"
+    ],
+    "answer": 2,
+    "explain": "CaCl₂ dissociates into 3 ions (i ≈ 3), NaCl into 2 (i ≈ 2), glucose/urea i = 1. Larger i gives a larger elevation of boiling point.",
+    "diff": "easy"
+   },
+   {
+    "q": "For an ideal solution, which set of conditions is correct?",
+    "options": [
+     "ΔH_mix = 0 and ΔV_mix = 0",
+     "ΔH_mix > 0 and ΔV_mix > 0",
+     "ΔH_mix < 0 and ΔV_mix < 0",
+     "ΔH_mix = 0 and ΔV_mix > 0"
+    ],
+    "answer": 0,
+    "explain": "Ideal solutions obey Raoult's law over the whole range and have zero enthalpy and volume of mixing because solute–solvent interactions match those in the pure components.",
+    "diff": "easy"
+   },
+   {
+    "q": "The osmotic pressure at 300 K of a 0.10 M glucose solution is (R = 0.0821 L·atm·mol⁻¹·K⁻¹):",
+    "options": [
+     "0.25 atm",
+     "2.46 atm",
+     "24.6 atm",
+     "0.82 atm"
+    ],
+    "answer": 1,
+    "explain": "π = iCRT = 1 × 0.10 × 0.0821 × 300 ≈ 2.46 atm.",
+    "diff": "easy"
+   },
+   {
+    "q": "A mixture of ethanol and water that boils at constant temperature without changing composition on distillation is called:",
+    "options": [
+     "An ideal solution",
+     "An azeotrope",
+     "A colloid",
+     "A buffer"
+    ],
+    "answer": 1,
+    "explain": "Azeotropes are constant-boiling mixtures; ethanol–water is a minimum-boiling azeotrope showing positive deviation from Raoult's law.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "CHE13": {
+  "approach": {
+   "cue": "Group 13–18 trend, anomalous behaviour of first member, structure/hybridisation of a molecule (boranes, Xe fluorides, oxoacids), preparation/use of a compound.",
+   "first": "Locate the group and period, then reason from atomic size, electronegativity, availability of d-orbitals and inert-pair effect. For structures count valence electron pairs (VSEPR), and for oxoacid strength compare oxidation state/electronegativity of central atom.",
+   "trap": "Lewis acidity of boron trihalides is BF₃ < BCl₃ < BBr₃ because strong 2p–2p back-bonding with F reduces electron deficiency at B. In XeF₄ two lone pairs occupy axial positions giving a square planar shape (sp³d²), not tetrahedral."
+  },
+  "examples": [
+   {
+    "q": "Explain why the Lewis acidity of boron trihalides increases in the order BF₃ < BCl₃ < BBr₃.",
+    "plan": "Compare the extent of back-bonding between the vacant 2p orbital of B and the filled p orbital of each halogen.",
+    "steps": [
+     "F and B are both period 2, so 2p–2p overlap is strongest → maximum back-bonding in BF₃.",
+     "Back-bonding transfers electron density to B and reduces its electron deficiency; stronger back-bonding means lower Lewis acidity.",
+     "Thus BF₃ is the weakest Lewis acid and BBr₃ the strongest of the three."
+    ],
+    "answer": "Back-bonding decreases from BF₃ to BBr₃ (strongest 2p–2p overlap with F), so Lewis acidity increases BF₃ < BCl₃ < BBr₃."
+   },
+   {
+    "q": "Determine the hybridisation, shape and magnetic nature of XeF₄.",
+    "plan": "Count valence electrons on Xe (8), add 4 from four F atoms = 12 electrons = 6 electron pairs; 4 bonding pairs and 2 lone pairs.",
+    "steps": [
+     "Steric number = 6 → sp³d² hybridisation.",
+     "Two lone pairs occupy axial positions to minimise repulsion.",
+     "Four F atoms lie in a plane → square planar; all electrons paired → diamagnetic."
+    ],
+    "answer": "sp³d², square planar, diamagnetic"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "The chemical formula of bleaching powder is commonly written as:",
+    "options": [
+     "Ca(OH)₂",
+     "Ca(OCl)Cl",
+     "CaCl₂",
+     "Ca(OCl)₂ only"
+    ],
+    "answer": 1,
+    "explain": "Bleaching powder is represented as Ca(OCl)Cl (a mixture containing calcium hypochlorite, calcium chloride and calcium hydroxide).",
+    "diff": "easy"
+   },
+   {
+    "q": "Which of the following oxoacids of chlorine is the strongest acid?",
+    "options": [
+     "HClO",
+     "HClO₂",
+     "HClO₃",
+     "HClO₄"
+    ],
+    "answer": 3,
+    "explain": "Acid strength increases with the oxidation state of chlorine (more oxygens withdraw electron density stabilising the conjugate base). HClO₄ (+7) is strongest.",
+    "diff": "easy"
+   },
+   {
+    "q": "The shape of XeF₄ is:",
+    "options": [
+     "Tetrahedral",
+     "Square planar",
+     "See-saw",
+     "Octahedral"
+    ],
+    "answer": 1,
+    "explain": "XeF₄ has sp³d² hybridisation with two lone pairs in axial positions, leaving the four fluorines square planar.",
+    "diff": "easy"
+   },
+   {
+    "q": "Diborane (B₂H₆) contains:",
+    "options": [
+     "Six ordinary B–H single bonds",
+     "Two 3-centre-2-electron B–H–B bridge bonds and four terminal B–H bonds",
+     "One B=B double bond",
+     "Ionic B³⁺ and H⁻"
+    ],
+    "answer": 1,
+    "explain": "Diborane is electron-deficient: four terminal 2c–2e B–H bonds plus two 3c–2e banana (bridge) bonds.",
+    "diff": "moderate"
+   }
+  ]
+ },
+ "CHE14": {
+  "approach": {
+   "cue": "Carbohydrate classification/reducing nature, glucose/fructose/sucrose tests, amino acid/zwitterion/protein structure, enzyme action, vitamin deficiency, nucleic acid components.",
+   "first": "For carbohydrates first check for a free anomeric OH/aldehyde or α-hydroxy ketone (reducing sugar). For proteins identify the level of structure and the bond disrupted (peptide = primary; H-bonds/hydrophobic interactions = secondary/tertiary). For vitamins recall fat-soluble A, D, E, K vs water-soluble B complex and C and their deficiency diseases.",
+   "trap": "Sucrose is non-reducing because both anomeric carbons are involved in the glycosidic bond; maltose and lactose are reducing. Denaturation destroys 2° and 3° structure but leaves the primary sequence (peptide bonds) intact. Fructose is a ketose but gives positive Tollens/Fehling tests because it isomerises to glucose/aldose under basic conditions."
+  },
+  "examples": [
+   {
+    "q": "Explain why sucrose is non-reducing while maltose is reducing, and name the products of complete hydrolysis of sucrose.",
+    "plan": "Check whether a free anomeric carbon (aldehyde/hemiacetal) is available to reduce Tollens/Fehling reagents.",
+    "steps": [
+     "Sucrose links C-1 of α-glucose to C-2 of β-fructose; both anomeric carbons are locked in the glycosidic bond → non-reducing.",
+     "Maltose links C-1 of one glucose to C-4 of another, leaving a free anomeric carbon at C-1 of the second unit → reducing.",
+     "Hydrolysis of sucrose with dilute acid or invertase gives glucose + fructose (invert sugar)."
+    ],
+    "answer": "Sucrose lacks a free anomeric carbon (non-reducing); maltose has one (reducing). Sucrose → glucose + fructose."
+   },
+   {
+    "q": "What happens to a globular protein when heated strongly or treated with acid? Does its primary structure change?",
+    "plan": "Relate denaturation to disruption of non-covalent interactions maintaining 2°/3° structure.",
+    "steps": [
+     "Heat/acid disrupt hydrogen bonds, hydrophobic interactions and ionic bridges that hold the folded shape.",
+     "Globular structure unfolds and biological activity is lost (coagulation/precipitation).",
+     "Peptide bonds of the primary sequence remain intact unless hydrolysis is carried out."
+    ],
+    "answer": "Denaturation destroys 2° and 3° structure (and activity) but the primary structure stays intact."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Which of the following is a reducing sugar?",
+    "options": [
+     "Sucrose",
+     "Maltose",
+     "Starch",
+     "Cellulose"
+    ],
+    "answer": 1,
+    "explain": "Maltose has a free anomeric carbon in its second glucose unit, so it reduces Tollens and Fehling reagents. Sucrose and polysaccharides are non-reducing.",
+    "diff": "easy"
+   },
+   {
+    "q": "Denaturation of a protein does not break its:",
+    "options": [
+     "Hydrogen bonds",
+     "Hydrophobic interactions",
+     "Peptide bonds of the primary structure",
+     "Disulphide bridges"
+    ],
+    "answer": 2,
+    "explain": "Denaturation disrupts secondary/tertiary non-covalent organisation; peptide bonds of the primary sequence remain unless hydrolysis occurs.",
+    "diff": "easy"
+   },
+   {
+    "q": "Which vitamin is water-soluble?",
+    "options": [
+     "Vitamin A",
+     "Vitamin D",
+     "Vitamin E",
+     "Vitamin C"
+    ],
+    "answer": 3,
+    "explain": "Vitamins B complex and C are water-soluble; A, D, E and K are fat-soluble.",
+    "diff": "easy"
+   },
+   {
+    "q": "The sugar present in RNA is:",
+    "options": [
+     "Deoxyribose",
+     "Ribose",
+     "Glucose",
+     "Fructose"
+    ],
+    "answer": 1,
+    "explain": "RNA contains ribose, while DNA contains 2-deoxyribose; RNA uses uracil in place of thymine.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "CHE15": {
+  "approach": {
+   "cue": "Periodic trend (atomic/ionic radius, ionisation enthalpy, electron gain enthalpy, electronegativity), anomalous pair (N/O, Be/B, F/Cl), group/period position, oxidation states.",
+   "first": "Place the elements in the periodic table and reason from nuclear charge, shielding and shell number. Across a period Z_eff rises → radius falls, IE and electronegativity rise. Down a group a new shell is added → radius rises, IE falls.",
+   "trap": "IE anomalies: N > O (half-filled 2p³ is extra stable) and Be > B (2s² full). Electron gain enthalpy of Cl is more negative than F because F's small 2p subshell has strong electron–electron repulsion. Ion radius shrinks as nuclear charge rises for isoelectronic ions."
+  },
+  "examples": [
+   {
+    "q": "Arrange O²⁻, F⁻, Na⁺ and Mg²⁺ in decreasing order of ionic radius. All are isoelectronic with 10 electrons.",
+    "plan": "For isoelectronic species the number of electrons is the same, so radius decreases as nuclear charge (atomic number) increases.",
+    "steps": [
+     "Nuclear charges: O (8), F (9), Na (11), Mg (12).",
+     "More protons pull the same 10 electrons closer.",
+     "Radius order: O²⁻ > F⁻ > Na⁺ > Mg²⁺."
+    ],
+    "answer": "O²⁻ > F⁻ > Na⁺ > Mg²⁺"
+   },
+   {
+    "q": "Explain why the first ionisation enthalpy of nitrogen is greater than that of oxygen.",
+    "plan": "Write their ground-state configurations and compare the stability/energy cost of removing an electron.",
+    "steps": [
+     "N: 1s² 2s² 2p³ (2p half-filled, extra exchange stability).",
+     "O: 1s² 2s² 2p⁴; the fourth 2p electron must pair in an already occupied orbital and feels repulsion.",
+     "Removing the paired electron from O is easier than disrupting N's half-filled set, so IE(N) > IE(O)."
+    ],
+    "answer": "N has a stable half-filled 2p³ configuration; O's paired 2p⁴ electron is more easily removed."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Which element has the most negative electron gain enthalpy?",
+    "options": [
+     "F",
+     "Cl",
+     "Br",
+     "I"
+    ],
+    "answer": 1,
+    "explain": "Cl (−349 kJ/mol) is more negative than F (−328 kJ/mol) because F is very small and its compact 2p subshell causes strong electron–electron repulsion.",
+    "diff": "moderate"
+   },
+   {
+    "q": "Which element has the highest first ionisation enthalpy?",
+    "options": [
+     "B",
+     "C",
+     "N",
+     "O"
+    ],
+    "answer": 2,
+    "explain": "N has a half-filled, exchange-stabilised 2p³ configuration, giving it a higher first IE than O and the period-2 elements around it.",
+    "diff": "moderate"
+   },
+   {
+    "q": "Moving from left to right across a period, the atomic radius generally:",
+    "options": [
+     "Increases",
+     "Decreases",
+     "First increases then decreases",
+     "Remains constant"
+    ],
+    "answer": 1,
+    "explain": "Nuclear charge increases across a period while electrons enter the same shell, so effective nuclear charge grows and pulls the electron cloud closer.",
+    "diff": "easy"
+   },
+   {
+    "q": "Which order of electronegativity is correct?",
+    "options": [
+     "F > O > N > C",
+     "O > F > N > C",
+     "C > N > O > F",
+     "N > O > F > C"
+    ],
+    "answer": 0,
+    "explain": "On Pauling's scale: F (4.0) > O (3.5) > N (3.0) > C (2.5).",
+    "diff": "easy"
+   }
+  ]
+ },
+ "CHE16": {
+  "approach": {
+   "cue": "Galvanic/electrolytic cell, electrode polarity, E°cell, Nernst equation, ΔG–E relation, molar conductivity, Kohlrausch's law, Faraday electrolysis.",
+   "first": "Write the two half-reactions and identify oxidation (anode) and reduction (cathode). E°cell = E°cathode − E°anode. Use ΔG° = −nFE°cell and E = E° − (0.059/n)log Q at 298 K.",
+   "trap": "In both galvanic and electrolytic cells oxidation occurs at the anode and reduction at the cathode; the anode is negative in a galvanic cell but positive in an electrolytic cell. Molar conductivity increases on dilution (steeply for weak electrolytes because α increases)."
+  },
+  "examples": [
+   {
+    "q": "For the cell Zn|Zn²⁺||Cu²⁺|Cu, E°(Cu²⁺/Cu) = +0.34 V and E°(Zn²⁺/Zn) = −0.76 V. Find E°cell and ΔG° for the cell reaction (F = 96500 C/mol).",
+    "plan": "E°cell = E°cathode − E°anode with Cu²⁺/Cu as cathode and Zn²⁺/Zn as anode; the reaction transfers n = 2 electrons. Use ΔG° = −nFE°cell.",
+    "steps": [
+     "E°cell = 0.34 − (−0.76) = 1.10 V.",
+     "ΔG° = −2 × 96500 × 1.10 = −212300 J/mol.",
+     "ΔG° ≈ −212 kJ/mol (spontaneous as written)."
+    ],
+    "answer": "E°cell = 1.10 V; ΔG° ≈ −212 kJ/mol"
+   },
+   {
+    "q": "Find the cell potential at 298 K for Zn|Zn²⁺(0.10 M)||Cu²⁺(1.0 M)|Cu. Given E°cell = 1.10 V.",
+    "plan": "Cell reaction: Zn + Cu²⁺ → Zn²⁺ + Cu, n = 2, Q = [Zn²⁺]/[Cu²⁺]. Apply E = E° − (0.059/2)log Q.",
+    "steps": [
+     "Q = 0.10/1.0 = 0.10; log Q = −1.",
+     "E = 1.10 − (0.059/2) × (−1).",
+     "E = 1.10 + 0.0295 ≈ 1.13 V."
+    ],
+    "answer": "≈ 1.13 V"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "In an electrochemical cell (galvanic or electrolytic), oxidation always occurs at the:",
+    "options": [
+     "Cathode",
+     "Anode",
+     "Salt bridge",
+     "Electrolyte surface"
+    ],
+    "answer": 1,
+    "explain": "By definition oxidation (loss of electrons) occurs at the anode in both types of cell; only the sign of the anode differs between galvanic and electrolytic cells.",
+    "diff": "easy"
+   },
+   {
+    "q": "On dilution, the molar conductivity of a weak electrolyte increases steeply mainly because:",
+    "options": [
+     "The number of ions per unit volume increases",
+     "The degree of dissociation increases",
+     "Its viscosity increases",
+     "The temperature falls"
+    ],
+    "answer": 1,
+    "explain": "Dilution shifts weak-electrolyte dissociation to the right (α increases), producing more ions and a steep rise in molar conductivity.",
+    "diff": "moderate"
+   },
+   {
+    "q": "The charge required to deposit 1 mole of aluminium from Al³⁺ is (F = 96500 C/mol):",
+    "options": [
+     "96500 C",
+     "193000 C",
+     "289500 C",
+     "482500 C"
+    ],
+    "answer": 2,
+    "explain": "Al³⁺ + 3e⁻ → Al requires 3 mol electrons: 3 × 96500 = 289500 C.",
+    "diff": "moderate"
+   },
+   {
+    "q": "A cell reaction has E°cell = +0.50 V and n = 2. Which is true?",
+    "options": [
+     "ΔG° = +96.5 kJ/mol and the reaction is non-spontaneous",
+     "ΔG° = −96.5 kJ/mol and the reaction is spontaneous",
+     "ΔG° = 0 and the reaction is at equilibrium",
+     "ΔG° = −48.3 kJ/mol and the reaction is spontaneous"
+    ],
+    "answer": 1,
+    "explain": "ΔG° = −nFE° = −2 × 96500 × 0.50 = −96,500 J/mol ≈ −96.5 kJ/mol; a positive E°cell means a spontaneous forward reaction.",
+    "diff": "moderate"
+   }
+  ]
+ },
+ "CHE17": {
+  "approach": {
+   "cue": "Bohr energy/radius/spectral lines, de Broglie/Heisenberg, quantum numbers (n, l, m_l, m_s), orbital nodes, electronic configuration (Aufbau/Pauli/Hund, Cr/Cu exceptions).",
+   "first": "For Bohr transitions use ΔE = 13.6Z²(1/n₁² − 1/n₂²) eV and λ(nm) = 1240/ΔE. For quantum numbers apply l = 0…n−1, m_l = −l…+l (2l+1 orbitals), each orbital 2 electrons with opposite spin.",
+   "trap": "Number of radial nodes = n − l − 1 and angular nodes = l; total nodes = n − 1. Cr ([Ar]3d⁵4s¹) and Cu ([Ar]3d¹⁰4s¹) are exceptions to the Aufbau order because half-filled/fully filled d subshells are extra stable."
+  },
+  "examples": [
+   {
+    "q": "Find the wavelength of the photon emitted in the n = 2 → n = 1 transition of hydrogen.",
+    "plan": "Compute ΔE = 13.6(1/1² − 1/2²) eV, then use λ(nm) = 1240/ΔE(eV).",
+    "steps": [
+     "ΔE = 13.6(1 − 1/4) = 13.6 × 3/4 = 10.2 eV.",
+     "λ = 1240/10.2 ≈ 121.6 nm.",
+     "This is the Lyman-α line, in the ultraviolet region."
+    ],
+    "answer": "≈ 121.6 nm (UV, Lyman series)"
+   },
+   {
+    "q": "For the n = 3 shell of an atom, list the possible orbitals and state the maximum number of electrons it can hold.",
+    "plan": "Use l = 0, 1, 2 for n = 3; count orbitals as 1 + 3 + 5 = 9 and electrons = 2 per orbital.",
+    "steps": [
+     "l = 0 → 3s (1 orbital); l = 1 → 3p (3 orbitals); l = 2 → 3d (5 orbitals).",
+     "Total orbitals = 1 + 3 + 5 = 9 (= n²).",
+     "Maximum electrons = 2 × 9 = 18."
+    ],
+    "answer": "3s, 3p, 3d (9 orbitals total); maximum 18 electrons"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "The number of radial nodes in a 3p orbital is:",
+    "options": [
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    "answer": 1,
+    "explain": "Radial nodes = n − l − 1. For 3p, n = 3 and l = 1 → 3 − 1 − 1 = 1.",
+    "diff": "moderate"
+   },
+   {
+    "q": "Which set of quantum numbers is NOT allowed?",
+    "options": [
+     "n = 2, l = 1, m_l = −1",
+     "n = 2, l = 2, m_l = 0",
+     "n = 3, l = 0, m_l = 0",
+     "n = 4, l = 2, m_l = +2"
+    ],
+    "answer": 1,
+    "explain": "l must be less than n, so l = 2 is not possible for n = 2 (only l = 0, 1 are allowed).",
+    "diff": "easy"
+   },
+   {
+    "q": "The ground-state electronic configuration of chromium (Z = 24) is:",
+    "options": [
+     "[Ar] 3d⁴ 4s²",
+     "[Ar] 3d⁵ 4s¹",
+     "[Ar] 3d⁶ 4s⁰",
+     "[Ar] 3d³ 4s² 4p¹"
+    ],
+    "answer": 1,
+    "explain": "Half-filled 3d⁵ and 4s¹ together give extra exchange stability, so Cr is [Ar]3d⁵4s¹ rather than the Aufbau prediction 3d⁴4s².",
+    "diff": "easy"
+   },
+   {
+    "q": "Heisenberg's uncertainty principle is expressed as:",
+    "options": [
+     "Δx · Δp ≥ h/4π",
+     "Δx · Δp ≤ h",
+     "ΔE · Δt = 0",
+     "Δx / Δp = h"
+    ],
+    "answer": 0,
+    "explain": "Δx·Δp ≥ ħ/2 = h/4π; position and momentum cannot both be known simultaneously with arbitrary precision.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "CHE18": {
+  "approach": {
+   "cue": "Preparation/reaction of a haloalkane or aryl halide; SN1 vs SN2, E1/E2, Grignard, KCN vs AgCN, Wurtz, Fittig, Saytzeff product.",
+   "first": "Classify the substrate (1°/2°/3°, allylic/benzylic, vinyl/aryl) and reagent (strong/weak nucleophile, protic/aprotic solvent). SN2 is favoured for 1° substrates with strong nucleophiles (inversion); SN1 for 3° with weak nucleophiles (racemisation). For elimination use strong bulky base and Saytzeff's rule.",
+   "trap": "Aryl and vinyl halides do not undergo SN2 because the C–X bond has partial double-bond character (resonance) and the sp² carbon blocks backside attack. KCN (covalent, ethanolic) gives a nitrile (R–CN); AgCN (ionic) gives an isocyanide (R–NC)."
+  },
+  "examples": [
+   {
+    "q": "Compare the hydrolysis of 1-bromopropane and 2-bromo-2-methylpropane with aqueous KOH: name the preferred mechanism and stereochemical outcome for each.",
+    "plan": "Identify substrate class and carbocation stability. 1° halide → SN2 with inversion; 3° halide → SN1 via a stable tertiary carbocation with racemisation.",
+    "steps": [
+     "1-bromopropane is primary: strong OH⁻ attacks from the backside in a single step (SN2) → propan-1-ol with inversion of configuration.",
+     "2-bromo-2-methylpropane is tertiary: ionises to a tertiary carbocation (SN1), attacked by water/OH⁻ from either face → racemic tert-butyl alcohol.",
+     "Rate: 3° SN1 is much faster than 1° SN2 under these conditions."
+    ],
+    "answer": "1-bromopropane: SN2, inversion; 2-bromo-2-methylpropane: SN1, racemisation"
+   },
+   {
+    "q": "Bromoethane is treated with KCN in ethanol. What is the main product and why does the carbon chain length increase by one?",
+    "plan": "CN⁻ is a carbon nucleophile; it displaces Br⁻ in SN2. The carbon of CN becomes part of the new chain.",
+    "steps": [
+     "CH₃CH₂Br + CN⁻ → CH₃CH₂CN + Br⁻ (SN2).",
+     "Product is propanenitrile, which has 3 carbons instead of 2.",
+     "Reduction of propanenitrile gives propan-1-amine."
+    ],
+    "answer": "Propanenitrile (CH₃CH₂CN); the nitrile carbon is added to the chain"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Which statement about the SN2 mechanism is correct?",
+    "options": [
+     "It proceeds through a carbocation intermediate",
+     "It is favoured for tertiary alkyl halides",
+     "It proceeds with inversion of configuration in one step",
+     "It gives racemic mixtures"
+    ],
+    "answer": 2,
+    "explain": "SN2 is a concerted, bimolecular backside attack forming a transition state, giving inversion (Walden inversion) and preferring primary substrates.",
+    "diff": "easy"
+   },
+   {
+    "q": "Aryl chlorides are much less reactive than alkyl chlorides towards nucleophilic substitution because:",
+    "options": [
+     "They have a higher boiling point",
+     "The C–Cl bond has partial double-bond character due to resonance and carbon is sp² hybridised",
+     "They are ionic compounds",
+     "The ring is electron-rich at the ipso carbon"
+    ],
+    "answer": 1,
+    "explain": "Resonance delocalisation shortens and strengthens the C–Cl bond, and the planar sp² carbon resists backside attack.",
+    "diff": "moderate"
+   },
+   {
+    "q": "Bromoethane reacts with sodium in dry ether (Wurtz reaction) to give mainly:",
+    "options": [
+     "Ethane",
+     "Propane",
+     "Butane",
+     "Hexane"
+    ],
+    "answer": 2,
+    "explain": "2 CH₃CH₂Br + 2Na → CH₃CH₂CH₂CH₃ + 2NaBr; coupling two ethyl groups gives butane (4 carbons).",
+    "diff": "easy"
+   },
+   {
+    "q": "Dehydrohalogenation of 2-bromobutane with alcoholic KOH gives mainly 2-butene rather than 1-butene. This follows:",
+    "options": [
+     "Markovnikov's rule",
+     "Saytzeff's rule",
+     "Anti-Markovnikov's rule",
+     "Hinsberg's rule"
+    ],
+    "answer": 1,
+    "explain": "Saytzeff's rule: elimination favours the more substituted, more stable alkene as the major product.",
+    "diff": "easy"
+   }
+  ]
+ },
+ "CHE19": {
+  "approach": {
+   "cue": "Assign oxidation number, identify oxidation/reduction half-reactions, balance in acidic/basic medium, disproportionation, redox titration.",
+   "first": "Assign oxidation numbers using rules (F = −1; O = −2 except peroxides −1/superoxides −½ and OF₂ +2; H = +1 with non-metals). Balance atoms, then O with H₂O, H with H⁺ in acid (add OH⁻ for basic), and electrons to equalise charge.",
+   "trap": "In a disproportionation the same element is simultaneously oxidised and reduced. A substance acting as oxidising agent is itself reduced (oxidation number falls). For acidic KMnO₄ medium, MnO₄⁻ → Mn²⁺ (5 electrons); in neutral/basic medium it goes to MnO₂ (3 electrons)."
+  },
+  "examples": [
+   {
+    "q": "Find the oxidation numbers of chromium in K₂Cr₂O₇ and manganese in KMnO₄.",
+    "plan": "Use K = +1, O = −2, and set the sum of oxidation numbers equal to the net charge of the neutral compound.",
+    "steps": [
+     "K₂Cr₂O₇: 2(+1) + 2x + 7(−2) = 0 → 2x − 12 = 0 → x = +6.",
+     "KMnO₄: (+1) + x + 4(−2) = 0 → x − 7 = 0 → x = +7."
+    ],
+    "answer": "Cr = +6 in K₂Cr₂O₇; Mn = +7 in KMnO₄"
+   },
+   {
+    "q": "Balance the ionic equation for the oxidation of Fe²⁺ by MnO₄⁻ in acidic solution.",
+    "plan": "Write half-reactions, balance O with H₂O and H with H⁺, equalise electrons (MnO₄⁻ takes 5e⁻; each Fe²⁺ gives 1e⁻), and add.",
+    "steps": [
+     "MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O.",
+     "5Fe²⁺ → 5Fe³⁺ + 5e⁻.",
+     "Add: MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O."
+    ],
+    "answer": "MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "In the reaction Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s), the oxidising agent is:",
+    "options": [
+     "Zn",
+     "Cu²⁺",
+     "Zn²⁺",
+     "Cu"
+    ],
+    "answer": 1,
+    "explain": "Cu²⁺ gains electrons (is reduced to Cu), so it oxidises Zn and is the oxidising agent.",
+    "diff": "easy"
+   },
+   {
+    "q": "The oxidation number of iron in Fe₃O₄ is:",
+    "options": [
+     "+2",
+     "+3",
+     "+8/3",
+     "+4"
+    ],
+    "answer": 2,
+    "explain": "Fe₃O₄ is a mixed oxide FeO·Fe₂O₃: 3x + 4(−2) = 0 gives average x = +8/3.",
+    "diff": "moderate"
+   },
+   {
+    "q": "The oxidation number of oxygen in OF₂ is:",
+    "options": [
+     "−2",
+     "−1",
+     "+1",
+     "+2"
+    ],
+    "answer": 3,
+    "explain": "Fluorine is more electronegative than oxygen and is −1 each; x + 2(−1) = 0 → x = +2.",
+    "diff": "moderate"
+   },
+   {
+    "q": "In a disproportionation reaction, the element undergoing reaction is:",
+    "options": [
+     "Only oxidised",
+     "Only reduced",
+     "Both oxidised and reduced",
+     "Neither oxidised nor reduced"
+    ],
+    "answer": 2,
+    "explain": "One portion of the same element is oxidised while another portion is reduced (e.g., 2H₂O₂ → 2H₂O + O₂).",
+    "diff": "easy"
+   }
+  ]
+ },
+ "CHE20": {
+  "approach": {
+   "cue": "Qualitative salt analysis (cation/anion tests), functional-group tests, preparation of a named compound, titration/enthalpy/kinetics experiment, calculation from titration data.",
+   "first": "Match the observation to the test: brown ring → NO₃⁻; flame colour → cation; Hinsberg/carbylamine/iodoform/Tollens/Fehling → functional groups. For titration use mole ratios from the balanced ionic equation (MnO₄⁻ : Fe²⁺ = 1 : 5).",
+   "trap": "The brown ring test for nitrate uses freshly prepared FeSO₄ and concentrated H₂SO₄ added slowly down the side of the tube (not shaking). Flame colours: Na golden yellow, K lilac, Ca brick red, Sr crimson, Ba apple green. Mohr's salt is FeSO₄·(NH₄)₂SO₄·6H₂O, a double salt."
+  },
+  "examples": [
+   {
+    "q": "A salt gives a brown ring when treated with freshly prepared FeSO₄ solution and concentrated H₂SO₄ added carefully along the test-tube wall. Identify the anion and name the complex responsible for the ring.",
+    "plan": "The brown ring test is specific for nitrate. Under the strongly acidic conditions nitrate is reduced by Fe²⁺ to NO, which forms a nitrosyl iron complex with excess FeSO₄.",
+    "steps": [
+     "NO₃⁻ + 3Fe²⁺ + 4H⁺ → NO + 3Fe³⁺ + 2H₂O.",
+     "NO + [Fe(H₂O)₆]²⁺ → [Fe(H₂O)₅(NO)]²⁺ + H₂O.",
+     "The brown ring forms at the junction of the two layers."
+    ],
+    "answer": "Anion = NO₃⁻ (nitrate); brown ring = [Fe(H₂O)₅(NO)]²⁺"
+   },
+   {
+    "q": "Explain why dilute H₂SO₄ is added while titrating Mohr's salt solution against KMnO₄.",
+    "plan": "Recall the half-reaction of MnO₄⁻ in acidic medium and the role of H⁺.",
+    "steps": [
+     "MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O requires an acidic medium.",
+     "Without enough H⁺, MnO₄⁻ is reduced to brown MnO₂, which obscures the end point and consumes fewer electrons.",
+     "Dilute H₂SO₄ supplies H⁺ without oxidising Fe²⁺ (unlike HNO₃/HCl)."
+    ],
+    "answer": "It supplies H⁺ so MnO₄⁻ is cleanly reduced to colourless Mn²⁺; HNO₃ would oxidise Fe²⁺ and HCl would be oxidised by KMnO₄."
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "The brown ring test confirms the presence of:",
+    "options": [
+     "SO₄²⁻",
+     "NO₃⁻",
+     "Cl⁻",
+     "CO₃²⁻"
+    ],
+    "answer": 1,
+    "explain": "Nitrate is reduced to NO by Fe²⁺ in acidic medium, forming the brown nitrosoferrous complex [Fe(H₂O)₅(NO)]²⁺.",
+    "diff": "easy"
+   },
+   {
+    "q": "The flame test of potassium gives a:",
+    "options": [
+     "Golden yellow colour",
+     "Brick red colour",
+     "Lilac colour",
+     "Apple green colour"
+    ],
+    "answer": 2,
+    "explain": "Potassium imparts a lilac/violet colour; sodium golden yellow, calcium brick red, barium apple green.",
+    "diff": "easy"
+   },
+   {
+    "q": "Acetone gives a yellow precipitate with iodine in aqueous NaOH. This is the:",
+    "options": [
+     "Tollens test",
+     "Fehling test",
+     "Iodoform test",
+     "Hinsberg test"
+    ],
+    "answer": 2,
+    "explain": "Compounds with a CH₃CO– group (or CH₃CH(OH)–) form yellow iodoform (CHI₃) in the iodoform test.",
+    "diff": "easy"
+   },
+   {
+    "q": "The enthalpy of neutralisation of a strong acid with a strong base is approximately:",
+    "options": [
+     "−13.7 kJ/mol",
+     "−28.5 kJ/mol",
+     "−57.1 kJ/mol",
+     "−114 kJ/mol"
+    ],
+    "answer": 2,
+    "explain": "For strong acid–strong base the net reaction is H⁺ + OH⁻ → H₂O, releasing about 57.1 kJ per mole of water formed at 25 °C.",
+    "diff": "moderate"
+   }
+  ]
+ },
+ "CHE21": {
+  "approach": {
+   "cue": "Relative acidity (alcohol vs phenol), Lucas test, dehydration, oxidation, Reimer–Tiemann/Kolbe/Williamson reactions, ether reactions.",
+   "first": "Classify the alcohol (1°/2°/3°), then choose the test/reaction: Lucas reagent gives immediate turbidity with 3°, cloudiness in ~5 min with 2°, none at room temp with 1°; oxidation of 1° → aldehyde → acid, 2° → ketone, 3° resists. For phenol use its acidic OH and ring-activating -OH (o/p directed).",
+   "trap": "Phenol is acidic because the phenoxide ion is resonance-stabilised, but it does not react with NaHCO₃ (weaker than carboxylic acids). Dehydration follows Saytzeff's rule. Williamson ether synthesis works best with 1° halides; with 3° halides elimination dominates."
+  },
+  "examples": [
+   {
+    "q": "How would you distinguish ethanol, propan-2-ol and 2-methylpropan-2-ol using Lucas reagent at room temperature?",
+    "plan": "Lucas reagent (conc. HCl + anhydrous ZnCl₂) converts alcohols to alkyl chlorides, which separate as oil/turbidity. Order of reactivity is 3° > 2° > 1° (SN1-like, carbocation stability).",
+    "steps": [
+     "2-methylpropan-2-ol (3°): turbidity immediately at room temperature.",
+     "Propan-2-ol (2°): turbidity appears within about 5 minutes.",
+     "Ethanol (1°): no turbidity at room temperature (reacts only on heating)."
+    ],
+    "answer": "3° immediate, 2° in ~5 min, 1° no reaction at room temperature."
+   },
+   {
+    "q": "Phenol is treated with NaOH followed by methyl iodide. Name the product and the reaction type.",
+    "plan": "NaOH converts phenol to sodium phenoxide, a good nucleophile; CH₃I undergoes SN2 at the methyl carbon.",
+    "steps": [
+     "C₆H₅OH + NaOH → C₆H₅ONa + H₂O.",
+     "C₆H₅ONa + CH₃I → C₆H₅OCH₃ + NaI.",
+     "The product is anisole (methoxybenzene); this is a Williamson ether synthesis."
+    ],
+    "answer": "Anisole (methoxybenzene) by Williamson ether synthesis"
+   }
+  ],
+  "mcqs": [
+   {
+    "q": "Phenol is more acidic than ethanol mainly because:",
+    "options": [
+     "Phenol has a higher molecular mass",
+     "The phenoxide ion is stabilised by resonance",
+     "Phenol is aromatic and insoluble in water",
+     "Ethanol forms hydrogen bonds"
+    ],
+    "answer": 1,
+    "explain": "Delocalisation of the negative charge around the benzene ring stabilises the phenoxide conjugate base, making phenol acidic (pKa ≈ 10) while ethanol is neutral (pKa ≈ 16).",
+    "diff": "easy"
+   },
+   {
+    "q": "Which alcohol gives immediate turbidity with Lucas reagent at room temperature?",
+    "options": [
+     "Ethanol",
+     "Propan-1-ol",
+     "Propan-2-ol",
+     "2-Methylpropan-2-ol"
+    ],
+    "answer": 3,
+    "explain": "Tertiary alcohols form stable carbocations and react immediately with Lucas reagent; secondary takes about 5 min, primary needs heating.",
+    "diff": "easy"
+   },
+   {
+    "q": "Phenol reacts with CHCl₃ in aqueous NaOH followed by acidification to give mainly:",
+    "options": [
+     "Anisole",
+     "Salicylaldehyde",
+     "Benzoic acid",
+     "Picric acid"
+    ],
+    "answer": 1,
+    "explain": "This is the Reimer–Tiemann reaction: formylation occurs ortho to the activating -OH group, giving salicylaldehyde (2-hydroxybenzaldehyde).",
+    "diff": "moderate"
+   },
+   {
+    "q": "Dehydration of propan-2-ol with concentrated H₂SO₄ at 443 K gives mainly:",
+    "options": [
+     "Propene",
+     "Propyne",
+     "Propanal",
+     "Acetone"
+    ],
+    "answer": 0,
+    "explain": "Acid-catalysed dehydration eliminates water (following Saytzeff's rule) to form propene.",
+    "diff": "easy"
+   }
+  ]
+ }
 }
