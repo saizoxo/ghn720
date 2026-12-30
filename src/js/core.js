@@ -29,6 +29,183 @@
 
   /* ---------- escaping & small utils ---------- */
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+  /* Math typography: escape, then render ^/_ as real sup/sub and math a/b as stacked fractions. */
+const MATH_CH = /[A-Za-z0-9\u0370-\u03ff°%∞√^_{}\[\]().+\-−×·±\u00b2\u00b3\u00b9\u2070-\u209f\u2080-\u209c]/;
+function isPH(c) { return c >= '\uE000' && c <= '\uF8FF'; }
+function isMath(c) { return c && (isPH(c) || MATH_CH.test(c)); }
+function mathSide(t) {
+  if (!t || t.length > 56) return false;
+  if (/[=,;:?!]/.test(t)) return false;
+  let depth = 0;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if ('([{'.includes(c)) depth++;
+    else if (')]}'.includes(c)) depth = Math.max(0, depth - 1);
+    else if (/\s/.test(c) && depth === 0) return false;
+  }
+  if (depth !== 0) return false;
+  if (/[0-9\u0370-\u03ff√^_+\-−×·±°%∞\u00b2\u00b3\u00b9\u2070-\u209f]/.test(t)) return /[A-Za-z0-9\u0370-\u03ff]/.test(t);
+  if (/^[A-Za-z\u0370-\u03ff]$/.test(t)) return true;
+  if (/^[A-Za-z]{2}$/.test(t)) return /[A-Z]/.test(t);
+  if (/^[A-Za-z]{3}$/.test(t)) return /^[a-z][A-Z]/.test(t) || /^[a-z]{2}[A-Z]$/.test(t);
+  return false;
+}
+function scanLeft(s, end) {
+  let i = end, dp = 0, db = 0, dc = 0, start = i + 1;
+  while (i >= 0) {
+    const c = s[i];
+    if (/\s/.test(c)) { if (dp || db || dc) { i--; continue; } break; }
+    if (isPH(c)) break;
+    if (c === ')') { dp++; start = i; i--; continue; }
+    if (c === ']') { db++; start = i; i--; continue; }
+    if (c === '}') { dc++; start = i; i--; continue; }
+    if (c === '(') { if (!dp || db || dc) break; dp--; start = i; i--; continue; }
+    if (c === '[') { if (!db || dp || dc) break; db--; start = i; i--; continue; }
+    if (c === '{') { if (!dc || dp || db) break; dc--; start = i; i--; continue; }
+    if (dp || db || dc) { if (c === '\n') break; start = i; i--; continue; }
+    if ((c === '+' || c === '-' || c === '−') && !(i > 0 && '^_({'.includes(s[i - 1]))) break;
+    if (c === '/' || c === '=' || c === ';' || c === ':' || c === '?' || c === '!' || c === ',') break;
+    if (c === '.') { const p = s[i - 1], n = s[i + 1]; if (!(p && n && /\d/.test(p) && /\d/.test(n))) break; }
+    if (!isMath(c)) break;
+    start = i; i--;
+  }
+  if (dp || db || dc) return null;
+  return start;
+}
+function scanRight(s, start) {
+  let i = start, dp = 0, db = 0, dc = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (/\s/.test(c)) { if (dp || db || dc) { i++; continue; } break; }
+    if (isPH(c)) break;
+    if (c === '(') {
+      if (dp === 0 && db === 0 && dc === 0 && !(i === start || (i === start + 1 && s[start] === '√'))) break;
+      dp++; i++; continue;
+    }
+    if (c === ')') { if (!dp) break; dp--; i++; continue; }
+    if (c === '[') { if (db || dp || dc) break; db++; i++; continue; }
+    if (c === ']') { if (!db) break; db--; i++; continue; }
+    if (c === '{') {
+      if (dc === 0 && !(i > start && '^_'.includes(s[i - 1]))) break;
+      dc++; i++; continue;
+    }
+    if (c === '}') { if (!dc) break; dc--; i++; continue; }
+    if (dp || db || dc) { if (c === '\n') break; i++; continue; }
+    if ((c === '+' || c === '-' || c === '−') && !(i === start || (i > 0 && '^_('.includes(s[i - 1])))) break;
+    if (c === '/' || c === '=' || c === ';' || c === ':' || c === '?' || c === '!' || c === ',') break;
+    if (c === '.') { const p = s[i - 1], n = s[i + 1]; if (!(p && n && /\d/.test(p) && /\d/.test(n))) break; }
+    if (!isMath(c)) break;
+    i++;
+  }
+  if (dp || db || dc) return null;
+  return i;
+}
+const UNIT_WORD = /^(?:m|s|N|J|g|kg|km|h|mol|K|A|V|W|C|Pa|Hz|L|mL|cm|mm|nm|Ω|M|ppm|eV|MeV|kJ|cal|bar|atm|torr|rad|sr|cd|Bq|Gy|Sv|min|day|yr|°C|°)[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]?$/;
+function isUnitSide(t) { return t.split(/[·\s]+/).every(x => UNIT_WORD.test(x)); }
+function isChemSide(t) { return /^(?:[A-Z][a-z]?[\d₀₁₂₃₄₅₆₇₈₉]*[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]*){1,8}$/.test(t) && /[A-Z]/.test(t); }
+function badFrac(left, right, s, re) {
+  if ((isUnitSide(left) && isUnitSide(right)) || (isUnitSide(left) && /^\d+(?:\.\d+)?$/.test(right))) return true;
+  if (/^[A-Za-z]$/.test(left) && /^[A-Za-z]$/.test(right)) return true;
+  if (/^[IVX]+$/.test(left) || /^[IVX]+$/.test(right)) return true;
+  if (/[°]/.test(left + right)) return true;
+  if (isChemSide(left) && isChemSide(right)) return true;
+  if (/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]/.test(left) && !/[A-Za-z0-9)\]}]/.test(left.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]/g, ''))) return true;
+  if (/^\d+$/.test(right) && /\s/.test(left)) return true;
+  return false;
+}
+function prepFracs(src) {
+  let s = src;
+  const fracs = [];
+  let idx = 0, guard = 0;
+  while (idx < s.length && guard++ < 600) {
+    if (s[idx] !== '/') { idx++; continue; }
+    let li = idx - 1, ri = idx + 1;
+    while (li >= 0 && s[li] === ' ') li--;
+    while (ri < s.length && s[ri] === ' ') ri++;
+    if (li < 0 || ri >= s.length) { idx++; continue; }
+    const ls = scanLeft(s, li);
+    if (ls == null) { idx++; continue; }
+    const re = scanRight(s, ri);
+    if (re == null) { idx = ls + 1; continue; }
+    const left = s.slice(ls, li + 1), right = s.slice(ri, re);
+    if (!left || !right || !mathSide(left) || !mathSide(right)) { idx++; continue; }
+    if (badFrac(left, right, s, re)) { idx++; continue; }
+    if (/^\d+(?:\.\d+)?$/.test(right) && /^ +[a-z]{2,}\b/.test(s.slice(re))) { idx++; continue; }
+    if (/^\d+(?:\.\d+)?$/.test(left) && /^\d+(?:\.\d+)?$/.test(right) && (s[ls - 1] === '/' || s[re] === '/')) { idx++; continue; }
+    if (/^\d+(?:\.\d+)?$/.test(left) && /[a-z]{2,} +$/.test(s.slice(0, ls))) { idx++; continue; }
+    const ph = String.fromCharCode(0xE000 + fracs.length);
+    fracs.push([left, right]);
+    s = s.slice(0, ls) + ph + s.slice(re);
+    idx = ls + 1;
+  }
+  return { s, fracs };
+}
+function takeSub(s, pos) {
+  if (s[pos] === '{') {
+    let d = 1, j = pos + 1;
+    while (j < s.length && d) { if (s[j] === '{') d++; else if (s[j] === '}') d--; if (d) j++; }
+    if (d) return null; return { text: s.slice(pos + 1, j), end: j + 1 };
+  }
+  let m;
+  if ((m = /^\d+/.exec(s.slice(pos)))) return { text: m[0], end: pos + m[0].length };
+  if ((m = /^[A-Z][A-Za-z0-9]*/.exec(s.slice(pos)))) return { text: m[0], end: pos + m[0].length };
+  if ((m = /^[a-z]+/.exec(s.slice(pos)))) return { text: m[0], end: pos + m[0].length };
+  if ((m = /^[\u0370-\u03ff]+/.exec(s.slice(pos)))) return { text: m[0], end: pos + m[0].length };
+  return null;
+}
+function takeSup(s, pos) {
+  if (s[pos] === '{') {
+    let d = 1, j = pos + 1;
+    while (j < s.length && d) { if (s[j] === '{') d++; else if (s[j] === '}') d--; if (d) j++; }
+    if (d) return null; return { text: s.slice(pos + 1, j), end: j + 1 };
+  }
+  if (s[pos] === '(') {
+    let d = 1, j = pos + 1;
+    while (j < s.length && d) { if (s[j] === '(') d++; else if (s[j] === ')') d--; if (d) j++; }
+    if (d) return null; return { text: s.slice(pos + 1, j), end: j + 1 };
+  }
+  let m;
+  let tok = null, end = pos;
+  if ((m = /^[−\-+]?\d+(?:\.\d+)?/.exec(s.slice(pos)))) { tok = m[0]; end = pos + tok.length; }
+  else if ((m = /^Δ[A-Za-z]*/.exec(s.slice(pos)))) { tok = m[0]; end = pos + tok.length; }
+  else if ((m = /^[A-Z][A-Za-z]*/.exec(s.slice(pos)))) { tok = m[0]; end = pos + tok.length; }
+  else if (/^[A-Za-z\u0370-\u03ff]/.test(s[pos] || '')) { tok = s[pos]; end = pos + 1; }
+  if (tok == null) return null;
+  if (s[end] === '_') { const sub = takeSub(s, end + 1); if (sub) { tok += '_' + sub.text; end = sub.end; } }
+  return { text: tok, end };
+}
+function render(str, fracs) {
+  let out = '', buf = '';
+  const flush = () => { if (buf) { out += esc(buf); buf = ''; } };
+  let j = 0;
+  while (j < str.length) {
+    const c = str[j];
+    if (isPH(c)) {
+      flush();
+      const pair = fracs[c.charCodeAt(0) - 0xE000];
+      if (pair) out += fracHtml(pair[0], pair[1]); else out += c;
+      j++; continue;
+    }
+    if (c === '^') {
+      const t = takeSup(str, j + 1);
+      if (t) { flush(); out += '<sup>' + render(t.text, fracs) + '</sup>'; j = t.end; continue; }
+    } else if (c === '_' && j > 0 && /[A-Za-z0-9\u0370-\u03ff)\]²³¹⁰-⁹]/.test(str[j - 1])) {
+      const t = takeSub(str, j + 1);
+      if (t) { flush(); out += '<sub>' + render(t.text, fracs) + '</sub>'; j = t.end; continue; }
+    }
+    buf += c; j++;
+  }
+  flush();
+  return out;
+}
+function fracHtml(num, den) {
+  return '<span class="mfrac"><span class="mnum">' + fmtCore(num) + '</span><span class="mden">' + fmtCore(den) + '</span></span>';
+}
+function fmtCore(raw) {
+  const pr = prepFracs(String(raw == null ? '' : raw));
+  return { __html: render(pr.s, pr.fracs) }.__html;
+}
+function fmt(raw) { return fmtCore(raw); }
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const pct = (a, b) => b > 0 ? clamp((a / b) * 100, 0, 100) : 0;
   function hm(hours) { const h = Math.floor(hours + 1e-9), m = Math.round((hours - h) * 60); return m ? `${h}h ${m}m` : `${h}h`; }
@@ -458,11 +635,12 @@
   function updateNotifBadge() {
     const n = unreadCount(), dot = $('#notifDot'); if (!dot) return;
     dot.textContent = n > 9 ? '9+' : String(n); dot.classList.toggle('hidden', n === 0);
-    const due = revisionDue().length, nav = $('#navDueCount'); if (nav) { nav.textContent = due; nav.classList.toggle('hidden', due === 0); }
+    const qDue = revisionDue().length, fDue = window.NEET && window.NEET.flashDueCount ? window.NEET.flashDueCount() : 0, due = qDue + fDue;
+    const nav = $('#navDueCount'); if (nav) { nav.textContent = due > 99 ? '99+' : due; nav.classList.toggle('hidden', due === 0); nav.title = `${qDue} chapter revision${qDue === 1 ? '' : 's'} + ${fDue} flashcard${fDue === 1 ? '' : 's'} due`; }
   }
 
   /* ---------- theme, routing, topbar ---------- */
-  const TABS = { today: 'Today', course: 'Course', approach: 'Approach', library: 'Library', plan: 'Plan', syllabus: 'Syllabus', journal: 'Journal', pyq: 'Practice', playbook: 'Approach', mocks: 'Mocks', revision: 'Revision', sources: 'Research' };
+  const TABS = { today: 'Today', course: 'Course', bank: 'Question Bank', approach: 'Approach', library: 'Library', plan: 'Plan', syllabus: 'Syllabus', journal: 'Journal', pyq: 'Practice', playbook: 'Approach', mocks: 'Mocks', revision: 'Revision', sources: 'Research' };
   function applyTheme() {
     document.documentElement.setAttribute('data-theme', state.theme === 'dark' ? 'dark' : 'light');
     const dark = state.theme === 'dark';
@@ -606,7 +784,7 @@
   /* expose internals for view modules */
   window.NEET = {
     DATA, CHAPTERS, byId, SUBJECTS, STATUS, REV_INTERVALS, APP_VERSION, KEY,
-    $, $$, esc, clamp, pct, hm, ic, uid, sortChapters, pad, dstr, parseDate, addDays, daysBetween, fmtDate, fmtShort, weekdayIdx, TODAY,
+    $, $$, esc, fmt, clamp, pct, hm, ic, uid, sortChapters, pad, dstr, parseDate, addDays, daysBetween, fmtDate, fmtShort, weekdayIdx, TODAY,
     get state() { return state; }, set state(v) { state = v; }, save, cs, csPeek, ensureDay, dayTemplate, dayHours, getPhase, daysLeft, learnedCount, weightedMastery, pyqCoverage, pyqCoveredCount, mockStats, study7, readiness, revisionDue, revisionUpcoming, revisionOverdueDays, markRevised, studyStreak, sessionStats, openErrors, journalStreak,
     planFor: adaptivePlan, planDays: nextPlanDays, planCapacity, notePlanDay, planPool, planPending, planDeadline, markLearned, hydrateState, cs,
     openModal, closeModal, confirmDialog, toast, pushNotif, syncSmartNotifications, unreadCount, openNotifications, timeAgo, updateNotifBadge,
@@ -624,6 +802,7 @@
     pb: { subject: 'All', q: '', tab: 'concepts' },
     ap: { tab: 'method', subject: 'All', q: '' },
     plan: { tab: 'roadmap' },
-    err: { show: 'open' }
+    err: { show: 'open' },
+    bank: { subject: 'All', chapter: '' }
   };
 })();

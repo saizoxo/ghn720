@@ -370,5 +370,5 @@
   N.chapterLessons = chapterLessons;
   N.lessonById = lessonById;
   N.resolveChapterTitle = resolveChapter;
-  N._learnContent = { CARDS_BY, QUIZ_BY, BANK_QUIZ, hash, seededShuffle, pickBlank, makeFill, makeTf, makeMatch };
+  N._learnContent = { CARDS_BY, QUIZ_BY, BANK_QUIZ, hash, seededShuffle, pickBlank, makeFill, makeTf, makeMatch, cardMcq };
 })();

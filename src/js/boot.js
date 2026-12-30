@@ -7,6 +7,7 @@
   const RENDER = {
     today: () => N.renderToday(),
     course: () => N.renderCourse(),
+    bank: () => N.renderBank ? N.renderBank() : N.navigate('library'),
     plan: () => N.renderPlan(),
     syllabus: () => N.renderSyllabus(),
     journal: () => N.renderJournal(),

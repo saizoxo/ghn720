@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const N = window.NEET;
-  const { CHAPTERS, $, $$, esc, ic, fmtShort, fmtDate, TODAY, F } = N;
+  const { CHAPTERS, $, $$, esc, fmt, ic, fmtShort, fmtDate, TODAY, F } = N;
 
   const ERR_TYPES = ['Concept gap', 'Silly mistake', 'Blind guess', 'Time pressure', 'Calculation slip', 'NCERT line', 'Formula slip', 'Misread question'];
   const TYPE_CLASS = { 'Concept gap': 'coral', 'Silly mistake': 'gold', 'Blind guess': 'blue', 'Time pressure': 'teal', 'Calculation slip': 'gold', 'NCERT line': 'teal', 'Formula slip': 'gold', 'Misread question': 'coral' };
@@ -33,7 +33,7 @@
       ${N.smartRevisionHtml ? N.smartRevisionHtml() : ''}
 
       <div class="grid cols-4" style="margin-bottom:16px">
-        <div class="card kpi"><div class="k-label"><span>Revision due now</span><span>today or overdue</span></div><div class="k-value" style="color:${due.length ? 'var(--coral)' : 'var(--ink)'}">${due.length}</div><div class="k-note">${scheduled} chapters on the ladder · ${upcoming.length} due in next 7 days</div></div>
+        <div class="card kpi"><div class="k-label"><span>Revision due now</span><span>chapters · cards</span></div><div class="k-value" style="color:${due.length + (N.flashDueCount ? N.flashDueCount() : 0) ? 'var(--coral)' : 'var(--ink)'}">${due.length + (N.flashDueCount ? N.flashDueCount() : 0)}</div><div class="k-note">${due.length} chapter${due.length === 1 ? '' : 's'} due · ${N.flashDueCount ? N.flashDueCount() : 0} flashcards due · ${upcoming.length} chapters in next 7 days</div></div>
         <div class="card kpi"><div class="k-label"><span>Open errors</span><span>not yet fixed</span></div><div class="k-value">${open.length}</div><div class="k-note">Re-solve each one without notes within 48 h</div></div>
         <div class="card kpi"><div class="k-label"><span>Resolved errors</span><span>closed</span></div><div class="k-value">${done.length}</div><div class="n-meter meter"><i style="width:${errors.length ? (done.length / errors.length) * 100 : 0}%"></i></div><div class="k-note">${errors.length ? Math.round((done.length / errors.length) * 100) : 0}% of logged mistakes closed</div></div>
         <div class="card kpi"><div class="k-label"><span>Top error type</span><span>all time</span></div><div class="k-value" style="font-size:20px;line-height:1.2">${esc(topType(errors))}</div><div class="k-note">${topTypeNote(errors)}</div></div>
@@ -94,8 +94,8 @@
             ${list.length ? list.map(e => `<div class="err-item ${e.resolved ? 'resolved' : ''}">
               <div>
                 <div class="row wrap" style="gap:6px;margin-bottom:5px"><span class="subj ${String(e.subject).toLowerCase()}">${esc(e.subject)}</span>${typeTag(e.type)}<span class="mono" style="font-size:10px;color:var(--muted)">${esc(fmtShort(e.date))}${e.source ? ' · ' + esc(e.source) : ''}</span></div>
-                <div class="err-topic">${esc(e.topic)}</div>
-                <div class="err-fix">${esc(e.fix)}</div>
+                <div class="err-topic">${fmt(e.topic)}</div>
+                <div class="err-fix">${fmt(e.fix)}</div>
               </div>
               <div class="row" style="gap:5px">
                 <button class="btn xs ${e.resolved ? '' : 'primary'}" data-action="error-toggle" data-id="${esc(e.id)}" title="${e.resolved ? 'Reopen' : 'Mark fixed'}">${e.resolved ? 'Reopen' : ic('check', 'sm') + ' Fixed'}</button>
@@ -110,6 +110,7 @@
     `;
 
     $$('#errSeg button').forEach(b => b.addEventListener('click', () => { F.err.show = b.dataset.show; renderRevision(); }));
+    $$('[data-open-flash-due]').forEach(b => b.addEventListener('click', () => { if (N.openFlash) N.openFlash({ dueOnly: true, autoStart: true }); }));
     $('#errAdd')?.addEventListener('click', () => {
       const date = $('#errDate').value || TODAY, subject = $('#errSubject').value, type = $('#errType').value;
       const source = $('#errSource').value.trim(), topic = $('#errTopic').value.trim(), fix = $('#errFix').value.trim();

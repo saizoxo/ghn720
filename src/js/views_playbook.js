@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const N = window.NEET;
-  const { DATA, SUBJECTS, $, $$, esc, ic, F } = N;
+  const { DATA, SUBJECTS, $, $$, esc, fmt, ic, F } = N;
 
   function conceptHtml(r) {
     return `<details class="concept">
@@ -10,15 +10,15 @@
         <span class="tag">${esc(r.id)}</span>
         <div style="min-width:0;flex:1">
           <div class="row wrap" style="gap:7px"><span class="subj ${r.subject.toLowerCase()}">${esc(r.subject)}</span><span class="c-title">${esc(r.title)}</span></div>
-          <div class="c-span">${esc(r.span)}</div>
+          <div class="c-span">${fmt(r.span)}</div>
         </div>
         <svg class="icon sum-chev"><use href="#i-chev"/></svg>
       </summary>
       <div class="c-body">
-        <div class="c-block"><div class="lbl">How it appears</div><p>${esc(r.pattern)}</p></div>
-        <div class="c-block"><div class="lbl">Recognition cue</div><p>${esc(r.cue)}</p></div>
-        <div class="c-block solve"><div class="lbl">Solving approach</div><p>${esc(r.solve)}</p></div>
-        <div class="c-block trap"><div class="lbl">Trap / discriminator</div><p>${esc(r.trap)}</p></div>
+        <div class="c-block"><div class="lbl">How it appears</div><p>${fmt(r.pattern)}</p></div>
+        <div class="c-block"><div class="lbl">Recognition cue</div><p>${fmt(r.cue)}</p></div>
+        <div class="c-block solve"><div class="lbl">Solving approach</div><p>${fmt(r.solve)}</p></div>
+        <div class="c-block trap"><div class="lbl">Trap / discriminator</div><p>${fmt(r.trap)}</p></div>
       </div>
     </details>`;
   }
@@ -29,15 +29,15 @@
         <span class="tag">${esc(p.id)}</span>
         <div style="min-width:0;flex:1">
           <div class="row wrap" style="gap:7px"><span class="subj ${p.subject.toLowerCase()}">${esc(p.subject)}</span><span class="c-title">${esc(p.title)}</span></div>
-          <div class="c-span">${esc(p.when)}</div>
+          <div class="c-span">${fmt(p.when)}</div>
         </div>
         <svg class="icon sum-chev"><use href="#i-chev"/></svg>
       </summary>
       <div class="c-body">
-        <div class="c-block"><div class="lbl">When to use it</div><p>${esc(p.when)}</p></div>
-        <div class="c-block"><div class="lbl">Steps</div><ol class="step-list">${p.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>
-        <div class="c-block"><div class="lbl">Formulas & anchor facts</div><div class="formula-row">${p.formulas.map(f => `<span class="formula-chip">${esc(f)}</span>`).join('')}</div></div>
-        <div class="c-block trap"><div class="lbl">Traps that cost marks</div><ul class="trap-list">${p.traps.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+        <div class="c-block"><div class="lbl">When to use it</div><p>${fmt(p.when)}</p></div>
+        <div class="c-block"><div class="lbl">Steps</div><ol class="step-list">${p.steps.map(s => `<li>${fmt(s)}</li>`).join('')}</ol></div>
+        <div class="c-block"><div class="lbl">Formulas & anchor facts</div><div class="formula-row">${p.formulas.map(f => `<span class="formula-chip">${fmt(f)}</span>`).join('')}</div></div>
+        <div class="c-block trap"><div class="lbl">Traps that cost marks</div><ul class="trap-list">${p.traps.map(t => `<li>${fmt(t)}</li>`).join('')}</ul></div>
       </div>
     </details>`;
   }

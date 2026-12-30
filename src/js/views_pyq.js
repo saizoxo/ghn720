@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const N = window.NEET;
-  const { DATA, CHAPTERS, SUBJECTS, $, $$, esc, pct, ic, fmtShort, TODAY, F, heatCls } = N;
+  const { DATA, CHAPTERS, SUBJECTS, $, $$, esc, fmt, pct, ic, fmtShort, TODAY, F, heatCls } = N;
   const YEARS = ['2022', '2023', '2024', '2025', '2026'];
 
   function subjStats(sub) {
@@ -105,8 +105,8 @@
         ${DATA.timeline.map(t => `<div class="tl-card ${['2021', '2024', '2025', '2026'].includes(t.year) ? 'hot' : ''}">
           <div class="tl-year">${esc(t.year)}</div>
           <div class="tl-tag">${esc(t.tag)}</div>
-          <p>${esc(t.note)}</p>
-          <div class="tl-pat">${esc(t.pattern)}</div>
+          <p>${fmt(t.note)}</p>
+          <div class="tl-pat">${fmt(t.pattern)}</div>
         </div>`).join('')}
       </div>
 
@@ -115,11 +115,11 @@
         ${(DATA.longRun || []).map(x => `<div class="insight"><div class="row" style="justify-content:space-between;gap:6px"><span class="eyebrow">${esc(x.k)}</span><span class="tag">${esc(x.v)}</span></div><p style="margin-top:7px;color:var(--ink-2)">${esc(x.text)}</p></div>`).join('')}
       </div>
 
-      <div class="section-title"><h2>What the paper keeps asking</h2><p>${DATA.repeated.length} repeated concepts distilled from paper trends. Open Playbook for the full solving approach and traps.</p></div>
+      <div class="section-title"><h2>What the paper keeps asking</h2><p>${DATA.repeated.length} repeated concepts distilled from paper trends. Open Approach for the full solving method and traps.</p></div>
       <div class="insight-grid">
         ${DATA.repeated.slice(0, 9).map(r => `<div class="insight">
           <div class="row wrap" style="gap:6px;margin-bottom:6px"><span class="subj ${r.subject.toLowerCase()}">${esc(r.subject)}</span><span class="mono" style="font-size:9.5px;color:var(--muted)">${esc(r.span)}</span></div>
-          <b>${esc(r.title)}</b><p>${esc(r.pattern)}</p>
+          <b>${fmt(r.title)}</b><p>${fmt(r.pattern)}</p>
         </div>`).join('')}
       </div>
       <div class="row" style="margin-top:12px"><button class="btn primary" data-goto="playbook">Open the full Playbook · ${DATA.repeated.length} repeated concepts + ${DATA.playbooks.length} subject playbooks</button></div>
@@ -136,9 +136,9 @@
             <svg class="icon sum-chev"><use href="#i-chev"/></svg>
           </summary>
           <div class="c-body">
-            <div class="c-block"><div class="lbl">Frequently tested subtopics</div><div class="formula-row">${String(c.focus || '').split(';').map(x => `<span class="formula-chip">${esc(x.trim())}</span>`).join('')}</div></div>
-            <div class="c-block"><div class="lbl">Appears less often — still in the syllabus</div><p>${esc(c.low || '—')}</p></div>
-            <div class="c-block trap"><div class="lbl">Classic trap</div><p>${esc(c.trap || '')}</p></div>
+            <div class="c-block"><div class="lbl">Frequently tested subtopics</div><div class="formula-row">${String(c.focus || '').split(';').map(x => `<span class="formula-chip">${fmt(x.trim())}</span>`).join('')}</div></div>
+            <div class="c-block"><div class="lbl">Appears less often — still in the syllabus</div><p>${fmt(c.low || '—')}</p></div>
+            <div class="c-block trap"><div class="lbl">Classic trap</div><p>${fmt(c.trap || '')}</p></div>
           </div>
         </details>`).join('')}
       </div></div>

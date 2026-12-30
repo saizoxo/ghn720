@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const N = window.NEET;
-  const { DATA, CHAPTERS, SUBJECTS, $, $$, esc, ic } = N;
+  const { DATA, CHAPTERS, SUBJECTS, $, $$, esc, fmt, ic } = N;
   const START = '2026-12-28';
 
   function weekRange(n) {
@@ -16,13 +16,13 @@
         <span class="tag">${esc(q.id)}</span>
         <div style="min-width:0;flex:1">
           <div class="row wrap" style="gap:7px"><span class="subj ${q.subject.toLowerCase()}">${esc(q.subject)}</span><span class="c-title">${esc(q.title)}</span></div>
-          <div class="c-span">Recognise: ${esc(q.cue)}</div>
+          <div class="c-span">Recognise: ${fmt(q.cue)}</div>
         </div>
         <svg class="icon sum-chev"><use href="#i-chev"/></svg>
       </summary>
       <div class="c-body">
-        <div class="c-block solve"><div class="lbl">First move</div><p>${esc(q.first)}</p></div>
-        <div class="c-block trap"><div class="lbl">Watch the trap</div><p>${esc(q.watch)}</p></div>
+        <div class="c-block solve"><div class="lbl">First move</div><p>${fmt(q.first)}</p></div>
+        <div class="c-block trap"><div class="lbl">Watch the trap</div><p>${fmt(q.watch)}</p></div>
       </div>
     </details>`;
   }

@@ -201,10 +201,12 @@
     const due = N.learn.srsDue(), weak = N.learn.weakTopics().slice(0, 6);
     const upcoming = N.learn.srsUpcoming(7).slice(0, 4);
     const weekly = N.learn.revisionQueue('weekly').length, mixed = N.learn.revisionQueue('mixed').length;
+    const fcDue = N.flashDueCount ? N.flashDueCount() : 0, fcTotal = N.flashTotal ? N.flashTotal() : 0;
     return `<section class="card rev-dash-card">
-      <div class="dash-card-top"><div><div class="eyebrow">Smart revision</div><h3>What is coming back</h3></div><span class="tag">${due.length} due today</span></div>
+      <div class="dash-card-top"><div><div class="eyebrow">Smart revision</div><h3>What is coming back</h3></div><span class="tag">${due.length + fcDue} due today</span></div>
       <div class="row wrap" style="gap:6px;margin-bottom:10px">
-        <button type="button" class="btn sm primary" data-rev-session="daily" ${due.length ? '' : 'disabled'}>${ic('revision', 'sm')} Daily · ${due.length}</button>
+        <button type="button" class="btn sm primary" data-rev-session="daily" ${due.length ? '' : 'disabled'}>${ic('revision', 'sm')} Questions · ${due.length}</button>
+        <button type="button" class="btn sm" data-open-flash-due ${fcDue ? '' : 'disabled'}>${ic('star', 'sm')} Flashcards · ${fcDue}</button>
         <button type="button" class="btn sm" data-rev-session="weekly" ${weekly ? '' : 'disabled'}>Weekly · ${weekly}</button>
         <button type="button" class="btn sm" data-rev-session="mixed" ${mixed ? '' : 'disabled'}>Mixed · ${mixed}</button>
       </div>
@@ -253,6 +255,7 @@
     const sBand = CHAPTERS.filter(c => c.priority === 'S').length;
     const walk = !N.state.profile.walkthroughDone;
     const dueCount = N.learn.srsDue().length;
+    const fcDue = N.flashDueCount ? N.flashDueCount() : 0;
     const dueChap = pl.due;
 
     const revisionBanner = dueChap.length ? `<section class="rev-banner card">
@@ -263,6 +266,7 @@
       </div>
       <div class="row wrap">
         ${dueCount ? `<button type="button" class="btn sm primary" data-rev-session="daily">${ic('revision', 'sm')} Revise saved questions · ${dueCount}</button>` : ''}
+        ${fcDue ? `<button type="button" class="btn sm ${dueCount ? '' : 'primary'}" data-open-flash-due>${ic('star', 'sm')} Flashcards · ${fcDue}</button>` : ''}
         <button type="button" class="btn sm" data-action="review-chapter" data-id="${dueChap[0].id}">${ic('check', 'sm')} Chapter revised</button>
       </div>
     </section>` : '';
@@ -380,6 +384,7 @@
     const reset = $('#extraReset'); if (reset) reset.addEventListener('click', () => { const d = N.ensureDay(TODAY); d.extraMin = 0; N.save(); N.refresh(); });
     const note = $('#dayNote'); if (note) note.addEventListener('change', () => { const d = N.ensureDay(TODAY); d.note = note.value; N.save(); N.toast('Evening note saved'); });
     $$('[data-goto]', view).forEach(b => b.addEventListener('click', () => N.navigate(b.dataset.goto)));
+    $$('[data-open-flash-due]', view).forEach(b => b.addEventListener('click', () => { if (N.openFlash) N.openFlash({ dueOnly: true, autoStart: true }); }));
     $$('[data-path-subj]', view).forEach(b => b.addEventListener('click', () => { N.F.course = { subject: b.dataset.pathSubj }; N.navigate('course'); }));
     $$('[data-quest-claim]', view).forEach(b => b.addEventListener('click', () => {
       if (N.learn.claimQuest(b.dataset.questClaim)) N.refresh(true);

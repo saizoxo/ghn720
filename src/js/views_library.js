@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   const N = window.NEET;
-  const { $, $$, esc, ic, TODAY, addDays, fmtShort, clamp } = N;
+  const { $, $$, esc, fmt, ic, TODAY, addDays, fmtShort, clamp } = N;
 
   const LIB = () => (window.NCERT_LIB = window.NCERT_LIB || { chapters: {} });
   const man = () => (LIB().manifest || { books: [], chapters: {}, map: {}, meta: {} });
@@ -51,8 +51,8 @@
     return hlFor(key).length + notesFor(key).length + (bmFor(key).length || 0);
   }
   function shuffle(a) { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
-  function paint(scrollTop = true) { N.renderView(); if (scrollTop) window.scrollTo(0, 0); }
-  function paintKeep() { const y = window.scrollY; N.renderView(); window.scrollTo(0, y); }
+  function paint(scrollTop = true) { if (N.updateTopbar) N.updateTopbar(); N.renderView(); if (scrollTop) window.scrollTo(0, 0); }
+  function paintKeep() { const y = window.scrollY; if (N.updateTopbar) N.updateTopbar(); N.renderView(); window.scrollTo(0, y); }
   function on(selStr, ev, fn, root) { const el = $(selStr, root || document); if (el) el.addEventListener(ev, fn); }
 
   /* ---------- data loading ---------- */
@@ -677,8 +677,8 @@
       <div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="tag">Card ${s.idx + 1} of ${s.queue.length}</span><span class="tag">${esc(card.subject)}${card.chapter ? ' · ' + esc(card.chapter) : ''}${card.type ? ' · ' + esc(card.type) : ''}${st ? ' · box ' + st.box : ' · new'}</span></div>
       <div class="n-meter meter" style="margin-bottom:10px"><i style="width:${Math.round(s.idx / s.queue.length * 100)}%"></i></div>
       <div class="flash-card" id="flashCard" tabindex="0" role="button" aria-label="Flip card">
-        <div class="fc-face fc-front"><div class="eyebrow">${f.revealed ? 'Question' : 'Recall the answer'}</div><div class="fc-text">${esc(card.front)}</div>${card.chapterKey && LIB().chapters[card.chapterKey] ? `<div class="muted" style="font-size:12px;margin-top:8px">NCERT: ${esc((chInfo(card.chapterKey) || {}).title || '')}</div>` : ''}</div>
-        ${f.revealed ? `<div class="fc-face fc-back"><div class="eyebrow">Answer</div><div class="fc-text">${esc(card.back)}</div></div>` : `<div class="fc-hint muted">Tap or press Space to reveal</div>`}
+        <div class="fc-face fc-front"><div class="eyebrow">${f.revealed ? 'Question' : 'Recall the answer'}</div><div class="fc-text">${fmt(card.front)}</div>${card.chapterKey && LIB().chapters[card.chapterKey] ? `<div class="muted" style="font-size:12px;margin-top:8px">NCERT: ${esc((chInfo(card.chapterKey) || {}).title || '')}</div>` : ''}</div>
+        ${f.revealed ? `<div class="fc-face fc-back"><div class="eyebrow">Answer</div><div class="fc-text">${fmt(card.back)}</div></div>` : `<div class="fc-hint muted">Tap or press Space to reveal</div>`}
       </div>
       ${f.revealed ? `<div class="grade-row" id="gradeRow">
         <button class="grade-btn g0" data-grade="0"><b>Again</b><small>${gradePreview(card.id, 0)}</small></button>
@@ -766,6 +766,11 @@
   function builtinQuiz() { const base = Array.isArray(window.NCERT_QUIZ) ? window.NCERT_QUIZ : []; return base.concat(Array.isArray(window.SAKURA_BANK_QUIZ) ? window.SAKURA_BANK_QUIZ : []); }
   function customQuiz() { return state().customQuiz; }
   function allQuestions() { return builtinQuiz().concat(customQuiz()); }
+  function chapterQuestions(chId) {
+    const c = N.byId && N.byId.get(chId);
+    if (!c) return [];
+    return allQuestions().filter(x => (N.resolveChapterTitle ? N.resolveChapterTitle(x.chapter || '', x.subject) : null) === chId);
+  }
   function stopQuizTimer() { if (quizTimer) { clearInterval(quizTimer); quizTimer = null; } }
 
   function renderQuiz() {
@@ -838,14 +843,14 @@
         </div>
         <div class="n-meter meter" style="margin-bottom:14px"><i style="width:${((i) / total) * 100}%"></i></div>
         <div class="qz-meta"><span class="eyebrow">${esc(item.subject)} · ${esc(item.chapter || 'General')}</span><span class="tag">${esc(item.difficulty || 'moderate')}</span>${item.custom ? '<span class="tag">Your question</span>' : ''}</div>
-        <h2 class="qz-question">${esc(item.question)}</h2>
+        <h2 class="qz-question">${fmt(item.question)}</h2>
         <div class="qz-options" role="group" aria-label="Answer options">
           ${item.options.map((o, oi) => {
             let cls = ''; if (revealed) { if (oi === item.answer) cls = 'correct'; else if (oi === picked) cls = 'wrong'; } else if (picked === oi) cls = 'picked';
-            return `<button class="qz-opt ${cls}" data-opt="${oi}" ${revealed ? 'disabled' : ''}><span class="qz-key">${'ABCD'[oi]}</span><span>${esc(o)}</span>${revealed && oi === item.answer ? `<span class="qz-mark">${ic('check', 'sm')}</span>` : revealed && oi === picked ? `<span class="qz-mark">${ic('close', 'sm')}</span>` : ''}</button>`;
+            return `<button class="qz-opt ${cls}" data-opt="${oi}" ${revealed ? 'disabled' : ''}><span class="qz-key">${'ABCD'[oi]}</span><span>${fmt(o)}</span>${revealed && oi === item.answer ? `<span class="qz-mark">${ic('check', 'sm')}</span>` : revealed && oi === picked ? `<span class="qz-mark">${ic('close', 'sm')}</span>` : ''}</button>`;
           }).join('')}
         </div>
-        ${revealed ? `<div class="qz-explain ${picked === item.answer ? 'ok' : 'bad'}"><div class="eyebrow">${picked === item.answer ? 'Correct' : 'Incorrect — correct answer: ' + 'ABCD'[item.answer]}</div><p>${esc(item.explanation || '')}</p></div>` : ''}
+        ${revealed ? `<div class="qz-explain ${picked === item.answer ? 'ok' : 'bad'}"><div class="eyebrow">${picked === item.answer ? 'Correct' : 'Incorrect — correct answer: ' + 'ABCD'[item.answer]}</div><p>${fmt(item.explanation || '')}</p></div>` : ''}
         <div class="qz-nav">
           ${run.mode === 'test' ? `<button class="btn" id="qzPrev" ${i === 0 ? 'disabled' : ''}>${ic('chev', 'sm flip')} Previous</button><div class="qz-palette">${run.questions.map((_, k) => `<button class="qz-dot ${run.answers[k] != null ? 'done' : ''} ${k === i ? 'cur' : ''}" data-jump="${k}" aria-label="Question ${k + 1}">${k + 1}</button>`).join('')}</div><div class="row" style="gap:6px">${i < total - 1 ? `<button class="btn" id="qzNext">Next ${ic('chev', 'sm')}</button>` : ''}<button class="btn primary" id="qzSubmit">Submit test</button></div>` : (revealed ? `<button class="btn primary" id="qzNext" style="margin-left:auto">${i < total - 1 ? 'Next question ' + ic('chev', 'sm') : 'See result ' + ic('check', 'sm')}</button>` : `<span class="muted" style="font-size:12px">Choose an option to check your answer.</span>`)}
         </div>
@@ -926,10 +931,10 @@
           const picked = run.answers[i]; const ok = picked === item.answer;
           return `<div class="card qz-review ${ok ? 'ok' : 'bad'}"><div class="card-body" style="padding:16px 18px">
             <div class="row wrap" style="gap:6px;margin-bottom:6px"><span class="tag ${ok ? 'grade-A' : 'grade-C'}">Q${i + 1} · ${ok ? 'Correct' : picked == null ? 'Blank' : 'Wrong'}</span><span class="tag">${esc(item.subject)} · ${esc(item.chapter || '')}</span><span class="tag">${esc(item.difficulty || '')}</span></div>
-            <div class="qz-rq">${esc(item.question)}</div>
-            <div class="qz-ra"><b>Your answer:</b> ${picked == null ? '<em>blank</em>' : `${'ABCD'[picked]}. ${esc(item.options[picked])}`}</div>
-            ${!ok ? `<div class="qz-ra"><b>Correct:</b> <span style="color:var(--green)">${'ABCD'[item.answer]}. ${esc(item.options[item.answer])}</span></div>` : ''}
-            <div class="qz-explain ${ok ? 'ok' : 'bad'}" style="margin-top:8px"><p>${esc(item.explanation || '')}</p></div>
+            <div class="qz-rq">${fmt(item.question)}</div>
+            <div class="qz-ra"><b>Your answer:</b> ${picked == null ? '<em>blank</em>' : `${'ABCD'[picked]}. ${fmt(item.options[picked])}`}</div>
+            ${!ok ? `<div class="qz-ra"><b>Correct:</b> <span style="color:var(--green)">${'ABCD'[item.answer]}. ${fmt(item.options[item.answer])}</span></div>` : ''}
+            <div class="qz-explain ${ok ? 'ok' : 'bad'}" style="margin-top:8px"><p>${fmt(item.explanation || '')}</p></div>
           </div></div>`;
         }).join('')}
       </div>`;
@@ -1012,6 +1017,30 @@
 
   N.renderLibrary = renderLibrary;
   N.libStats = libStats;
+  N.chapterQuizCount = chId => chapterQuestions(chId).length;
+  N.startChapterQuiz = function (chId, opts) {
+    const c = N.byId && N.byId.get(chId); if (!c) return;
+    let pool = chapterQuestions(chId);
+    if (!pool.length) { N.toast('No quiz questions mapped to this chapter yet.', 'err'); return; }
+    pool = shuffle(pool);
+    const want = opts && opts.count ? Math.min(Number(opts.count), pool.length) : pool.length;
+    const mode = opts && opts.mode === 'test' ? 'test' : 'practice';
+    stopQuizTimer();
+    UI.mode = 'quiz'; UI.quiz.subject = c.subject; UI.quiz.stage = 'run'; UI.quiz.error = '';
+    UI.quiz.run = { questions: pool.slice(0, want), answers: Array(want).fill(null), revealed: Array(want).fill(false), idx: 0, mode, startedAt: Date.now(), secondsLeft: want * 60 };
+    if (location.hash !== '#library') location.hash = 'library';
+    paint();
+  };
+  N.flashDueCount = subject => allCards().filter(c => (!subject || c.subject === subject) && isDue(c)).length;
+  N.flashTotal = () => allCards().length;
+  N.openFlash = function (opts = {}) {
+    if (typeof opts === 'string') opts = { subject: opts, dueOnly: false };
+    UI.mode = 'flash'; UI.flash.tab = 'study'; UI.flash.session = null;
+    UI.flash.subject = !opts.subject || opts.subject === 'All' ? 'All' : opts.subject;
+    UI.flash.dueOnly = opts.dueOnly !== false;
+    if (location.hash !== '#library') location.hash = 'library';
+    if (opts.autoStart) startFlashSession(); else paint();
+  };
   N.libUI = UI;
   // expose test hooks (harmless, read-only-ish helpers used by automated checks)
   N._lib = { allCards, allQuestions, gradeCard, isDue, filterCards, openChapter, ensureHlBar, updateSelBar };

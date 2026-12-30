@@ -15,7 +15,7 @@ JS_ORDER = [
     'core.js', 'learn_content.js', 'learn_engine.js', 'approach_data.js', 'views_learn.js', 'views_course.js',
     'views_today_plan.js', 'views_syllabus.js', 'views_journal.js',
     'views_pyq.js', 'views_lab.js', 'views_practice.js', 'views_playbook.js', 'views_approach.js',
-    'views_mocks.js', 'views_revision.js', 'views_library.js', 'views_sources.js', 'boot.js',
+    'views_mocks.js', 'views_revision.js', 'views_library.js', 'views_bank.js', 'views_sources.js', 'boot.js',
 ]
 
 def read(path):
@@ -115,8 +115,27 @@ def build_learn_js():
             for i, m in enumerate(ch.get('mcqs', [])):
                 if len(m.get('options', [])) != 4 or not (0 <= m.get('answer', -1) < 4) or not str(m.get('q', '')).strip() or not str(m.get('explain', '')).strip():
                     raise SystemExit(f'{path}: {cid} mcq {i + 1} badly formed')
-            n_ex += len(ch.get('examples', [])); n_mcq += len(ch.get('mcqs', []))
             bank[cid] = ch
+
+    # Extra authored question packs (same shape, merged by chapter; approach stays from the base bank).
+    plus_dir = os.path.join(SRC, 'content', 'bank_plus')
+    for path in sorted(glob.glob(os.path.join(plus_dir, '*.json'))):
+        pack = json.load(open(path, encoding='utf-8'))
+        for cid, ch in pack.items():
+            if cid not in bank:
+                raise SystemExit(f'{path}: chapter {cid} has no base bank entry')
+            base = bank[cid]
+            for i, e in enumerate(ch.get('examples', [])):
+                for k in ('q', 'plan', 'answer'):
+                    if not str(e.get(k, '')).strip():
+                        raise SystemExit(f'{path}: {cid} plus example {i + 1} missing {k}')
+                base.setdefault('examples', []).append(e)
+            for i, m in enumerate(ch.get('mcqs', [])):
+                if len(m.get('options', [])) != 4 or not (0 <= m.get('answer', -1) < 4) or not str(m.get('q', '')).strip() or not str(m.get('explain', '')).strip():
+                    raise SystemExit(f'{path}: {cid} plus mcq {i + 1} badly formed')
+                base.setdefault('mcqs', []).append(m)
+    for ch in bank.values():
+        n_ex += len(ch.get('examples', [])); n_mcq += len(ch.get('mcqs', []))
 
     extra = json.load(open(os.path.join(SRC, 'content', 'extra.json'), encoding='utf-8'))
     types = {'mcq', 'application', 'assertion', 'fill', 'truefalse', 'numeric', 'match'}

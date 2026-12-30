@@ -2,12 +2,12 @@
 (function () {
   'use strict';
   const N = window.NEET;
-  const { CHAPTERS, SUBJECTS, byId, $, $$, esc, ic, pct, fmtShort, TODAY } = N;
+  const { CHAPTERS, SUBJECTS, byId, $, $$, esc, fmt, ic, pct, fmtShort, TODAY } = N;
   const AR_OPTIONS = ['Both A and R are true and R correctly explains A', 'Both A and R are true but R does not correctly explain A', 'A is true but R is false', 'A is false but R is true'];
   const TYPE_LABEL = { mcq: 'Multiple choice', application: 'Application', assertion: 'Assertion–Reason', numeric: 'Numerical', fill: 'Fill in the blank', truefalse: 'True or false', match: 'Match the following' };
 
   function subjClass(s) { return String(s || '').toLowerCase(); }
-  function paras(s) { return String(s || '').split(/\n{2,}/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join(''); }
+  function paras(s) { return String(s || '').split(/\n{2,}/).map(p => `<p>${fmt(p).replace(/\n/g, '<br>')}</p>`).join(''); }
   function hy() { return N.state.profile.highYieldOnly !== false; }
 
   /* ============================================================
@@ -212,14 +212,15 @@
         ${rec.best > 0 && rec.best < 70 ? `<div class="note-box warn" style="margin-bottom:12px"><b>Test score ${rec.best}% — targeted revision recommended.</b> ${weak.length ? 'Revise the weak concepts below, then retake the chapter test.' : 'Redo the practice drill, then retake the test.'}</div>` : ''}
         <div class="lk-section-lbl">Lessons <span class="muted">· finish each lesson to unlock the next</span></div>
         <div class="lk-list">${lessonRows}${testRow}</div>
-        ${weak.length ? `<div class="lk-weak"><div class="lk-section-lbl">Weak concepts to revise</div><div class="row wrap" style="gap:6px">${weak.map(w => `<span class="weak-chip">${esc(w.concept)} <em>×${w.wrong}</em></span>`).join('')}</div><button class="btn sm" data-lk-revise style="margin-top:8px">${ic('revision', 'sm')} Start chapter revision</button></div>` : ''}
-        ${eg.length ? `<details class="lk-examples"><summary>Solved examples · ${eg.length} chapter-specific worked examples</summary>${eg.map((e, i) => `<div class="lk-ex"><div class="lk-ex-q"><b>Q${i + 1}.</b> ${esc(e.q)}</div><p class="lk-ex-plan"><b>Plan:</b> ${esc(e.plan || '')}</p>${(e.steps || []).length ? `<ol>${e.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}<p class="lk-ex-ans"><b>Answer:</b> ${esc(e.answer || '')}</p></div>`).join('')}</details>` : ''}
-        ${ap && ap.pq ? `<details class="lk-examples"><summary>How to approach ${esc(ap.pq.id)} · ${esc(ap.pq.title)}</summary><p><b>First move:</b> ${esc(ap.pq.first)}</p><p><b>Trap:</b> ${esc(ap.pq.watch)}</p></details>` : ''}
-        <div class="lesson-trap" style="margin-top:12px"><b>Trap that costs marks:</b> ${esc(c.trap)}</div>
+        ${weak.length ? `<div class="lk-weak"><div class="lk-section-lbl">Weak concepts to revise</div><div class="row wrap" style="gap:6px">${weak.map(w => `<span class="weak-chip">${fmt(w.concept)} <em>×${w.wrong}</em></span>`).join('')}</div><button class="btn sm" data-lk-revise style="margin-top:8px">${ic('revision', 'sm')} Start chapter revision</button></div>` : ''}
+        ${eg.length ? `<details class="lk-examples"><summary>Solved examples · ${eg.length} chapter-specific worked examples</summary>${eg.map((e, i) => `<div class="lk-ex"><div class="lk-ex-q"><b>Q${i + 1}.</b> ${fmt(e.q)}</div><p class="lk-ex-plan"><b>Plan:</b> ${fmt(e.plan || '')}</p>${(e.steps || []).length ? `<ol>${e.steps.map(s => `<li>${fmt(s)}</li>`).join('')}</ol>` : ''}<p class="lk-ex-ans"><b>Answer:</b> ${fmt(e.answer || '')}</p></div>`).join('')}</details>` : ''}
+        ${ap && ap.pq ? `<details class="lk-examples"><summary>How to approach ${esc(ap.pq.id)} · ${fmt(ap.pq.title)}</summary><p><b>First move:</b> ${fmt(ap.pq.first)}</p><p><b>Trap:</b> ${fmt(ap.pq.watch)}</p></details>` : ''}
+        <div class="lesson-trap" style="margin-top:12px"><b>Trap that costs marks:</b> ${fmt(c.trap)}</div>
         <div class="lesson-actions" style="margin-top:12px">
           ${keys.length ? `<button class="btn sm" data-lk-act="ncert">${ic('book', 'sm')} Read NCERT offline</button>` : ''}
           ${sim ? `<button class="btn sm" data-lk-act="sim">${ic('play', 'sm')} Interactive diagram · ${esc(sim.title)}</button>` : ''}
           <button class="btn sm" data-lk-act="cards">${ic('star', 'sm')} Flashcards</button>
+          <button class="btn sm" data-lk-act="bank">${ic('target', 'sm')} Full question bank</button>
           <button class="btn sm" data-lk-act="approach">${ic('playbook', 'sm')} Approach</button>
           <button class="btn sm" data-lk-act="chapter">${ic('syllabus', 'sm')} Chapter sheet &amp; PYQ years</button>
         </div>
@@ -242,6 +243,7 @@
       if (act === 'ncert') { N.closeModal(); const st = N.cs(chId); st.ncert.read = true; N.save(); if (N.openNCERTFor) N.openNCERTFor(chId); return; }
       if (act === 'sim') { N.closeModal(); N.F.ap = { tab: 'lab', subject: 'All', q: '', focus: '', sim: sim ? sim.id : '' }; N.navigate('approach'); return; }
       if (act === 'cards') { N.closeModal(); if (N.openFlash) N.openFlash(c.subject); else N.navigate('library'); return; }
+      if (act === 'bank') { N.closeModal(); N.F.bank = { subject: 'All', chapter: chId }; N.navigate('bank'); return; }
       if (act === 'approach') { N.closeModal(); N.F.ap = { tab: 'method', subject: 'All', q: '', focus: ap && ap.pq ? ap.pq.id : '' }; N.navigate('approach'); return; }
       if (act === 'chapter') { N.closeModal(); if (N.openChapter) N.openChapter(chId); return; }
     }));
@@ -304,7 +306,7 @@
     root.innerHTML = `<div class="lesson-overlay" role="dialog" aria-modal="true" aria-label="${esc(P.title)}">
       <header class="lp-top">
         <button class="lp-close" data-lp="close" aria-label="Close lesson">${ic('close')}</button>
-        <div class="lp-top-title">${esc(P.title)}</div>
+        <div class="lp-top-title">${fmt(P.title)}</div>
         <div class="lp-bar" aria-hidden="true"><i style="width:0%"></i></div>
         <div class="lp-top-right"><span class="lp-count">1 / ${P.steps.length}</span><span class="lp-xp">${P.mode === 'revision' ? '+4 XP / correct' : `${ic('star', 'sm')} ${xp} XP`}</span></div>
       </header>
@@ -317,24 +319,24 @@
   function optBtn(i, text, ans, checked, pick, key) {
     const cls = ['lp-opt', pick === i ? 'sel' : '', checked && i === ans ? 'right' : '', checked && pick === i && i !== ans ? 'wrong' : ''].filter(Boolean).join(' ');
     const mark = checked && i === ans ? `<span class="lp-opt-mark">${ic('check', 'sm')}</span>` : (checked && pick === i ? `<span class="lp-opt-mark">${ic('close', 'sm')}</span>` : '');
-    return `<button type="button" class="${cls}" data-lp="opt" data-i="${i}" ${checked ? 'disabled' : ''}><span class="lp-opt-key">${key || 'ABCD'[i] || i}</span><span class="lp-opt-text">${esc(text)}</span>${mark}</button>`;
+    return `<button type="button" class="${cls}" data-lp="opt" data-i="${i}" ${checked ? 'disabled' : ''}><span class="lp-opt-key">${key || 'ABCD'[i] || i}</span><span class="lp-opt-text">${fmt(text)}</span>${mark}</button>`;
   }
 
   function exerciseHtml(ex) {
     const checked = P.checked; const label = TYPE_LABEL[ex.type] || 'Question';
-    const chip = ex.concept ? `<span class="lp-chip">${esc(ex.concept)}</span>` : '';
+    const chip = ex.concept ? `<span class="lp-chip">${fmt(ex.concept)}</span>` : '';
     if (ex.type === 'match') {
       const rights = N._learnContent ? N._learnContent.seededShuffle((ex.pairs || []).map(p => p[1]), ex.id + ':rights') : (ex.pairs || []).map(p => p[1]);
       return `<div class="lp-step lp-ex"><div class="lp-exhead"><span class="lp-eyebrow">${label}</span>${chip}</div>
-        <div class="lp-q">${esc(ex.q || 'Match the following.')}</div>
+        <div class="lp-q">${fmt(ex.q || 'Match the following.')}</div>
         <div class="lp-match">${(ex.pairs || []).map((p, i) => `<label class="lp-match-row ${checked ? (P.picks[i] === p[1] ? 'ok' : 'bad') : ''}">
-          <span class="lp-match-l">${esc(p[0])}</span>
-          <select data-lp-match="${i}" ${checked ? 'disabled' : ''}><option value="">Choose…</option>${rights.map(r => `<option value="${esc(r)}" ${P.picks[i] === r ? 'selected' : ''}>${esc(r)}</option>`).join('')}</select>
+          <span class="lp-match-l">${fmt(p[0])}</span>
+          <select data-lp-match="${i}" ${checked ? 'disabled' : ''}><option value="">Choose…</option>${rights.map(r => `<option value="${esc(r)}" ${P.picks[i] === r ? 'selected' : ''}>${fmt(r)}</option>`).join('')}</select>
         </label>`).join('')}</div></div>`;
     }
     let inputHtml = '';
     if (ex.type === 'fill') {
-      const sent = esc(ex.sentence || ex.q || '');
+      const sent = fmt(ex.sentence || ex.q || '');
       inputHtml = checked
         ? `<div class="lp-sentence lp-sentence-done">${sent.replace('____', `<span class="lp-blank ${P.isCorrect ? 'ok' : 'bad'}">${esc(P.input || '—')}</span>`)}</div>`
         : `<div class="lp-sentence">${sent.replace('____', '<span class="lp-blank">____</span>')}</div><div class="lp-inputwrap"><input id="lpInput" class="lp-input" type="text" autocomplete="off" spellcheck="false" value="${esc(P.input)}" placeholder="Type the missing word"></div>`;
@@ -348,12 +350,12 @@
       optsHtml = `<div class="lp-options lp-tf">${optBtn(0, 'True', ex.answer ? 0 : 1, checked, P.pick, 'T')}${optBtn(1, 'False', ex.answer ? 0 : 1, checked, P.pick, 'F')}</div>`;
     }
     const arHtml = ex.type === 'assertion' ? `<div class="lp-ar">
-      <div class="lp-ar-row"><span class="lp-ar-key">A</span><div><b>Assertion:</b> ${esc(ex.assertion)}</div></div>
-      <div class="lp-ar-row"><span class="lp-ar-key">R</span><div><b>Reason:</b> ${esc(ex.reason)}</div></div>
+      <div class="lp-ar-row"><span class="lp-ar-key">A</span><div><b>Assertion:</b> ${fmt(ex.assertion)}</div></div>
+      <div class="lp-ar-row"><span class="lp-ar-key">R</span><div><b>Reason:</b> ${fmt(ex.reason)}</div></div>
     </div>` : '';
     return `<div class="lp-step lp-ex">
       <div class="lp-exhead"><span class="lp-eyebrow">${label}</span>${chip}</div>
-      ${ex.q && ex.type !== 'fill' && ex.type !== 'match' ? `<div class="lp-q">${esc(ex.q)}</div>` : ''}
+      ${ex.q && ex.type !== 'fill' && ex.type !== 'match' ? `<div class="lp-q">${fmt(ex.q)}</div>` : ''}
       ${arHtml}${inputHtml}${optsHtml}
     </div>`;
   }
@@ -363,21 +365,21 @@
     if (step.t === 'explain') {
       return `<div class="lp-step lp-explain">
         <div class="lp-eyebrow">${esc(step.eyebrow || 'Concept')}</div>
-        <h2 class="lp-title">${esc(step.title || '')}</h2>
+        <h2 class="lp-title">${fmt(step.title || '')}</h2>
         <div class="lp-copy">${paras(step.body || '')}</div>
         ${step.visual ? `<div class="lp-visual">${step.visual}</div>` : ''}
-        ${step.meta ? `<div class="lp-meta">${esc(step.meta)}</div>` : ''}
+        ${step.meta ? `<div class="lp-meta">${fmt(step.meta)}</div>` : ''}
       </div>`;
     }
     if (step.t === 'example') {
       return `<div class="lp-step lp-example">
-        <div class="lp-exhead"><span class="lp-eyebrow">${esc(step.title || 'Solved example')}</span>${step.concept ? `<span class="lp-chip">${esc(step.concept)}</span>` : ''}</div>
-        <div class="lp-q">${esc(step.q || '')}</div>
+        <div class="lp-exhead"><span class="lp-eyebrow">${esc(step.title || 'Solved example')}</span>${step.concept ? `<span class="lp-chip">${fmt(step.concept)}</span>` : ''}</div>
+        <div class="lp-q">${fmt(step.q || '')}</div>
         <p class="lp-ex-hint">${P.reveal ? 'Compare your first move with the plan below.' : 'Pause here: what is the first move? Then reveal the solution.'}</p>
         <div class="${P.reveal ? '' : 'hidden'}">
-          ${step.plan ? `<div class="lp-plan"><span class="lp-plan-lbl">Plan</span>${esc(step.plan)}</div>` : ''}
-          ${(step.steps || []).length ? `<ol class="lp-ex-steps">${step.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
-          ${step.answer ? `<div class="lp-answer"><span class="lp-plan-lbl">Answer</span>${esc(step.answer)}</div>` : ''}
+          ${step.plan ? `<div class="lp-plan"><span class="lp-plan-lbl">Plan</span>${fmt(step.plan)}</div>` : ''}
+          ${(step.steps || []).length ? `<ol class="lp-ex-steps">${step.steps.map(s => `<li>${fmt(s)}</li>`).join('')}</ol>` : ''}
+          ${step.answer ? `<div class="lp-answer"><span class="lp-plan-lbl">Answer</span>${fmt(step.answer)}</div>` : ''}
         </div>
       </div>`;
     }
@@ -426,9 +428,9 @@
       const last = P.idx >= P.steps.length - 1;
       return `<div class="lp-foot-inner">
         <div class="lp-feedback ${P.isCorrect ? 'ok' : 'bad'}" role="status">
-          <div class="lp-fb-head">${ic(P.isCorrect ? 'check' : 'alert', 'sm')}<b>${P.isCorrect ? 'Correct!' : 'Not quite'}</b>${showCorrect ? `<span class="lp-correct">Answer: ${esc(showCorrect)}</span>` : ''}</div>
-          ${ex.explain ? `<p>${esc(ex.explain)}</p>` : ''}
-          <div class="lp-fb-meta">${ex.concept ? `<span class="lp-chip">Concept: ${esc(ex.concept)}</span>` : ''}${!P.isCorrect ? `<span class="lp-srs-note">Saved to revision · returns tomorrow</span>` : (P.srs ? '<span class="lp-srs-note">Revision scheduled</span>' : '')}</div>
+          <div class="lp-fb-head">${ic(P.isCorrect ? 'check' : 'alert', 'sm')}<b>${P.isCorrect ? 'Correct!' : 'Not quite'}</b>${showCorrect ? `<span class="lp-correct">Answer: ${fmt(showCorrect)}</span>` : ''}</div>
+          ${ex.explain ? `<p>${fmt(ex.explain)}</p>` : ''}
+          <div class="lp-fb-meta">${ex.concept ? `<span class="lp-chip">Concept: ${fmt(ex.concept)}</span>` : ''}${!P.isCorrect ? `<span class="lp-srs-note">Saved to revision · returns tomorrow</span>` : (P.srs ? '<span class="lp-srs-note">Revision scheduled</span>' : '')}</div>
         </div>
         <button class="btn primary lg lp-cta" data-lp="next">${last ? (P.mode === 'revision' ? 'Finish revision' : (P.lesson.test ? 'See results' : 'Finish lesson')) : 'Continue'}</button>
       </div>`;
@@ -529,7 +531,7 @@
       <p class="lpr-sub">${esc(msg)}</p>
       <div class="lpr-xp">+${summary.totalXpEarned} XP${summary.achievements && summary.achievements.length ? ` · ${summary.achievements.length} achievement${summary.achievements.length > 1 ? 's' : ''} unlocked` : ''}</div>
       ${outcome}
-      ${wrongConcepts.length ? `<div class="lpr-weak"><div class="lpr-weak-lbl">Saved to revision · weak concepts</div><div class="row wrap" style="gap:6px;justify-content:center">${wrongConcepts.map(w => `<span class="weak-chip">${esc(w)}</span>`).join('')}</div></div>` : ''}
+      ${wrongConcepts.length ? `<div class="lpr-weak"><div class="lpr-weak-lbl">Saved to revision · weak concepts</div><div class="row wrap" style="gap:6px;justify-content:center">${wrongConcepts.map(w => `<span class="weak-chip">${fmt(w)}</span>`).join('')}</div></div>` : ''}
       ${isTest && summary.passed && !summary.mastered ? `<p class="lpr-note">Mastery is ${summary.mastery}%. To master the chapter (80%+): keep accuracy high, clear weak concepts in revision, and retake the test if needed.</p>` : ''}
       <div class="lpr-actions">${actions}</div>
     </div></div></div>`;
@@ -547,7 +549,7 @@
       <p class="lpr-sub">Correct items return later; missed items come back tomorrow and stay in your weak list until you recall them.</p>
       <div class="lpr-xp">+${xp} XP</div>
       ${dueLeft ? `<p class="lpr-note">${dueLeft} more item${dueLeft > 1 ? 's' : ''} still due today.</p>` : '<p class="lpr-note">Daily revision queue is clear.</p>'}
-      ${wrong.length ? `<div class="lpr-weak"><div class="lpr-weak-lbl">Still weak · revise again</div><div class="row wrap" style="gap:6px;justify-content:center">${wrong.map(w => `<span class="weak-chip">${esc(w.ex.concept || 'Concept')}</span>`).join('')}</div></div>` : ''}
+      ${wrong.length ? `<div class="lpr-weak"><div class="lpr-weak-lbl">Still weak · revise again</div><div class="row wrap" style="gap:6px;justify-content:center">${wrong.map(w => `<span class="weak-chip">${fmt(w.ex.concept || 'Concept')}</span>`).join('')}</div></div>` : ''}
       <div class="lpr-actions">${wrong.length ? `<button class="btn primary lg" data-lp="retry-wrong">Retry missed questions</button>` : ''}<button class="btn ${wrong.length ? '' : 'primary lg'}" data-lp="close">Done</button></div>
     </div></div></div>`;
   }
@@ -613,6 +615,7 @@
     const weak = N.learn.weakTopics(); const weekly = N.learn.revisionQueue('weekly'); const mixed = N.learn.revisionQueue('mixed');
     const topWeak = weak.slice(0, 8);
     const nextDue = upcoming[0] || (srs.length ? srs.slice().sort((a, b) => String(a.due).localeCompare(String(b.due)))[0] : null);
+    const fcDue = N.flashDueCount ? N.flashDueCount() : 0, fcTotal = N.flashTotal ? N.flashTotal() : 0;
     return `<section class="smart-rev card">
       <div class="smart-rev-head">
         <div>
@@ -624,15 +627,16 @@
           <button class="btn primary" data-rev-session="daily" ${due.length ? '' : 'disabled'}>${ic('revision', 'sm')} Daily · ${due.length} due</button>
           <button class="btn" data-rev-session="weekly" ${weekly.length ? '' : 'disabled'}>Weekly · ${weekly.length}</button>
           <button class="btn" data-rev-session="mixed" ${mixed.length ? '' : 'disabled'}>Mixed subjects · ${mixed.length}</button>
+          <button class="btn" data-open-flash-due ${fcDue ? '' : 'disabled'}>${ic('star', 'sm')} Flashcards · ${fcDue} due</button>
         </div>
       </div>
       <div class="smart-rev-stats">
-        <div class="sr-stat"><b>${due.length}</b><span>due today</span></div>
-        <div class="sr-stat"><b>${upcoming.length}</b><span>next 7 days</span></div>
+        <div class="sr-stat"><b>${due.length}</b><span>questions due</span></div>
+        <div class="sr-stat"><b>${fcDue}</b><span>flashcards due (of ${fcTotal})</span></div>
+        <div class="sr-stat"><b>${upcoming.length}</b><span>questions in next 7 days</span></div>
         <div class="sr-stat"><b>${weak.length}</b><span>weak concepts</span></div>
-        <div class="sr-stat"><b>${srs.length}</b><span>tracked questions</span></div>
       </div>
-      ${topWeak.length ? `<div class="sr-weak"><div class="lbl">Weak topics · click to revise the chapter</div><div class="row wrap" style="gap:6px">${topWeak.map(w => `<button class="weak-chip" data-rev-chapter="${w.chId}"><span class="subj ${subjClass(w.subject)}">${esc(w.subject)}</span> ${esc(w.concept)} <em>×${w.wrong}</em></button>`).join('')}</div></div>` : `<p class="muted" style="font-size:12.5px">Weak concepts appear here after you miss questions. ${srs.length ? '' : 'Start a lesson and answer its checks to begin.'}</p>`}
+      ${topWeak.length ? `<div class="sr-weak"><div class="lbl">Weak topics · click to revise the chapter</div><div class="row wrap" style="gap:6px">${topWeak.map(w => `<button class="weak-chip" data-rev-chapter="${w.chId}"><span class="subj ${subjClass(w.subject)}">${esc(w.subject)}</span> ${fmt(w.concept)} <em>×${w.wrong}</em></button>`).join('')}</div></div>` : `<p class="muted" style="font-size:12.5px">Weak concepts appear here after you miss questions. ${srs.length ? '' : 'Start a lesson and answer its checks to begin.'}</p>`}
     </section>`;
   }
 
@@ -640,9 +644,10 @@
      Delegated navigation for path / revision / chapter buttons
      ============================================================ */
   document.addEventListener('click', e => {
-    const t = e.target.closest('[data-rev-session],[data-rev-chapter],[data-open-chapter],[data-start-next],[data-open-lesson]');
+    const t = e.target.closest('[data-rev-session],[data-rev-chapter],[data-open-chapter],[data-start-next],[data-open-lesson],[data-open-flash-due]');
     if (!t || t.isConnected === false) return;
     if (t.closest('#lessonRoot')) return; // player has its own handler
+    if (t.hasAttribute('data-open-flash-due')) { e.preventDefault(); if (N.openFlash) N.openFlash({ dueOnly: true, autoStart: true }); return; }
     if (t.hasAttribute('data-rev-session')) {
       e.preventDefault(); const type = t.dataset.revSession; const ch = t.dataset.revChapter || ''; openRevision(type, ch); return;
     }

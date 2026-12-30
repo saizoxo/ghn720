@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const N = window.NEET;
-  const { DATA, SUBJECTS, $, $$, esc, ic, F } = N;
+  const { DATA, SUBJECTS, $, $$, esc, fmt, ic, F } = N;
   const A = window.SAKURA_APPROACH || { steps: [], examples: {}, pbToQ: {} };
 
   function match(item, q) { return !q || JSON.stringify(item).toLowerCase().includes(q); }
@@ -12,9 +12,9 @@
     if (!ex) return '';
     return `<div class="ap-example">
       <div class="ap-ex-label">Worked example · solved</div>
-      <div class="ap-ex-row"><span>Question</span><p>${esc(ex.q)}</p></div>
-      <div class="ap-ex-row"><span>Analyse</span><p>${esc(ex.analyze)}</p></div>
-      <div class="ap-ex-row solve"><span>Solution</span><p>${esc(ex.solve)}</p></div>
+      <div class="ap-ex-row"><span>Question</span><p>${fmt(ex.q)}</p></div>
+      <div class="ap-ex-row"><span>Analyse</span><p>${fmt(ex.analyze)}</p></div>
+      <div class="ap-ex-row solve"><span>Solution</span><p>${fmt(ex.solve)}</p></div>
     </div>`;
   }
 
@@ -24,14 +24,14 @@
         <span class="tag">${esc(pq.id)}</span>
         <div style="min-width:0;flex:1">
           <div class="row wrap" style="gap:7px"><span class="subj ${pq.subject.toLowerCase()}">${esc(pq.subject)}</span><span class="c-title">${esc(pq.title)}</span></div>
-          <div class="c-span">${esc(pq.cue)}</div>
+          <div class="c-span">${fmt(pq.cue)}</div>
         </div>
         <svg class="icon sum-chev"><use href="#i-chev"/></svg>
       </summary>
       <div class="c-body">
-        <div class="c-block"><div class="lbl">Question analysis · what to notice</div><p>${esc(pq.cue)}</p></div>
-        <div class="c-block solve"><div class="lbl">First move</div><p>${esc(pq.first)}</p></div>
-        <div class="c-block trap"><div class="lbl">Trap to check before you mark</div><p>${esc(pq.watch)}</p></div>
+        <div class="c-block"><div class="lbl">Question analysis · what to notice</div><p>${fmt(pq.cue)}</p></div>
+        <div class="c-block solve"><div class="lbl">First move</div><p>${fmt(pq.first)}</p></div>
+        <div class="c-block trap"><div class="lbl">Trap to check before you mark</div><p>${fmt(pq.watch)}</p></div>
         ${exampleHtml(pq)}
       </div>
     </details>`;
@@ -43,15 +43,15 @@
         <span class="tag">${esc(r.id)}</span>
         <div style="min-width:0;flex:1">
           <div class="row wrap" style="gap:7px"><span class="subj ${r.subject.toLowerCase()}">${esc(r.subject)}</span><span class="c-title">${esc(r.title)}</span></div>
-          <div class="c-span">${esc(r.span)}</div>
+          <div class="c-span">${fmt(r.span)}</div>
         </div>
         <svg class="icon sum-chev"><use href="#i-chev"/></svg>
       </summary>
       <div class="c-body">
-        <div class="c-block"><div class="lbl">How it appears</div><p>${esc(r.pattern)}</p></div>
-        <div class="c-block"><div class="lbl">Recognition cue</div><p>${esc(r.cue)}</p></div>
-        <div class="c-block solve"><div class="lbl">Solving approach</div><p>${esc(r.solve)}</p></div>
-        <div class="c-block trap"><div class="lbl">Trap / discriminator</div><p>${esc(r.trap)}</p></div>
+        <div class="c-block"><div class="lbl">How it appears</div><p>${fmt(r.pattern)}</p></div>
+        <div class="c-block"><div class="lbl">Recognition cue</div><p>${fmt(r.cue)}</p></div>
+        <div class="c-block solve"><div class="lbl">Solving approach</div><p>${fmt(r.solve)}</p></div>
+        <div class="c-block trap"><div class="lbl">Trap / discriminator</div><p>${fmt(r.trap)}</p></div>
       </div>
     </details>`;
   }
@@ -63,15 +63,15 @@
         <span class="tag">${esc(p.id)}</span>
         <div style="min-width:0;flex:1">
           <div class="row wrap" style="gap:7px"><span class="subj ${p.subject.toLowerCase()}">${esc(p.subject)}</span><span class="c-title">${esc(p.title)}</span></div>
-          <div class="c-span">${esc(p.when)}</div>
+          <div class="c-span">${fmt(p.when)}</div>
         </div>
         <svg class="icon sum-chev"><use href="#i-chev"/></svg>
       </summary>
       <div class="c-body">
-        <div class="c-block"><div class="lbl">When to use it</div><p>${esc(p.when)}</p></div>
-        <div class="c-block solve"><div class="lbl">Steps</div><ol class="step-list">${p.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>
-        <div class="c-block"><div class="lbl">Formulas &amp; anchor facts</div><div class="formula-row">${p.formulas.map(f => `<span class="formula-chip">${esc(f)}</span>`).join('')}</div></div>
-        <div class="c-block trap"><div class="lbl">Traps that cost marks</div><ul class="trap-list">${p.traps.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+        <div class="c-block"><div class="lbl">When to use it</div><p>${fmt(p.when)}</p></div>
+        <div class="c-block solve"><div class="lbl">Steps</div><ol class="step-list">${p.steps.map(s => `<li>${fmt(s)}</li>`).join('')}</ol></div>
+        <div class="c-block"><div class="lbl">Formulas &amp; anchor facts</div><div class="formula-row">${p.formulas.map(f => `<span class="formula-chip">${fmt(f)}</span>`).join('')}</div></div>
+        <div class="c-block trap"><div class="lbl">Traps that cost marks</div><ul class="trap-list">${p.traps.map(t => `<li>${fmt(t)}</li>`).join('')}</ul></div>
         ${qid ? `<div class="row wrap" style="margin-top:10px"><button class="btn sm" data-ap-q="${esc(qid)}">${ic('play', 'sm')} See a solved example for this approach</button></div>` : ''}
       </div>
     </details>`;
@@ -126,7 +126,7 @@
       const list = DATA.practice.questionTypes.filter(p => (subj === 'All' || p.subject === subj) && match(p, q));
       body = `<section class="ap-steps card card-pad">
           <div class="eyebrow">The 4-step question routine</div>
-          <div class="ap-step-grid">${A.steps.map(s => `<div class="ap-step"><b>${s.n}</b><div><strong>${esc(s.title)}</strong><p>${esc(s.text)}</p></div></div>`).join('')}</div>
+          <div class="ap-step-grid">${A.steps.map(s => `<div class="ap-step"><b>${s.n}</b><div><strong>${fmt(s.title)}</strong><p>${fmt(s.text)}</p></div></div>`).join('')}</div>
         </section>
         <div class="section-title"><h2>Question types · ${list.length}</h2><p>Open a type, read the analysis, then cover the solution and try the example yourself.</p></div>
         <div>${list.length ? list.map(pq => questionHtml(pq, F.ap.focus === pq.id)).join('') : `<div class="card"><div class="empty">${ic('playbook')}<strong>No question type matches</strong><p>Try a shorter search term or switch subject to All.</p></div></div>`}</div>

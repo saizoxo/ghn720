@@ -1,0 +1,3363 @@
+{
+  "PHY01": {
+    "mcqs": [
+      {
+        "q": "Two point charges of +2 μC and +3 μC are placed 0.10 m apart in air. The electrostatic potential energy of the system is:",
+        "options": [
+          "0.54 J",
+          "0.27 J",
+          "5.4 J",
+          "0.054 J"
+        ],
+        "answer": 0,
+        "explain": "U = kq₁q₂/r = 9×10⁹ × (2×10⁻⁶)(3×10⁻⁶)/0.10. The numerator gives 9×10⁹ × 6×10⁻¹² = 0.054, and dividing by 0.10 gives 0.54 J. Both charges are positive, so the energy is positive.",
+        "diff": "moderate",
+        "topic": "Potential energy of charges"
+      },
+      {
+        "q": "A positive charge is released from rest in a uniform electric field. It moves:",
+        "options": [
+          "Towards higher potential, gaining potential energy",
+          "Towards lower potential, losing potential energy",
+          "Along an equipotential surface with constant potential energy",
+          "Perpendicular to the field with constant kinetic energy"
+        ],
+        "answer": 1,
+        "explain": "The electric force on a positive charge is along E, i.e. from higher to lower potential. The field does positive work, so kinetic energy increases and potential energy decreases by the same amount.",
+        "diff": "easy",
+        "topic": "Motion in uniform field"
+      },
+      {
+        "q": "A 3 μF and a 6 μF capacitor are connected in parallel across a 12 V battery. The total charge stored is:",
+        "options": [
+          "36 μC",
+          "54 μC",
+          "108 μC",
+          "72 μC"
+        ],
+        "answer": 2,
+        "explain": "In parallel C_eq = C₁ + C₂ = 3 + 6 = 9 μF. Total charge Q = C_eq V = 9×10⁻⁶ × 12 = 1.08×10⁻⁴ C = 108 μC.",
+        "diff": "moderate",
+        "topic": "Capacitors in parallel"
+      },
+      {
+        "q": "A parallel-plate capacitor of capacitance C₀ in air has a dielectric slab of constant K = 3 and thickness d/2 inserted between its plates (plate separation d). The new capacitance is:",
+        "options": [
+          "3 C₀",
+          "1.5 C₀",
+          "2 C₀",
+          "(4/3) C₀"
+        ],
+        "answer": 1,
+        "explain": "For a slab of thickness t, C = ε₀A/(d − t + t/K). With t = d/2 and K = 3, the denominator becomes d/2 + d/6 = 2d/3. Hence C = (3/2) ε₀A/d = 1.5 C₀.",
+        "diff": "hard",
+        "topic": "Partially filled capacitor"
+      },
+      {
+        "q": "Two identical capacitors are first connected in series across a battery and then in parallel across the same battery. The ratio of the total energy stored in the parallel combination to that in the series combination is:",
+        "options": [
+          "4 : 1",
+          "2 : 1",
+          "1 : 4",
+          "1 : 2"
+        ],
+        "answer": 0,
+        "explain": "In series C_s = C/2, so U_s = ½(C/2)V² = CV²/4. In parallel C_p = 2C, so U_p = ½(2C)V² = CV². Thus U_p : U_s = 4 : 1.",
+        "diff": "moderate",
+        "topic": "Energy in capacitor combinations"
+      },
+      {
+        "q": "A 10 μF capacitor charged to 50 V is connected in parallel with an uncharged 40 μF capacitor. The common potential difference is:",
+        "options": [
+          "10 V",
+          "20 V",
+          "25 V",
+          "50 V"
+        ],
+        "answer": 0,
+        "explain": "Charge is conserved: Q = 10 μF × 50 V = 500 μC. The total capacitance is 10 + 40 = 50 μF, so the common p.d. is V = Q/C = 500 μC/50 μF = 10 V. Some energy is lost as heat in the connecting wires.",
+        "diff": "moderate",
+        "topic": "Charge sharing by capacitors"
+      },
+      {
+        "q": "The equipotential surfaces of a uniform electric field are:",
+        "options": [
+          "Concentric spheres around the field source",
+          "Parallel planes perpendicular to the field",
+          "Parallel planes parallel to the field",
+          "Cylinders coaxial with the field"
+        ],
+        "answer": 1,
+        "explain": "In a uniform field E is constant in magnitude and direction. Moving along a plane perpendicular to E gives zero potential change (E·dl = 0), so such planes are equipotential surfaces.",
+        "diff": "easy",
+        "topic": "Equipotential surfaces"
+      },
+      {
+        "q": "A 1 μF capacitor charged to 100 V is connected in parallel with a 2 μF capacitor charged to 200 V, with like plates joined together. The common potential difference is:",
+        "options": [
+          "150 V",
+          "166.7 V",
+          "175 V",
+          "200 V"
+        ],
+        "answer": 1,
+        "explain": "Total charge = 1×100 + 2×200 = 500 μC and total capacitance = 3 μF. Common potential = 500/3 ≈ 166.7 V. Joining like plates adds the charges.",
+        "diff": "hard",
+        "topic": "Charge sharing by capacitors"
+      }
+    ],
+    "examples": [
+      {
+        "q": "A 4 μF capacitor charged to 100 V is connected in parallel with an uncharged 6 μF capacitor. Find the common potential difference and the energy lost in the process.",
+        "plan": "Charge is conserved when the capacitors are connected. Find the initial charge, the total capacitance and hence the common voltage; then compare initial and final stored energies.",
+        "steps": [
+          "Initial charge Q = C₁V₁ = 4×10⁻⁶ × 100 = 4×10⁻⁴ C = 400 μC.",
+          "Total capacitance C = 4 + 6 = 10 μF, so common potential V = Q/C = 400 μC/10 μF = 40 V.",
+          "Initial energy U_i = ½C₁V₁² = ½ × 4×10⁻⁶ × 100² = 0.020 J. Final energy U_f = ½CV² = ½ × 10×10⁻⁶ × 40² = 0.008 J.",
+          "Energy lost = U_i − U_f = 0.020 − 0.008 = 0.012 J."
+        ],
+        "answer": "Common p.d. = 40 V; energy lost = 0.012 J"
+      }
+    ]
+  },
+  "PHY02": {
+    "mcqs": [
+      {
+        "q": "A wire of length 1.0 m and cross-sectional area 2×10⁻⁶ m² has a resistance of 10 Ω. Its resistivity is:",
+        "options": [
+          "2×10⁻⁵ Ω·m",
+          "5×10⁻⁶ Ω·m",
+          "2×10⁻⁴ Ω·m",
+          "5×10⁻⁵ Ω·m"
+        ],
+        "answer": 0,
+        "explain": "From R = ρL/A, ρ = RA/L = 10 × 2×10⁻⁶ / 1.0. This gives ρ = 2×10⁻⁵ Ω·m.",
+        "diff": "easy",
+        "topic": "Resistivity of a wire"
+      },
+      {
+        "q": "Two identical resistors are first connected in series and then in parallel. The ratio of their equivalent resistance in series to that in parallel is:",
+        "options": [
+          "4 : 1",
+          "2 : 1",
+          "1 : 4",
+          "1 : 2"
+        ],
+        "answer": 0,
+        "explain": "In series R_s = R + R = 2R; in parallel R_p = R/2. Therefore R_s : R_p = 2R : R/2 = 4 : 1.",
+        "diff": "easy",
+        "topic": "Series and parallel resistance"
+      },
+      {
+        "q": "A 10 Ω resistor carries a steady current of 2 A for 5 minutes. The heat produced in it is:",
+        "options": [
+          "1200 J",
+          "6000 J",
+          "12000 J",
+          "24000 J"
+        ],
+        "answer": 2,
+        "explain": "Joule heat H = I²Rt. With t = 5 × 60 = 300 s, H = (2)² × 10 × 300 = 12000 J.",
+        "diff": "moderate",
+        "topic": "Joule heating"
+      },
+      {
+        "q": "A cell of emf 1.5 V and internal resistance 0.5 Ω is connected to a 2.5 Ω external resistor. The terminal potential difference of the cell is:",
+        "options": [
+          "1.0 V",
+          "1.25 V",
+          "1.5 V",
+          "1.2 V"
+        ],
+        "answer": 1,
+        "explain": "Current I = ε/(R + r) = 1.5/(2.5 + 0.5) = 0.5 A. Terminal p.d. V = ε − Ir = 1.5 − 0.5×0.5 = 1.25 V.",
+        "diff": "moderate",
+        "topic": "Terminal potential difference"
+      },
+      {
+        "q": "A potentiometer is preferred over a voltmeter for measuring the emf of a cell because:",
+        "options": [
+          "At balance it draws no current from the cell, so it measures the true emf",
+          "Its wire has zero resistance",
+          "It uses a galvanometer only",
+          "It works only for large currents"
+        ],
+        "answer": 0,
+        "explain": "The potentiometer is a null method: at the balance point the galvanometer shows no current, so the cell is not loaded. Hence the measured potential difference equals its emf, unlike a voltmeter which draws some current.",
+        "diff": "easy",
+        "topic": "Potentiometer principle"
+      },
+      {
+        "q": "Three resistors of 2 Ω, 3 Ω and 6 Ω are connected in parallel. Their equivalent resistance is:",
+        "options": [
+          "0.5 Ω",
+          "1 Ω",
+          "2 Ω",
+          "11 Ω"
+        ],
+        "answer": 1,
+        "explain": "1/R_p = 1/2 + 1/3 + 1/6 = 3/6 + 2/6 + 1/6 = 6/6 = 1 Ω⁻¹. Hence R_p = 1 Ω.",
+        "diff": "easy",
+        "topic": "Parallel resistor network"
+      },
+      {
+        "q": "Four cells, each of emf 2 V and internal resistance 0.5 Ω, are connected in series to a 6 Ω external resistor. The current in the circuit is:",
+        "options": [
+          "0.8 A",
+          "1 A",
+          "1.14 A",
+          "1.33 A"
+        ],
+        "answer": 1,
+        "explain": "For series cells, total emf = 4×2 = 8 V and total internal resistance = 4×0.5 = 2 Ω. Current I = 8/(6 + 2) = 1 A.",
+        "diff": "moderate",
+        "topic": "Cells in series"
+      },
+      {
+        "q": "A copper wire of cross-sectional area 1×10⁻⁶ m² carries a current of 1 A. If the free-electron density is 8.5×10²⁸ m⁻³, the drift speed of electrons is nearest to:",
+        "options": [
+          "7.4×10⁻⁵ m/s",
+          "7.4×10⁻⁴ m/s",
+          "1.5×10⁻⁵ m/s",
+          "7.4×10⁻⁶ m/s"
+        ],
+        "answer": 0,
+        "explain": "Using I = neAv_d, v_d = I/(neA). The denominator is 8.5×10²⁸ × 1.6×10⁻¹⁹ × 1×10⁻⁶ = 1.36×10⁴, so v_d = 1/1.36×10⁴ ≈ 7.4×10⁻⁵ m/s.",
+        "diff": "hard",
+        "topic": "Drift velocity"
+      }
+    ],
+    "examples": [
+      {
+        "q": "A 2 Ω, 3 Ω and 6 Ω resistor are connected in parallel across a 6 V battery of negligible internal resistance. Find the equivalent resistance, the total current and the current through the 3 Ω resistor.",
+        "plan": "For a parallel network find 1/R_p as the sum of conductances; the voltage across each resistor is the supply voltage. Then use Ohm's law for the branch current.",
+        "steps": [
+          "1/R_p = 1/2 + 1/3 + 1/6 = 3/6 + 2/6 + 1/6 = 1, so R_p = 1 Ω.",
+          "Total current I = V/R_p = 6/1 = 6 A.",
+          "Current through the 3 Ω resistor I₃ = V/3 = 6/3 = 2 A."
+        ],
+        "answer": "R_p = 1 Ω; total current = 6 A; current through 3 Ω = 2 A"
+      }
+    ]
+  },
+  "PHY03": {
+    "mcqs": [
+      {
+        "q": "The dimensional formula of pressure is:",
+        "options": [
+          "[M L T⁻²]",
+          "[M L⁻¹ T⁻²]",
+          "[M L² T⁻²]",
+          "[M L⁻² T⁻²]"
+        ],
+        "answer": 1,
+        "explain": "Pressure = force/area = (MLT⁻²)/(L²) = M L⁻¹ T⁻². The same dimensions are shared by stress and energy density.",
+        "diff": "easy",
+        "topic": "Dimensions of pressure"
+      },
+      {
+        "q": "The dimensional formula of the coefficient of viscosity is:",
+        "options": [
+          "[M L⁻¹ T⁻¹]",
+          "[M L T⁻¹]",
+          "[M L⁻² T⁻¹]",
+          "[M L⁻¹ T⁻²]"
+        ],
+        "answer": 0,
+        "explain": "From F = ηA(dv/dx), η = F/(A dv/dx). Its dimensions are MLT⁻²/(L² × T⁻¹) = M L⁻¹ T⁻¹.",
+        "diff": "moderate",
+        "topic": "Dimensions of viscosity"
+      },
+      {
+        "q": "The number of significant figures in the measurement 0.00340 m is:",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "answer": 1,
+        "explain": "Leading zeros are not significant. The significant digits are 3, 4 and the trailing zero after the decimal, giving 3 significant figures.",
+        "diff": "easy",
+        "topic": "Significant figures"
+      },
+      {
+        "q": "A quantity Z is calculated from Z = A²B³. If the maximum percentage errors in A and B are 1% and 2% respectively, the maximum percentage error in Z is:",
+        "options": [
+          "5%",
+          "6%",
+          "8%",
+          "12%"
+        ],
+        "answer": 2,
+        "explain": "Errors add with their powers: ΔZ/Z × 100 = 2(ΔA/A × 100) + 3(ΔB/B × 100). This equals 2×1% + 3×2% = 8%.",
+        "diff": "moderate",
+        "topic": "Error propagation"
+      },
+      {
+        "q": "A screw gauge has pitch 0.5 mm and 50 circular-scale divisions. Its zero error is −2 divisions. If the main scale reads 3 mm and the circular scale reads 20 divisions, the true diameter is:",
+        "options": [
+          "3.18 mm",
+          "3.20 mm",
+          "3.22 mm",
+          "3.24 mm"
+        ],
+        "answer": 2,
+        "explain": "Least count = 0.5/50 = 0.01 mm; zero error = −2 × 0.01 = −0.02 mm. Observed reading = 3 + 20×0.01 = 3.20 mm. True diameter = 3.20 − (−0.02) = 3.22 mm.",
+        "diff": "moderate",
+        "topic": "Screw gauge correction"
+      },
+      {
+        "q": "A Vernier scale has 1 mm main-scale divisions and 10 Vernier divisions coinciding with 9 mm. If the main scale reads 2.3 cm and the 6th Vernier division coincides with a main scale division, the length is:",
+        "options": [
+          "23.6 mm",
+          "23.06 mm",
+          "23.0 mm",
+          "29.0 mm"
+        ],
+        "answer": 0,
+        "explain": "Least count = 1 mm − (9/10) mm = 0.1 mm. Main scale reading = 2.3 cm = 23 mm; Vernier reading = 6 × 0.1 = 0.6 mm. Total = 23.6 mm.",
+        "diff": "easy",
+        "topic": "Vernier callipers reading"
+      },
+      {
+        "q": "Which pair of physical quantities has the same dimensions?",
+        "options": [
+          "Work and power",
+          "Torque and energy",
+          "Force and momentum",
+          "Pressure and force"
+        ],
+        "answer": 1,
+        "explain": "Torque = rF sinθ and energy both have dimensions [M L² T⁻²]. Power is [M L² T⁻³], momentum is [M L T⁻¹], and pressure is [M L⁻¹ T⁻²].",
+        "diff": "moderate",
+        "topic": "Dimensional equivalence"
+      },
+      {
+        "q": "A quantity is given by Q = x²/(y√z). If the maximum percentage errors in x, y and z are 1%, 2% and 2% respectively, the maximum percentage error in Q is:",
+        "options": [
+          "3%",
+          "4%",
+          "5%",
+          "7%"
+        ],
+        "answer": 2,
+        "explain": "Percentage error = 2(Δx/x) + 1(Δy/y) + ½(Δz/z) in percent. Substituting gives 2×1% + 2% + ½×2% = 5%.",
+        "diff": "hard",
+        "topic": "Error propagation"
+      }
+    ],
+    "examples": [
+      {
+        "q": "A screw gauge has pitch 1 mm and 100 divisions on its circular scale. It has a zero error of +4 divisions. The main scale reads 2 mm and the circular scale reads 48 divisions. Find the true diameter of the wire.",
+        "plan": "Find the least count, convert the zero error to millimetres, compute the observed reading, then subtract the positive zero error.",
+        "steps": [
+          "Least count = pitch/number of divisions = 1/100 = 0.01 mm.",
+          "Zero error = +4 × 0.01 = +0.04 mm. Observed reading = 2 mm + 48 × 0.01 mm = 2.48 mm.",
+          "True diameter = observed reading − zero error = 2.48 − 0.04 = 2.44 mm."
+        ],
+        "answer": "2.44 mm"
+      }
+    ]
+  },
+  "PHY04": {
+    "mcqs": [
+      {
+        "q": "A transistor in common-emitter configuration has β = 100 and base current 20 μA. Its emitter current is:",
+        "options": [
+          "2.00 mA",
+          "2.02 mA",
+          "1.98 mA",
+          "20.2 mA"
+        ],
+        "answer": 1,
+        "explain": "Collector current I_C = βI_B = 100 × 20 μA = 2000 μA = 2.00 mA. Emitter current I_E = I_C + I_B = 2.00 + 0.02 = 2.02 mA.",
+        "diff": "moderate",
+        "topic": "Transistor currents"
+      },
+      {
+        "q": "Which logic gate gives a high output when its two inputs are different?",
+        "options": [
+          "AND",
+          "OR",
+          "XOR",
+          "NOR"
+        ],
+        "answer": 2,
+        "explain": "The exclusive-OR (XOR) gate outputs 1 only when the inputs differ (0,1 or 1,0). AND requires both inputs high, OR requires at least one high, and NOR is high only when both are low.",
+        "diff": "easy",
+        "topic": "Logic gates"
+      },
+      {
+        "q": "When both input terminals of a NAND gate are joined together, it behaves as a:",
+        "options": [
+          "AND gate",
+          "OR gate",
+          "NOT gate",
+          "XOR gate"
+        ],
+        "answer": 2,
+        "explain": "A NAND gate gives output (A·B)′. With both inputs tied to A, the output is (A·A)′ = A′, which is the NOT operation.",
+        "diff": "moderate",
+        "topic": "NAND as universal gate"
+      },
+      {
+        "q": "A full-wave bridge rectifier uses how many diodes?",
+        "options": [
+          "1",
+          "2",
+          "4",
+          "3"
+        ],
+        "answer": 2,
+        "explain": "A bridge rectifier uses four diodes arranged in a bridge so that current through the load flows in the same direction during both half-cycles of the AC input. This full-wave action gives a ripple frequency twice that of the input.",
+        "diff": "easy",
+        "topic": "Bridge rectifier"
+      },
+      {
+        "q": "A Zener diode used as a voltage regulator is normally operated in the:",
+        "options": [
+          "Forward bias below the knee voltage",
+          "Reverse breakdown region",
+          "Reverse bias below breakdown",
+          "Forward bias at any voltage"
+        ],
+        "answer": 1,
+        "explain": "In reverse breakdown the voltage across a Zener diode stays nearly constant while the current changes over a wide range. This constant breakdown voltage is used for voltage regulation.",
+        "diff": "easy",
+        "topic": "Zener diode"
+      },
+      {
+        "q": "To make silicon an n-type semiconductor, it should be doped with:",
+        "options": [
+          "Boron",
+          "Phosphorus",
+          "Carbon",
+          "Sodium"
+        ],
+        "answer": 1,
+        "explain": "Phosphorus is pentavalent and provides an extra electron as a donor when it substitutes for tetravalent silicon. Boron is trivalent and gives a p-type semiconductor.",
+        "diff": "easy",
+        "topic": "n-type doping"
+      },
+      {
+        "q": "A transistor has current gain α = 0.95 in common-base configuration. Its common-emitter current gain β is:",
+        "options": [
+          "19",
+          "20",
+          "0.95",
+          "0.05"
+        ],
+        "answer": 0,
+        "explain": "The relation between the gains is β = α/(1 − α). Hence β = 0.95/0.05 = 19.",
+        "diff": "moderate",
+        "topic": "Current gains of transistor"
+      },
+      {
+        "q": "In a p-n junction at equilibrium, the direction of the built-in electric field in the depletion region is:",
+        "options": [
+          "From p-side to n-side",
+          "From n-side to p-side",
+          "Along the junction plane",
+          "Zero everywhere in the depletion region"
+        ],
+        "answer": 1,
+        "explain": "Electrons diffuse from n to p and holes from p to n, leaving positive donor ions on the n-side and negative acceptor ions on the p-side. The field due to these immobile ions points from the n-side to the p-side.",
+        "diff": "hard",
+        "topic": "Depletion region field"
+      }
+    ],
+    "examples": [
+      {
+        "q": "A transistor in common-emitter mode has β = 80 and base current 25 μA. Find the collector current and the emitter current.",
+        "plan": "Use I_C = βI_B and I_E = I_C + I_B, keeping all currents in the same unit.",
+        "steps": [
+          "I_C = βI_B = 80 × 25 μA = 2000 μA = 2.0 mA.",
+          "I_E = I_C + I_B = 2.0 mA + 0.025 mA.",
+          "I_E = 2.025 mA."
+        ],
+        "answer": "I_C = 2.0 mA; I_E = 2.025 mA"
+      }
+    ]
+  },
+  "PHY05": {
+    "mcqs": [
+      {
+        "q": "The moment of inertia of a uniform thin rod of mass M and length L about an axis perpendicular to the rod and passing through one end is:",
+        "options": [
+          "ML²/12",
+          "ML²/3",
+          "ML²/2",
+          "ML²"
+        ],
+        "answer": 1,
+        "explain": "About the centre the value is ML²/12. By the parallel-axis theorem, shifting the axis to the end adds M(L/2)² = ML²/4, giving ML²/12 + ML²/4 = ML²/3.",
+        "diff": "moderate",
+        "topic": "Moment of inertia of rod"
+      },
+      {
+        "q": "A solid sphere rolls without slipping on a horizontal surface. The ratio of its rotational kinetic energy to its total kinetic energy is:",
+        "options": [
+          "2/7",
+          "2/5",
+          "5/7",
+          "1/2"
+        ],
+        "answer": 0,
+        "explain": "For a solid sphere I = (2/5)MR². With v = ωR, K_rot = ½Iω² = (1/5)Mv² and K_trans = ½Mv², so K_total = (7/10)Mv². The ratio K_rot/K_total = (1/5)/(7/10) = 2/7.",
+        "diff": "moderate",
+        "topic": "Rolling kinetic energy"
+      },
+      {
+        "q": "A spinning skater pulls her arms inward, reducing her moment of inertia. Which quantity remains constant?",
+        "options": [
+          "Kinetic energy",
+          "Angular momentum",
+          "Moment of inertia",
+          "Angular speed"
+        ],
+        "answer": 1,
+        "explain": "The external torque about the vertical axis is negligible, so angular momentum L = Iω is conserved. As I decreases, ω increases and rotational kinetic energy increases because the skater does work in pulling her arms inward.",
+        "diff": "easy",
+        "topic": "Angular momentum conservation"
+      },
+      {
+        "q": "The moment of inertia of a ring of mass 2 kg and radius 0.5 m about an axis through its centre perpendicular to its plane is:",
+        "options": [
+          "0.25 kg·m²",
+          "0.5 kg·m²",
+          "1.0 kg·m²",
+          "2.0 kg·m²"
+        ],
+        "answer": 1,
+        "explain": "For a ring about its central axis, I = MR². Thus I = 2 × (0.5)² = 2 × 0.25 = 0.5 kg·m².",
+        "diff": "easy",
+        "topic": "Moment of inertia of ring"
+      },
+      {
+        "q": "The angular velocity of a wheel is ω = 2t² + 3 (in rad/s). Its angular acceleration at t = 2 s is:",
+        "options": [
+          "4 rad/s²",
+          "8 rad/s²",
+          "11 rad/s²",
+          "16 rad/s²"
+        ],
+        "answer": 1,
+        "explain": "Angular acceleration α = dω/dt = 4t. At t = 2 s, α = 8 rad/s². The constant 3 contributes nothing to the rate of change.",
+        "diff": "moderate",
+        "topic": "Angular acceleration"
+      },
+      {
+        "q": "A 1 kg point mass is at x = 0 and a 2 kg point mass is at x = 3 m. The centre of mass of the system is at:",
+        "options": [
+          "1 m",
+          "1.5 m",
+          "2 m",
+          "2.5 m"
+        ],
+        "answer": 2,
+        "explain": "x_cm = (m₁x₁ + m₂x₂)/(m₁ + m₂) = (1×0 + 2×3)/(1 + 2) = 6/3 = 2 m. The heavier mass pulls the centre of mass closer to its side.",
+        "diff": "easy",
+        "topic": "Centre of mass"
+      },
+      {
+        "q": "A solid cylinder rolls down an inclined plane of inclination θ without slipping. Its linear acceleration is:",
+        "options": [
+          "g sinθ",
+          "(2/3) g sinθ",
+          "(1/2) g sinθ",
+          "(3/4) g sinθ"
+        ],
+        "answer": 1,
+        "explain": "For rolling without slipping, a = g sinθ/(1 + I/MR²). For a solid cylinder I = ½MR², so the denominator is 3/2 and a = (2/3)g sinθ.",
+        "diff": "hard",
+        "topic": "Rolling on incline"
+      },
+      {
+        "q": "A horizontal disc of mass 2 kg and radius 0.5 m rotates about its central vertical axis at 10 rad/s. A 1 kg lump of clay is dropped gently at its rim and sticks to it. The new angular speed is:",
+        "options": [
+          "5 rad/s",
+          "6.67 rad/s",
+          "10 rad/s",
+          "2.5 rad/s"
+        ],
+        "answer": 0,
+        "explain": "I_disc = ½MR² = ½×2×0.25 = 0.25 kg·m²; clay at the rim adds mr² = 1×0.25 = 0.25 kg·m². Initial L = 0.25×10 = 2.5 kg·m²/s, final I = 0.5 kg·m², so ω′ = 2.5/0.5 = 5 rad/s.",
+        "diff": "hard",
+        "topic": "Angular momentum conservation"
+      }
+    ],
+    "examples": [
+      {
+        "q": "A uniform rod of mass 2 kg and length 1 m is pivoted at one end and held horizontal. It is released from rest. Find its moment of inertia about the pivot and its initial angular acceleration (g = 10 m/s²).",
+        "plan": "Use I = ML²/3 for a rod about its end. At release the weight acts at the centre of mass, so the torque about the pivot is Mg(L/2); then use τ = Iα.",
+        "steps": [
+          "I = ML²/3 = 2 × 1²/3 = 2/3 kg·m² ≈ 0.67 kg·m².",
+          "Torque about the pivot at release: τ = Mg(L/2) = 2 × 10 × 0.5 = 10 N·m.",
+          "α = τ/I = 10/(2/3) = 15 rad/s²."
+        ],
+        "answer": "I = 2/3 kg·m² (≈0.67 kg·m²); initial α = 15 rad/s²"
+      }
+    ]
+  },
+  "PHY06": {
+    "mcqs": [
+      {
+        "q": "The energy of a photon of wavelength 600 nm is nearest to:",
+        "options": [
+          "2.07 eV",
+          "3.10 eV",
+          "1.24 eV",
+          "4.13 eV"
+        ],
+        "answer": 0,
+        "explain": "Using E(eV) = 1240/λ(nm), E = 1240/600 ≈ 2.07 eV. This is the energy of a photon in the orange-red part of the visible spectrum.",
+        "diff": "easy",
+        "topic": "Photon energy"
+      },
+      {
+        "q": "In the photoelectric effect, the frequency of incident light is kept fixed above threshold and its intensity is doubled. Then:",
+        "options": [
+          "Stopping potential doubles",
+          "Saturation photocurrent doubles",
+          "Maximum kinetic energy doubles",
+          "Threshold frequency becomes half"
+        ],
+        "answer": 1,
+        "explain": "Doubling intensity doubles the number of incident photons per second, so the number of emitted photoelectrons and the saturation current double. The energy of each photon and hence the stopping potential depend only on frequency.",
+        "diff": "moderate",
+        "topic": "Intensity in photoelectric effect"
+      },
+      {
+        "q": "Light of wavelength 400 nm falls on a metal of work function 1.6 eV. The stopping potential is:",
+        "options": [
+          "1.5 V",
+          "3.1 V",
+          "1.6 V",
+          "0.78 V"
+        ],
+        "answer": 0,
+        "explain": "Photon energy E = 1240/400 = 3.1 eV. Maximum kinetic energy = E − φ = 3.1 − 1.6 = 1.5 eV, so the stopping potential is 1.5 V.",
+        "diff": "moderate",
+        "topic": "Stopping potential"
+      },
+      {
+        "q": "An electron and a proton have the same kinetic energy. Which has the longer de Broglie wavelength?",
+        "options": [
+          "Proton",
+          "Electron",
+          "Both have equal wavelength",
+          "Depends on the light intensity"
+        ],
+        "answer": 1,
+        "explain": "For the same kinetic energy K, λ = h/√(2mK), so λ ∝ 1/√m. Since the electron has much smaller mass than the proton, its de Broglie wavelength is longer.",
+        "diff": "easy",
+        "topic": "de Broglie wavelength"
+      },
+      {
+        "q": "An electron is accelerated from rest through a potential difference V. If V is increased from 100 V to 400 V, the de Broglie wavelength becomes:",
+        "options": [
+          "Halves",
+          "Doubles",
+          "Becomes one-fourth",
+          "Unchanged"
+        ],
+        "answer": 0,
+        "explain": "For an accelerated electron, λ = h/√(2meV) ∝ 1/√V. Increasing V by a factor of 4 multiplies λ by 1/√4 = 1/2, so the wavelength halves.",
+        "diff": "easy",
+        "topic": "de Broglie wavelength"
+      },
+      {
+        "q": "The maximum kinetic energy of emitted photoelectrons depends on:",
+        "options": [
+          "Intensity and frequency of light only",
+          "Frequency of light and work function of the metal",
+          "Intensity of light and work function of the metal only",
+          "Only the intensity of light"
+        ],
+        "answer": 1,
+        "explain": "Einstein's equation gives K_max = hν − φ. Thus K_max depends on the frequency ν of the incident light and the work function φ of the metal, not on intensity.",
+        "diff": "moderate",
+        "topic": "Einstein photoelectric equation"
+      },
+      {
+        "q": "A metal has threshold wavelength 600 nm. Light of wavelength 300 nm falls on it. The maximum kinetic energy of the photoelectrons is:",
+        "options": [
+          "2.07 eV",
+          "4.13 eV",
+          "6.20 eV",
+          "1.03 eV"
+        ],
+        "answer": 0,
+        "explain": "Work function φ = 1240/600 = 2.07 eV and incident photon energy E = 1240/300 = 4.13 eV. Therefore K_max = E − φ = 4.13 − 2.07 = 2.07 eV.",
+        "diff": "hard",
+        "topic": "Threshold wavelength"
+      },
+      {
+        "q": "The de Broglie wavelength of a photon of energy E is:",
+        "options": [
+          "h/E",
+          "hc/E",
+          "h/√(2mE)",
+          "E/hc"
+        ],
+        "answer": 1,
+        "explain": "For a photon E = hc/λ, so λ = hc/E. The expression h/√(2mE) is the de Broglie wavelength of a material particle of mass m and kinetic energy E.",
+        "diff": "moderate",
+        "topic": "Photon de Broglie wavelength"
+      }
+    ],
+    "examples": [
+      {
+        "q": "Light of wavelength 400 nm is incident on a metal whose work function is 1.9 eV. Find the maximum kinetic energy of the photoelectrons, the stopping potential and the threshold wavelength.",
+        "plan": "Convert the photon wavelength to energy using E(eV) = 1240/λ(nm), apply Einstein's equation, and use eV_stop = K_max. The threshold wavelength corresponds to E = φ.",
+        "steps": [
+          "Photon energy E = 1240/400 = 3.1 eV.",
+          "K_max = E − φ = 3.1 − 1.9 = 1.2 eV, so stopping potential V₀ = 1.2 V.",
+          "Threshold wavelength λ₀ = 1240/φ = 1240/1.9 ≈ 653 nm."
+        ],
+        "answer": "K_max = 1.2 eV; stopping potential = 1.2 V; λ₀ ≈ 653 nm"
+      }
+    ]
+  },
+  "PHY07": {
+    "mcqs": [
+      {
+        "q": "An electron with speed 2×10⁶ m/s enters a uniform magnetic field of 0.5 T perpendicular to its velocity. The radius of its circular path is nearest to (m_e = 9.1×10⁻³¹ kg, e = 1.6×10⁻¹⁹ C):",
+        "options": [
+          "2.3×10⁻⁵ m",
+          "4.6×10⁻⁵ m",
+          "1.1×10⁻⁵ m",
+          "2.3×10⁻⁴ m"
+        ],
+        "answer": 0,
+        "explain": "The magnetic force provides centripetal force: r = mv/(eB). Substituting r = (9.1×10⁻³¹ × 2×10⁶)/(1.6×10⁻¹⁹ × 0.5) ≈ 2.3×10⁻⁵ m.",
+        "diff": "moderate",
+        "topic": "Circular path in magnetic field"
+      },
+      {
+        "q": "A charged particle moves in a uniform magnetic field. The magnetic force on it:",
+        "options": [
+          "Increases its speed",
+          "Increases its kinetic energy",
+          "Does no work on the charge",
+          "Changes both its speed and direction"
+        ],
+        "answer": 2,
+        "explain": "The magnetic force F = qv × B is always perpendicular to the velocity. Hence the instantaneous power F·v is zero, so the force changes only the direction of motion, not the speed or kinetic energy.",
+        "diff": "easy",
+        "topic": "Work done by magnetic force"
+      },
+      {
+        "q": "A long straight wire carries a current of 10 A. The magnetic field at a distance of 5 cm from the wire is:",
+        "options": [
+          "4×10⁻⁵ T",
+          "2×10⁻⁵ T",
+          "8×10⁻⁵ T",
+          "4×10⁻⁶ T"
+        ],
+        "answer": 0,
+        "explain": "B = μ₀I/(2πr) = (4π×10⁻⁷ × 10)/(2π × 0.05) = 2×10⁻⁷ × 10/0.05. This gives B = 4×10⁻⁵ T.",
+        "diff": "moderate",
+        "topic": "Field near straight wire"
+      },
+      {
+        "q": "Two long parallel wires carry currents in opposite directions. They:",
+        "options": [
+          "Attract each other",
+          "Repel each other",
+          "Exert no force on each other",
+          "Experience only a torque"
+        ],
+        "answer": 1,
+        "explain": "Each wire produces a magnetic field that exerts a force on the other. By Fleming's left-hand rule (or Ampère's law), parallel currents attract while antiparallel currents repel.",
+        "diff": "easy",
+        "topic": "Force between parallel wires"
+      },
+      {
+        "q": "A galvanometer of resistance 100 Ω gives full-scale deflection for 1 mA. To convert it into an ammeter reading up to 1 A, the shunt resistance required is about:",
+        "options": [
+          "0.1 Ω",
+          "1 Ω",
+          "10 Ω",
+          "100 Ω"
+        ],
+        "answer": 0,
+        "explain": "Shunt S = I_g G/(I − I_g) = (1×10⁻³ × 100)/(1 − 0.001). This gives S ≈ 0.1/0.999 ≈ 0.1 Ω.",
+        "diff": "moderate",
+        "topic": "Galvanometer to ammeter"
+      },
+      {
+        "q": "A rectangular current loop is placed in a uniform magnetic field B. The torque on the loop is maximum when:",
+        "options": [
+          "The plane of the loop is parallel to B",
+          "The plane of the loop is perpendicular to B",
+          "The normal to the loop is parallel to B",
+          "The normal to the loop makes 45° with B"
+        ],
+        "answer": 0,
+        "explain": "Torque τ = NIAB sinθ, where θ is the angle between the normal to the loop and B. τ is maximum when θ = 90°, i.e. when the plane of the loop is parallel to B.",
+        "diff": "moderate",
+        "topic": "Torque on current loop"
+      },
+      {
+        "q": "The cyclotron frequency of a proton in a magnetic field of 1 T is nearest to (m_p = 1.67×10⁻²⁷ kg):",
+        "options": [
+          "15.2 MHz",
+          "30.4 MHz",
+          "7.6 MHz",
+          "152 MHz"
+        ],
+        "answer": 0,
+        "explain": "Cyclotron frequency f = qB/(2πm). Substituting f = (1.6×10⁻¹⁹ × 1)/(2π × 1.67×10⁻²⁷) ≈ 1.52×10⁷ Hz = 15.2 MHz.",
+        "diff": "hard",
+        "topic": "Cyclotron frequency"
+      },
+      {
+        "q": "A long solenoid has 1000 turns per metre and carries a current of 2 A. The magnetic field inside it is nearest to (μ₀ = 4π×10⁻⁷ T·m/A):",
+        "options": [
+          "2.51 mT",
+          "1.26 mT",
+          "5.02 mT",
+          "25.1 mT"
+        ],
+        "answer": 0,
+        "explain": "Inside a long solenoid B = μ₀nI = 4π×10⁻⁷ × 1000 × 2. This gives B ≈ 2.51×10⁻³ T = 2.51 mT.",
+        "diff": "hard",
+        "topic": "Magnetic field of solenoid"
+      }
+    ],
+    "examples": [
+      {
+        "q": "A proton moves in a circular path of radius 0.10 m in a uniform magnetic field of 0.5 T perpendicular to its velocity. Find its speed and the period of revolution (m_p = 1.67×10⁻²⁷ kg, e = 1.6×10⁻¹⁹ C).",
+        "plan": "Equate the magnetic force to the centripetal force to find v = qBr/m. The period is T = 2πm/(qB) and is independent of speed.",
+        "steps": [
+          "v = qBr/m = (1.6×10⁻¹⁹ × 0.5 × 0.10)/(1.67×10⁻²⁷) ≈ 4.79×10⁶ m/s.",
+          "T = 2πm/(qB) = (2π × 1.67×10⁻²⁷)/(1.6×10⁻¹⁹ × 0.5).",
+          "T ≈ 1.31×10⁻⁷ s."
+        ],
+        "answer": "v ≈ 4.79×10⁶ m/s; T ≈ 1.31×10⁻⁷ s"
+      }
+    ]
+  },
+  "PHY08": {
+    "mcqs": [
+      {
+        "q": "An object is placed 30 cm in front of a concave mirror of focal length 20 cm. The image is formed:",
+        "options": [
+          "60 cm in front of the mirror",
+          "60 cm behind the mirror",
+          "12 cm in front of the mirror",
+          "30 cm in front of the mirror"
+        ],
+        "answer": 0,
+        "explain": "Using 1/v + 1/u = 1/f with u = −30 cm and f = −20 cm: 1/v = −1/20 + 1/30 = −1/60, so v = −60 cm. The negative sign means a real image 60 cm in front of the mirror.",
+        "diff": "moderate",
+        "topic": "Concave mirror image"
+      },
+      {
+        "q": "A concave lens of focal length 20 cm forms an image of an object placed 40 cm from the lens. The magnification is:",
+        "options": [
+          "+1/3",
+          "+1/2",
+          "+3",
+          "−1/3"
+        ],
+        "answer": 0,
+        "explain": "For a lens 1/v − 1/u = 1/f. With u = −40 cm and f = −20 cm, 1/v = −1/20 − 1/40 = −3/40, so v = −13.3 cm. Magnification m = v/u = (−13.3)/(−40) = +1/3, a virtual, erect, diminished image.",
+        "diff": "moderate",
+        "topic": "Concave lens magnification"
+      },
+      {
+        "q": "When light passes from air into glass, which quantity remains unchanged?",
+        "options": [
+          "Speed",
+          "Wavelength",
+          "Frequency",
+          "Direction of propagation"
+        ],
+        "answer": 2,
+        "explain": "Frequency is determined by the source and does not change when light enters a new medium. In glass the speed decreases (v = c/n) and the wavelength decreases in the same ratio, while the ray bends towards the normal.",
+        "diff": "easy",
+        "topic": "Refraction of light"
+      },
+      {
+        "q": "The critical angle for a medium of refractive index √2 with respect to air is:",
+        "options": [
+          "30°",
+          "45°",
+          "60°",
+          "90°"
+        ],
+        "answer": 1,
+        "explain": "sin C = 1/n = 1/√2. Therefore C = 45°.",
+        "diff": "easy",
+        "topic": "Critical angle"
+      },
+      {
+        "q": "A prism of angle A = 60° produces a minimum deviation of 30°. Its refractive index is:",
+        "options": [
+          "√2",
+          "1.5",
+          "√3",
+          "2"
+        ],
+        "answer": 0,
+        "explain": "At minimum deviation, n = sin[(A + δ_m)/2]/sin(A/2) = sin 45°/sin 30°. This equals (1/√2)/(1/2) = √2 ≈ 1.414.",
+        "diff": "moderate",
+        "topic": "Prism formula"
+      },
+      {
+        "q": "A converging lens has a focal length of 20 cm. Its power is:",
+        "options": [
+          "+5 D",
+          "−5 D",
+          "+0.05 D",
+          "+20 D"
+        ],
+        "answer": 0,
+        "explain": "Power in dioptres is P = 1/f (in metres). Here f = +0.20 m, so P = +1/0.20 = +5 D; the positive sign indicates a converging lens.",
+        "diff": "easy",
+        "topic": "Power of a lens"
+      },
+      {
+        "q": "Two thin lenses of focal lengths +20 cm and −30 cm are placed in contact. The combination behaves as a:",
+        "options": [
+          "Converging lens of focal length 60 cm",
+          "Converging lens of focal length 12 cm",
+          "Converging lens of focal length 50 cm",
+          "Diverging lens of focal length 60 cm"
+        ],
+        "answer": 0,
+        "explain": "Total power P = P₁ + P₂ = 100/20 + 100/(−30) = 5 − 3.33 = +1.67 D. Hence f = 100/P = 60 cm and the positive power means the combination is converging.",
+        "diff": "hard",
+        "topic": "Lenses in contact"
+      },
+      {
+        "q": "A glass convex lens (n = 1.5) is immersed in water (n = 1.33). Compared with its focal length in air, its focal length in water:",
+        "options": [
+          "Increases",
+          "Decreases",
+          "Remains unchanged",
+          "Becomes zero"
+        ],
+        "answer": 0,
+        "explain": "By the lens maker's formula 1/f ∝ (n_lens/n_medium − 1). The relative refractive index falls from 1.5 in air to 1.5/1.33 ≈ 1.13 in water, so the power decreases and the focal length increases.",
+        "diff": "moderate",
+        "topic": "Lens in water"
+      }
+    ],
+    "examples": [
+      {
+        "q": "An object is placed 20 cm from a convex lens of focal length 15 cm. Find the image distance, magnification and nature of the image.",
+        "plan": "Use the thin-lens equation 1/v − 1/u = 1/f with the sign convention u negative for a real object. Then use m = v/u to decide orientation and size.",
+        "steps": [
+          "u = −20 cm, f = +15 cm: 1/v = 1/f + 1/u = 1/15 − 1/20 = (4 − 3)/60 = 1/60.",
+          "v = +60 cm, so the image is formed 60 cm on the other side of the lens (real).",
+          "m = v/u = 60/(−20) = −3. The image is real, inverted and three times magnified."
+        ],
+        "answer": "v = 60 cm on the opposite side; m = −3; real, inverted and magnified"
+      }
+    ]
+  },
+  "PHY09": {
+    "mcqs": [
+      {
+        "q": "The energy of the electron in the n = 3 state of a hydrogen atom is:",
+        "options": [
+          "−1.51 eV",
+          "−3.40 eV",
+          "−0.85 eV",
+          "−13.6 eV"
+        ],
+        "answer": 0,
+        "explain": "E_n = −13.6/n² eV. For n = 3, E₃ = −13.6/9 ≈ −1.51 eV.",
+        "diff": "easy",
+        "topic": "Energy levels of hydrogen"
+      },
+      {
+        "q": "The wavelength of the photon emitted when a hydrogen atom makes a transition from n = 2 to n = 1 is nearest to:",
+        "options": [
+          "121.6 nm",
+          "656 nm",
+          "102.6 nm",
+          "91.2 nm"
+        ],
+        "answer": 0,
+        "explain": "ΔE = 13.6(1/1² − 1/2²) = 13.6 × 3/4 = 10.2 eV. Then λ = 1240/10.2 ≈ 121.6 nm, which lies in the ultraviolet (Lyman series).",
+        "diff": "moderate",
+        "topic": "Lyman series wavelength"
+      },
+      {
+        "q": "According to Bohr's model, the angular momentum of an electron in the nth orbit of a hydrogen atom is:",
+        "options": [
+          "nh",
+          "nh/(2π)",
+          "n²h/(2π)",
+          "h/(2πn)"
+        ],
+        "answer": 1,
+        "explain": "Bohr's quantisation condition is mvr = nh/(2π), where n = 1, 2, 3, … . Thus the angular momentum occurs in integer multiples of h/(2π).",
+        "diff": "easy",
+        "topic": "Bohr quantisation"
+      },
+      {
+        "q": "The ratio of the speed of the electron in the first Bohr orbit of He⁺ to that in the first Bohr orbit of hydrogen is:",
+        "options": [
+          "2 : 1",
+          "1 : 2",
+          "4 : 1",
+          "1 : 4"
+        ],
+        "answer": 0,
+        "explain": "For hydrogen-like atoms, v_n ∝ Z/n. With n = 1 for both and Z = 2 for He⁺, Z = 1 for H, the ratio is 2 : 1.",
+        "diff": "moderate",
+        "topic": "Bohr orbital speed"
+      },
+      {
+        "q": "The energy required to ionise a He⁺ ion from its ground state is:",
+        "options": [
+          "54.4 eV",
+          "27.2 eV",
+          "13.6 eV",
+          "108.8 eV"
+        ],
+        "answer": 0,
+        "explain": "For a hydrogen-like ion E_n = −13.6 Z²/n² eV. For He⁺, Z = 2 and n = 1, so E₁ = −54.4 eV and the ionisation energy is 54.4 eV.",
+        "diff": "moderate",
+        "topic": "Ionisation of He⁺"
+      },
+      {
+        "q": "The Paschen series of the hydrogen spectrum corresponds to electronic transitions ending at:",
+        "options": [
+          "n = 1",
+          "n = 2",
+          "n = 3",
+          "n = 4"
+        ],
+        "answer": 2,
+        "explain": "Spectral series are named by the lower level of the transition: Lyman ends at n = 1, Balmer at n = 2, and Paschen at n = 3. Paschen lines lie in the infrared region.",
+        "diff": "easy",
+        "topic": "Spectral series"
+      },
+      {
+        "q": "The wavelength of the photon emitted in the transition n = 4 to n = 2 of hydrogen is nearest to:",
+        "options": [
+          "486 nm",
+          "656 nm",
+          "434 nm",
+          "410 nm"
+        ],
+        "answer": 0,
+        "explain": "ΔE = 13.6(1/2² − 1/4²) = 13.6(1/4 − 1/16) = 13.6 × 3/16 = 2.55 eV. Then λ = 1240/2.55 ≈ 486 nm, the Hβ line of the Balmer series.",
+        "diff": "hard",
+        "topic": "Balmer series wavelength"
+      },
+      {
+        "q": "The radius of the second Bohr orbit of a hydrogen atom is:",
+        "options": [
+          "0.529 Å",
+          "1.058 Å",
+          "2.116 Å",
+          "4.232 Å"
+        ],
+        "answer": 2,
+        "explain": "r_n = 0.529 n²/Z Å. For hydrogen Z = 1 and n = 2, r₂ = 0.529 × 4 = 2.116 Å.",
+        "diff": "moderate",
+        "topic": "Bohr radius"
+      }
+    ],
+    "examples": [
+      {
+        "q": "A hydrogen atom de-excites from n = 5 to n = 2. Find the energy and wavelength of the emitted photon and identify the spectral series.",
+        "plan": "Use ΔE = 13.6(1/n₁² − 1/n₂²) eV with n₁ = 2 and n₂ = 5, then λ(nm) = 1240/ΔE(eV). The lower level n = 2 identifies the series.",
+        "steps": [
+          "ΔE = 13.6(1/2² − 1/5²) = 13.6(1/4 − 1/25) = 13.6 × 21/100 = 2.856 eV.",
+          "λ = 1240/2.856 ≈ 434 nm.",
+          "The transition ends at n = 2, so it belongs to the Balmer series (visible blue-violet region)."
+        ],
+        "answer": "ΔE ≈ 2.86 eV; λ ≈ 434 nm; Balmer series"
+      }
+    ]
+  },
+  "PHY10": {
+    "mcqs": [
+      {
+        "q": "If the acceleration due to gravity at Earth's surface is 9.8 m/s², its value at a height equal to Earth's radius is:",
+        "options": [
+          "2.45 m/s²",
+          "4.90 m/s²",
+          "1.23 m/s²",
+          "9.80 m/s²"
+        ],
+        "answer": 0,
+        "explain": "At height h, g′ = g/(1 + h/R)². For h = R, g′ = g/2² = 9.8/4 = 2.45 m/s².",
+        "diff": "easy",
+        "topic": "g at height"
+      },
+      {
+        "q": "A planet has twice the mass and twice the radius of Earth. If Earth's escape speed is 11.2 km/s, the escape speed from the planet is:",
+        "options": [
+          "11.2 km/s",
+          "22.4 km/s",
+          "5.6 km/s",
+          "15.8 km/s"
+        ],
+        "answer": 0,
+        "explain": "v_e = √(2GM/R), so v_e ∝ √(M/R). The factor is √(2M/2R) = 1, hence the escape speed is unchanged at 11.2 km/s.",
+        "diff": "moderate",
+        "topic": "Escape speed"
+      },
+      {
+        "q": "The gravitational potential energy of a two-particle system, taken as zero at infinite separation, is:",
+        "options": [
+          "Always positive",
+          "Always negative",
+          "Zero at all finite separations",
+          "Equal to GMm/r"
+        ],
+        "answer": 1,
+        "explain": "U = −GMm/r for finite separation r, so it is negative. Gravity is attractive, and work must be done against it to separate the masses to infinity where U = 0.",
+        "diff": "easy",
+        "topic": "Gravitational potential energy"
+      },
+      {
+        "q": "The period of a satellite orbiting very close to Earth's surface is nearest to (R = 6.4×10⁶ m, g = 10 m/s²):",
+        "options": [
+          "84 min",
+          "24 h",
+          "42 min",
+          "168 min"
+        ],
+        "answer": 0,
+        "explain": "For a low orbit, T = 2π√(R/g) = 2π√(6.4×10⁶/10) = 2π × 800 s ≈ 5027 s ≈ 84 min. Such a satellite skims the surface, so its orbital radius is taken as R.",
+        "diff": "moderate",
+        "topic": "Orbital period"
+      },
+      {
+        "q": "Two point masses of 4 kg and 9 kg are placed 1 m apart. The gravitational force between them is (G = 6.67×10⁻¹¹ N·m²/kg²):",
+        "options": [
+          "2.4×10⁻⁹ N",
+          "6.0×10⁻⁹ N",
+          "2.4×10⁻¹⁰ N",
+          "3.6×10⁻⁹ N"
+        ],
+        "answer": 0,
+        "explain": "F = Gm₁m₂/r² = 6.67×10⁻¹¹ × 4 × 9 / 1². This gives F ≈ 2.4×10⁻⁹ N.",
+        "diff": "moderate",
+        "topic": "Newton's law of gravitation"
+      },
+      {
+        "q": "A geostationary satellite must orbit:",
+        "options": [
+          "In the equatorial plane from west to east with a 24 h period",
+          "In a polar plane with a 24 h period",
+          "In the equatorial plane from east to west with a 24 h period",
+          "In any plane with an 84 min period"
+        ],
+        "answer": 0,
+        "explain": "To appear stationary over a point on the equator, the satellite must revolve in the equatorial plane in the same direction as Earth's rotation (west to east) with a period equal to Earth's rotation period of 24 h. A polar or retrograde orbit would not stay above the same point.",
+        "diff": "easy",
+        "topic": "Geostationary satellite"
+      },
+      {
+        "q": "A satellite in a circular orbit of radius r has total mechanical energy E (E < 0). The energy required to shift it to a circular orbit of radius 2r is:",
+        "options": [
+          "|E|/2",
+          "|E|",
+          "2|E|",
+          "|E|/4"
+        ],
+        "answer": 0,
+        "explain": "For a circular orbit U = −GMm/r and K = GMm/(2r), so E = −GMm/(2r). At 2r, E′ = −GMm/(4r) = E/2. The energy needed is E′ − E = −E/2 = |E|/2.",
+        "diff": "hard",
+        "topic": "Satellite energy change"
+      },
+      {
+        "q": "If Earth's radius were halved while its mass remained unchanged, the escape speed from its surface would become:",
+        "options": [
+          "2 times",
+          "√2 times",
+          "4 times",
+          "Unchanged"
+        ],
+        "answer": 1,
+        "explain": "v_e = √(2GM/R). With M fixed and R halved, v_e is multiplied by √2, i.e. it becomes about 1.41 times its original value.",
+        "diff": "moderate",
+        "topic": "Escape speed"
+      }
+    ],
+    "examples": [
+      {
+        "q": "A planet has mass 4 times that of Earth and radius 2 times that of Earth. Compare the acceleration due to gravity and the escape speed at its surface with those of Earth.",
+        "plan": "Express g = GM/R² and v_e = √(2GM/R) in terms of Earth's values, then substitute M_p = 4M and R_p = 2R.",
+        "steps": [
+          "g_p/g = (M_p/M)(R/R_p)² = 4 × (1/2)² = 1, so g_p = g ≈ 9.8 m/s².",
+          "v_p/v_e = √[(M_p/M)(R/R_p)] = √(4 × 1/2) = √2.",
+          "Thus the escape speed is √2 × 11.2 ≈ 15.8 km/s."
+        ],
+        "answer": "g is the same as on Earth; escape speed is √2 times (≈15.8 km/s)"
+      }
+    ]
+  },
+  "PHY11": {
+    "mcqs": [
+      {
+        "q": "A particle executes SHM according to x = 5 cos(2πt) cm, with t in seconds. Its time period is:",
+        "options": [
+          "1 s",
+          "2 s",
+          "0.5 s",
+          "π s"
+        ],
+        "answer": 0,
+        "explain": "Comparing with x = A cos(ωt), A = 5 cm and ω = 2π rad/s. The period is T = 2π/ω = 2π/(2π) = 1 s.",
+        "diff": "easy",
+        "topic": "SHM equation"
+      },
+      {
+        "q": "A 0.25 kg block attached to a spring of stiffness 100 N/m oscillates on a smooth horizontal surface. Its angular frequency is:",
+        "options": [
+          "20 rad/s",
+          "10 rad/s",
+          "40 rad/s",
+          "400 rad/s"
+        ],
+        "answer": 0,
+        "explain": "For a spring–mass oscillator ω = √(k/m) = √(100/0.25) = √400 = 20 rad/s. The angular frequency depends only on the stiffness and mass, not on amplitude.",
+        "diff": "moderate",
+        "topic": "Spring–mass oscillator"
+      },
+      {
+        "q": "In simple harmonic motion, at the extreme position of the motion:",
+        "options": [
+          "Velocity is maximum and acceleration is zero",
+          "Velocity is zero and acceleration is maximum",
+          "Velocity is zero and acceleration is zero",
+          "Velocity is maximum and acceleration is maximum"
+        ],
+        "answer": 1,
+        "explain": "At x = ±A the displacement is maximum, so the restoring acceleration a = −ω²x has maximum magnitude. The velocity v = ω√(A² − x²) is zero at the turning points.",
+        "diff": "easy",
+        "topic": "SHM at extreme position"
+      },
+      {
+        "q": "The time period of a simple pendulum of length 1 m on a planet where g = π² m/s² is:",
+        "options": [
+          "2 s",
+          "1 s",
+          "3.14 s",
+          "4 s"
+        ],
+        "answer": 0,
+        "explain": "T = 2π√(L/g) = 2π√(1/π²) = 2π/π = 2 s. The numerical value g ≈ π² makes the period come out exactly 2 s.",
+        "diff": "easy",
+        "topic": "Simple pendulum"
+      },
+      {
+        "q": "A 0.1 kg particle executes SHM of amplitude 10 cm and angular frequency 10 rad/s. Its total mechanical energy is:",
+        "options": [
+          "0.05 J",
+          "0.5 J",
+          "0.005 J",
+          "0.1 J"
+        ],
+        "answer": 0,
+        "explain": "Total energy E = ½mω²A². With A = 0.10 m, E = ½ × 0.1 × 10² × (0.10)² = ½ × 0.1 × 100 × 0.01 = 0.05 J.",
+        "diff": "moderate",
+        "topic": "Energy in SHM"
+      },
+      {
+        "q": "A simple pendulum is suspended inside a lift that is falling freely. Its time period becomes:",
+        "options": [
+          "Zero",
+          "Infinite",
+          "Same as on the ground",
+          "Twice that on the ground"
+        ],
+        "answer": 1,
+        "explain": "In free fall the effective acceleration due to gravity is zero (g_eff = g − g = 0). Then T = 2π√(L/g_eff) → ∞, so the pendulum does not oscillate.",
+        "diff": "moderate",
+        "topic": "Pendulum in free fall"
+      },
+      {
+        "q": "A particle in SHM has speed v when it passes through the mean position. At what displacement from the mean position is its speed v/2?",
+        "options": [
+          "A/2",
+          "A/√2",
+          "√3 A/2",
+          "A"
+        ],
+        "answer": 2,
+        "explain": "Speed in SHM is v(x) = ω√(A² − x²), and v_max = ωA. Setting v(x) = v_max/2 gives √(A² − x²) = A/2, so x² = 3A²/4 and x = √3 A/2.",
+        "diff": "hard",
+        "topic": "Speed in SHM"
+      },
+      {
+        "q": "A mass m is connected to two identical springs, each of spring constant k, connected in series. The time period of small oscillations is:",
+        "options": [
+          "2π√(m/2k)",
+          "2π√(2m/k)",
+          "2π√(m/k)",
+          "π√(2m/k)"
+        ],
+        "answer": 1,
+        "explain": "For springs in series, 1/k_eq = 1/k + 1/k, so k_eq = k/2. Then T = 2π√(m/k_eq) = 2π√(2m/k).",
+        "diff": "hard",
+        "topic": "Springs in series"
+      }
+    ],
+    "examples": [
+      {
+        "q": "A particle executes SHM of amplitude 5 cm and time period 2 s. Find its angular frequency, maximum speed and maximum acceleration.",
+        "plan": "Find ω = 2π/T, then use v_max = Aω and a_max = Aω². Convert A to metres only if needed; cm/s and cm/s² are acceptable.",
+        "steps": [
+          "ω = 2π/T = 2π/2 = π rad/s ≈ 3.14 rad/s.",
+          "v_max = Aω = 5 × π ≈ 15.7 cm/s.",
+          "a_max = Aω² = 5 × π² ≈ 49.3 cm/s²."
+        ],
+        "answer": "ω = π rad/s; v_max ≈ 15.7 cm/s; a_max ≈ 49.3 cm/s²"
+      }
+    ]
+  },
+  "PHY12": {
+    "mcqs": [
+      {
+        "q": "A coil of 50 turns and area 0.01 m² lies perpendicular to a magnetic field. The field increases uniformly from 0 to 0.2 T in 0.1 s. The magnitude of the induced emf is:",
+        "options": [
+          "1 V",
+          "0.1 V",
+          "10 V",
+          "0.5 V"
+        ],
+        "answer": 0,
+        "explain": "Induced emf = N A ΔB/Δt = 50 × 0.01 × 0.2/0.1. This gives 50 × 0.01 × 2 = 1 V.",
+        "diff": "moderate",
+        "topic": "Faraday's law"
+      },
+      {
+        "q": "A bar magnet is moved with its north pole towards a closed conducting loop. The face of the loop nearer the magnet becomes:",
+        "options": [
+          "A south pole",
+          "A north pole",
+          "Neutral",
+          "Alternately north and south"
+        ],
+        "answer": 1,
+        "explain": "The approaching north pole increases the flux through the loop. By Lenz's law the induced current opposes this increase by making the nearer face a north pole, which repels the magnet.",
+        "diff": "moderate",
+        "topic": "Lenz's law"
+      },
+      {
+        "q": "A coil of self-inductance 0.5 H carries a current that changes from 2 A to 6 A in 0.1 s. The magnitude of the self-induced emf is:",
+        "options": [
+          "20 V",
+          "2 V",
+          "10 V",
+          "40 V"
+        ],
+        "answer": 0,
+        "explain": "ε = L ΔI/Δt = 0.5 × (6 − 2)/0.1. This gives 0.5 × 40 = 20 V.",
+        "diff": "moderate",
+        "topic": "Self-induced emf"
+      },
+      {
+        "q": "The self-inductance of a coil does NOT depend on:",
+        "options": [
+          "Number of turns",
+          "Area of cross-section",
+          "Material of the core",
+          "Current through the coil"
+        ],
+        "answer": 3,
+        "explain": "Self-inductance depends on the geometry (number of turns, area, length) and the permeability of the core material. It is independent of the current flowing through the coil.",
+        "diff": "easy",
+        "topic": "Self-inductance factors"
+      },
+      {
+        "q": "Two coils have mutual inductance 0.5 H. The current in the primary changes at the rate of 4 A/s. The emf induced in the secondary is:",
+        "options": [
+          "2 V",
+          "0.5 V",
+          "8 V",
+          "4 V"
+        ],
+        "answer": 0,
+        "explain": "For mutual induction, ε_s = M dI_p/dt = 0.5 × 4 = 2 V. The induced emf appears in the secondary only while the primary current is changing.",
+        "diff": "moderate",
+        "topic": "Mutual inductance"
+      },
+      {
+        "q": "In an AC generator, the induced emf is maximum when the plane of the coil is:",
+        "options": [
+          "Perpendicular to the magnetic field",
+          "Parallel to the magnetic field",
+          "At 45° to the magnetic field",
+          "Along the axis of rotation"
+        ],
+        "answer": 1,
+        "explain": "Flux Φ = BA cosθ, so emf ε = ε₀ sinθ is maximum when sinθ = 1, i.e. θ = 90° between the normal and B. That corresponds to the plane of the coil being parallel to the magnetic field.",
+        "diff": "hard",
+        "topic": "AC generator emf"
+      },
+      {
+        "q": "An inductor stores 1 J of energy when a current of 2 A flows through it. Its self-inductance is:",
+        "options": [
+          "0.5 H",
+          "1 H",
+          "2 H",
+          "0.25 H"
+        ],
+        "answer": 0,
+        "explain": "U = ½LI², so L = 2U/I² = 2 × 1/2² = 2/4 = 0.5 H. The energy stored is proportional to the square of the current.",
+        "diff": "moderate",
+        "topic": "Energy in an inductor"
+      },
+      {
+        "q": "A conducting rod of length 0.5 m moves with a speed of 4 m/s perpendicular to its length in a uniform magnetic field of 0.2 T directed perpendicular to its plane. The motional emf induced is:",
+        "options": [
+          "0.4 V",
+          "0.1 V",
+          "4 V",
+          "0.8 V"
+        ],
+        "answer": 0,
+        "explain": "For a rod moving perpendicular to both its length and B, ε = Blv = 0.2 × 0.5 × 4 = 0.4 V. The induced emf is the rate at which the rod sweeps out magnetic flux.",
+        "diff": "moderate",
+        "topic": "Motional emf"
+      }
+    ],
+    "examples": [
+      {
+        "q": "A coil of 200 turns and area 0.05 m² is placed with its plane perpendicular to a magnetic field. The field increases uniformly from 0.1 T to 0.5 T in 0.2 s. Find the change in flux through each turn and the induced emf.",
+        "plan": "The flux through one turn is Φ = BA for a perpendicular orientation. Find ΔΦ and divide by Δt for the per-turn emf, then multiply by N for the coil.",
+        "steps": [
+          "Change in field ΔB = 0.5 − 0.1 = 0.4 T; change in flux per turn ΔΦ = AΔB = 0.05 × 0.4 = 0.02 Wb.",
+          "Magnitude of emf = NΔΦ/Δt = 200 × 0.02/0.2.",
+          "This gives ε = 20 V."
+        ],
+        "answer": "ΔΦ per turn = 0.02 Wb; induced emf = 20 V"
+      }
+    ]
+  },
+  "PHY13": {
+    "mcqs": [
+      {
+        "q": "A plane electromagnetic wave in vacuum has peak electric field 300 V/m. Its peak magnetic field is:",
+        "options": [
+          "1×10⁻⁶ T",
+          "3×10⁻⁶ T",
+          "1×10⁻⁸ T",
+          "9×10⁻⁷ T"
+        ],
+        "answer": 0,
+        "explain": "For an EM wave in vacuum E₀ = cB₀, so B₀ = E₀/c = 300/(3×10⁸) = 1×10⁻⁶ T. The two fields are in phase and perpendicular to each other.",
+        "diff": "easy",
+        "topic": "E and B amplitudes"
+      },
+      {
+        "q": "A microwave has a wavelength of 3 cm in vacuum. Its frequency is:",
+        "options": [
+          "10 GHz",
+          "1 GHz",
+          "100 MHz",
+          "30 GHz"
+        ],
+        "answer": 0,
+        "explain": "f = c/λ = (3×10⁸)/(3×10⁻²) = 1×10¹⁰ Hz = 10 GHz. This frequency lies in the microwave region of the EM spectrum.",
+        "diff": "moderate",
+        "topic": "Frequency of EM wave"
+      },
+      {
+        "q": "Which statement about electromagnetic waves in vacuum is correct?",
+        "options": [
+          "They are longitudinal and need a medium",
+          "They are transverse and need a medium",
+          "They are transverse and travel with speed c",
+          "They consist of only an electric field"
+        ],
+        "answer": 2,
+        "explain": "EM waves are transverse waves in which E and B oscillate perpendicular to each other and to the propagation direction. They need no medium and travel at c = 3×10⁸ m/s in vacuum.",
+        "diff": "easy",
+        "topic": "Properties of EM waves"
+      },
+      {
+        "q": "Infrared radiation is commonly used in:",
+        "options": [
+          "X-ray imaging",
+          "TV remote controls",
+          "Radio broadcasting",
+          "Sterilising drinking water"
+        ],
+        "answer": 1,
+        "explain": "Infrared radiation is emitted by warm objects and is detected by semiconductor sensors, so it is used in TV remote controls and night-vision devices. X-rays image bones and UV is used for sterilisation.",
+        "diff": "easy",
+        "topic": "Uses of EM spectrum"
+      },
+      {
+        "q": "The rms electric field of a plane electromagnetic wave in vacuum is 100 V/m. The intensity of the wave is nearest to (ε₀ = 8.85×10⁻¹² F/m, c = 3×10⁸ m/s):",
+        "options": [
+          "26.6 W/m²",
+          "13.3 W/m²",
+          "53.1 W/m²",
+          "2.66 W/m²"
+        ],
+        "answer": 0,
+        "explain": "Intensity I = ε₀cE_rms². Here I = 8.85×10⁻¹² × 3×10⁸ × (100)² ≈ 2.655×10⁻³ × 10⁴ = 26.6 W/m².",
+        "diff": "hard",
+        "topic": "Intensity of EM wave"
+      },
+      {
+        "q": "During charging of a capacitor, the displacement current between its plates is:",
+        "options": [
+          "Zero",
+          "Equal to the conduction current in the connecting wires",
+          "Half the conduction current",
+          "Much greater than the conduction current"
+        ],
+        "answer": 1,
+        "explain": "The conduction current in the wires charges the plates and produces a changing electric field between them. The displacement current I_d = ε₀ dΦ_E/dt equals the conduction current, so the total current is continuous.",
+        "diff": "moderate",
+        "topic": "Displacement current"
+      },
+      {
+        "q": "In vacuum, the ratio of the peak electric field to the peak magnetic field in an electromagnetic wave is equal to:",
+        "options": [
+          "c",
+          "1/c",
+          "μ₀/ε₀",
+          "√(μ₀/ε₀)"
+        ],
+        "answer": 0,
+        "explain": "For an EM wave in vacuum E₀ = cB₀, so E₀/B₀ = c = 1/√(μ₀ε₀). The quantity √(μ₀/ε₀) has units of resistance and is not this ratio.",
+        "diff": "easy",
+        "topic": "E/B ratio"
+      },
+      {
+        "q": "An electromagnetic wave has a frequency of 5×10¹⁴ Hz in vacuum. Its wavelength is:",
+        "options": [
+          "600 nm",
+          "500 nm",
+          "300 nm",
+          "1500 nm"
+        ],
+        "answer": 0,
+        "explain": "λ = c/f = (3×10⁸)/(5×10¹⁴) = 6×10⁻⁷ m = 600 nm, which lies in the visible region. Visible light of this wavelength appears orange-red.",
+        "diff": "moderate",
+        "topic": "Wavelength of EM wave"
+      }
+    ],
+    "examples": [
+      {
+        "q": "An electromagnetic wave in vacuum has a frequency of 100 MHz and a peak electric field of 60 V/m. Find its wavelength and peak magnetic field.",
+        "plan": "Use λ = c/f and B₀ = E₀/c. The speed of all EM waves in vacuum is c = 3×10⁸ m/s.",
+        "steps": [
+          "λ = c/f = (3×10⁸)/(100×10⁶) = 3 m.",
+          "B₀ = E₀/c = 60/(3×10⁸) = 2×10⁻⁷ T.",
+          "The wave belongs to the radio-wave part of the spectrum."
+        ],
+        "answer": "λ = 3 m; B₀ = 2×10⁻⁷ T"
+      }
+    ]
+  },
+  "PHY14": {
+    "mcqs": [
+      {
+        "q": "A force of 10 N acts on a block at 60° to the horizontal and moves it 5 m horizontally. The work done by the force is:",
+        "options": [
+          "25 J",
+          "50 J",
+          "43.3 J",
+          "0 J"
+        ],
+        "answer": 0,
+        "explain": "Work W = Fs cosθ = 10 × 5 × cos60° = 50 × 0.5 = 25 J. Only the component of force along the displacement does work.",
+        "diff": "moderate",
+        "topic": "Work done by a force"
+      },
+      {
+        "q": "If the momentum of a body is doubled, its kinetic energy becomes:",
+        "options": [
+          "2 times",
+          "4 times",
+          "√2 times",
+          "Unchanged"
+        ],
+        "answer": 1,
+        "explain": "Kinetic energy K = p²/(2m), so K ∝ p² at fixed mass. Doubling p multiplies K by 2² = 4.",
+        "diff": "easy",
+        "topic": "Kinetic energy and momentum"
+      },
+      {
+        "q": "A 2 kg body moving at 5 m/s is brought to rest by a constant resistive force of 10 N. The distance travelled before stopping is:",
+        "options": [
+          "2.5 m",
+          "5 m",
+          "1.25 m",
+          "10 m"
+        ],
+        "answer": 0,
+        "explain": "Initial kinetic energy = ½ × 2 × 5² = 25 J. By the work–energy theorem, Fd = 25, so d = 25/10 = 2.5 m.",
+        "diff": "moderate",
+        "topic": "Work–energy theorem"
+      },
+      {
+        "q": "Which of the following is a non-conservative force?",
+        "options": [
+          "Gravity",
+          "Spring force",
+          "Electrostatic force",
+          "Friction"
+        ],
+        "answer": 3,
+        "explain": "Work done by a conservative force around a closed path is zero and depends only on the end points. Friction dissipates mechanical energy as heat, and its work depends on the path length, so it is non-conservative.",
+        "diff": "easy",
+        "topic": "Conservative forces"
+      },
+      {
+        "q": "A 2 kg body moving at 3 m/s collides head-on with a stationary 1 kg body and they stick together. The kinetic energy lost in the collision is:",
+        "options": [
+          "3 J",
+          "6 J",
+          "9 J",
+          "1.5 J"
+        ],
+        "answer": 0,
+        "explain": "Momentum conservation gives common speed v = (2×3)/(2+1) = 2 m/s. Initial KE = ½×2×3² = 9 J; final KE = ½×3×2² = 6 J; loss = 3 J.",
+        "diff": "hard",
+        "topic": "Perfectly inelastic collision"
+      },
+      {
+        "q": "A car of mass 1000 kg moves at a constant speed of 20 m/s against a total resistive force of 500 N. The power delivered by the engine is:",
+        "options": [
+          "10 kW",
+          "20 kW",
+          "5 kW",
+          "1 kW"
+        ],
+        "answer": 0,
+        "explain": "At constant speed the engine force equals the resistive force, F = 500 N. Power P = Fv = 500 × 20 = 10,000 W = 10 kW.",
+        "diff": "easy",
+        "topic": "Power of a vehicle"
+      },
+      {
+        "q": "A small ball tied to a string of length 0.4 m is whirled in a vertical circle. The minimum speed at the highest point required to complete the circle is (g = 10 m/s²):",
+        "options": [
+          "2 m/s",
+          "2.8 m/s",
+          "4.47 m/s",
+          "0 m/s"
+        ],
+        "answer": 0,
+        "explain": "At the highest point, gravity supplies the minimum centripetal force: mg = mv²/r, so v_min = √(gr) = √(10 × 0.4) = √4 = 2 m/s. Any smaller speed would make the string go slack before the ball reaches the top.",
+        "diff": "moderate",
+        "topic": "Vertical circular motion"
+      },
+      {
+        "q": "A spring of spring constant 200 N/m is compressed by 0.10 m and used to launch a 0.5 kg block on a smooth horizontal surface. The speed of the block as the spring returns to its natural length is:",
+        "options": [
+          "2 m/s",
+          "4 m/s",
+          "1 m/s",
+          "0.5 m/s"
+        ],
+        "answer": 0,
+        "explain": "Elastic potential energy ½kx² is converted into kinetic energy ½mv². Thus v = x√(k/m) = 0.10 × √(200/0.5) = 0.10 × 20 = 2 m/s.",
+        "diff": "moderate",
+        "topic": "Spring energy conversion"
+      }
+    ],
+    "examples": [
+      {
+        "q": "A 0.5 kg ball is dropped from a height of 20 m and rebounds to a height of 5 m (g = 10 m/s²). Find its speed just before impact, its kinetic energy just before impact, and the percentage of kinetic energy lost in the collision with the ground.",
+        "plan": "Use v = √(2gh) for each fall to compare speeds before and after impact. The kinetic energy is proportional to v², so the fractional loss can be found from the two heights.",
+        "steps": [
+          "Speed just before impact v₁ = √(2×10×20) = √400 = 20 m/s; KE₁ = ½×0.5×20² = 100 J.",
+          "Speed just after rebound v₂ = √(2×10×5) = √100 = 10 m/s; KE₂ = ½×0.5×10² = 25 J.",
+          "Energy lost = 100 − 25 = 75 J, which is 75/100 × 100% = 75% of the initial kinetic energy."
+        ],
+        "answer": "v₁ = 20 m/s; KE₁ = 100 J; 75% of the kinetic energy is lost"
+      }
+    ]
+  },
+  "PHY15": {
+    "mcqs": [
+      {
+        "q": "The gauge pressure at a depth of 10 m in water is (ρ = 1000 kg/m³, g = 10 m/s²):",
+        "options": [
+          "1×10⁵ Pa",
+          "2×10⁵ Pa",
+          "1×10⁴ Pa",
+          "9.8×10⁴ Pa"
+        ],
+        "answer": 0,
+        "explain": "Gauge pressure due to a liquid column is P = ρgh = 1000 × 10 × 10 = 1×10⁵ Pa. This is in addition to atmospheric pressure.",
+        "diff": "easy",
+        "topic": "Pressure at depth"
+      },
+      {
+        "q": "Water flows through a pipe of cross-sectional area 10 cm² at 2 m/s. If the pipe narrows to an area of 2 cm², the speed in the narrow section is:",
+        "options": [
+          "10 m/s",
+          "4 m/s",
+          "2 m/s",
+          "0.4 m/s"
+        ],
+        "answer": 0,
+        "explain": "By the equation of continuity A₁v₁ = A₂v₂ for an incompressible fluid. Thus v₂ = (10 × 2)/2 = 10 m/s.",
+        "diff": "moderate",
+        "topic": "Equation of continuity"
+      },
+      {
+        "q": "The lift on an aerofoil is explained by:",
+        "options": [
+          "Bernoulli's principle",
+          "Pascal's law",
+          "Stokes' law",
+          "Archimedes' principle"
+        ],
+        "answer": 0,
+        "explain": "Air flows faster over the upper curved surface, so by Bernoulli's equation the pressure there is lower than below the wing. The pressure difference produces an upward lift.",
+        "diff": "easy",
+        "topic": "Bernoulli's principle"
+      },
+      {
+        "q": "A soap film is formed on a rectangular wire frame with a movable side of length 10 cm. If the surface tension of the soap solution is 0.02 N/m, the force required to stretch the film is:",
+        "options": [
+          "4×10⁻³ N",
+          "2×10⁻³ N",
+          "4×10⁻² N",
+          "8×10⁻³ N"
+        ],
+        "answer": 0,
+        "explain": "A soap film has two surfaces, so the force is F = 2SL = 2 × 0.02 × 0.10 = 4×10⁻³ N. The factor 2 is needed because both the front and back surfaces pull on the wire.",
+        "diff": "hard",
+        "topic": "Surface tension of soap film"
+      },
+      {
+        "q": "A spherical ball of radius 1 mm and density 2000 kg/m³ falls through a liquid of density 1000 kg/m³ and coefficient of viscosity 1 Pa·s. Its terminal velocity is nearest to (g = 10 m/s²):",
+        "options": [
+          "2.2×10⁻³ m/s",
+          "4.4×10⁻³ m/s",
+          "2.2×10⁻² m/s",
+          "1.1×10⁻³ m/s"
+        ],
+        "answer": 0,
+        "explain": "Terminal velocity v_t = 2r²(ρ − σ)g/(9η). Substituting v_t = 2 × (1×10⁻³)² × 1000 × 10/(9 × 1) ≈ 2.2×10⁻³ m/s.",
+        "diff": "hard",
+        "topic": "Terminal velocity"
+      },
+      {
+        "q": "If the radius of a capillary tube is halved while the same liquid and temperature are used, the capillary rise becomes:",
+        "options": [
+          "Halved",
+          "Unchanged",
+          "Doubled",
+          "Four times"
+        ],
+        "answer": 2,
+        "explain": "Capillary rise h = 2S cosθ/(ρgr), so h ∝ 1/r. Halving the radius doubles the height of the liquid column.",
+        "diff": "easy",
+        "topic": "Capillary rise"
+      },
+      {
+        "q": "The excess pressure inside a water drop of radius 1 mm is (surface tension = 0.07 N/m):",
+        "options": [
+          "140 Pa",
+          "70 Pa",
+          "280 Pa",
+          "14 Pa"
+        ],
+        "answer": 0,
+        "explain": "A liquid drop has one surface, so excess pressure ΔP = 2S/R = 2 × 0.07/(1×10⁻³) = 140 Pa. A soap bubble has two surfaces and would give 4S/R.",
+        "diff": "moderate",
+        "topic": "Excess pressure in drop"
+      },
+      {
+        "q": "A body floats in water with one-fourth of its volume above the water surface. The density of the body is:",
+        "options": [
+          "750 kg/m³",
+          "250 kg/m³",
+          "1000 kg/m³",
+          "800 kg/m³"
+        ],
+        "answer": 0,
+        "explain": "Three-fourths of the volume is submerged, so the buoyant force equals the weight when ρ_body = (3/4)ρ_water. Hence ρ_body = 0.75 × 1000 = 750 kg/m³.",
+        "diff": "moderate",
+        "topic": "Principle of flotation"
+      }
+    ],
+    "examples": [
+      {
+        "q": "Water flows through a horizontal pipe of cross-sectional area 4 cm² at 2 m/s under a pressure of 1.2×10⁵ Pa. The pipe narrows to a cross-sectional area of 1 cm². Find the speed and pressure in the narrow section (ρ = 1000 kg/m³).",
+        "plan": "Use the continuity equation to get the speed in the narrow section, then apply Bernoulli's equation for a horizontal pipe where the height terms cancel.",
+        "steps": [
+          "Continuity: A₁v₁ = A₂v₂ gives v₂ = (4 × 2)/1 = 8 m/s.",
+          "Bernoulli for the same height: P₁ + ½ρv₁² = P₂ + ½ρv₂².",
+          "P₂ = 1.2×10⁵ + ½ × 1000 × (2² − 8²) = 1.2×10⁵ − 3.0×10⁴ = 9×10⁴ Pa."
+        ],
+        "answer": "v₂ = 8 m/s; P₂ = 9×10⁴ Pa"
+      }
+    ]
+  },
+  "PHY16": {
+    "mcqs": [
+      {
+        "q": "The inductive reactance of a coil of inductance 0.1 H at a frequency of 50 Hz is nearest to:",
+        "options": [
+          "31.4 Ω",
+          "10 Ω",
+          "62.8 Ω",
+          "3.14 Ω"
+        ],
+        "answer": 0,
+        "explain": "X_L = ωL = 2πfL = 2π × 50 × 0.1. This gives X_L ≈ 31.4 Ω.",
+        "diff": "moderate",
+        "topic": "Inductive reactance"
+      },
+      {
+        "q": "The capacitive reactance of a 100 μF capacitor at 50 Hz is nearest to:",
+        "options": [
+          "31.8 Ω",
+          "63.7 Ω",
+          "15.9 Ω",
+          "100 Ω"
+        ],
+        "answer": 0,
+        "explain": "X_C = 1/(ωC) = 1/(2π × 50 × 100×10⁻⁶). The denominator is 2π × 0.005 ≈ 0.0314, so X_C ≈ 31.8 Ω.",
+        "diff": "moderate",
+        "topic": "Capacitive reactance"
+      },
+      {
+        "q": "In a series LCR circuit at resonance, the potential differences across the inductor and capacitor are:",
+        "options": [
+          "Equal in magnitude and in phase",
+          "Equal in magnitude and opposite in phase",
+          "Both zero",
+          "Each equal to the applied voltage"
+        ],
+        "answer": 1,
+        "explain": "At resonance X_L = X_C, so the rms voltages V_L = IX_L and V_C = IX_C are equal in magnitude. They differ in phase by π (180°), so they cancel each other and the applied voltage appears across R.",
+        "diff": "moderate",
+        "topic": "Series LCR resonance"
+      },
+      {
+        "q": "A series circuit has resistance 30 Ω and inductive reactance 40 Ω, with no capacitor. Its impedance is:",
+        "options": [
+          "50 Ω",
+          "70 Ω",
+          "10 Ω",
+          "40 Ω"
+        ],
+        "answer": 0,
+        "explain": "For a series R–L circuit, Z = √(R² + X_L²) = √(30² + 40²) = √(900 + 1600) = 50 Ω. The voltage leads the current because the inductive reactance dominates.",
+        "diff": "easy",
+        "topic": "Impedance of R–L circuit"
+      },
+      {
+        "q": "In an AC circuit, the resistance is 20 Ω and the total impedance is 40 Ω. The power factor is:",
+        "options": [
+          "0.5",
+          "1",
+          "0.25",
+          "2"
+        ],
+        "answer": 0,
+        "explain": "Power factor cosφ = R/Z = 20/40 = 0.5. It represents the fraction of the apparent power that is actually dissipated.",
+        "diff": "easy",
+        "topic": "Power factor"
+      },
+      {
+        "q": "An ideal step-up transformer has 100 turns in the primary and 1000 turns in the secondary. It is connected to a 220 V (rms) supply and delivers 0.1 A to the secondary load. The primary current is:",
+        "options": [
+          "1 A",
+          "0.1 A",
+          "10 A",
+          "0.01 A"
+        ],
+        "answer": 0,
+        "explain": "V_s = (N_s/N_p)V_p = 10 × 220 = 2200 V. Output power = 2200 × 0.1 = 220 W; for an ideal transformer input power equals output power, so I_p = 220/220 = 1 A.",
+        "diff": "moderate",
+        "topic": "Transformer currents"
+      },
+      {
+        "q": "A series LCR circuit has L = 0.1 H and C = 1 μF. Its resonant frequency is nearest to:",
+        "options": [
+          "503 Hz",
+          "159 Hz",
+          "1000 Hz",
+          "318 Hz"
+        ],
+        "answer": 0,
+        "explain": "f_r = 1/(2π√(LC)) = 1/(2π√(0.1 × 1×10⁻⁶)) = 1/(2π × 3.16×10⁻⁴) ≈ 503 Hz. At resonance the inductive and capacitive reactances cancel.",
+        "diff": "hard",
+        "topic": "Resonant frequency"
+      },
+      {
+        "q": "In a purely capacitive AC circuit, the current:",
+        "options": [
+          "Lags the voltage by π/2",
+          "Leads the voltage by π/2",
+          "Is in phase with the voltage",
+          "Leads the voltage by π"
+        ],
+        "answer": 1,
+        "explain": "For a capacitor the current is i = C dv/dt, which is maximum when the voltage is changing fastest (at zero voltage). Thus current leads voltage by 90° (π/2) in a purely capacitive circuit.",
+        "diff": "moderate",
+        "topic": "Phase in capacitive circuit"
+      }
+    ],
+    "examples": [
+      {
+        "q": "A series LCR circuit has R = 25 Ω, L = 0.4 H and C = 10 μF. It is connected to a 100 V (rms) AC supply at resonance. Find the resonant angular frequency, the rms current and the power dissipated.",
+        "plan": "At resonance ω = 1/√(LC) and the inductive and capacitive reactances cancel, so Z = R. Then use I = V/R and P = I²R.",
+        "steps": [
+          "ω = 1/√(LC) = 1/√(0.4 × 10×10⁻⁶) = 1/√(4×10⁻⁶) = 500 rad/s (f = ω/2π ≈ 79.6 Hz).",
+          "At resonance Z = R = 25 Ω, so I_rms = 100/25 = 4 A.",
+          "Average power P = I_rms² R = 4² × 25 = 400 W (power factor = 1)."
+        ],
+        "answer": "ω = 500 rad/s (≈79.6 Hz); I = 4 A; P = 400 W"
+      }
+    ]
+  },
+  "PHY17": {
+    "mcqs": [
+      {
+        "q": "A net force of 20 N acts on a 5 kg body on a smooth surface. Its acceleration is:",
+        "options": [
+          "4 m/s²",
+          "100 m/s²",
+          "0.25 m/s²",
+          "20 m/s²"
+        ],
+        "answer": 0,
+        "explain": "By Newton's second law a = F/m = 20/5 = 4 m/s². The acceleration is along the direction of the net force.",
+        "diff": "easy",
+        "topic": "Newton's second law"
+      },
+      {
+        "q": "A 2 kg block rests on a horizontal floor with coefficient of static friction 0.4 (g = 10 m/s²). The maximum static friction force is:",
+        "options": [
+          "8 N",
+          "5 N",
+          "20 N",
+          "0.8 N"
+        ],
+        "answer": 0,
+        "explain": "Maximum static friction f_max = μ_s N = μ_s mg = 0.4 × 2 × 10 = 8 N. A smaller applied force would be balanced by an equal static friction and the block would not move.",
+        "diff": "easy",
+        "topic": "Static friction"
+      },
+      {
+        "q": "A person of mass 60 kg stands in a lift accelerating upward at 2 m/s² (g = 10 m/s²). The normal force exerted by the floor on the person is:",
+        "options": [
+          "720 N",
+          "600 N",
+          "480 N",
+          "120 N"
+        ],
+        "answer": 0,
+        "explain": "For upward acceleration, N − mg = ma, so N = m(g + a) = 60 × (10 + 2) = 720 N. The apparent weight is greater than the actual weight.",
+        "diff": "moderate",
+        "topic": "Apparent weight in lift"
+      },
+      {
+        "q": "A constant force of 10 N acts for 0.5 s on a 2 kg body initially at rest on a smooth surface. The final speed of the body is:",
+        "options": [
+          "2.5 m/s",
+          "5 m/s",
+          "10 m/s",
+          "1.25 m/s"
+        ],
+        "answer": 0,
+        "explain": "Impulse = Ft = 10 × 0.5 = 5 N·s, which equals the change in momentum mv. Thus v = 5/2 = 2.5 m/s.",
+        "diff": "moderate",
+        "topic": "Impulse–momentum theorem"
+      },
+      {
+        "q": "When a moving bus brakes suddenly, passengers tend to fall forward because of:",
+        "options": [
+          "Inertia of rest",
+          "Inertia of motion",
+          "Action–reaction pairs",
+          "Centripetal force"
+        ],
+        "answer": 1,
+        "explain": "The passengers' upper bodies tend to continue moving forward with the bus's original velocity while the bus slows down. This tendency to resist a change in the state of motion is inertia of motion.",
+        "diff": "easy",
+        "topic": "Inertia of motion"
+      },
+      {
+        "q": "Blocks of mass 4 kg and 6 kg are in contact on a smooth horizontal surface. A horizontal force of 20 N is applied to the 4 kg block, which pushes the 6 kg block. The contact force between the blocks is:",
+        "options": [
+          "12 N",
+          "8 N",
+          "20 N",
+          "6 N"
+        ],
+        "answer": 0,
+        "explain": "The common acceleration is a = F/(m₁ + m₂) = 20/10 = 2 m/s². The 6 kg block is accelerated by the contact force alone, so N = 6 × 2 = 12 N.",
+        "diff": "hard",
+        "topic": "Blocks in contact"
+      },
+      {
+        "q": "A stone tied to a string of length 0.5 m moves in a horizontal circle with a constant speed of 5 m/s. Its centripetal acceleration is:",
+        "options": [
+          "50 m/s²",
+          "25 m/s²",
+          "10 m/s²",
+          "2.5 m/s²"
+        ],
+        "answer": 0,
+        "explain": "Centripetal acceleration a_c = v²/r = 5²/0.5 = 25/0.5 = 50 m/s², directed towards the centre of the circle. The string tension supplies this acceleration.",
+        "diff": "easy",
+        "topic": "Centripetal acceleration"
+      },
+      {
+        "q": "A 10 kg block slides down a rough incline of 30° with coefficient of kinetic friction 0.5 (g = 10 m/s²). Its acceleration is nearest to:",
+        "options": [
+          "0.67 m/s²",
+          "2.5 m/s²",
+          "5 m/s²",
+          "0 m/s²"
+        ],
+        "answer": 0,
+        "explain": "Along the incline: ma = mg sinθ − μmg cosθ, so a = g(sinθ − μcosθ). With sin30° = 0.5 and cos30° ≈ 0.866, a = 10(0.5 − 0.433) ≈ 0.67 m/s².",
+        "diff": "hard",
+        "topic": "Motion on rough incline"
+      }
+    ],
+    "examples": [
+      {
+        "q": "A 4 kg block on a smooth horizontal table is connected by a light string over a frictionless pulley to a hanging 2 kg block. Find the acceleration of the system and the tension in the string (g = 10 m/s²).",
+        "plan": "Treat the two blocks as a system to find the common acceleration from the net driving force (weight of the hanging block). Then apply F = ma to the table block to get the tension.",
+        "steps": [
+          "Net driving force = m₂g = 2 × 10 = 20 N; total mass = 4 + 2 = 6 kg, so a = 20/6 ≈ 3.33 m/s².",
+          "For the 4 kg block on the table, the only horizontal force is tension: T = m₁a = 4 × 3.33 ≈ 13.33 N.",
+          "Check with the hanging block: m₂g − T = 20 − 13.33 = 6.67 N = 2 × 3.33 N, which agrees."
+        ],
+        "answer": "a ≈ 3.33 m/s²; T ≈ 13.33 N"
+      }
+    ]
+  },
+  "PHY18": {
+    "mcqs": [
+      {
+        "q": "A gas releases 50 J of heat to its surroundings while 20 J of work is done on the gas by the surroundings. The change in internal energy of the gas is:",
+        "options": [
+          "−30 J",
+          "−70 J",
+          "+30 J",
+          "−50 J"
+        ],
+        "answer": 0,
+        "explain": "Take heat absorbed Q = −50 J and work done by the gas W = −20 J. Then ΔU = Q − W = −50 − (−20) = −30 J, so the internal energy decreases by 30 J.",
+        "diff": "moderate",
+        "topic": "First law of thermodynamics"
+      },
+      {
+        "q": "One mole of a diatomic ideal gas (rigid rotor, no vibration) is heated at constant volume from 300 K to 400 K. The heat absorbed is nearest to (R = 8.314 J/mol·K):",
+        "options": [
+          "2.08 kJ",
+          "1.25 kJ",
+          "2.91 kJ",
+          "4.16 kJ"
+        ],
+        "answer": 0,
+        "explain": "For a diatomic gas C_V = (5/2)R. At constant volume Q = ΔU = nC_VΔT = 1 × (5/2) × 8.314 × 100 ≈ 2078 J ≈ 2.08 kJ.",
+        "diff": "moderate",
+        "topic": "Heat at constant volume"
+      },
+      {
+        "q": "For the isothermal expansion of an ideal gas:",
+        "options": [
+          "ΔU = 0 and Q = W",
+          "ΔU = Q and W = 0",
+          "Q = 0 and ΔU = −W",
+          "ΔU = 0 and Q = 0"
+        ],
+        "answer": 0,
+        "explain": "The internal energy of an ideal gas depends only on temperature, so ΔU = 0 when T is constant. The first law then gives Q = W: all heat absorbed is converted into work done by the gas.",
+        "diff": "easy",
+        "topic": "Isothermal process"
+      },
+      {
+        "q": "A heat engine absorbs 800 J of heat from a hot reservoir and rejects 600 J to a cold reservoir per cycle. Its efficiency is:",
+        "options": [
+          "25%",
+          "75%",
+          "33%",
+          "20%"
+        ],
+        "answer": 0,
+        "explain": "Work output W = Q₁ − Q₂ = 800 − 600 = 200 J. Efficiency η = W/Q₁ = 200/800 = 0.25 = 25%.",
+        "diff": "easy",
+        "topic": "Heat engine efficiency"
+      },
+      {
+        "q": "A Carnot engine has an efficiency of 40% and rejects heat to a sink at 300 K. The temperature of its source is:",
+        "options": [
+          "500 K",
+          "420 K",
+          "750 K",
+          "400 K"
+        ],
+        "answer": 0,
+        "explain": "η = 1 − T_c/T_h, so T_c/T_h = 0.60. Hence T_h = 300/0.60 = 500 K.",
+        "diff": "moderate",
+        "topic": "Carnot engine temperatures"
+      },
+      {
+        "q": "A refrigerator transfers heat from its cold interior to the warmer room. This is possible because:",
+        "options": [
+          "External work is done on the working substance",
+          "Heat flows spontaneously from cold to hot",
+          "No energy is exchanged with the surroundings",
+          "The entropy of the universe decreases"
+        ],
+        "answer": 0,
+        "explain": "The second law forbids heat from flowing spontaneously from a colder body to a hotter body. A refrigerator uses external work (usually electrical) to pump heat from cold to hot, so total entropy still increases.",
+        "diff": "easy",
+        "topic": "Refrigerator and second law"
+      },
+      {
+        "q": "An ideal gas expands adiabatically and does 100 J of work on its surroundings. The change in its internal energy is:",
+        "options": [
+          "−100 J",
+          "+100 J",
+          "0 J",
+          "−50 J"
+        ],
+        "answer": 0,
+        "explain": "Adiabatic means Q = 0. From ΔU = Q − W = 0 − 100 = −100 J, the gas loses 100 J of internal energy, which is why its temperature falls.",
+        "diff": "easy",
+        "topic": "Adiabatic process"
+      },
+      {
+        "q": "A gas undergoes a cyclic process shown on a P–V diagram as a clockwise loop of area 50 J. The heat absorbed by the gas in one complete cycle is:",
+        "options": [
+          "50 J",
+          "−50 J",
+          "0 J",
+          "100 J"
+        ],
+        "answer": 0,
+        "explain": "For a complete cycle ΔU = 0, so Q = W. The work done by the gas equals the area enclosed by the loop; for a clockwise cycle this is positive, so Q = +50 J.",
+        "diff": "moderate",
+        "topic": "Cyclic process and PV area"
+      }
+    ],
+    "examples": [
+      {
+        "q": "A Carnot engine has an efficiency of 25% and rejects heat to a sink at 300 K. It absorbs 2000 J of heat from the source per cycle. Find the source temperature, the work output and the heat rejected per cycle.",
+        "plan": "Use η = 1 − T_c/T_h to find T_h, then W = ηQ₁ and Q₂ = Q₁ − W.",
+        "steps": [
+          "η = 0.25 = 1 − 300/T_h, so 300/T_h = 0.75 and T_h = 400 K.",
+          "Work output W = ηQ₁ = 0.25 × 2000 = 500 J.",
+          "Heat rejected Q₂ = Q₁ − W = 2000 − 500 = 1500 J."
+        ],
+        "answer": "T_h = 400 K; W = 500 J; Q₂ = 1500 J"
+      }
+    ]
+  },
+  "PHY19": {
+    "mcqs": [
+      {
+        "q": "The velocity of a particle moving along a straight line is v = 3t² + 2 (SI units). Its acceleration at t = 2 s is:",
+        "options": [
+          "12 m/s²",
+          "14 m/s²",
+          "6 m/s²",
+          "24 m/s²"
+        ],
+        "answer": 0,
+        "explain": "Acceleration a = dv/dt = 6t. At t = 2 s, a = 12 m/s². The constant 2 in v does not affect the acceleration.",
+        "diff": "moderate",
+        "topic": "Acceleration from velocity"
+      },
+      {
+        "q": "A body starts from rest with uniform acceleration 2 m/s². The distance covered in the first 5 s is:",
+        "options": [
+          "25 m",
+          "50 m",
+          "10 m",
+          "20 m"
+        ],
+        "answer": 0,
+        "explain": "Using s = ut + ½at² with u = 0: s = ½ × 2 × 5² = 25 m. The distance grows with the square of time when starting from rest.",
+        "diff": "easy",
+        "topic": "Uniform acceleration"
+      },
+      {
+        "q": "A car moving at 20 m/s is brought to rest uniformly in 4 s. The distance travelled during this time is:",
+        "options": [
+          "40 m",
+          "80 m",
+          "20 m",
+          "10 m"
+        ],
+        "answer": 0,
+        "explain": "Average velocity = (20 + 0)/2 = 10 m/s. Distance = average velocity × time = 10 × 4 = 40 m (equivalently s = (u + v)t/2).",
+        "diff": "moderate",
+        "topic": "Uniform deceleration"
+      },
+      {
+        "q": "The slope of a velocity–time graph for one-dimensional motion gives:",
+        "options": [
+          "Displacement",
+          "Acceleration",
+          "Speed",
+          "Jerk"
+        ],
+        "answer": 1,
+        "explain": "Slope of v–t graph = Δv/Δt, which is acceleration. The area under the graph, not the slope, gives displacement.",
+        "diff": "easy",
+        "topic": "Velocity–time graph"
+      },
+      {
+        "q": "Two trains move on parallel tracks in opposite directions with speeds 50 km/h and 40 km/h. The magnitude of their relative velocity is:",
+        "options": [
+          "90 km/h",
+          "10 km/h",
+          "45 km/h",
+          "2000 km/h"
+        ],
+        "answer": 0,
+        "explain": "For motion in opposite directions, relative speed = v₁ + v₂ = 50 + 40 = 90 km/h. For motion in the same direction it would be the difference, 10 km/h.",
+        "diff": "easy",
+        "topic": "Relative velocity"
+      },
+      {
+        "q": "A ball is thrown vertically upward with a speed of 20 m/s (g = 10 m/s²). Its speed when it is at a height of 15 m above the point of projection is:",
+        "options": [
+          "10 m/s",
+          "5 m/s",
+          "20 m/s",
+          "0 m/s"
+        ],
+        "answer": 0,
+        "explain": "Using v² = u² − 2gh = 20² − 2 × 10 × 15 = 400 − 300 = 100. Hence v = 10 m/s (on the way up; it is also 10 m/s downward on the way back through the same height).",
+        "diff": "moderate",
+        "topic": "Vertical motion"
+      },
+      {
+        "q": "A body starts from rest with uniform acceleration 4 m/s². The distance covered in the third second of its motion is:",
+        "options": [
+          "10 m",
+          "8 m",
+          "18 m",
+          "4 m"
+        ],
+        "answer": 0,
+        "explain": "Distance in the nth second is s_n = u + ½a(2n − 1). With u = 0, a = 4 and n = 3: s₃ = ½ × 4 × 5 = 10 m.",
+        "diff": "hard",
+        "topic": "Distance in nth second"
+      },
+      {
+        "q": "A ball is thrown vertically upward and reaches its highest point. At that instant its acceleration is:",
+        "options": [
+          "Zero",
+          "g upward",
+          "g downward",
+          "2g downward"
+        ],
+        "answer": 2,
+        "explain": "At the highest point the velocity is momentarily zero, but gravity continues to act on the ball. Its acceleration is g downward throughout the motion, including at the top.",
+        "diff": "easy",
+        "topic": "Acceleration at highest point"
+      }
+    ],
+    "examples": [
+      {
+        "q": "A car accelerates uniformly from 10 m/s to 30 m/s in 5 s. Find its acceleration and the distance covered during this interval.",
+        "plan": "Use a = (v − u)/t for uniform acceleration and the average-velocity formula s = ((u + v)/2)t, which is valid for constant acceleration.",
+        "steps": [
+          "a = (v − u)/t = (30 − 10)/5 = 4 m/s².",
+          "Average velocity = (10 + 30)/2 = 20 m/s.",
+          "s = 20 × 5 = 100 m (check: s = ut + ½at² = 10×5 + ½×4×25 = 50 + 50 = 100 m)."
+        ],
+        "answer": "a = 4 m/s²; s = 100 m"
+      }
+    ]
+  },
+  "PHY20": {
+    "mcqs": [
+      {
+        "q": "In Young's double-slit experiment, the slits are 1 mm apart, the screen is 1 m away and light of wavelength 500 nm is used. The fringe width is:",
+        "options": [
+          "0.5 mm",
+          "1 mm",
+          "0.25 mm",
+          "5 mm"
+        ],
+        "answer": 0,
+        "explain": "Fringe width β = λD/d = (500×10⁻⁹ × 1)/(1×10⁻³) = 5×10⁻⁴ m = 0.5 mm. It increases with wavelength and screen distance and decreases when the slits are farther apart.",
+        "diff": "moderate",
+        "topic": "Fringe width"
+      },
+      {
+        "q": "In Young's double-slit experiment with light of wavelength 600 nm, the path difference at the third bright fringe from the central maximum is:",
+        "options": [
+          "1.8 μm",
+          "0.6 μm",
+          "0.9 μm",
+          "2.4 μm"
+        ],
+        "answer": 0,
+        "explain": "For the nth bright fringe the path difference is nλ. With n = 3, Δx = 3 × 600 nm = 1800 nm = 1.8 μm.",
+        "diff": "easy",
+        "topic": "Path difference in YDSE"
+      },
+      {
+        "q": "For sustained interference of light, the two sources must be:",
+        "options": [
+          "Coherent",
+          "Incoherent",
+          "Merely monochromatic",
+          "Polarised in perpendicular directions"
+        ],
+        "answer": 0,
+        "explain": "Sustained interference requires the two sources to maintain a constant phase difference, i.e. to be coherent. Two independent sources emit with random phase changes, so their interference pattern shifts rapidly and averages out.",
+        "diff": "easy",
+        "topic": "Coherent sources"
+      },
+      {
+        "q": "In single-slit diffraction, light of wavelength 600 nm passes through a slit of width 0.1 mm. The sine of the angle for the first diffraction minimum is:",
+        "options": [
+          "6×10⁻³",
+          "3×10⁻³",
+          "6×10⁻²",
+          "1.2×10⁻²"
+        ],
+        "answer": 0,
+        "explain": "The first minimum occurs at a sinθ = λ, so sinθ = λ/a = (600×10⁻⁹)/(0.1×10⁻³) = 6×10⁻³. For such a small angle sinθ ≈ θ, so the angle is about 6×10⁻³ rad.",
+        "diff": "moderate",
+        "topic": "Single-slit diffraction"
+      },
+      {
+        "q": "Unpolarised light of intensity I₀ passes through a polariser and then through an analyser whose transmission axis is at 60° to that of the polariser. The final intensity is:",
+        "options": [
+          "I₀/8",
+          "I₀/4",
+          "I₀/2",
+          "3I₀/8"
+        ],
+        "answer": 0,
+        "explain": "After the first polariser the intensity is I₀/2 and the light is plane-polarised. By Malus' law, I = (I₀/2)cos²60° = (I₀/2)(1/4) = I₀/8.",
+        "diff": "hard",
+        "topic": "Malus' law"
+      },
+      {
+        "q": "The phenomenon of polarisation of light establishes that light waves are:",
+        "options": [
+          "Longitudinal",
+          "Transverse",
+          "Mechanical",
+          "Stationary"
+        ],
+        "answer": 1,
+        "explain": "Only transverse waves can be polarised, because their oscillations are perpendicular to the direction of propagation. Longitudinal waves such as sound cannot be polarised.",
+        "diff": "easy",
+        "topic": "Polarisation of light"
+      },
+      {
+        "q": "For a transparent medium of refractive index √3, the polarising angle is:",
+        "options": [
+          "60°",
+          "30°",
+          "45°",
+          "90°"
+        ],
+        "answer": 0,
+        "explain": "By Brewster's law tan θ_p = n = √3, so θ_p = 60°. At this angle the reflected light is completely plane-polarised perpendicular to the plane of incidence.",
+        "diff": "easy",
+        "topic": "Brewster's law"
+      },
+      {
+        "q": "A Young's double-slit apparatus is immersed completely in water (n = 4/3). The fringe width becomes:",
+        "options": [
+          "3/4 times its value in air",
+          "4/3 times its value in air",
+          "Unchanged",
+          "1/3 times its value in air"
+        ],
+        "answer": 0,
+        "explain": "In water the wavelength decreases to λ′ = λ/n while the geometry is unchanged. Since β = λD/d, the fringe width becomes β/n = (3/4)β.",
+        "diff": "moderate",
+        "topic": "YDSE in a medium"
+      }
+    ],
+    "examples": [
+      {
+        "q": "In Young's double-slit experiment, the slits are 0.5 mm apart, the screen is 1.5 m away and light of wavelength 600 nm is used. Find the fringe width and the distance of the third bright fringe from the central maximum.",
+        "plan": "Use β = λD/d with all lengths in metres. The nth bright fringe lies at y_n = nβ from the central maximum.",
+        "steps": [
+          "β = λD/d = (600×10⁻⁹ × 1.5)/(0.5×10⁻³) = 1.8×10⁻³ m = 1.8 mm.",
+          "For the third bright fringe, n = 3, so y₃ = 3β = 3 × 1.8 = 5.4 mm.",
+          "The central fringe itself is at y = 0."
+        ],
+        "answer": "β = 1.8 mm; third bright fringe is 5.4 mm from the central maximum"
+      }
+    ]
+  },
+  "PHY21": {
+    "mcqs": [
+      {
+        "q": "The average translational kinetic energy of a gas molecule at 300 K is nearest to (k = 1.38×10⁻²³ J/K):",
+        "options": [
+          "6.21×10⁻²¹ J",
+          "4.14×10⁻²¹ J",
+          "1.38×10⁻²⁰ J",
+          "2.07×10⁻²¹ J"
+        ],
+        "answer": 0,
+        "explain": "Each molecule has average translational kinetic energy (3/2)kT. Thus KE = 1.5 × 1.38×10⁻²³ × 300 ≈ 6.21×10⁻²¹ J.",
+        "diff": "moderate",
+        "topic": "Average kinetic energy"
+      },
+      {
+        "q": "The internal energy of n moles of a diatomic ideal gas (rigid rotor, no vibration) at absolute temperature T is:",
+        "options": [
+          "(3/2)nRT",
+          "(5/2)nRT",
+          "(7/2)nRT",
+          "nRT"
+        ],
+        "answer": 1,
+        "explain": "A diatomic molecule has 5 degrees of freedom (3 translational + 2 rotational), so U = (f/2)nRT = (5/2)nRT. Vibrational modes are frozen out at ordinary temperatures.",
+        "diff": "moderate",
+        "topic": "Internal energy of gas"
+      },
+      {
+        "q": "At the same temperature, the ratio of the rms speed of helium atoms to that of argon atoms is nearest to (molar masses 4 and 40 g/mol):",
+        "options": [
+          "3.16",
+          "10",
+          "1.58",
+          "2"
+        ],
+        "answer": 0,
+        "explain": "v_rms = √(3RT/M) ∝ 1/√M, so v_He/v_Ar = √(M_Ar/M_He) = √(40/4) = √10 ≈ 3.16. At the same temperature lighter molecules move faster.",
+        "diff": "moderate",
+        "topic": "RMS speed comparison"
+      },
+      {
+        "q": "At the same temperature, which of the following molecules has the greatest rms speed?",
+        "options": [
+          "H₂",
+          "O₂",
+          "N₂",
+          "CO₂"
+        ],
+        "answer": 0,
+        "explain": "At a given temperature all molecules have the same average kinetic energy, and v_rms = √(3kT/m) is largest for the smallest mass. Hydrogen has the smallest molar mass among the choices.",
+        "diff": "easy",
+        "topic": "RMS speed and mass"
+      },
+      {
+        "q": "An ideal gas has γ = C_p/C_v = 1.4. The number of degrees of freedom per molecule is:",
+        "options": [
+          "3",
+          "5",
+          "6",
+          "7"
+        ],
+        "answer": 1,
+        "explain": "For an ideal gas γ = 1 + 2/f, so f = 2/(γ − 1) = 2/0.4 = 5. This is typical of a diatomic gas with translational and rotational degrees of freedom.",
+        "diff": "easy",
+        "topic": "Degrees of freedom"
+      },
+      {
+        "q": "An ideal gas of density 1.2 kg/m³ has rms molecular speed 500 m/s. Its pressure is nearest to:",
+        "options": [
+          "1×10⁵ Pa",
+          "3×10⁵ Pa",
+          "6×10⁴ Pa",
+          "1.5×10⁵ Pa"
+        ],
+        "answer": 0,
+        "explain": "Pressure P = (1/3)ρv_rms² = (1/3) × 1.2 × 500² = (1/3) × 1.2 × 2.5×10⁵ = 1×10⁵ Pa. This is the pressure exerted by molecular impacts on the container walls.",
+        "diff": "hard",
+        "topic": "Pressure and rms speed"
+      },
+      {
+        "q": "At constant pressure, if the absolute temperature of a gas is doubled, its mean free path becomes:",
+        "options": [
+          "Doubled",
+          "Halved",
+          "Unchanged",
+          "Four times"
+        ],
+        "answer": 0,
+        "explain": "Mean free path λ = kT/(√2 πd²P), so at constant pressure λ ∝ T. Doubling the absolute temperature therefore doubles the mean free path.",
+        "diff": "moderate",
+        "topic": "Mean free path"
+      },
+      {
+        "q": "Brownian motion of smoke particles suspended in air is caused by:",
+        "options": [
+          "Uneven bombardment by air molecules",
+          "Gravity alone",
+          "Convection currents only",
+          "Radiation pressure"
+        ],
+        "answer": 0,
+        "explain": "The smoke particles are much larger than air molecules, but at any instant the random impacts of molecules on different sides are not perfectly balanced. This gives the particle a random zig-zag motion, which is evidence for molecular motion.",
+        "diff": "easy",
+        "topic": "Brownian motion"
+      }
+    ],
+    "examples": [
+      {
+        "q": "Find the rms speed and the average translational kinetic energy of a nitrogen molecule at 300 K (M = 28 g/mol, R = 8.314 J/mol·K, k = 1.38×10⁻²³ J/K).",
+        "plan": "Use v_rms = √(3RT/M) with M in kg/mol, and average KE per molecule = (3/2)kT.",
+        "steps": [
+          "M = 28 g/mol = 0.028 kg/mol; v_rms = √(3 × 8.314 × 300/0.028) = √(267236) ≈ 517 m/s.",
+          "Average translational KE = (3/2)kT = 1.5 × 1.38×10⁻²³ × 300.",
+          "This gives KE ≈ 6.21×10⁻²¹ J per molecule."
+        ],
+        "answer": "v_rms ≈ 517 m/s; average KE ≈ 6.21×10⁻²¹ J per molecule"
+      }
+    ]
+  },
+  "PHY22": {
+    "mcqs": [
+      {
+        "q": "The electric field at a distance of 0.20 m from a point charge of 4 μC is:",
+        "options": [
+          "9×10⁵ N/C",
+          "1.8×10⁶ N/C",
+          "4.5×10⁵ N/C",
+          "9×10⁴ N/C"
+        ],
+        "answer": 0,
+        "explain": "E = kq/r² = 9×10⁹ × 4×10⁻⁶/(0.20)². The numerator is 3.6×10⁴ and the denominator is 0.04, so E = 9×10⁵ N/C directed radially outward.",
+        "diff": "moderate",
+        "topic": "Electric field of point charge"
+      },
+      {
+        "q": "Which statement about electric field lines is correct?",
+        "options": [
+          "They never intersect each other",
+          "They can intersect at neutral points",
+          "They form closed loops in electrostatics",
+          "They start on negative charges and end on positive charges"
+        ],
+        "answer": 0,
+        "explain": "At any point the electric field has a unique direction, so two field lines cannot cross. Electrostatic field lines start on positive charges and end on negative charges and do not form closed loops.",
+        "diff": "easy",
+        "topic": "Electric field lines"
+      },
+      {
+        "q": "Two point charges attract each other with a force F. If one charge is doubled, the other is halved and the separation is unchanged, the force becomes:",
+        "options": [
+          "Unchanged",
+          "Doubled",
+          "Halved",
+          "Four times"
+        ],
+        "answer": 0,
+        "explain": "Coulomb's law gives F ∝ q₁q₂/r². The product of the charges changes by a factor of 2 × ½ = 1, so the force remains F.",
+        "diff": "moderate",
+        "topic": "Coulomb's law"
+      },
+      {
+        "q": "A charge of 1 μC is placed at the centre of a cube. The electric flux through one face of the cube is nearest to (ε₀ = 8.85×10⁻¹² C²/N·m²):",
+        "options": [
+          "1.88×10⁴ N·m²/C",
+          "1.13×10⁵ N·m²/C",
+          "3.14×10³ N·m²/C",
+          "6.0×10⁴ N·m²/C"
+        ],
+        "answer": 0,
+        "explain": "Total flux through the cube is q/ε₀, and by symmetry one-sixth passes through each face. Thus Φ_face = q/(6ε₀) = 1×10⁻⁶/(6 × 8.85×10⁻¹²) ≈ 1.88×10⁴ N·m²/C.",
+        "diff": "hard",
+        "topic": "Gauss's law flux through cube"
+      },
+      {
+        "q": "A point charge is inside a spherical Gaussian surface. It is moved from the centre to another point still inside the surface. The net electric flux through the surface:",
+        "options": [
+          "Increases",
+          "Decreases",
+          "Remains unchanged",
+          "Becomes zero"
+        ],
+        "answer": 2,
+        "explain": "By Gauss's law, Φ = q_enclosed/ε₀ depends only on the total charge enclosed, not on its position inside the surface. Hence the net flux is unchanged, although the field pattern on the surface changes.",
+        "diff": "moderate",
+        "topic": "Gauss's law"
+      },
+      {
+        "q": "An electric dipole consists of charges +2 μC and −2 μC separated by 4 cm. Its dipole moment is:",
+        "options": [
+          "8×10⁻⁸ C·m",
+          "8×10⁻⁶ C·m",
+          "4×10⁻⁸ C·m",
+          "2×10⁻⁸ C·m"
+        ],
+        "answer": 0,
+        "explain": "Dipole moment p = qd, where d is the separation between the charges. Thus p = 2×10⁻⁶ × 0.04 = 8×10⁻⁸ C·m, directed from the negative to the positive charge.",
+        "diff": "easy",
+        "topic": "Electric dipole moment"
+      },
+      {
+        "q": "The potential energy of an electric dipole in a uniform electric field is minimum when the dipole is:",
+        "options": [
+          "Antiparallel to the field",
+          "Parallel to the field",
+          "Perpendicular to the field",
+          "At 45° to the field"
+        ],
+        "answer": 1,
+        "explain": "U = −pE cosθ, where θ is the angle between p and E. U is minimum (−pE) when cosθ = 1, i.e. when the dipole is aligned parallel to the field.",
+        "diff": "easy",
+        "topic": "Dipole potential energy"
+      },
+      {
+        "q": "An infinite line charge has linear charge density 2×10⁻⁶ C/m. The electric field at a distance of 0.10 m from the line is:",
+        "options": [
+          "3.6×10⁵ N/C",
+          "1.8×10⁵ N/C",
+          "7.2×10⁵ N/C",
+          "3.6×10⁴ N/C"
+        ],
+        "answer": 0,
+        "explain": "For an infinite line charge E = λ/(2πε₀r) = 2kλ/r. Thus E = 2 × 9×10⁹ × 2×10⁻⁶/0.10 = 3.6×10⁵ N/C.",
+        "diff": "hard",
+        "topic": "Field of line charge"
+      }
+    ],
+    "examples": [
+      {
+        "q": "Two point charges +3 μC and −5 μC are placed 20 cm apart in air. Find the magnitude and nature of the force between them, and the electric field at their midpoint.",
+        "plan": "Use F = kq₁q₂/r² for the force (opposite signs mean attraction). At the midpoint, add the fields of the two charges as vectors: the field due to the positive charge points towards the negative charge, and the field due to the negative charge also points towards it.",
+        "steps": [
+          "F = k|q₁q₂|/r² = 9×10⁹ × (3×10⁻⁶)(5×10⁻⁶)/(0.20)² = 0.135/0.04 = 3.375 N, attractive.",
+          "Midpoint is 0.10 m from each charge. E₁ = k(3×10⁻⁶)/(0.10)² = 2.7×10⁶ N/C; E₂ = k(5×10⁻⁶)/(0.10)² = 4.5×10⁶ N/C.",
+          "Both fields point from the positive charge towards the negative charge, so they add: E = 2.7×10⁶ + 4.5×10⁶ = 7.2×10⁶ N/C towards the −5 μC charge."
+        ],
+        "answer": "F = 3.375 N (attractive); E at midpoint = 7.2×10⁶ N/C towards the negative charge"
+      }
+    ]
+  },
+  "PHY23": {
+    "mcqs": [
+      {
+        "q": "A bar magnet of magnetic moment 2 A·m² is placed in a uniform magnetic field of 0.5 T with its axis perpendicular to the field. The torque on it is:",
+        "options": [
+          "1 N·m",
+          "0.5 N·m",
+          "2 N·m",
+          "0 N·m"
+        ],
+        "answer": 0,
+        "explain": "Torque τ = mB sinθ. With θ = 90°, τ = 2 × 0.5 × 1 = 1 N·m.",
+        "diff": "easy",
+        "topic": "Torque on a magnet"
+      },
+      {
+        "q": "The magnetic susceptibility of a paramagnetic material is:",
+        "options": [
+          "Large and positive",
+          "Small and positive",
+          "Small and negative",
+          "Zero"
+        ],
+        "answer": 1,
+        "explain": "Paramagnetic substances are weakly attracted by a magnet, with a small positive susceptibility (typically 10⁻⁵ to 10⁻³) and relative permeability slightly greater than 1. Diamagnetic materials have small negative susceptibility.",
+        "diff": "easy",
+        "topic": "Paramagnetic materials"
+      },
+      {
+        "q": "The north pole of a compass needle points towards Earth's geographic north because:",
+        "options": [
+          "Earth's magnetic south pole lies near the geographic north",
+          "Earth's magnetic north pole lies near the geographic north",
+          "Earth has no magnetic field at the poles",
+          "Compass needles are attracted by gravity"
+        ],
+        "answer": 0,
+        "explain": "A compass needle's north pole is attracted towards a magnetic south pole. Since the north pole of the needle points to geographic north, Earth behaves as if a magnetic south pole is located near its geographic north.",
+        "diff": "moderate",
+        "topic": "Earth's magnetism"
+      },
+      {
+        "q": "A short bar magnet has magnetic moment 1 A·m². The magnetic field at a point 0.10 m from its centre on the axial line is nearest to (μ₀/4π = 10⁻⁷ T·m/A):",
+        "options": [
+          "2×10⁻⁴ T",
+          "1×10⁻⁴ T",
+          "4×10⁻⁴ T",
+          "2×10⁻⁵ T"
+        ],
+        "answer": 0,
+        "explain": "On the axial line of a short dipole B = (μ₀/4π)(2m/r³). Thus B = 10⁻⁷ × 2 × 1/(0.10)³ = 2×10⁻⁷/10⁻³ = 2×10⁻⁴ T.",
+        "diff": "hard",
+        "topic": "Axial field of bar magnet"
+      },
+      {
+        "q": "The residual magnetism left in a ferromagnetic material when the external magnetising field is reduced to zero is called:",
+        "options": [
+          "Coercivity",
+          "Retentivity",
+          "Susceptibility",
+          "Permeability"
+        ],
+        "answer": 1,
+        "explain": "Retentivity is the value of B (or magnetisation) remaining when H is reduced to zero. Coercivity is the reverse field needed to reduce B to zero.",
+        "diff": "moderate",
+        "topic": "Hysteresis terms"
+      },
+      {
+        "q": "Ferromagnetism arises mainly because of:",
+        "options": [
+          "Randomly oriented atomic dipoles with no order",
+          "Parallel alignment of atomic dipoles within domains",
+          "Free electrons moving in closed orbits",
+          "Nuclear spins only"
+        ],
+        "answer": 1,
+        "explain": "In a ferromagnetic material, exchange interaction causes atomic magnetic moments to align parallel within small regions called domains. An external field aligns the domains, producing strong magnetisation.",
+        "diff": "easy",
+        "topic": "Domain theory"
+      },
+      {
+        "q": "A material has magnetic susceptibility χ = 0.002. Its relative permeability is:",
+        "options": [
+          "1.002",
+          "0.998",
+          "2.0",
+          "0.002"
+        ],
+        "answer": 0,
+        "explain": "Relative permeability μ_r = 1 + χ. Thus μ_r = 1 + 0.002 = 1.002, slightly greater than 1 as expected for a paramagnetic material.",
+        "diff": "moderate",
+        "topic": "Relative permeability"
+      },
+      {
+        "q": "A magnetic dipole of moment m is in a uniform field B. The magnitude of the work done in rotating it from a position perpendicular to the field to a position parallel to the field is:",
+        "options": [
+          "mB",
+          "2mB",
+          "0",
+          "mB/2"
+        ],
+        "answer": 0,
+        "explain": "U = −mB cosθ. Initially θ = 90°, U_i = 0; finally θ = 0°, U_f = −mB. The work done by the external agent is W = U_f − U_i = −mB, whose magnitude is mB.",
+        "diff": "hard",
+        "topic": "Work in rotating dipole"
+      }
+    ],
+    "examples": [
+      {
+        "q": "A short bar magnet has a magnetic moment of 0.8 A·m². Find the magnetic field at a point 0.20 m from its centre on the axial line and on the equatorial line (μ₀/4π = 10⁻⁷ T·m/A).",
+        "plan": "For a short dipole, B_axial = (μ₀/4π)(2m/r³) and B_equatorial = (μ₀/4π)(m/r³). Substitute m and r in SI units.",
+        "steps": [
+          "r³ = (0.20)³ = 0.008 m³.",
+          "B_axial = 10⁻⁷ × 2 × 0.8/0.008 = 1.6×10⁻⁷/0.008 = 2×10⁻⁵ T.",
+          "B_equatorial = 10⁻⁷ × 0.8/0.008 = 1×10⁻⁵ T, directed opposite to the magnet's moment."
+        ],
+        "answer": "B_axial = 2×10⁻⁵ T; B_equatorial = 1×10⁻⁵ T"
+      }
+    ]
+  },
+  "PHY24": {
+    "mcqs": [
+      {
+        "q": "A radioactive sample has a half-life of 2 h and initially contains 80 g of the substance. The mass remaining undecayed after 6 h is:",
+        "options": [
+          "10 g",
+          "20 g",
+          "5 g",
+          "40 g"
+        ],
+        "answer": 0,
+        "explain": "6 h is 3 half-lives. The remaining fraction is (1/2)³ = 1/8, so the mass left is 80/8 = 10 g.",
+        "diff": "easy",
+        "topic": "Radioactive decay law"
+      },
+      {
+        "q": "A radioactive nuclide has a half-life of 10 min. Its mean life is nearest to:",
+        "options": [
+          "14.4 min",
+          "10 min",
+          "6.93 min",
+          "20 min"
+        ],
+        "answer": 0,
+        "explain": "Mean life τ = 1/λ and half-life T₁/₂ = ln2/λ. Therefore τ = T₁/₂/ln2 = 10/0.693 ≈ 14.4 min.",
+        "diff": "moderate",
+        "topic": "Mean life"
+      },
+      {
+        "q": "A nucleus ²³⁸₉₂U emits an α particle. The daughter nucleus is:",
+        "options": [
+          "²³⁴₉₀Th",
+          "²³⁴₉₂U",
+          "²³⁸₉₀Th",
+          "²³⁴₉₁Pa"
+        ],
+        "answer": 0,
+        "explain": "An α particle is a helium nucleus ⁴₂He. Its emission reduces the mass number by 4 and the atomic number by 2, giving A = 234 and Z = 90, which is thorium-234.",
+        "diff": "easy",
+        "topic": "Alpha decay"
+      },
+      {
+        "q": "In γ (gamma) decay of a nucleus:",
+        "options": [
+          "A decreases by 4 and Z decreases by 2",
+          "A is unchanged and Z increases by 1",
+          "Both A and Z remain unchanged",
+          "A is unchanged and Z decreases by 1"
+        ],
+        "answer": 2,
+        "explain": "Gamma decay occurs when an excited nucleus drops to a lower energy state by emitting a high-energy photon. Since the photon carries no charge or nucleon number, both A and Z remain unchanged.",
+        "diff": "easy",
+        "topic": "Gamma decay"
+      },
+      {
+        "q": "The binding energy of the deuteron is nearest to (m_p = 1.00728 u, m_n = 1.00867 u, m_d = 2.01355 u, 1 u = 931.5 MeV):",
+        "options": [
+          "2.24 MeV",
+          "1.12 MeV",
+          "4.48 MeV",
+          "0.51 MeV"
+        ],
+        "answer": 0,
+        "explain": "Mass defect Δm = (1.00728 + 1.00867) − 2.01355 = 0.00240 u. Binding energy = 0.00240 × 931.5 ≈ 2.24 MeV.",
+        "diff": "moderate",
+        "topic": "Binding energy of deuteron"
+      },
+      {
+        "q": "Which statement about the nuclear force is correct?",
+        "options": [
+          "It is charge dependent and long range",
+          "It is charge independent and short range",
+          "It is weaker than the gravitational force at nuclear distances",
+          "It acts only between protons"
+        ],
+        "answer": 1,
+        "explain": "The strong nuclear force between two nucleons is the same whether they are protons or neutrons (charge independent), and it acts only over a very short range of a few femtometres. At these distances it is much stronger than the electrostatic and gravitational forces.",
+        "diff": "easy",
+        "topic": "Nuclear force"
+      },
+      {
+        "q": "The energy equivalent of 0.1 u of mass is (1 u = 931.5 MeV):",
+        "options": [
+          "93.15 MeV",
+          "931.5 MeV",
+          "9.315 MeV",
+          "186.3 MeV"
+        ],
+        "answer": 0,
+        "explain": "Using E = mc² with 1 u ≡ 931.5 MeV, the energy is 0.1 × 931.5 = 93.15 MeV. This conversion factor comes from E = (1.66×10⁻²⁷ kg)(3×10⁸ m/s)².",
+        "diff": "easy",
+        "topic": "Mass–energy equivalence"
+      },
+      {
+        "q": "A radioactive nucleus ²³⁸₉₂U decays to ²⁰⁶₈₂Pb through a series of α and β⁻ decays. The numbers of α and β⁻ particles emitted are:",
+        "options": [
+          "8 α and 6 β⁻",
+          "6 α and 8 β⁻",
+          "8 α and 4 β⁻",
+          "10 α and 6 β⁻"
+        ],
+        "answer": 0,
+        "explain": "Change in mass number = 238 − 206 = 32, so number of α particles = 32/4 = 8. These reduce Z by 8 × 2 = 16, while the actual change is 92 − 82 = 10, so 6 β⁻ decays are needed to raise Z by 6 (16 − 6 = 10).",
+        "diff": "hard",
+        "topic": "Radioactive decay series"
+      }
+    ],
+    "examples": [
+      {
+        "q": "A radioactive isotope has a half-life of 8 days. What fraction of the sample remains undecayed after 24 days? How long does it take for 1/16 of the original sample to remain undecayed?",
+        "plan": "Count how many half-lives have elapsed; the remaining fraction is (1/2)ⁿ. Conversely, set (1/2)ⁿ = 1/16 to find n and multiply by the half-life.",
+        "steps": [
+          "24 days/8 days = 3 half-lives, so remaining fraction = (1/2)³ = 1/8.",
+          "For 1/16 remaining, (1/2)ⁿ = 1/16 = (1/2)⁴, so n = 4 half-lives.",
+          "Time = 4 × 8 = 32 days."
+        ],
+        "answer": "Fraction remaining after 24 days = 1/8; time for 1/16 to remain = 32 days"
+      }
+    ]
+  },
+  "PHY25": {
+    "mcqs": [
+      {
+        "q": "A steel rail is 10 m long at 20 °C. If the coefficient of linear expansion is 1.2×10⁻⁵ °C⁻¹, its expansion when heated to 70 °C is:",
+        "options": [
+          "6 mm",
+          "3 mm",
+          "12 mm",
+          "0.6 mm"
+        ],
+        "answer": 0,
+        "explain": "ΔL = LαΔT with ΔT = 70 − 20 = 50 °C. Thus ΔL = 10 × 1.2×10⁻⁵ × 50 = 6×10⁻³ m = 6 mm.",
+        "diff": "moderate",
+        "topic": "Thermal expansion"
+      },
+      {
+        "q": "200 g of water at 80 °C is mixed with 100 g of water at 20 °C in an insulated container. The final temperature is:",
+        "options": [
+          "60 °C",
+          "50 °C",
+          "66.7 °C",
+          "40 °C"
+        ],
+        "answer": 0,
+        "explain": "Heat lost by hot water = heat gained by cold water: 200 × c × (80 − T) = 100 × c × (T − 20). This gives 16000 − 200T = 100T − 2000, so 300T = 18000 and T = 60 °C.",
+        "diff": "moderate",
+        "topic": "Calorimetry mixing"
+      },
+      {
+        "q": "50 g of steam at 100 °C condenses completely to water at 100 °C. The heat released is (L_v = 2.26×10⁶ J/kg):",
+        "options": [
+          "1.13×10⁵ J",
+          "2.26×10⁵ J",
+          "1.67×10⁴ J",
+          "5.65×10⁴ J"
+        ],
+        "answer": 0,
+        "explain": "Q = mL_v = 0.050 × 2.26×10⁶ = 1.13×10⁵ J. During condensation the temperature stays constant at 100 °C while latent heat is released.",
+        "diff": "moderate",
+        "topic": "Latent heat of vaporisation"
+      },
+      {
+        "q": "Water is widely used as a coolant in engines because it has:",
+        "options": [
+          "High specific heat capacity",
+          "Low specific heat capacity",
+          "High thermal conductivity only",
+          "Very low boiling point"
+        ],
+        "answer": 0,
+        "explain": "Water has a very high specific heat capacity (about 4186 J/kg·K), so it absorbs a large amount of heat for a relatively small rise in temperature. This makes it an effective coolant.",
+        "diff": "easy",
+        "topic": "Specific heat capacity"
+      },
+      {
+        "q": "A rod of length 1 m and cross-sectional area 2×10⁻⁴ m² has thermal conductivity 200 W/m·K. If its ends are maintained at temperatures differing by 100 K, the steady rate of heat flow is:",
+        "options": [
+          "4 W",
+          "2 W",
+          "40 W",
+          "0.4 W"
+        ],
+        "answer": 0,
+        "explain": "Rate of heat conduction Q/t = KAΔT/L = 200 × 2×10⁻⁴ × 100/1 = 4 W. In steady state this same heat current flows through every cross-section of the rod.",
+        "diff": "moderate",
+        "topic": "Thermal conduction"
+      },
+      {
+        "q": "According to Stefan's law, if the absolute temperature of a black body is doubled, the power radiated per unit area becomes:",
+        "options": [
+          "2 times",
+          "4 times",
+          "8 times",
+          "16 times"
+        ],
+        "answer": 3,
+        "explain": "Stefan's law gives E ∝ T⁴ for a black body. Doubling the absolute temperature multiplies the radiated power by 2⁴ = 16.",
+        "diff": "moderate",
+        "topic": "Stefan's law"
+      },
+      {
+        "q": "A body cools from 60 °C to 50 °C in 10 min in surroundings at 25 °C. Using Newton's law of cooling with average excess temperature, the approximate time to cool from 50 °C to 40 °C is:",
+        "options": [
+          "15 min",
+          "10 min",
+          "20 min",
+          "12.5 min"
+        ],
+        "answer": 0,
+        "explain": "For the first interval, average excess = ((60−25) + (50−25))/2 = 30 °C, so 10/30 = k. For the second interval, average excess = ((50−25) + (40−25))/2 = 20 °C. Time = (10 °C)/(k × 20 °C) = 10 × 30/20 = 15 min.",
+        "diff": "hard",
+        "topic": "Newton's law of cooling"
+      },
+      {
+        "q": "Between 0 °C and 4 °C, water on being heated:",
+        "options": [
+          "Expands on heating",
+          "Contracts on heating",
+          "Keeps constant volume",
+          "Loses mass"
+        ],
+        "answer": 1,
+        "explain": "Water shows anomalous expansion: it contracts when heated from 0 °C to 4 °C, so its density increases and reaches a maximum at 4 °C. Above 4 °C it expands normally.",
+        "diff": "easy",
+        "topic": "Anomalous expansion of water"
+      }
+    ],
+    "examples": [
+      {
+        "q": "200 g of ice at 0 °C is mixed with 300 g of water at 60 °C in an insulated container. Find the final temperature (L_f = 3.34×10⁵ J/kg, c_water = 4200 J/kg·K).",
+        "plan": "First check whether the heat available from the warm water is enough to melt all the ice. If it is, use the remaining heat to warm the melted ice plus the original water.",
+        "steps": [
+          "Heat released by warm water on cooling to 0 °C: Q = 0.300 × 4200 × 60 = 75,600 J.",
+          "Heat needed to melt all ice: Q_melt = 0.200 × 3.34×10⁵ = 66,800 J. Since 75,600 J > 66,800 J, all the ice melts.",
+          "Remaining heat = 75,600 − 66,800 = 8,800 J warms 0.500 kg of water from 0 °C: ΔT = 8800/(0.500 × 4200) = 8800/2100 ≈ 4.2 °C."
+        ],
+        "answer": "All ice melts; final temperature ≈ 4.2 °C"
+      }
+    ]
+  },
+  "PHY26": {
+    "mcqs": [
+      {
+        "q": "A travelling wave is given by y = 0.02 sin(4πt − 2πx) (SI units). The speed of the wave is:",
+        "options": [
+          "2 m/s",
+          "4 m/s",
+          "0.5 m/s",
+          "8 m/s"
+        ],
+        "answer": 0,
+        "explain": "Comparing with y = A sin(ωt − kx), ω = 4π rad/s and k = 2π rad/m. Wave speed v = ω/k = 4π/2π = 2 m/s.",
+        "diff": "moderate",
+        "topic": "Wave equation"
+      },
+      {
+        "q": "An open organ pipe of length 0.5 m is sounded in its fundamental mode. If the speed of sound is 340 m/s, the fundamental frequency is:",
+        "options": [
+          "340 Hz",
+          "170 Hz",
+          "510 Hz",
+          "680 Hz"
+        ],
+        "answer": 0,
+        "explain": "For an open pipe, the fundamental frequency is f₁ = v/(2L). Thus f₁ = 340/(2 × 0.5) = 340 Hz.",
+        "diff": "easy",
+        "topic": "Open organ pipe"
+      },
+      {
+        "q": "A stretched string of length 1 m has linear mass density 0.01 kg/m and is under a tension of 100 N. Its fundamental frequency is:",
+        "options": [
+          "50 Hz",
+          "100 Hz",
+          "25 Hz",
+          "200 Hz"
+        ],
+        "answer": 0,
+        "explain": "Wave speed v = √(T/μ) = √(100/0.01) = 100 m/s. For a string fixed at both ends, f₁ = v/(2L) = 100/(2 × 1) = 50 Hz.",
+        "diff": "hard",
+        "topic": "Vibrations of a string"
+      },
+      {
+        "q": "In a travelling sound wave in air, the particles of the medium:",
+        "options": [
+          "Oscillate parallel to the direction of wave propagation",
+          "Oscillate perpendicular to the direction of wave propagation",
+          "Remain stationary while energy travels",
+          "Move along with the wave with constant speed"
+        ],
+        "answer": 0,
+        "explain": "Sound waves in air are longitudinal: the particles oscillate back and forth along the same direction in which the wave travels, producing compressions and rarefactions. Energy is transported, but the particles do not travel with the wave.",
+        "diff": "easy",
+        "topic": "Longitudinal sound waves"
+      },
+      {
+        "q": "A source emitting sound of frequency 500 Hz moves away from a stationary observer at 34 m/s. The frequency heard by the observer is nearest to (speed of sound = 340 m/s):",
+        "options": [
+          "454.5 Hz",
+          "550 Hz",
+          "500 Hz",
+          "470 Hz"
+        ],
+        "answer": 0,
+        "explain": "For a receding source, f′ = f v/(v + v_s) = 500 × 340/(340 + 34) = 170000/374 ≈ 454.5 Hz. The wavelength increases, so the observer hears a lower pitch.",
+        "diff": "hard",
+        "topic": "Doppler effect"
+      },
+      {
+        "q": "A tuning fork of frequency 500 Hz sounded with another fork produces 4 beats per second. The frequency of the other fork could be:",
+        "options": [
+          "496 Hz",
+          "508 Hz",
+          "492 Hz",
+          "510 Hz"
+        ],
+        "answer": 0,
+        "explain": "The number of beats per second equals the frequency difference: |f − 500| = 4, so f = 496 Hz or 504 Hz. Only 496 Hz is listed.",
+        "diff": "moderate",
+        "topic": "Beats frequency"
+      },
+      {
+        "q": "In a stationary wave, the distance between a node and the adjacent antinode is:",
+        "options": [
+          "λ/2",
+          "λ/4",
+          "λ",
+          "2λ"
+        ],
+        "answer": 1,
+        "explain": "In a stationary wave, nodes are separated by λ/2 and antinodes are also separated by λ/2. A node and the adjacent antinode are separated by half of that, λ/4.",
+        "diff": "easy",
+        "topic": "Stationary waves"
+      },
+      {
+        "q": "The speed of sound in air at 27 °C is about 340 m/s. At 327 °C, the speed of sound in air is nearest to:",
+        "options": [
+          "481 m/s",
+          "680 m/s",
+          "240 m/s",
+          "340 m/s"
+        ],
+        "answer": 0,
+        "explain": "The speed of sound in a gas is proportional to √T with T in kelvin. T changes from 300 K to 600 K, so v′ = 340√(600/300) = 340√2 ≈ 481 m/s.",
+        "diff": "moderate",
+        "topic": "Speed of sound and temperature"
+      }
+    ],
+    "examples": [
+      {
+        "q": "A stretched string of length 0.5 m has linear mass density 0.01 kg/m and is under a tension of 100 N. Find the speed of transverse waves, the fundamental frequency and the frequency of the third harmonic.",
+        "plan": "Find the wave speed from v = √(T/μ). For a string fixed at both ends, the fundamental is f₁ = v/(2L) and harmonics are integer multiples f_n = nf₁.",
+        "steps": [
+          "v = √(T/μ) = √(100/0.01) = √10000 = 100 m/s.",
+          "Fundamental frequency f₁ = v/(2L) = 100/(2 × 0.5) = 100 Hz.",
+          "Third harmonic f₃ = 3f₁ = 300 Hz."
+        ],
+        "answer": "v = 100 m/s; f₁ = 100 Hz; f₃ = 300 Hz"
+      }
+    ]
+  },
+  "PHY27": {
+    "mcqs": [
+      {
+        "q": "A projectile is launched with a speed of 20 m/s at 45° to the horizontal. Its horizontal range is (g = 10 m/s²):",
+        "options": [
+          "40 m",
+          "20 m",
+          "80 m",
+          "10 m"
+        ],
+        "answer": 0,
+        "explain": "Range R = u² sin2θ/g = (20)² × sin90°/10 = 400 × 1/10 = 40 m. For a given speed the range is maximum at 45°.",
+        "diff": "easy",
+        "topic": "Projectile range"
+      },
+      {
+        "q": "A projectile is fired at 30 m/s at 30° to the horizontal. Its maximum height is (g = 10 m/s²):",
+        "options": [
+          "11.25 m",
+          "22.5 m",
+          "45 m",
+          "5.6 m"
+        ],
+        "answer": 0,
+        "explain": "H = u² sin²θ/(2g) = (30)² × (0.5)²/(2 × 10) = 900 × 0.25/20 = 11.25 m. Only the vertical component of the initial velocity determines the height.",
+        "diff": "moderate",
+        "topic": "Maximum height"
+      },
+      {
+        "q": "Rain falls vertically downward at 10 m/s. A man walks eastward at 10 m/s. The magnitude of the velocity of rain relative to the man is:",
+        "options": [
+          "14.1 m/s",
+          "20 m/s",
+          "10 m/s",
+          "0 m/s"
+        ],
+        "answer": 0,
+        "explain": "Relative velocity v_rm = v_r − v_m is the vector sum of the vertical rain velocity (10 m/s downward) and the westward man velocity (10 m/s). Its magnitude is √(10² + 10²) = √200 ≈ 14.1 m/s, at 45° to the vertical.",
+        "diff": "moderate",
+        "topic": "Relative velocity in rain"
+      },
+      {
+        "q": "A particle moves in a circle of radius 0.5 m with a constant speed of 5 m/s. Its centripetal acceleration is:",
+        "options": [
+          "50 m/s²",
+          "25 m/s²",
+          "10 m/s²",
+          "2.5 m/s²"
+        ],
+        "answer": 0,
+        "explain": "a_c = v²/r = (5)²/0.5 = 25/0.5 = 50 m/s², directed towards the centre of the circle. It changes the direction of the velocity while the speed stays constant.",
+        "diff": "easy",
+        "topic": "Centripetal acceleration"
+      },
+      {
+        "q": "Two vectors of equal magnitude have a resultant whose magnitude equals that of either vector. The angle between the vectors is:",
+        "options": [
+          "60°",
+          "90°",
+          "120°",
+          "180°"
+        ],
+        "answer": 2,
+        "explain": "For equal vectors of magnitude A, R² = A² + A² + 2A² cosθ. Setting R = A gives 1 = 2 + 2cosθ, so cosθ = −½ and θ = 120°.",
+        "diff": "hard",
+        "topic": "Vector addition"
+      },
+      {
+        "q": "A projectile is launched at 20 m/s at 30° to the horizontal. Its time of flight is (g = 10 m/s²):",
+        "options": [
+          "2 s",
+          "4 s",
+          "1 s",
+          "3.46 s"
+        ],
+        "answer": 0,
+        "explain": "Time of flight T = 2u sinθ/g = 2 × 20 × sin30°/10 = 2 × 20 × 0.5/10 = 2 s. This follows from the vertical motion returning to the same level.",
+        "diff": "easy",
+        "topic": "Time of flight"
+      },
+      {
+        "q": "A ball is projected horizontally from a height of 20 m with a speed of 10 m/s. The horizontal distance it travels before hitting the ground is (g = 10 m/s²):",
+        "options": [
+          "20 m",
+          "10 m",
+          "40 m",
+          "5 m"
+        ],
+        "answer": 0,
+        "explain": "Vertical motion: h = ½gt² gives t = √(2h/g) = √(2×20/10) = 2 s. Horizontal distance = u_x t = 10 × 2 = 20 m.",
+        "diff": "moderate",
+        "topic": "Horizontal projectile"
+      },
+      {
+        "q": "In uniform circular motion, the acceleration of the particle is:",
+        "options": [
+          "Zero",
+          "Directed towards the centre and perpendicular to the velocity",
+          "Directed along the velocity",
+          "Directed away from the centre"
+        ],
+        "answer": 1,
+        "explain": "In uniform circular motion the speed is constant but the direction of velocity changes continuously. The acceleration is centripetal, directed towards the centre, and is always perpendicular to the velocity vector.",
+        "diff": "easy",
+        "topic": "Uniform circular motion"
+      }
+    ],
+    "examples": [
+      {
+        "q": "A projectile is fired with a speed of 50 m/s at 37° to the horizontal (sin37° = 0.6, cos37° = 0.8, g = 10 m/s²). Find its time of flight, maximum height and horizontal range.",
+        "plan": "Resolve the initial velocity into u_x = u cosθ and u_y = u sinθ. Use T = 2u_y/g, H = u_y²/(2g) and R = u_x T.",
+        "steps": [
+          "u_x = 50 × 0.8 = 40 m/s; u_y = 50 × 0.6 = 30 m/s.",
+          "Time of flight T = 2u_y/g = 2 × 30/10 = 6 s; maximum height H = u_y²/(2g) = 900/20 = 45 m.",
+          "Horizontal range R = u_x T = 40 × 6 = 240 m."
+        ],
+        "answer": "T = 6 s; H = 45 m; R = 240 m"
+      }
+    ]
+  },
+  "PHY28": {
+    "mcqs": [
+      {
+        "q": "A wire of cross-sectional area 1×10⁻⁶ m² is subjected to a stretching force of 100 N. The stress developed in the wire is:",
+        "options": [
+          "1×10⁸ Pa",
+          "1×10⁶ Pa",
+          "1×10¹⁰ Pa",
+          "1×10⁴ Pa"
+        ],
+        "answer": 0,
+        "explain": "Stress = force/area = 100/(1×10⁻⁶) = 1×10⁸ Pa. Stress has the same units as pressure.",
+        "diff": "easy",
+        "topic": "Tensile stress"
+      },
+      {
+        "q": "A wire of original length 2 m is stretched by 1 mm. Its longitudinal strain is:",
+        "options": [
+          "5×10⁻⁴",
+          "2×10⁻³",
+          "5×10⁻³",
+          "1×10⁻³"
+        ],
+        "answer": 0,
+        "explain": "Strain = change in length/original length = (1×10⁻³ m)/2 m = 5×10⁻⁴. Strain is dimensionless.",
+        "diff": "easy",
+        "topic": "Longitudinal strain"
+      },
+      {
+        "q": "A material has a stress of 2×10⁸ Pa at a strain of 1×10⁻³ within its elastic limit. Its Young's modulus is:",
+        "options": [
+          "2×10¹¹ Pa",
+          "2×10⁸ Pa",
+          "2×10¹⁴ Pa",
+          "1×10¹¹ Pa"
+        ],
+        "answer": 0,
+        "explain": "Young's modulus Y = stress/strain = (2×10⁸)/(1×10⁻³) = 2×10¹¹ Pa. It measures the stiffness of the material within the linear elastic region.",
+        "diff": "moderate",
+        "topic": "Young's modulus"
+      },
+      {
+        "q": "A wire is stretched by 2 mm under a force of 100 N within the elastic limit. The elastic potential energy stored in the wire is:",
+        "options": [
+          "0.1 J",
+          "0.2 J",
+          "0.01 J",
+          "1.0 J"
+        ],
+        "answer": 0,
+        "explain": "Elastic potential energy U = ½ × force × extension = ½ × 100 × 2×10⁻³ = 0.1 J. This follows from the triangular area under the force–extension graph.",
+        "diff": "moderate",
+        "topic": "Elastic potential energy"
+      },
+      {
+        "q": "Poisson's ratio is defined as the ratio of:",
+        "options": [
+          "Lateral strain to longitudinal strain",
+          "Longitudinal strain to lateral strain",
+          "Stress to strain",
+          "Change in volume to original volume"
+        ],
+        "answer": 0,
+        "explain": "Poisson's ratio σ = lateral strain/longitudinal strain. It is dimensionless, positive for most materials (about 0.2–0.4), and its theoretical range is −1 to 0.5.",
+        "diff": "easy",
+        "topic": "Poisson's ratio"
+      },
+      {
+        "q": "A wire of length L and radius r stretches by an amount ΔL under a given load. If the radius is doubled while the length, material and load remain the same, the extension becomes:",
+        "options": [
+          "1/4 of ΔL",
+          "1/2 of ΔL",
+          "2 times ΔL",
+          "4 times ΔL"
+        ],
+        "answer": 0,
+        "explain": "Extension ΔL = FL/(AY) and A = πr², so ΔL ∝ 1/r². Doubling the radius increases the area by 4 times, so the extension becomes ΔL/4.",
+        "diff": "moderate",
+        "topic": "Extension and radius"
+      },
+      {
+        "q": "Two identical wires of length L, area A and material Y are joined in parallel and a total force F is applied to the combination. The extension of each wire is:",
+        "options": [
+          "FL/(2AY)",
+          "FL/(AY)",
+          "2FL/(AY)",
+          "FL/(4AY)"
+        ],
+        "answer": 0,
+        "explain": "In parallel the two wires share the load equally, so each carries F/2. Its extension is (F/2)L/(AY) = FL/(2AY); both wires have the same extension.",
+        "diff": "hard",
+        "topic": "Wires in parallel"
+      },
+      {
+        "q": "Which elastic modulus is zero for an ideal fluid?",
+        "options": [
+          "Young's modulus",
+          "Bulk modulus",
+          "Shear modulus",
+          "None of these"
+        ],
+        "answer": 2,
+        "explain": "An ideal fluid cannot sustain a shearing stress: it flows when a tangential force is applied. Hence its shear modulus is zero, while its bulk modulus is large (infinite for a perfectly incompressible fluid).",
+        "diff": "easy",
+        "topic": "Shear modulus of fluids"
+      }
+    ],
+    "examples": [
+      {
+        "q": "A wire of length 1.5 m and cross-sectional area 3×10⁻⁶ m² stretches by 0.6 mm under a load of 180 N. Find the stress, strain and Young's modulus of the material.",
+        "plan": "Stress = F/A, strain = ΔL/L, and Y = stress/strain. Convert millimetres to metres before dividing.",
+        "steps": [
+          "Stress = F/A = 180/(3×10⁻⁶) = 6×10⁷ Pa.",
+          "Strain = ΔL/L = (0.6×10⁻³)/1.5 = 4×10⁻⁴.",
+          "Y = stress/strain = (6×10⁷)/(4×10⁻⁴) = 1.5×10¹¹ Pa."
+        ],
+        "answer": "Stress = 6×10⁷ Pa; strain = 4×10⁻⁴; Y = 1.5×10¹¹ Pa"
+      }
+    ]
+  }
+}

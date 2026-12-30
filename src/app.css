@@ -1648,3 +1648,27 @@ body.lesson-open { overflow: hidden; }
   .lesson-overlay, .lp-step, .lpr-card, .lpath-node { animation: none !important; }
   .lp-bar i, .lp-node-bar i, .timer-bar i, .meter i { transition: none !important; }
 }
+
+/* Math typography */
+sup, sub { font-size: .72em; line-height: 0; }
+.mfrac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .14em; font-size: .9em; line-height: 1.12; }
+.mfrac .mnum { padding: 0 .2em .07em; border-bottom: 1px solid currentColor; }
+.mfrac .mden { padding: .07em .2em 0; }
+.lp-q .mfrac, .qz-question .mfrac, .qz-rq .mfrac, .fc-text .mfrac { font-size: .94em; }
+
+/* Question Bank */
+.bank-picker { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.bank-select-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.bank-select-row select { width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); font: inherit; font-size: 13px; }
+.bank-years { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px; }
+.bank-analysis .c-block { margin-bottom: 10px; }
+.bank-analysis .c-block:last-child { margin-bottom: 0; }
+.bank-opts { list-style: none; margin: 10px 0 12px; padding: 0; display: grid; gap: 6px; }
+.bank-opt { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; line-height: 1.5; }
+.bank-opt.right { border-color: var(--green, #2e7d5b); background: color-mix(in srgb, var(--green, #2e7d5b) 8%, transparent); }
+.bank-opt-key { flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; background: var(--bg-2); }
+.bank-opt.right .bank-opt-key { background: var(--green, #2e7d5b); color: #fff; }
+.bank-opt .tag { margin-left: auto; flex: 0 0 auto; }
+.bank-q-list { display: grid; gap: 8px; }
+.bank-q .c-title, .bank-ex .c-title { font-weight: 650; line-height: 1.5; }
+@media (max-width: 640px) { .bank-select-row { grid-template-columns: auto minmax(0, 1fr) auto; } }
